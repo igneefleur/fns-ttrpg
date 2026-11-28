@@ -31,15 +31,19 @@
     autoNotice.hidden=autoCapable;autoNotice.textContent='Mettre à jour l’extension et recharger Roll20 pour activer la température automatique.';
     tempControls.forEach(function(n){n.disabled=!enabled()||automatique;});
     if(force||automatique||document.activeElement!==temperature)temperature.value=t==null?'':D.arrondi(t);
-    sunPosition.textContent=soleil.position;
     sunPhase.textContent=soleil.jour?'☀ Jour':'☾ Nuit';
     sunPhase.dataset.jour=soleil.jour?'1':'0';
     sunLever.textContent=soleil.lever+' h';sunPeak.textContent=soleil.pic+' h';sunSet.textContent=soleil.coucher+' h';
     sunTimes.setAttribute('aria-label','Lever : '+soleil.lever+' h · Au plus haut : '+soleil.pic+' h · Coucher : '+soleil.coucher+' h');
-    sunPosition.dataset.jour=soleil.jour?'1':'0';
+    var lunes=D.lunes(state);
+    ['matin','soir'].forEach(function(k){
+      var lune=lunes[k],r=moonFields[k];
+      r.nom.textContent=lune.nom;r.phase.textContent=lune.phase;r.icone.textContent=lune.icone;r.groupe.textContent=lune.groupe;
+      r.date.textContent=String(lune.date.jour).padStart(2,'0')+' / '+String(lune.date.mois).padStart(2,'0')+' / '+lune.date.annee;
+    });
     hourlyRows.forEach(function(r,h){
       var s=C.copy(state);s.horloge={jours:state.horloge.jours,heures:h,minutes:0,secondes:0};
-      var temp=D.temperatureMonde(s),sun=D.soleil(s);r.temperature.textContent=temp==null?'—':D.arrondi(temp)+' °C';r.position.textContent=sun.position;r.phase.textContent=sun.jour?'☀ Jour':'☾ Nuit';r.phase.dataset.jour=sun.jour?'1':'0';
+      var temp=D.temperatureMonde(s),sun=D.soleil(s);r.temperature.textContent=temp==null?'—':D.arrondi(temp)+' °C';r.phase.textContent=sun.jour?'☀ Jour':'☾ Nuit';r.phase.dataset.jour=sun.jour?'1':'0';
       r.row.classList.toggle('om-current-hour',h===state.horloge.heures);
       if(h===state.horloge.heures)r.row.setAttribute('aria-current','time');else r.row.removeAttribute('aria-current');
     });
@@ -117,17 +121,27 @@
   var moins=button('−','Réduire la température de 1 °C',function(){addTemp(-1);}),plus=button('+','Augmenter la température de 1 °C',function(){addTemp(1);});tempControls.push(moins,temperature,plus);
   tempRow.appendChild(moins);tempRow.appendChild(temperature);tempRow.appendChild(el('span','om-temp-unit','°C'));tempRow.appendChild(plus);tempBox.insertBefore(tempRow,modeInfo);tempBox.appendChild(tempSettings);root.appendChild(tempBox);
   var sunBox=el('section','om-sun');sunBox.appendChild(el('h2','','Soleil'));
-  var sunStatus=el('div','om-sun-status'),sunPosition=el('p','om-sun-position'),sunPhase=el('span','om-badge om-sun-phase'),sunTimes=el('div','om-sun-times');sunStatus.appendChild(sunPosition);sunStatus.appendChild(sunPhase);sunBox.appendChild(sunStatus);sunBox.appendChild(sunTimes);
+  var sunStatus=el('div','om-sun-status'),sunPhase=el('span','om-badge om-sun-phase'),sunTimes=el('div','om-sun-times');sunStatus.appendChild(sunPhase);sunBox.appendChild(sunStatus);sunBox.appendChild(sunTimes);
   function sunStat(label){var box=el('div','om-sun-stat'),v=el('strong');box.appendChild(v);box.appendChild(el('span','',label));sunTimes.appendChild(box);return v;}
   var sunLever=sunStat('Lever'),sunPeak=sunStat('Au plus haut'),sunSet=sunStat('Coucher');
+  var moonBox=el('section','om-moon');moonBox.appendChild(el('h2','','Lune blanche'));
+  var moonGrid=el('div','om-moon-grid'),moonFields={};
+  [['matin','Matin','Nuit précédente'],['soir','Soir','Nuit à venir']].forEach(function(a){
+    var card=el('div','om-moon-night');card.dataset.nuit=a[0];card.setAttribute('role','group');card.setAttribute('aria-label','Lune du '+a[0]);
+    card.appendChild(el('h3','',a[1]));card.appendChild(el('p','om-moon-caption',a[2]));
+    var icon=el('span','om-moon-icon');icon.setAttribute('aria-hidden','true');card.appendChild(icon);
+    var name=el('strong','om-moon-name'),phase=el('p','om-moon-phase'),group=el('p','om-moon-group'),date=el('p','om-moon-date');
+    card.appendChild(name);card.appendChild(phase);card.appendChild(group);card.appendChild(date);moonGrid.appendChild(card);
+    moonFields[a[0]]={nom:name,phase:phase,icone:icon,groupe:group,date:date};
+  });moonBox.appendChild(moonGrid);moonBox.appendChild(el('p','om-moon-note','Chaque nuit porte la date du soir où elle commence.'));
   var forecastBox=el('section','om-forecast'),hourly=el('details','om-hourly');hourly.appendChild(el('summary','','Prévisions par heure'));
   var table=el('table','om-hourly-table'),head=el('thead'),headRow=el('tr');
-  ['Jour / nuit','Créneau','Température','Soleil'].forEach(function(t){var th=el('th','',t);th.scope='col';headRow.appendChild(th);});head.appendChild(headRow);table.appendChild(head);
+  ['Jour / nuit','Créneau','Température'].forEach(function(t){var th=el('th','',t);th.scope='col';headRow.appendChild(th);});head.appendChild(headRow);table.appendChild(head);
   var body=el('tbody'),hourlyRows=[];
   for(var hour=0;hour<24;hour++){
-    var tr=el('tr'),phase=el('td','om-phase'),hh=String(hour).padStart(2,'0'),th=el('th','om-hour-range',hh+'h00 - '+hh+'h59'),tdTemp=el('td'),tdSun=el('td');th.scope='row';tr.appendChild(phase);tr.appendChild(th);tr.appendChild(tdTemp);tr.appendChild(tdSun);body.appendChild(tr);hourlyRows.push({row:tr,phase:phase,temperature:tdTemp,position:tdSun});
+    var tr=el('tr'),phase=el('td','om-phase'),hh=String(hour).padStart(2,'0'),th=el('th','om-hour-range',hh+'h00 - '+hh+'h59'),tdTemp=el('td');th.scope='row';tr.appendChild(phase);tr.appendChild(th);tr.appendChild(tdTemp);body.appendChild(tr);hourlyRows.push({row:tr,phase:phase,temperature:tdTemp});
   }
-  table.appendChild(body);var tableWrap=el('div','om-table-wrap');tableWrap.appendChild(table);hourly.appendChild(tableWrap);forecastBox.appendChild(hourly);root.appendChild(sunBox);root.appendChild(forecastBox);
+  table.appendChild(body);var tableWrap=el('div','om-table-wrap');tableWrap.appendChild(table);hourly.appendChild(tableWrap);forecastBox.appendChild(hourly);root.appendChild(sunBox);root.appendChild(moonBox);root.appendChild(forecastBox);
   document.addEventListener('compositionstart',function(){composing=true;});document.addEventListener('compositionend',function(){composing=false;rendu();});
   function load(){if(charId)post({type:'load',resync:true});}
   function discovery(){post({type:'need-bridge'});post({type:'monde-char'});}

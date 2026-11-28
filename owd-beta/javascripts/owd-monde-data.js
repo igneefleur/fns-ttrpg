@@ -20,8 +20,39 @@
   function dateMonde(h,depart){
     h=clock(h);depart=dateDepart(depart);
     var jours=(depart.annee-1)*336+(depart.mois-1)*28+depart.jour-1+h.jours-1;
+    return dateDepuisJours(jours);
+  }
+  function dateDepuisJours(jours){
     var annee=Math.floor(jours/336)+1,reste=jours-(annee-1)*336,mois=Math.floor(reste/28)+1,jour=reste%28+1;
     return {annee:annee,mois:mois,jour:jour,saison:['Printemps','Été','Automne','Hiver'][Math.floor((mois-1)/3)]};
+  }
+  // Noms et ordre de https://fr.wikipedia.org/wiki/Loge_lunaire.
+  // Convention OWD : une loge par nuit, Jiao le soir du 1er de chaque mois.
+  // Ce calendrier fictif ne calcule pas la position astronomique des étoiles.
+  var LOGES=[
+    'Jiao','Kang','Di','Fang','Xin','Wei','Ji',
+    'Nandou','Niu','Xunu','Xu','Wei','Yingshi','Dongbi',
+    'Kui','Lou','Wei','Mao','Bi','Zuixi','Shen',
+    'Dongjing','Yugui','Liu','Qixing','Zhang','Yi','Zhen'
+  ];
+  var GROUPES_LOGES=['Dragon vert de l’Est','Tortue noire du Nord','Tigre blanc de l’Ouest','Oiseau vermillon du Sud'];
+  function luneDate(date){
+    var j=date.jour,phase,icone;
+    if(j===1){phase='Nouvelle lune';icone='🌑';}
+    else if(j<8){phase='Premier croissant';icone='🌒';}
+    else if(j===8){phase='Premier quartier';icone='🌓';}
+    else if(j<15){phase='Gibbeuse croissante';icone='🌔';}
+    else if(j===15){phase='Pleine lune';icone='🌕';}
+    else if(j<22){phase='Gibbeuse décroissante';icone='🌖';}
+    else if(j===22){phase='Dernier quartier';icone='🌗';}
+    else{phase='Dernier croissant';icone='🌘';}
+    return {date:date,nom:LOGES[j-1],groupe:GROUPES_LOGES[Math.floor((j-1)/7)],phase:phase,icone:icone};
+  }
+  function lunes(s){
+    var date=dateMonde(s.horloge,s.dateDepart);
+    var jours=(date.annee-1)*336+(date.mois-1)*28+date.jour-1;
+    // La nuit est nommée par la date de son soir, y compris après minuit.
+    return {matin:luneDate(dateDepuisJours(jours-1)),soir:luneDate(date)};
   }
   function validate(s){
     if(!s||s.v!==1)throw new Error('Version de Monde incompatible');
@@ -127,6 +158,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:3,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,arrondi:arrondi};
+  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:3,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

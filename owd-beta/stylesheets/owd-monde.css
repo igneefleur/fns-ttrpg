@@ -51,7 +51,6 @@ button:disabled,input:disabled,select:disabled{cursor:default;opacity:.5}button:
 .om-auto-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.om-auto-fields>.om-choice:first-child{grid-column:1/-1}
 .om-auto-notice{font-size:11px;line-height:1.5;margin:0;color:var(--om-muted)}
 .om-sun-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.om-sun-position{margin:0;font-size:13px;font-weight:700;line-height:1.3;color:var(--om-fg)}
 .om-sun-phase[data-jour="0"]{color:var(--om-muted)}
 .om-sun-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--om-line);border-radius:4px;overflow:hidden}
 .om-sun-stat{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;background:var(--om-info)}
@@ -68,7 +67,17 @@ button:disabled,input:disabled,select:disabled{cursor:default;opacity:.5}button:
 .om-hour-range{white-space:nowrap;font-weight:400;font-size:10px;letter-spacing:-.15px}.om-phase{white-space:nowrap;font-size:10px;color:var(--om-muted)}.om-phase[data-jour="1"]{color:var(--om-accent)}
 .om-current-hour,.om-hourly-table tbody tr.om-current-hour:nth-child(even){background:var(--om-wash);color:var(--om-accent)}
 .om-current-hour td:first-child{box-shadow:inset 2px 0 0 var(--om-accent)}.om-current-hour .om-hour-range{font-weight:800}
-@media(min-width:560px){#monde-panneau,#camp-panneau{grid-template-columns:repeat(2,minmax(0,1fr))}.om-date,.om-clock,.om-forecast{grid-column:1/-1}}
+.om-moon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.om-moon-night{min-width:0;padding:10px 6px;text-align:center;background:var(--om-card);border:1px solid var(--om-line);border-radius:4px}
+.om-moon-night h3{margin:0;font-size:12px;color:var(--om-accent)}
+.om-moon-caption,.om-moon-date{margin:3px 0 0;font-size:10px;color:var(--om-muted)}
+.om-moon-icon{display:block;font-size:30px;line-height:1.3;margin:7px 0}
+.om-moon-name{display:block;font-size:16px;overflow-wrap:anywhere}
+.om-moon-phase{margin:4px 0;font-size:11px;font-weight:700}
+.om-moon-group{margin:0;font-size:10px;color:var(--om-muted)}
+.om-moon-date{margin-top:8px;font-variant-numeric:tabular-nums}
+.om-moon-note{margin:8px 0 0;font-size:10px;color:var(--om-muted);text-align:center}
+@media(min-width:560px){#monde-panneau,#camp-panneau{grid-template-columns:repeat(2,minmax(0,1fr))}.om-date,.om-clock,.om-moon,.om-forecast{grid-column:1/-1}}
 @media(max-width:300px){.om-date-actuelle{font-size:23px}.om-clock-fields input{font-size:20px}.om-hourly-table th,.om-hourly-table td{padding-inline:3px}.om-hourly-table{font-size:10px}}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
 
