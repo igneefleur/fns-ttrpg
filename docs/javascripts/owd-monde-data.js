@@ -35,18 +35,17 @@
     'Kui','Lou','Wei','Mao','Bi','Zuixi','Shen',
     'Dongjing','Yugui','Liu','Qixing','Zhang','Yi','Zhen'
   ];
-  var GROUPES_LOGES=['Dragon vert de l’Est','Tortue noire du Nord','Tigre blanc de l’Ouest','Oiseau vermillon du Sud'];
   function luneDate(date){
-    var j=date.jour,phase,icone;
-    if(j===1){phase='Nouvelle lune';icone='🌑';}
-    else if(j<8){phase='Premier croissant';icone='🌒';}
-    else if(j===8){phase='Premier quartier';icone='🌓';}
-    else if(j<15){phase='Gibbeuse croissante';icone='🌔';}
-    else if(j===15){phase='Pleine lune';icone='🌕';}
-    else if(j<22){phase='Gibbeuse décroissante';icone='🌖';}
-    else if(j===22){phase='Dernier quartier';icone='🌗';}
-    else{phase='Dernier croissant';icone='🌘';}
-    return {date:date,nom:LOGES[j-1],groupe:GROUPES_LOGES[Math.floor((j-1)/7)],phase:phase,icone:icone};
+    var j=date.jour,phase;
+    if(j===1){phase='Nouvelle lune';}
+    else if(j<8){phase='Premier croissant';}
+    else if(j===8){phase='Premier quartier';}
+    else if(j<15){phase='Gibbeuse croissante';}
+    else if(j===15){phase='Pleine lune';}
+    else if(j<22){phase='Gibbeuse décroissante';}
+    else if(j===22){phase='Dernier quartier';}
+    else{phase='Dernier croissant';}
+    return {date:date,nom:LOGES[j-1],phase:phase};
   }
   function lunes(s){
     var date=dateMonde(s.horloge,s.dateDepart);

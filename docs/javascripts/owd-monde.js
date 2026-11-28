@@ -7,6 +7,28 @@
   var charId=null,session=null,state=null,rights=false,capable=false,autoCapable=false,frozen=false,lastRead=0,timer=null,composing=false,tick=0;
   function post(m){m.ns='owd';if(charId)m.charId=charId;window.top.postMessage(m,'*');}
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+  var imagesLune={};
+  function imageLune(jour){
+    if(imagesLune[jour])return imagesLune[jour];
+    // Projection d'une sphère éclairée : terminateur elliptique, une image
+    // distincte par nuit. Croissance à droite, décroissance à gauche.
+    var angle=2*Math.PI*(jour-1)/28,cos=Math.cos(angle),r=42,lit='';
+    if(jour===15)lit='<circle r="42"/>';
+    else if(jour!==1){
+      var droite=jour<15,sweep=droite?1:0,retour=droite?(cos>=0?0:1):(cos<=0?0:1);
+      var fin=Math.abs(cos)<1e-10?'L 0 -42':'A '+(Math.abs(cos)*r).toFixed(6)+' 42 0 0 '+retour+' 0 -42';
+      lit='<path d="M 0 -42 A 42 42 0 0 '+sweep+' 0 42 '+fin+' Z"/>';
+    }
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">'+
+      '<defs><radialGradient id="p" cx="35%" cy="28%" r="80%"><stop stop-color="#f3efe5"/><stop offset=".7" stop-color="#d6d0c3"/><stop offset="1" stop-color="#afa89a"/></radialGradient>'+
+      '<clipPath id="l">'+lit+'</clipPath></defs><g transform="translate(48 48)">'+
+      '<circle r="42" fill="#202124" stroke="#8f7b51" stroke-width=".8"/>'+
+      '<g clip-path="url(#l)"><circle r="42" fill="url(#p)"/>'+
+      '<g fill="#77776d" opacity=".16"><ellipse cx="-13" cy="-17" rx="12" ry="9"/><ellipse cx="8" cy="-10" rx="10" ry="14"/><ellipse cx="-16" cy="5" rx="14" ry="10"/><ellipse cx="-5" cy="22" rx="9" ry="7"/></g>'+
+      '<g fill="none" stroke="#777369" opacity=".28" stroke-width=".8"><circle cx="17" cy="18" r="7"/><circle cx="-18" cy="-21" r="4"/><circle cx="24" cy="-11" r="3"/><circle cx="-9" cy="29" r="4"/><circle cx="-28" cy="8" r="3"/></g>'+
+      '</g></g></svg>';
+    return imagesLune[jour]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
   var notice=el('p','om-notice'),clockFields={},dateFields={},controls=[],worldDate;
   notice.setAttribute('role','status');root.appendChild(notice);
   function message(t){notice.textContent=t||'';notice.hidden=!t;}
@@ -31,19 +53,19 @@
     autoNotice.hidden=autoCapable;autoNotice.textContent='Mettre à jour l’extension et recharger Roll20 pour activer la température automatique.';
     tempControls.forEach(function(n){n.disabled=!enabled()||automatique;});
     if(force||automatique||document.activeElement!==temperature)temperature.value=t==null?'':D.arrondi(t);
-    sunPhase.textContent=soleil.jour?'☀ Jour':'☾ Nuit';
+    sunPhase.textContent=soleil.jour?'Jour':'Nuit';
     sunPhase.dataset.jour=soleil.jour?'1':'0';
     sunLever.textContent=soleil.lever+' h';sunPeak.textContent=soleil.pic+' h';sunSet.textContent=soleil.coucher+' h';
     sunTimes.setAttribute('aria-label','Lever : '+soleil.lever+' h · Au plus haut : '+soleil.pic+' h · Coucher : '+soleil.coucher+' h');
     var lunes=D.lunes(state);
     ['matin','soir'].forEach(function(k){
       var lune=lunes[k],r=moonFields[k];
-      r.nom.textContent=lune.nom;r.phase.textContent=lune.phase;r.icone.textContent=lune.icone;r.groupe.textContent=lune.groupe;
-      r.date.textContent=String(lune.date.jour).padStart(2,'0')+' / '+String(lune.date.mois).padStart(2,'0')+' / '+lune.date.annee;
+      r.nom.textContent=lune.nom;r.phase.textContent=lune.phase;
+      r.image.src=imageLune(lune.date.jour);
     });
     hourlyRows.forEach(function(r,h){
       var s=C.copy(state);s.horloge={jours:state.horloge.jours,heures:h,minutes:0,secondes:0};
-      var temp=D.temperatureMonde(s),sun=D.soleil(s);r.temperature.textContent=temp==null?'—':D.arrondi(temp)+' °C';r.phase.textContent=sun.jour?'☀ Jour':'☾ Nuit';r.phase.dataset.jour=sun.jour?'1':'0';
+      var temp=D.temperatureMonde(s),sun=D.soleil(s);r.temperature.textContent=temp==null?'—':D.arrondi(temp)+' °C';r.phase.textContent=sun.jour?'Jour':'Nuit';r.phase.dataset.jour=sun.jour?'1':'0';
       r.row.classList.toggle('om-current-hour',h===state.horloge.heures);
       if(h===state.horloge.heures)r.row.setAttribute('aria-current','time');else r.row.removeAttribute('aria-current');
     });
@@ -126,14 +148,14 @@
   var sunLever=sunStat('Lever'),sunPeak=sunStat('Au plus haut'),sunSet=sunStat('Coucher');
   var moonBox=el('section','om-moon');moonBox.appendChild(el('h2','','Lune blanche'));
   var moonGrid=el('div','om-moon-grid'),moonFields={};
-  [['matin','Matin','Nuit précédente'],['soir','Soir','Nuit à venir']].forEach(function(a){
-    var card=el('div','om-moon-night');card.dataset.nuit=a[0];card.setAttribute('role','group');card.setAttribute('aria-label','Lune du '+a[0]);
-    card.appendChild(el('h3','',a[1]));card.appendChild(el('p','om-moon-caption',a[2]));
-    var icon=el('span','om-moon-icon');icon.setAttribute('aria-hidden','true');card.appendChild(icon);
-    var name=el('strong','om-moon-name'),phase=el('p','om-moon-phase'),group=el('p','om-moon-group'),date=el('p','om-moon-date');
-    card.appendChild(name);card.appendChild(phase);card.appendChild(group);card.appendChild(date);moonGrid.appendChild(card);
-    moonFields[a[0]]={nom:name,phase:phase,icone:icon,groupe:group,date:date};
-  });moonBox.appendChild(moonGrid);moonBox.appendChild(el('p','om-moon-note','Chaque nuit porte la date du soir où elle commence.'));
+  [['matin','Nuit du Matin'],['soir','Nuit du Soir']].forEach(function(a){
+    var card=el('div','om-moon-night');card.dataset.nuit=a[0];card.setAttribute('role','group');card.setAttribute('aria-label',a[1]);
+    card.appendChild(el('h3','',a[1]));
+    var image=el('img','om-moon-image');image.width=80;image.height=80;image.alt='';card.appendChild(image);
+    var name=el('strong','om-moon-name'),phase=el('p','om-moon-phase');
+    card.appendChild(name);card.appendChild(phase);moonGrid.appendChild(card);
+    moonFields[a[0]]={nom:name,phase:phase,image:image};
+  });moonBox.appendChild(moonGrid);
   var forecastBox=el('section','om-forecast'),hourly=el('details','om-hourly');hourly.appendChild(el('summary','','Prévisions par heure'));
   var table=el('table','om-hourly-table'),head=el('thead'),headRow=el('tr');
   ['Jour / nuit','Créneau','Température'].forEach(function(t){var th=el('th','',t);th.scope='col';headRow.appendChild(th);});head.appendChild(headRow);table.appendChild(head);
