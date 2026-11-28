@@ -35,7 +35,14 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   assert.equal(await f.locator('tbody tr').nth(7).locator('.om-phase').textContent(),'☀ Jour');
   assert.equal(await f.locator('tbody tr').nth(21).locator('.om-phase').textContent(),'☾ Nuit');
   assert.match(await f.locator('tbody tr').nth(21).textContent(),/21h00 - 21h59/);
-  assert.match(await f.locator('tbody tr').nth(7).textContent(),/Lever du soleil/);assert.match(await f.locator('tbody tr').nth(14).textContent(),/Soleil au plus haut/);
+  assert.equal(await f.locator('thead th').allTextContents().then(x=>x.join('|')),'Jour / nuit|Créneau|Température');
+  assert.equal(await f.locator('tbody tr').nth(7).locator('td,th').count(),3);
+  assert.doesNotMatch(await f.locator('tbody').textContent(),/Lever du soleil|Soleil montant|Soleil au plus haut|Soleil descendant|Coucher du soleil/);
+  const matin=f.getByRole('group',{name:'Lune du matin',exact:true}),soir=f.getByRole('group',{name:'Lune du soir',exact:true});
+  assert.equal(await matin.locator('.om-moon-name').textContent(),'Zhen');assert.equal(await matin.locator('.om-moon-phase').textContent(),'Dernier croissant');
+  assert.equal(await matin.locator('.om-moon-date').textContent(),'28 / 03 / 412');
+  assert.equal(await soir.locator('.om-moon-name').textContent(),'Jiao');assert.equal(await soir.locator('.om-moon-phase').textContent(),'Nouvelle lune');
+  assert.equal(await soir.locator('.om-moon-date').textContent(),'01 / 04 / 412');
   const heures=f.getByRole('spinbutton',{name:'Heures',exact:true}),minutes=f.getByRole('spinbutton',{name:'Minutes',exact:true});await f.getByRole('button',{name:'Unité de temps : Minute',exact:true}).click();
   await f.getByRole('textbox',{name:'Minutes à appliquer',exact:true}).fill('2');
   await f.getByRole('button',{name:'Appliquer les minutes',exact:true}).click();assert.equal(await minutes.inputValue(),'32');
@@ -45,8 +52,8 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   await f.locator('.om-date-depart summary').click();const mois=f.getByRole('spinbutton',{name:'Mois de début de campagne',exact:true});await mois.fill('10');await mois.blur();assert.equal(await temp.inputValue(),'2');
   assert.match(await f.locator('.om-sun-times').getAttribute('aria-label'),/Lever : 9 h · Au plus haut : 14 h · Coucher : 19 h/);
   assert.match(await f.locator('.om-climate-info').textContent(),/Minimum : −?(-8|8) °C à 8 h/);
-  await heures.fill('8');await heures.blur();assert.equal(await temp.inputValue(),'-8');assert.equal(await f.locator('.om-sun-position').textContent(),'Nuit');
-  await f.getByLabel('Journée',{exact:true}).selectOption('brut');assert.equal(await temp.inputValue(),'-6');await heures.fill('9');await heures.blur();assert.equal(await temp.inputValue(),'0');assert.equal(await f.locator('.om-sun-position').textContent(),'Lever du soleil');
+  await heures.fill('8');await heures.blur();assert.equal(await temp.inputValue(),'-8');assert.equal(await f.locator('.om-sun-phase').textContent(),'☾ Nuit');
+  await f.getByLabel('Journée',{exact:true}).selectOption('brut');assert.equal(await temp.inputValue(),'-6');await heures.fill('9');await heures.blur();assert.equal(await temp.inputValue(),'0');assert.equal(await f.locator('.om-sun-phase').textContent(),'☀ Jour');
   await f.getByLabel('Gestion',{exact:true}).selectOption('manuel');assert.equal(await temp.inputValue(),'18');assert.equal(await temp.isEnabled(),true);
   await f.getByLabel('Gestion',{exact:true}).selectOption('auto');await f.getByLabel('Journée',{exact:true}).selectOption('progressif');
   assert.equal(await temp.inputValue(),'-6');
@@ -59,8 +66,14 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   await heures.fill('6');await heures.blur();assert.equal(await temp.inputValue(),'20');
   await heures.fill('7');await heures.blur();assert.equal(await temp.inputValue(),'23');
   await heures.fill('16');await heures.blur();assert.equal(await temp.inputValue(),'38');
+  assert.equal(await matin.locator('.om-moon-name').textContent(),'Yingshi');assert.equal(await soir.locator('.om-moon-name').textContent(),'Dongbi');
+  await jours.fill('43');await jours.blur();
+  assert.equal(await matin.locator('.om-moon-phase').textContent(),'Gibbeuse croissante');assert.equal(await soir.locator('.om-moon-phase').textContent(),'Pleine lune');
+  assert.equal(await soir.locator('.om-moon-name').textContent(),'Kui');
+  await heures.fill('0');await heures.blur();assert.equal(await soir.locator('.om-moon-phase').textContent(),'Pleine lune');
+  await jours.fill('42');await jours.blur();await heures.fill('16');await heures.blur();
   await new Promise(r=>setTimeout(r,1800));assert.equal(D.read(attrs).temperature,17.5);assert.equal(D.read(attrs).temperatureRegion,'enmerkar');
-  await page.reload();await f.locator('.om-temp-settings>summary').click();await f.getByLabel('Gestion',{exact:true}).waitFor();await f.locator('.om-sun-position').filter({hasText:'Soleil descendant'}).waitFor();assert.equal(await f.getByLabel('Gestion',{exact:true}).inputValue(),'auto');assert.equal(await f.getByLabel('Journée',{exact:true}).inputValue(),'progressif');assert.equal(await f.getByLabel('Saisons',{exact:true}).inputValue(),'progressif');assert.equal(await temp.inputValue(),'38');
+  await page.reload();await f.locator('.om-temp-settings>summary').click();await f.getByLabel('Gestion',{exact:true}).waitFor();await f.locator('.om-sun-phase').filter({hasText:'☀ Jour'}).waitFor();assert.equal(await f.getByLabel('Gestion',{exact:true}).inputValue(),'auto');assert.equal(await f.getByLabel('Journée',{exact:true}).inputValue(),'progressif');assert.equal(await f.getByLabel('Saisons',{exact:true}).inputValue(),'progressif');assert.equal(await temp.inputValue(),'38');
   const bridgeTemperature=await f.locator('body').evaluate(()=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Température du pont absente')),5000);function recu(e){if(e.data&&e.data.type==='monde-temperature-result'){clearTimeout(timer);window.removeEventListener('message',recu);resolve(e.data);}}window.addEventListener('message',recu);window.top.postMessage({ns:'owd',type:'monde-temperature'},'*');}));
   assert.equal(bridgeTemperature.temperature,null);assert.equal(bridgeTemperature.mondeData,1);assert.equal(D.temperatureMonde(D.read(bridgeTemperature.attrs)),38);assert.equal(await page.evaluate(()=>typeof window.OwdMondeData),'undefined');
   const ro=await ctx.newPage();ro.on('pageerror',e=>errors.push(e.message));await ro.goto(url+'/harness?readonly=1');const rf=ro.frameLocator('#monde');await rf.locator('.om-notice').filter({hasText:'Lecture seule'}).waitFor();assert.equal(await rf.locator('input:enabled,select:enabled,button:enabled').count(),0);
@@ -75,11 +88,15 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   assert.equal(await f.locator('body').evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)');
   await f.locator('body').evaluate(()=>document.documentElement.classList.add('night'));
   assert.equal(await f.locator('body').evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(13, 13, 13)');
+  assert.equal(await rf.getByRole('group',{name:'Lune du soir',exact:true}).locator('.om-moon-name').textContent(),'Dongbi');
   await f.locator('.om-temp-settings>summary').click();
   assert.equal(await f.getByLabel('Gestion',{exact:true}).isVisible(),false);
   await f.locator('body').evaluate(()=>window.scrollTo(0,0));
   await page.evaluate(()=>window.scrollTo(0,0));
-  if(process.env.OWD_SCREENSHOT_PATH)await page.locator('#monde').screenshot({path:process.env.OWD_SCREENSHOT_PATH});
+  if(process.env.OWD_SCREENSHOT_PATH){
+   await page.locator('#monde').screenshot({path:process.env.OWD_SCREENSHOT_PATH});
+   await f.locator('.om-moon').screenshot({path:process.env.OWD_SCREENSHOT_PATH.replace(/\.png$/, '-lune.png')});
+  }
   await page.evaluate(()=>{const frame=document.createElement('iframe');frame.id='sheet';frame.src='/sheet';document.body.appendChild(frame);});
   const sf=page.frameLocator('#sheet');await sf.locator('#temperature').filter({hasText:'38'}).waitFor();
   await page.locator('#monde').evaluate(n=>n.remove());
@@ -89,6 +106,6 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   await sf.locator('body').evaluate(()=>{const calcul=window.OwdMondeData.temperatureMonde;window.OwdMondeData.temperatureMonde=s=>calcul(s)+1;demande();});
   await sf.locator('#temperature').filter({hasText:'38'}).waitFor();
   assert.deepEqual(errors,[]);assert.ok(writes.every(n=>n===C.BASE||n.startsWith(C.PREFIX)));
-  console.log('OK navigateur : modules Monde, réglages repliables, commandes de temps segmentées, thèmes jour/nuit, largeurs 280/360/620 px, prévisions, persistance et fiche côté site panneau fermé.');
+  console.log('OK navigateur : modules Monde, réglages repliables, commandes de temps segmentées, thèmes jour/nuit, largeurs 280/360/620 px, lunes matin/soir, prévisions Jour/Nuit, persistance et fiche côté site panneau fermé.');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
