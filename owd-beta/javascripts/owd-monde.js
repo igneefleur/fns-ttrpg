@@ -1,9 +1,22 @@
 /* Monde : calendrier, horloge et température. Session OwdSync identique à
  * celle de la fiche, écritures par registre, confirmation serveur et reprise. */
-(function(){
+(function startMonde(){
   'use strict';
   var D=window.OwdMondeData,C=D&&D.sync,root=document.getElementById('monde-panneau')||document.getElementById('camp-panneau');
   if(!root)return;
+  // Le repli gelé du panneau ne nomme que l'ancien script Monde.
+  // Charger les nouvelles dépendances ici sans modifier cet amorceur.
+  var sourceURL=document.currentScript&&document.currentScript.src;
+  if(sourceURL&&!document.querySelector('link[href*="owd-fiche.css"]')){
+    var sharedCSS=document.createElement('link'),cssURL=new URL('../stylesheets/owd-fiche.css',sourceURL);
+    cssURL.search=new URL(sourceURL).search;sharedCSS.rel='stylesheet';sharedCSS.href=cssURL.href;document.head.appendChild(sharedCSS);
+  }
+  if(!window.OwdMondeMeteo){
+    var dependency=document.createElement('script'),moduleURL=new URL('owd-monde-meteo.js',sourceURL||document.baseURI);
+    if(sourceURL)moduleURL.search=new URL(sourceURL).search;
+    dependency.src=moduleURL.href;dependency.onload=startMonde;
+    dependency.onerror=function(){root.textContent='Impossible de charger le module météo. Recharger Monde.';};document.head.appendChild(dependency);return;
+  }
   var charId=null,session=null,state=null,rights=false,capable=false,autoCapable=false,frozen=false,lastRead=0,timer=null,composing=false,tick=0;
   function post(m){m.ns='owd';if(charId)m.charId=charId;window.top.postMessage(m,'*');}
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
@@ -29,27 +42,6 @@
       '</g></g></svg>';
     return imagesLune[jour]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   }
-  function meteoTexte(m){
-    if(!m)return {precipitation:'—',humidity:'—',cloud:'—',wind:'—'};
-    var selection=m.phenomena.selection,labels=window.OwdMeteo.phenomena.choices,forced=state.meteoChoix||{};
-    var changedPrecipitation=['rain','snow','hail'].some(function(k){return !!forced[k];});
-    var precip=['rain','snow','hail'].filter(function(k){return selection[k]!=='none';}).map(function(k){return labels[k][selection[k]];}).join(' + ')||'Aucune';
-    if(m.precipitation.active&&!changedPrecipitation)precip+=' · '+(m.precipitation.amountMm<0.1?'< 0,1':m.precipitation.amountMm.toFixed(1).replace('.',','))+' mm';
-    var directions=['N','NE','E','SE','S','SO','O','NO'];
-    return {precipitation:precip,humidity:forced.fog||changedPrecipitation?'—':Math.round(m.humidity*100)+' %',cloud:labels.sky[selection.sky]+(forced.sky?'':' · '+Math.round(m.cloudCover*100)+' %'),wind:labels.wind[selection.wind]+(forced.wind?'':' · '+Math.round(m.wind.speedKph)+' km / hr · '+directions[Math.round(m.wind.directionDeg/45)%8])};
-  }
-  function signed(n){return (n>0?'+':'')+n+' °C';}
-  function phenomenesDans(node,m,compact){
-    node.replaceChildren();if(!m)return;
-    var P=window.OwdMeteo.phenomena;
-    m.phenomena.components.filter(function(c){return c.category==='sky'||c.id!=='none';}).forEach(function(c){
-      var badge=el('span','om-phenomenon'),icon=el('span','om-weather-icon');
-      icon.innerHTML=P.icons[c.icon]||'';badge.appendChild(icon);
-      badge.title=c.label+' : '+signed(c.modifier);badge.setAttribute('aria-label',badge.title);
-      if(!compact)badge.appendChild(el('span','',c.label+' '+signed(c.modifier)));
-      node.appendChild(badge);
-    });
-  }
   var notice=el('p','om-notice'),clockFields={},dateFields={},controls=[],worldDate;
   notice.setAttribute('role','status');root.appendChild(notice);
   function message(t){notice.textContent=t||'';notice.hidden=!t;}
@@ -65,19 +57,12 @@
     seasonBadge.textContent=date.saison;
     seasonDay.textContent='Jour '+(((date.mois-1)%3)*28+date.jour)+' / 84';
     var automatique=state.temperatureAuto===true,meteo=D.meteoMonde(state),t=meteo.temperature;
-    source.value=automatique?'auto':'manuel';region.value=state.temperatureRegion||'chersonese';mode.value=state.temperatureMode||'brut';saisonMode.value=state.temperatureSaisonMode||'brut';
-    autoOption.disabled=!autoCapable;autoFields.hidden=!automatique;modeInfo.hidden=!automatique;
-    var texteMeteo=meteoTexte(meteo);
-    Object.keys(weatherFields).forEach(function(k){weatherFields[k].textContent=texteMeteo[k];});
-    fog.hidden=true;
-    phenomenesDans(phenomenaList,meteo,false);
-    thermalSummary.textContent=automatique?'Base '+meteo.temperatureBase+' °C · Météo '+signed(meteo.phenomena.modifier)+' · Ressenti '+t+' °C':'Température finale manuelle · Météo non ajoutée';
-    Object.keys(phenomenaControls).forEach(function(k){phenomenaControls[k].value=(state.meteoChoix||{})[k]||'auto';});
-    if(force||document.activeElement!==seed)seed.value=state.meteoSeed||'OWD-1';
+    source.value=automatique?'auto':'manuel';mode.value=state.temperatureMode||'brut';saisonMode.value=state.temperatureSaisonMode||'brut';
+    autoOption.disabled=!autoCapable;autoFields.hidden=!automatique;modeInfo.hidden=true;
+    weatherUI.render(state,meteo);
+    syncTemperatureChoices();
     var soleil=D.soleil(state),climat=D.climat(state);
-    tempSummary.textContent=automatique?D.regions[state.temperatureRegion||'chersonese']+' · Automatique':'Température manuelle';
     tempBox.dataset.automatique=automatique?'1':'0';
-    modeInfo.textContent='Base avant météo — '+(mode.value==='brut'?'Jour : '+soleil.lever+' h–'+soleil.coucher+' h · '+D.arrondi(climat.jour)+' °C / '+D.arrondi(climat.nuit)+' °C':'Minimum : '+D.arrondi(climat.nuit-2)+' °C à '+(soleil.lever-1)+' h · Maximum : '+D.arrondi(climat.jour+2)+' °C à 16 h');
     autoNotice.hidden=autoCapable;autoNotice.textContent='Mettre à jour l’extension et recharger Roll20 pour activer la température automatique.';
     tempControls.forEach(function(n){n.disabled=!enabled()||automatique;});
     if(force||automatique||document.activeElement!==temperature)temperature.value=t==null?'':D.arrondi(t);
@@ -91,13 +76,7 @@
       r.nom.textContent=lune.nom;r.phase.textContent=lune.phase;
       r.image.src=imageLune(lune.date.jour);
     });
-    hourlyRows.forEach(function(r,h){
-      var s=C.copy(state);s.horloge={jours:state.horloge.jours,heures:h,minutes:0,secondes:0};
-      var m=D.meteoMonde(s),temp=m.temperature,sun=D.soleil(s);r.temperature.textContent=temp==null?'—':D.arrondi(temp)+' °C';r.phase.textContent=sun.jour?'Jour':'Nuit';r.phase.dataset.jour=sun.jour?'1':'0';
-      var met=meteoTexte(m);Object.keys(r.weather).forEach(function(k){r.weather[k].textContent=met[k];});phenomenesDans(r.phenomena,m,true);
-      r.row.classList.toggle('om-current-hour',h===state.horloge.heures);
-      if(h===state.horloge.heures)r.row.setAttribute('aria-current','time');else r.row.removeAttribute('aria-current');
-    });
+
   }
   function stop(err){frozen=true;message(err.message||String(err));rendu();}
   function transmit(){
@@ -152,14 +131,13 @@
     options.forEach(function(o){var option=el('option','',o[1]);option.value=o[0];s.appendChild(option);});l.appendChild(s);controls.push(s);return {label:l,input:s};
   }
   var sourceChoix=choix('Gestion',[['manuel','Manuelle'],['auto','Automatique']]),source=sourceChoix.input,autoOption=source.options[1];settingsBody.appendChild(sourceChoix.label);
-  var autoFields=el('div','om-auto-fields'),regionChoix=choix('Région',Object.keys(D.regions).map(function(k){return [k,D.regions[k]];})),region=regionChoix.input;
+  var autoFields=el('div','om-auto-fields');
   var modeChoix=choix('Journée',[['brut','Brut'],['progressif','Progressif']]),mode=modeChoix.input;
   var saisonChoix=choix('Saisons',[['brut','Brut'],['progressif','Progressif']]),saisonMode=saisonChoix.input;
   autoFields.appendChild(modeChoix.label);autoFields.appendChild(saisonChoix.label);settingsBody.appendChild(autoFields);
   var autoNotice=el('p','om-auto-notice');settingsBody.appendChild(autoNotice);
   var modeInfo=el('p','om-auto-notice om-climate-info');tempBox.appendChild(modeInfo);
   source.addEventListener('change',function(){edit(function(){state.temperatureAuto=source.value==='auto';});});
-  region.addEventListener('change',function(){edit(function(){state.temperatureRegion=region.value;});});
   mode.addEventListener('change',function(){edit(function(){state.temperatureMode=mode.value;});});
   saisonMode.addEventListener('change',function(){edit(function(){state.temperatureSaisonMode=saisonMode.value;});});
   var tempControls=[];
@@ -170,24 +148,20 @@
   temperature.addEventListener('blur',function(){rendu();});
   function addTemp(n){if(!state||state.temperatureAuto===true)return;edit(function(){state.temperature=Math.max(-999,Math.min(999,D.arrondi((state.temperature||0)+n)));});}
   var moins=button('−','Réduire la température de 1 °C',function(){addTemp(-1);}),plus=button('+','Augmenter la température de 1 °C',function(){addTemp(1);});tempControls.push(moins,temperature,plus);
-  tempRow.appendChild(moins);tempRow.appendChild(temperature);tempRow.appendChild(el('span','om-temp-unit','°C'));tempRow.appendChild(plus);tempBox.insertBefore(tempRow,modeInfo);tempBox.appendChild(tempSettings);root.appendChild(tempBox);
-  var weatherBox=el('section','om-weather');weatherBox.appendChild(el('h2','','Météo'));weatherBox.appendChild(regionChoix.label);
-  var weatherGrid=el('div','om-weather-grid'),weatherFields={};
-  [['precipitation','Précipitations'],['humidity','Humidité'],['cloud','Nuages'],['wind','Vent']].forEach(function(a){
-    var cell=el('div','om-weather-stat'),value=el('strong');cell.appendChild(el('span','',a[1]));cell.appendChild(value);weatherGrid.appendChild(cell);weatherFields[a[0]]=value;
-  });weatherBox.appendChild(weatherGrid);
-  var fog=el('p','om-auto-notice','Brouillard');fog.hidden=true;weatherBox.appendChild(fog);
-  var phenomenaList=el('div','om-phenomena');phenomenaList.setAttribute('aria-label','Phénomènes actifs');weatherBox.appendChild(phenomenaList);
-  var thermalSummary=el('p','om-thermal-summary');weatherBox.appendChild(thermalSummary);
-  var weatherSettings=el('details','om-weather-settings');weatherSettings.appendChild(el('summary','','Réglages météo'));
-  var phenomenaControls={},categoryLabels={sky:'Ciel',wind:'Vent',rain:'Pluie',snow:'Neige',hail:'Grêle',fog:'Brouillard',thunder:'Orage'};
-  Object.keys(categoryLabels).forEach(function(category){
-    var options=[['auto','Automatique']].concat(Object.entries(window.OwdMeteo.phenomena.choices[category]));
-    var c=choix(categoryLabels[category],options);phenomenaControls[category]=c.input;weatherSettings.appendChild(c.label);
-    c.input.addEventListener('change',function(){edit(function(){var next=Object.assign({},state.meteoChoix||{});if(c.input.value==='auto')delete next[category];else next[category]=c.input.value;state.meteoChoix=next;});});
+  tempRow.appendChild(moins);tempRow.appendChild(temperature);tempRow.appendChild(el('span','om-temp-unit','°C'));tempRow.appendChild(plus);tempBox.insertBefore(tempRow,modeInfo);tempBox.appendChild(tempSettings);
+  var weatherUI=window.OwdMondeMeteo.create({D:D,C:C,el:el,edit:edit,canEdit:enabled,getState:function(){return state;}});
+  weatherUI.temperatureSettings.appendChild(tempBox);root.appendChild(weatherUI.element);
+  tempSettings.open=true;settingsTitle.hidden=true;tempSummary.hidden=true;
+  var temperatureChoiceButtons=[];
+  [[sourceChoix,'thermometer','refresh'],[modeChoix,'degrees','thermometer'],[saisonChoix,'degrees','thermometer']].forEach(function(config){
+    var choice=config[0],label=choice.label,select=choice.input,group=el('div','om-temperature-choice'),name=label.querySelector('span').textContent,row=el('div','pc-segs om-icon-choices');
+    group.appendChild(el('div','pc-block-title',name));group.appendChild(row);label.parentNode.insertBefore(group,label);label.hidden=true;
+    Array.from(select.options).forEach(function(option,i){
+      var b=el('button','c pc-toggle'),icon=el('span','om-weather-icon');b.type='button';b.setAttribute('aria-label',name+' : '+option.textContent);icon.innerHTML=window.OwdMeteo.phenomena.icons[config[i+1]];b.appendChild(icon);b.appendChild(el('span','om-choice-label',option.textContent));
+      b.addEventListener('click',function(){if(select.disabled||option.disabled)return;select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));});row.appendChild(b);temperatureChoiceButtons.push({button:b,select:select,option:option});
+    });
   });
-  var seedLabel=el('label','om-choice'),seed=el('input');seed.type='text';seed.maxLength=80;seed.setAttribute('aria-label','Graine météo');seedLabel.appendChild(el('span','','Graine météo'));seedLabel.appendChild(seed);weatherSettings.appendChild(seedLabel);weatherBox.appendChild(weatherSettings);controls.push(seed);
-  seed.addEventListener('change',function(){var v=seed.value.trim();if(!v){rendu(true);return;}edit(function(){state.meteoSeed=v;});});root.appendChild(weatherBox);
+  function syncTemperatureChoices(){temperatureChoiceButtons.forEach(function(c){var on=c.select.value===c.option.value;c.button.disabled=c.select.disabled||c.option.disabled;c.button.classList.toggle('on',on);c.button.setAttribute('aria-pressed',String(on));});}
   var sunBox=el('section','om-sun');sunBox.appendChild(el('h2','','Soleil'));
   var sunStatus=el('div','om-sun-status'),sunPhase=el('span','om-badge om-sun-phase'),sunTimes=el('div','om-sun-times');sunStatus.appendChild(sunPhase);sunBox.appendChild(sunStatus);sunBox.appendChild(sunTimes);
   function sunStat(label){var box=el('div','om-sun-stat'),v=el('strong');box.appendChild(v);box.appendChild(el('span','',label));sunTimes.appendChild(box);return v;}
@@ -202,14 +176,9 @@
     card.appendChild(name);card.appendChild(phase);moonGrid.appendChild(card);
     moonFields[a[0]]={nom:name,phase:phase,image:image};
   });moonBox.appendChild(moonGrid);
-  var forecastBox=el('section','om-forecast'),hourly=el('details','om-hourly');hourly.appendChild(el('summary','','Prévisions par heure'));
-  var table=el('table','om-hourly-table'),head=el('thead'),headRow=el('tr');
-  ['Jour / nuit','Créneau','Température','Précipitations','Humidité','Nuages','Vent','Phénomènes'].forEach(function(t){var th=el('th','',t);th.scope='col';headRow.appendChild(th);});head.appendChild(headRow);table.appendChild(head);
-  var body=el('tbody'),hourlyRows=[];
-  for(var hour=0;hour<24;hour++){
-    var tr=el('tr'),phase=el('td','om-phase'),hh=String(hour).padStart(2,'0'),th=el('th','om-hour-range',hh+'h00 - '+hh+'h59'),tdTemp=el('td');th.scope='row';tr.appendChild(phase);tr.appendChild(th);tr.appendChild(tdTemp);var fields={};['precipitation','humidity','cloud','wind'].forEach(function(k){var td=el('td');tr.appendChild(td);fields[k]=td;});var ph=el('td','om-hourly-phenomena');tr.appendChild(ph);body.appendChild(tr);hourlyRows.push({row:tr,phase:phase,temperature:tdTemp,weather:fields,phenomena:ph});
-  }
-  table.appendChild(body);var tableWrap=el('div','om-table-wrap');tableWrap.appendChild(table);hourly.appendChild(tableWrap);forecastBox.appendChild(hourly);root.appendChild(sunBox);root.appendChild(moonBox);root.appendChild(forecastBox);
+  root.appendChild(sunBox);root.appendChild(moonBox);
+  root.classList.add('perso-fiche','om-world-sheet');
+  root.querySelectorAll(':scope > section').forEach(function(section){section.classList.add('pc-block');var heading=section.querySelector(':scope > h2');if(heading)heading.classList.add('pc-block-title');});
   document.addEventListener('compositionstart',function(){composing=true;});document.addEventListener('compositionend',function(){composing=false;rendu();});
   function load(){if(charId)post({type:'load',resync:true});}
   function discovery(){post({type:'need-bridge'});post({type:'monde-char'});}
