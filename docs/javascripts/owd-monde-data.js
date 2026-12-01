@@ -61,6 +61,8 @@
     if(s.temperatureMode!==undefined&&['brut','progressif'].indexOf(s.temperatureMode)<0)throw new Error('Mode de température invalide');
     if(s.temperatureSaisonMode!==undefined&&['brut','progressif'].indexOf(s.temperatureSaisonMode)<0)throw new Error('Mode saisonnier invalide');
     if(s.temperatureRegion!==undefined&&!Object.prototype.hasOwnProperty.call(REGIONS,s.temperatureRegion))throw new Error('Région inconnue');
+    if(s.meteoSeed!==undefined&&(typeof s.meteoSeed!=='string'||!s.meteoSeed.trim()||s.meteoSeed.length>80))throw new Error('Graine météo invalide');
+    if(s.meteoChoix!==undefined)moteurMeteo().phenomena.validateChoices(s.meteoChoix);
     // Une base mal formée n'est jamais réécrite après une lecture partielle.
     if(Object.keys(h).some(function(k){return h[k]!==s.horloge[k];}))throw new Error('Horloge distante non normalisée');
     return s;
@@ -103,7 +105,7 @@
     else if(h>c.pic&&h<c.coucher)position='Soleil descendant';
     return {lever:c.lever,pic:c.pic,coucher:c.coucher,position:position,jour:h>=c.lever&&h<c.coucher};
   }
-  function temperatureMonde(s){
+  function temperatureBase(s){
     validate(s);
     if(s.temperatureAuto!==true)return s.temperature==null?null:arrondi(s.temperature);
     var jour=jourAnnee(s),c=climatJour(s,jour),h=s.horloge.heures;
@@ -133,6 +135,28 @@
     return Math.max(bas+1,Math.min(haut-1,arrondi(v)));
   }
 
+  function moteurMeteo(){
+    var M=root.OwdMeteo||(typeof module==='object'&&module.exports?require('./owd-meteo.js'):null);
+    if(!M)throw new Error('Moteur météo indisponible : recharger la fiche.');
+    return M;
+  }
+  function meteoMonde(s){
+    validate(s);
+    var M=moteurMeteo();
+    var date=dateMonde(s.horloge,s.dateDepart),day=M.calendar.dateToDay(date);
+    var base=temperatureBase(s),sun=soleil(s);
+    var m=M.getRegionEngine(s.temperatureRegion||'chersonese',s.meteoSeed||'OWD-1').getHourly(day,s.horloge.heures,base,sun);
+    var thermal=M.phenomena.describe(m,sun.jour,s.meteoChoix);
+    return Object.assign({},m,{phenomena:thermal,temperatureBase:base,
+      temperature:base===null?null:arrondi(base+(s.temperatureAuto===true?thermal.modifier:0))});
+  }
+  function temperatureMonde(s){
+    validate(s);
+    // Une saisie manuelle est déjà une température finale, conservée telle quelle.
+    if(s.temperatureAuto!==true)return s.temperature==null?null:arrondi(s.temperature);
+    return meteoMonde(s).temperature;
+  }
+
   function advance(h,seconds){
     h=clock(h);var n=Number(seconds);
     if(!Number.isSafeInteger(n))throw new Error('Durée invalide');
@@ -157,6 +181,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:3,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
+  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

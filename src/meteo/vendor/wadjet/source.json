@@ -1,0 +1,19 @@
+{
+  "project": "U+13080 Weather / Wadjet",
+  "repository": "https://github.com/alas-poor-ophelia/u13080-weather",
+  "commit": "5a7bead4a10f4d624f5ee59c4df7adc767c9d20b",
+  "generatorVersion": "wadjet-gen/0.0.4",
+  "license": "MIT",
+  "files": {
+    "core/types.ts": "86a68e19f45e0c44023b4b062a20908cee350497a336baa7e96e44d36d3ec541",
+    "core/rng.ts": "644a7014f7932cbf8a06b21c8727ee89c31eb6ba9a551049e9e2f93c98b580c6",
+    "core/curve.ts": "844cec908f61a0c3cbfb9c05bdeb4797464544392d632735ae967fb0205fab68",
+    "core/ops.ts": "1f53225ead8954979678cb37af718f2f924c6830075eaf28832538d5237d942f",
+    "core/generator.ts": "202910e97f3f19d64b21f6ef2298da667e333b99025fa28491d7b3eaef9830dc",
+    "core/version.ts": "6a65c0d0d24f54dcf36693d56e7e3ab7c8081c04af285fd62fb3519bd1381ef5",
+    "core/report.ts": "b4d76eb55b56f90c0d7f2791609725de62217e8848758372b6b42015c5e8b912",
+    "core/classify.ts": "e3aeeeafb1cc3390a96aa8160e6167715e749c7394107535a3f6219f0f121fcf",
+    "core/glyphs.ts": "fc51f3600301e0b89ab225af3ea725d08adaa78b301d0c6acac28ed0014c64ad",
+    "seshat/phase.ts": "e26a6ee75c6be70d125fa201bf33ddf7661e506977d646c70a0b7b61c546b479"
+  }
+}

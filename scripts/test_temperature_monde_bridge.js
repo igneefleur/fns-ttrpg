@@ -17,7 +17,7 @@ const effort=fs.readFileSync('src/fiche/fiche/effort.js','utf8'),a=effort.indexO
 const top={},ctx={window:{top,OwdMondeData:D},state:{temperatureMonde:false},temperatureMondeValeur:null,temperatureMondeDisponible:false,temperatureMondeEtat:'attente'};
 vm.createContext(ctx);vm.runInContext(effort.slice(a,b),ctx);
 const payload={ns:'owd',type:'monde-temperature-result',mondeData:1,found:true,ready:true,status:'sur',attrs:transport({owd_monde_base:attrs.owd_monde_base})};
-ctx.recoitTemperatureMonde({source:top,data:payload});assert.equal(ctx.temperatureMondeValeur,38);assert.equal(ctx.temperatureMondeDisponible,true);
+ctx.recoitTemperatureMonde({source:top,data:payload});assert.equal(ctx.temperatureMondeValeur,D.temperatureMonde(state));assert.equal(ctx.temperatureMondeDisponible,true);
 // Une évolution du moteur côté site est utilisée sans changer le transport.
 ctx.window.OwdMondeData={read:D.read,temperatureMonde:()=>39};ctx.recoitTemperatureMonde({source:top,data:payload});assert.equal(ctx.temperatureMondeValeur,39);
 ctx.window.OwdMondeData=D;ctx.recoitTemperatureMonde({source:top,data:{...payload,attrs:{owd_monde_base:{current:'cassé'}}}});assert.equal(ctx.temperatureMondeEtat,'echec');assert.equal(ctx.temperatureMondeDisponible,false);

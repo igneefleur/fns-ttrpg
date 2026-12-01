@@ -81,6 +81,10 @@ jobs:
           node scripts/test_performance_sync.js
           node scripts/test_monde.js
           node scripts/test_monde_climat.js
+          node scripts/build_meteo.js --verifie
+          node scripts/test_meteo.js
+          node scripts/test_meteo_regional.js
+          node scripts/test_meteo_phenomena.js
           node scripts/test_inventory_display.js
           node scripts/test_inventory_stacks.js
           node scripts/test_inventaire.js

@@ -12,8 +12,8 @@ for(const annuel of ['brut','progressif'])for(const region of Object.keys(D.regi
  assert.equal(c.jourSaison,day%84+1);
  if(annuel==='brut'){assert.equal(c.jour,refs[Math.floor(day/84)][0]);assert.equal(c.nuit,refs[Math.floor(day/84)][1]);assert.equal(c.lever,sun[Math.floor(day/84)][0]);assert.equal(c.coucher,sun[Math.floor(day/84)][1]);}
  for(let h=0;h<24;h++){
-  const v=D.temperatureMonde(at(s,h));assert.ok(Number.isInteger(v));assert.equal(D.temperatureMonde(at(s,h,59,59)),v);values.push(v);checked++;
-  const brut={...at(s,h),temperatureMode:'brut'};assert.equal(D.temperatureMonde(brut),D.arrondi(h>=c.lever&&h<c.coucher?c.jour:c.nuit));
+  const v=D.temperatureBase(at(s,h));assert.ok(Number.isInteger(v));assert.equal(D.temperatureBase(at(s,h,59,59)),v);values.push(v);checked++;
+  const brut={...at(s,h),temperatureMode:'brut'};assert.equal(D.temperatureBase(brut),D.arrondi(h>=c.lever&&h<c.coucher?c.jour:c.nuit));
   assert.equal(D.soleil(at(s,h,59,59)).position,D.soleil(at(s,h)).position);
  }
  assert.equal(values[16],D.arrondi(c.jour+2));assert.equal(values[f],D.arrondi(c.nuit-2));
@@ -34,7 +34,7 @@ const profils=[
 ];
 for(let saison=0;saison<4;saison++){
  const s=state(saison*84+19);
- assert.deepEqual(Array.from({length:24},(_,h)=>D.temperatureMonde(at(s,h))),profils[saison]);
+ assert.deepEqual(Array.from({length:24},(_,h)=>D.temperatureBase(at(s,h))),profils[saison]);
 }
 // En progression saisonnière, la cible du soir est bien la nuit du lendemain.
 let ciblesDistinctes=0;
@@ -43,11 +43,11 @@ for(let day=0;day<336;day++){
  const duree=Math.max(1,Math.min(Math.ceil(Math.abs(c.jour-n.nuit)/2),24+n.lever-3-c.coucher));
  const fin=c.coucher+duree;
  if(fin<24){
-  assert.equal(D.temperatureMonde(at(s,fin)),D.arrondi(n.nuit));
+  assert.equal(D.temperatureBase(at(s,fin)),D.arrondi(n.nuit));
   if(D.arrondi(n.nuit)!==D.arrondi(c.nuit))ciblesDistinctes++;
  }else{
   const lendemain=state((day+1)%336);
-  assert.equal(D.temperatureMonde(at(lendemain,fin-24)),D.arrondi(n.nuit));
+  assert.equal(D.temperatureBase(at(lendemain,fin-24)),D.arrondi(n.nuit));
  }
 }
 assert.ok(ciblesDistinctes>0,'la cible du lendemain diffère réellement de celle du jour dans les transitions');
@@ -56,7 +56,7 @@ for(const [saison,pair] of refs.entries()){
  for(let j=1;j<=84;j++){
   const c=D.climat(state(saison*84+j-1));
   if(c.jour===pair[0]&&c.nuit===pair[1])plateau.push(j);
-  if((saison===1&&D.temperatureMonde(state(84+j-1,16))===38)||(saison===3&&D.temperatureMonde(state(252+j-1,c.lever-1))===-12))peak.push(j);
+  if((saison===1&&D.temperatureBase(state(84+j-1,16))===38)||(saison===3&&D.temperatureBase(state(252+j-1,c.lever-1))===-12))peak.push(j);
  }
  if(saison===1||saison===3){assert.deepEqual(peak,[42,43]);assert.equal(plateau.length,56);}else assert.equal(plateau.length,56);
 }
@@ -65,19 +65,19 @@ const summerStart=D.climat(state(84));proche(summerStart.jour,16+16*14.5/21);pro
 const winterStart=D.climat(state(252));proche(winterStart.jour,16-16*14.5/21);proche(winterStart.nuit,8-14*14.5/21);
 for(const day of [0,83,84,167,168,251,252,335]){
  const s=state(day),c=D.climat(s),n=D.climat(state((day+1)%336));assert.ok(Math.abs(c.jour-n.jour)<1);assert.ok(Math.abs(c.nuit-n.nuit)<1);
- assert.equal(D.temperatureMonde(at(s,23,59,59)),D.temperatureMonde(at(s,23)));
- const next={...s,horloge:D.advance(at(s,23,59,59).horloge,1)};assert.equal(D.temperatureMonde(next),D.temperatureMonde(state((day+1)%336)));
+ assert.equal(D.temperatureBase(at(s,23,59,59)),D.temperatureBase(at(s,23)));
+ const next={...s,horloge:D.advance(at(s,23,59,59).horloge,1)};assert.equal(D.temperatureBase(next),D.temperatureBase(state((day+1)%336)));
 }
 assert.notEqual(summerStart.jour,D.arrondi(summerStart.jour),'les références intermédiaires gardent leurs décimales');
 for(const n of [-7.5,-0.5,0,0.5,7.5])assert.equal(D.arrondi(n),Math.sign(n)*Math.ceil(Math.abs(n))||0);
-assert.equal(D.temperatureMonde({...state(0),temperatureAuto:false}),18);assert.equal(D.temperatureMonde({...state(0),temperatureAuto:false,temperature:null}),null);
+assert.equal(D.temperatureBase({...state(0),temperatureAuto:false}),18);assert.equal(D.temperatureBase({...state(0),temperatureAuto:false,temperature:null}),null);
 for(const invalid of [{temperatureAuto:1},{temperatureMode:'x'},{temperatureSaisonMode:'x'},{temperatureRegion:'__proto__'}])assert.throws(()=>D.validate({...state(0),...invalid}));
 // Compatibilité 4.40.0 : les réglages absents gardent les saisons brutes.
 const legacy=state(84);delete legacy.temperatureSaisonMode;assert.equal(D.climat(legacy).jour,32);
 // Concurrence : horloge, mode journalier et mode saisonnier indépendants.
 const initial=state(0),store={[C.BASE]:{current:JSON.stringify({format:1,state:initial})}},a=new C.Session(store,initial),b=new C.Session(store,initial);
 a.capture(at(initial,16));b.capture({...initial,temperatureMode:'brut',temperatureSaisonMode:'brut',temperatureRegion:'enmerkar'});Object.assign(store,a.outgoing(),b.outgoing());
-const merged=D.read(store);assert.equal(merged.horloge.heures,16);assert.equal(merged.temperatureMode,'brut');assert.equal(merged.temperatureSaisonMode,'brut');assert.equal(D.temperatureMonde(merged),16);assert.equal(merged.temperature,17.5);
+const merged=D.read(store);assert.equal(merged.horloge.heures,16);assert.equal(merged.temperatureMode,'brut');assert.equal(merged.temperatureSaisonMode,'brut');assert.equal(D.temperatureBase(merged),16);assert.equal(merged.temperature,17.5);
 // Le moteur de climat vit seulement côté site ; le pont transporte les données.
 const bridge=fs.readFileSync('extension/firefox/beta/roll20-page.js','utf8');
 assert.ok(bridge.includes('donneesMondeDepuisAttrs'));

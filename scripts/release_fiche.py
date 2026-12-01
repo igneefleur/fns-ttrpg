@@ -92,6 +92,7 @@ FICHIERS = [
     # le panneau de Camp : servi par le même site, à travers la même coquille
     # signée, il doit monter avec les autres — un ?v= figé aurait l'air de
     # protéger sans rien protéger
+    "javascripts/owd-meteo.js",
     "javascripts/owd-monde-data.js",
     "javascripts/owd-monde.js",
     "stylesheets/owd-monde.css",
@@ -391,6 +392,14 @@ def main():
     if not lancer("climat et soleil de Monde", ["node", "scripts/test_monde_climat.js"], racine):
         return 1
     if not lancer("lunes de Monde", ["node", "scripts/test_monde_lunes.js"], racine):
+        return 1
+    if not lancer("assemblage du moteur météo", ["node", "scripts/build_meteo.js", "--verifie"], racine):
+        return 1
+    if not lancer("météo régionale horaire", ["node", "scripts/test_meteo_regional.js"], racine):
+        return 1
+    if not lancer("phénomènes et ressenti météo", ["node", "scripts/test_meteo_phenomena.js"], racine):
+        return 1
+    if not lancer("moteur météo installé", ["node", "scripts/test_meteo.js"], racine):
         return 1
     if not lancer("lecture de la température Monde par le pont Roll20", ["node", "scripts/test_temperature_monde_bridge.js"], racine):
         return 1
