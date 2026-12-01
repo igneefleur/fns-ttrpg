@@ -95,6 +95,7 @@ FICHIERS = [
     "javascripts/owd-meteo.js",
     "javascripts/owd-monde-data.js",
     "javascripts/owd-monde.js",
+    "javascripts/owd-monde-meteo.js",
     "stylesheets/owd-monde.css",
     "javascripts/owd-inventaire-data.js",
     "javascripts/owd-inventaire.js",
@@ -398,6 +399,8 @@ def main():
     if not lancer("météo régionale horaire", ["node", "scripts/test_meteo_regional.js"], racine):
         return 1
     if not lancer("phénomènes et ressenti météo", ["node", "scripts/test_meteo_phenomena.js"], racine):
+        return 1
+    if not lancer("prévisions météo et graine", ["node", "scripts/test_meteo_previsions.js"], racine):
         return 1
     if not lancer("moteur météo installé", ["node", "scripts/test_meteo.js"], racine):
         return 1

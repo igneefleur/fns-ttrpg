@@ -63,6 +63,7 @@
     if(s.temperatureRegion!==undefined&&!Object.prototype.hasOwnProperty.call(REGIONS,s.temperatureRegion))throw new Error('Région inconnue');
     if(s.meteoSeed!==undefined&&(typeof s.meteoSeed!=='string'||!s.meteoSeed.trim()||s.meteoSeed.length>80))throw new Error('Graine météo invalide');
     if(s.meteoChoix!==undefined)moteurMeteo().phenomena.validateChoices(s.meteoChoix);
+    if(s.meteoSeedMode!==undefined&&['default','custom'].indexOf(s.meteoSeedMode)<0)throw new Error('Mode de graine météo invalide');
     // Une base mal formée n'est jamais réécrite après une lecture partielle.
     if(Object.keys(h).some(function(k){return h[k]!==s.horloge[k];}))throw new Error('Horloge distante non normalisée');
     return s;
@@ -145,7 +146,7 @@
     var M=moteurMeteo();
     var date=dateMonde(s.horloge,s.dateDepart),day=M.calendar.dateToDay(date);
     var base=temperatureBase(s),sun=soleil(s);
-    var m=M.getRegionEngine(s.temperatureRegion||'chersonese',s.meteoSeed||'OWD-1').getHourly(day,s.horloge.heures,base,sun);
+    var m=M.getRegionEngine(s.temperatureRegion||'chersonese',s.meteoSeedMode==='default'?'0':s.meteoSeed||'0').getHourly(day,s.horloge.heures,base,sun);
     var thermal=M.phenomena.describe(m,sun.jour,s.meteoChoix);
     return Object.assign({},m,{phenomena:thermal,temperatureBase:base,
       temperature:base===null?null:arrondi(base+(s.temperatureAuto===true?thermal.modifier:0))});
@@ -155,6 +156,46 @@
     // Une saisie manuelle est déjà une température finale, conservée telle quelle.
     if(s.temperatureAuto!==true)return s.temperature==null?null:arrondi(s.temperature);
     return meteoMonde(s).temperature;
+  }
+
+  // Prévisions à la demande : 24 créneaux, sept jours ou douze mois OWD.
+  // Même calcul et mêmes forçages que l'heure affichée ; aucun tirage autonome.
+  var forecastCache=new Map();
+  function previsions(s,period,offset){
+    validate(s);offset=offset||0;
+    if(['day','week','year'].indexOf(period)<0||!Number.isInteger(offset)||Math.abs(offset)>10000)throw new Error('Période de prévision invalide');
+    var cacheState=Object.assign({},s,{horloge:Object.assign({},s.horloge,{heures:0,minutes:0,secondes:0})});
+    var key=JSON.stringify([cacheState,period,offset]);
+    if(forecastCache.has(key))return C.copy(forecastCache.get(key));
+    var initial=C.copy(s),out=[],firstDay=s.horloge.jours,currentDate=dateMonde(s.horloge,s.dateDepart),yearDay=(currentDate.mois-1)*28+currentDate.jour-1;
+    function at(day,hour){
+      // Une prévision peut précéder le début de campagne : déplacer son
+      // origine locale, jamais l'horloge réelle ni les données enregistrées.
+      var absolute=(currentDate.annee-1)*336+yearDay+day-firstDay;
+      if(absolute<0)throw new Error('Prévision antérieure à l’année 1');
+      var date=dateDepuisJours(absolute),n=C.copy(initial);
+      n.dateDepart={annee:date.annee,mois:date.mois,jour:date.jour};
+      n.horloge={jours:1,heures:hour,minutes:0,secondes:0};
+      return {state:n,report:meteoMonde(n)};
+    }
+    function aggregate(day,count,label){
+      var min=Infinity,max=-Infinity,types={},sample=null,date=null;
+      for(var d=0;d<count;d++)for(var h=0;h<24;h++){
+        var a=at(day+d,h),m=a.report;
+        if(m.temperature!==null){min=Math.min(min,m.temperature);max=Math.max(max,m.temperature);}
+        if(h===12){var id=JSON.stringify(m.phenomena.selection);types[id]=(types[id]||0)+1;if(!sample||types[id]>types[sample.key])sample={key:id,report:m};}
+        if(!date)date=dateMonde(a.state.horloge,a.state.dateDepart);
+      }
+      return {label:label,date:date,min:min===Infinity?null:min,max:max===-Infinity?null:max,report:sample.report};
+    }
+    if(period==='day')for(var h=0;h<24;h++){
+      var a=at(firstDay+offset,h);
+      out.push({label:h+' h',hour:h,date:dateMonde(a.state.horloge,a.state.dateDepart),min:a.report.temperature,max:a.report.temperature,report:a.report});
+    }
+    else if(period==='week')for(var d=0;d<7;d++)out.push(aggregate(firstDay+offset*7+d,1,null));
+    else for(var m=0;m<12;m++)out.push(aggregate(firstDay-yearDay+offset*336+m*28,28,'Mois '+(m+1)));
+    if(forecastCache.size>=4)forecastCache.delete(forecastCache.keys().next().value);
+    forecastCache.set(key,out);return C.copy(out);
   }
 
   function advance(h,seconds){
@@ -181,6 +222,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
+  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

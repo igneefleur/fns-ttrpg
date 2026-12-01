@@ -85,6 +85,7 @@ jobs:
           node scripts/test_meteo.js
           node scripts/test_meteo_regional.js
           node scripts/test_meteo_phenomena.js
+          node scripts/test_meteo_previsions.js
           node scripts/test_inventory_display.js
           node scripts/test_inventory_stacks.js
           node scripts/test_inventaire.js

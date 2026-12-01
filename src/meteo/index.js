@@ -62,7 +62,7 @@ function deepFreeze(x){Object.values(x).forEach(v=>{if(v&&typeof v==='object')de
 deepFreeze(profiles);
 deepFreeze(phenomena);
 const regionalCache=new Map();
-function getRegionEngine(regionId,seed='OWD-1'){
+function getRegionEngine(regionId,seed='0'){
   if(!Object.prototype.hasOwnProperty.call(profiles,regionId))throw new RangeError('Région météo inconnue');
   const key=JSON.stringify([regionId,seed]);
   if(!regionalCache.has(key)){
