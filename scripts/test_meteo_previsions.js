@@ -8,17 +8,27 @@ assert.deepEqual(day.map(i=>i.hour),Array.from({length:24},(_,i)=>i));
 for(const item of day){assert.equal(item.report.temperature,D.temperatureMonde({...state,horloge:{...state.horloge,heures:item.hour}}));assert.equal(item.date.mois,2);assert.equal(item.date.jour,3);}
 const week=D.previsions(state,'week',0);assert.equal(week.length,7);assert.deepEqual(week.map(i=>i.date.jour),[3,4,5,6,7,8,9]);
 assert.ok(week.every(i=>i.min===8&&i.max===16));
+const dayMean=day.reduce((sum,i)=>sum+i.report.temperature,0)/24;
+assert.equal(week[0].mean,dayMean);
+assert.ok(day.every(i=>i.mean===i.report.temperature));
 const year=D.previsions(state,'year',0);assert.equal(year.length,12);assert.deepEqual(year.map(i=>i.date.mois),Array.from({length:12},(_,i)=>i+1));
 assert.ok(year.every(i=>i.date.jour===1&&i.date.annee===412));
 assert.deepEqual(year.map(i=>[i.min,i.max]),[[8,16],[8,16],[8,16],[18,32],[18,32],[18,32],[8,16],[8,16],[8,16],[-6,0],[-6,0],[-6,0]]);
+const auto={...state,meteoChoix:{}},month=D.previsions(auto,'year',0)[1];let monthlyTotal=0;
+for(let jour=1;jour<=28;jour++)for(let heures=0;heures<24;heures++)monthlyTotal+=D.temperatureMonde({...auto,dateDepart:{annee:412,mois:2,jour},horloge:{jours:1,heures,minutes:0,secondes:0}});
+assert.equal(month.mean,monthlyTotal/(28*24),'Moyenne mensuelle sur toutes les heures et tous les phénomènes');
+assert.notEqual(month.mean,(month.min+month.max)/2,'La moyenne n’est pas le milieu des extrêmes');
 const lastYear=D.previsions(state,'year',-1);assert.ok(lastYear.every(i=>i.date.annee===411));
 const newYear={...state,dateDepart:{annee:412,mois:12,jour:28}};
 const nextDay=D.previsions(newYear,'day',1);assert.equal(nextDay[0].date.annee,413);assert.equal(nextDay[0].date.mois,1);assert.equal(nextDay[0].date.jour,1);
 const before=D.previsions(state,'day',-7);assert.equal(before[0].date.mois,1);assert.equal(before[0].date.jour,24);
 const modified={...state,meteoChoix:{...neutral,wind:'strong',rain:'heavy'}};
 assert.equal(D.previsions(modified,'day',0)[12].max,8);
+assert.equal(D.previsions(modified,'week',0)[0].mean,dayMean-8,'Vent fort et pluie forte inclus dans la moyenne');
 const manual={...modified,temperatureAuto:false,temperature:27};assert.ok(D.previsions(manual,'week',0).every(i=>i.min===27&&i.max===27));
+assert.ok(D.previsions(manual,'year',0).every(i=>i.mean===27));
 assert.ok(D.previsions({...manual,temperature:null},'day',0).every(i=>i.min===null&&i.max===null));
+assert.ok(D.previsions({...manual,temperature:null},'week',0).every(i=>i.mean===null));
 day[0].max=999;day[0].report.phenomena.selection.wind='strong';assert.notEqual(D.previsions(state,'day',0)[0].max,999);
 assert.equal(D.meteoMonde(state).provenance.seed,'0');
 assert.equal(D.meteoMonde({...state,meteoSeed:'ancienne',meteoSeedMode:'default'}).provenance.seed,'0');
@@ -30,4 +40,4 @@ for(const id of ['monde','camp']){
  assert.ok(manifest[id].css.some(p=>p.startsWith('stylesheets/owd-fiche.css?')));
  const list=manifest[id].js;assert.ok(list.findIndex(p=>p.startsWith('javascripts/owd-monde-meteo.js?'))<list.findIndex(p=>p.startsWith('javascripts/owd-monde.js?')));
 }
-console.log('OK prévisions : 24 heures, 7 jours, 12 mois de 28 jours, origine au milieu de l’année, année précédente/suivante, bornes réelles, modes manuel/auto, forçages, seed 0/personnalisée, cache isolé et style partagé.');
+console.log('OK prévisions : moyennes horaires/journalières/mensuelles, nuits et phénomènes inclus, absence de température, origine et navigation, modes manuel/auto, seed et cache.');

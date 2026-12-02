@@ -17,6 +17,12 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   await context.exposeBinding('backend',async(_,m)=>{if(m.kind==='read')return C.copy(attrs);if(m.kind==='write')attrs[m.data.name]={current:String(m.data.current||''),max:String(m.data.max||'')};});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(url+'/harness');
   const f=page.frameLocator('#monde'),module=f.locator('[data-module="meteo"]'),gear=module.getByRole('button',{name:'Modifier Météo',exact:true});await gear.locator(':scope:enabled').waitFor();
+  async function checkForecastAlignment(){
+   const geometry=await module.locator('.om-forecast-track').evaluate(track=>{
+    const svg=track.querySelector('svg'),line=svg.querySelector('polyline'),matrix=svg.getScreenCTM(),cards=[...track.querySelectorAll('.om-forecast-card')];
+    return {curveWidth:svg.getBoundingClientRect().width,datesWidth:track.querySelector('.om-forecast-cards').getBoundingClientRect().width,deltas:cards.map((card,i)=>{const p=svg.createSVGPoint(),point=line.points.getItem(i),r=card.querySelector('.om-forecast-label').getBoundingClientRect();p.x=point.x;p.y=point.y;return Math.abs(p.matrixTransform(matrix).x-(r.left+r.width/2));})};
+   });assert.ok(Math.abs(geometry.curveWidth-geometry.datesWidth)<1);assert.ok(geometry.deltas.every(d=>d<1),'Chaque point est centré sur sa date');
+  }
   assert.equal(await module.locator('.om-region-tile').count(),6);assert.equal(await module.locator('.om-region-tile:disabled').count(),3);
   assert.equal(await module.locator('.om-weather-editor').isVisible(),false);assert.equal(await module.locator('.om-weather-details').isVisible(),false);
   assert.equal(await module.locator('select:visible').count(),0);assert.doesNotMatch(await module.innerText(),/Base|Ressenti|Météo [-+]?\d/);
@@ -35,10 +41,19 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   await module.getByRole('button',{name:'Personnalisée',exact:true}).click();const seed=module.getByLabel('Graine météo personnalisée',{exact:true});assert.equal(await seed.inputValue(),'0');await seed.fill('test-visuel');await seed.blur();
   await module.getByRole('button',{name:'Par défaut',exact:true}).click();assert.equal(await seed.isVisible(),false);
   await module.locator('.om-weather-forecast>summary').click();await module.locator('.om-forecast-card').nth(23).waitFor();
+  for(const width of [280,360,620]){await page.locator('#monde').evaluate((n,v)=>n.style.width=v+'px',width);await checkForecastAlignment();await module.locator('.om-forecast-timeline').evaluate(n=>n.scrollLeft=n.scrollWidth);await checkForecastAlignment();assert.ok(await f.locator('body').evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));}
+  await page.locator('#monde').evaluate(n=>n.style.width='360px');
   await module.locator('[data-forecast="week"]').click();await page.waitForTimeout(100);assert.equal(await module.locator('.om-forecast-card').count(),7);
+  await checkForecastAlignment();
   await module.locator('[data-forecast="year"]').click();await module.locator('.om-forecast-card').nth(11).waitFor();assert.equal(await module.locator('.om-forecast-card').count(),12);
   assert.match(await module.locator('.om-forecast-nav').textContent(),/412/);
+  assert.equal(await module.locator('.om-forecast-chart polyline').count(),1);
+  assert.equal(await module.locator('.om-forecast-low,.om-forecast-min,.om-forecast-max').count(),0);
+  await checkForecastAlignment();
+  assert.equal(await module.locator('.om-forecast-chart polyline').evaluate(n=>getComputedStyle(n).strokeDasharray),'none');
   await page.waitForTimeout(1500);assert.equal(D.read(attrs).meteoSeedMode,'default');assert.equal(D.temperatureMonde(D.read(attrs)),2);
+  const liveState=D.read(attrs),monthly=D.previsions(liveState,'year',0);
+  assert.deepEqual(await module.locator('.om-forecast-temperature').allTextContents(),monthly.map(i=>(Math.round(i.mean*10)/10).toLocaleString('fr-FR').replace('-','−')+'°'));
   if(process.env.OWD_SCREENSHOT_PATH){await page.locator('#monde').evaluate(n=>n.style.height='2600px');await module.screenshot({path:process.env.OWD_SCREENSHOT_PATH.replace(/\.png$/,'-edition.png')});await page.locator('#monde').evaluate(n=>n.style.height='1100px');}
   await gear.click();assert.equal(await module.locator('.om-weather-editor').isVisible(),false);
   await module.locator('[data-forecast="day"]').click();await module.locator('.om-forecast-card').nth(23).waitFor();
