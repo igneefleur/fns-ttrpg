@@ -179,18 +179,19 @@
       return {state:n,report:meteoMonde(n)};
     }
     function aggregate(day,count,label){
-      var min=Infinity,max=-Infinity,types={},sample=null,date=null;
+      var min=Infinity,max=-Infinity,total=0,samples=0,types={},sample=null,date=null;
       for(var d=0;d<count;d++)for(var h=0;h<24;h++){
         var a=at(day+d,h),m=a.report;
-        if(m.temperature!==null){min=Math.min(min,m.temperature);max=Math.max(max,m.temperature);}
+        if(m.temperature!==null){min=Math.min(min,m.temperature);max=Math.max(max,m.temperature);total+=m.temperature;samples++;}
         if(h===12){var id=JSON.stringify(m.phenomena.selection);types[id]=(types[id]||0)+1;if(!sample||types[id]>types[sample.key])sample={key:id,report:m};}
         if(!date)date=dateMonde(a.state.horloge,a.state.dateDepart);
       }
-      return {label:label,date:date,min:min===Infinity?null:min,max:max===-Infinity?null:max,report:sample.report};
+      // Moyenne de toutes les heures, nuit comprise ; pas le milieu des extrêmes.
+      return {label:label,date:date,min:min===Infinity?null:min,max:max===-Infinity?null:max,mean:samples?total/samples:null,report:sample.report};
     }
     if(period==='day')for(var h=0;h<24;h++){
       var a=at(firstDay+offset,h);
-      out.push({label:h+' h',hour:h,date:dateMonde(a.state.horloge,a.state.dateDepart),min:a.report.temperature,max:a.report.temperature,report:a.report});
+      out.push({label:h+' h',hour:h,date:dateMonde(a.state.horloge,a.state.dateDepart),min:a.report.temperature,max:a.report.temperature,mean:a.report.temperature,report:a.report});
     }
     else if(period==='week')for(var d=0;d<7;d++)out.push(aggregate(firstDay+offset*7+d,1,null));
     else for(var m=0;m<12;m++)out.push(aggregate(firstDay-yearDay+offset*336+m*28,28,'Mois '+(m+1)));
