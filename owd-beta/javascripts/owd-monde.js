@@ -52,8 +52,8 @@
     Object.keys(clockFields).forEach(function(k){var n=clockFields[k];if(force||document.activeElement!==n)n.value=state.horloge[k];});
     var depart=D.dateDepart(state.dateDepart),date=D.dateMonde(state.horloge,depart);
     Object.keys(dateFields).forEach(function(k){var n=dateFields[k];if(force||document.activeElement!==n)n.value=depart[k];});
-    worldDate.textContent=String(date.jour).padStart(2,'0')+' / '+String(date.mois).padStart(2,'0')+' / '+date.annee;
-    worldDate.setAttribute('aria-label','Jour '+date.jour+', mois '+date.mois+', année '+date.annee);
+    worldDate.replaceChildren(el('span','om-date-weekday',D.jourSemaine(date)),el('span','om-date-named',date.jour+' '+D.mois[date.mois-1]+' '+date.annee));
+    worldDate.setAttribute('aria-label',D.dateTexte(date));
     seasonBadge.textContent=date.saison;
     seasonDay.textContent='Jour '+(((date.mois-1)%3)*28+date.jour)+' / 84';
     var automatique=state.temperatureAuto===true,meteo=D.meteoMonde(state),t=meteo.temperature;
@@ -94,7 +94,10 @@
   var seasonInfo=el('div','om-season'),seasonBadge=el('span','om-badge'),seasonDay=el('span','om-season-day');seasonInfo.appendChild(seasonBadge);seasonInfo.appendChild(seasonDay);dateBox.appendChild(seasonInfo);
   var start=el('details','om-date-depart'),summary=el('summary','','Date de départ'),startRow=el('div','om-start-fields');start.appendChild(summary);
   [['jour','Jour',28],['mois','Mois',12],['annee','Année',1000000000]].forEach(function(a){
-    var label=el('label','om-unit'),input=el('input','om-number');input.type='number';input.min='1';input.max=String(a[2]);input.step='1';input.setAttribute('aria-label',a[1]+' de début de campagne');
+    var label=el('label','om-unit'),input=el(a[0]==='mois'?'select':'input',a[0]==='mois'?'om-select':'om-number');
+    if(a[0]==='mois')D.mois.forEach(function(n,i){var option=el('option','',n);option.value=String(i+1);input.appendChild(option);});
+    else{input.type='number';input.min='1';input.max=String(a[2]);input.step='1';}
+    input.setAttribute('aria-label',a[1]+' de début de campagne');
     input.addEventListener('change',function(){var v=Number(input.value);if(!Number.isSafeInteger(v)||v<1||v>a[2]){rendu(true);return;}
       edit(function(){var depart=D.dateDepart(state.dateDepart);depart[a[0]]=v;state.dateDepart=depart;});});
     label.appendChild(input);label.appendChild(el('span','',a[1]));startRow.appendChild(label);dateFields[a[0]]=input;controls.push(input);
@@ -111,15 +114,16 @@
   });clockBox.appendChild(row);
   var timeTabs=el('div','om-time-tabs');timeTabs.setAttribute('role','group');timeTabs.setAttribute('aria-label','Unité de temps');clockBox.appendChild(timeTabs);
   var timeCommands=[],timeButtons=[];
-  [['Round',3],['Minute',60],['Heure',3600]].forEach(function(a,i){
+  D.unitesTemps.forEach(function(unit,i){
+    var a=[unit.nom,unit.secondes];
     var cmd=el('div','om-command');
     var tab=button(a[0],'Unité de temps : '+a[0],function(){timeCommands.forEach(function(n,k){n.hidden=k!==i;timeButtons[k].setAttribute('aria-pressed',k===i?'true':'false');});});
     tab.setAttribute('aria-pressed',i===0?'true':'false');timeTabs.appendChild(tab);timeButtons.push(tab);timeCommands.push(cmd);cmd.hidden=i!==0;
     cmd.appendChild(button('−','Reculer de 1 '+a[0].toLowerCase(),function(){edit(function(){state.horloge=D.advance(state.horloge,-a[1]);});}));
-    var amount=el('input','om-number');amount.type='text';amount.inputMode='numeric';amount.step='1';amount.placeholder='±';amount.setAttribute('aria-label',a[0]+'s à appliquer');controls.push(amount);cmd.appendChild(amount);
-    function apply(){var n=Number(amount.value);if(!Number.isSafeInteger(n)||!n)return;edit(function(){state.horloge=D.advance(state.horloge,n*a[1]);});amount.value='';}
+    var amount=el('input','om-number');amount.type='text';amount.inputMode='numeric';amount.step='1';amount.placeholder='±';amount.setAttribute('aria-label',unit.pluriel[0].toUpperCase()+unit.pluriel.slice(1)+' à appliquer');controls.push(amount);cmd.appendChild(amount);
+    function apply(){var n=Number(amount.value);if(!Number.isSafeInteger(n)||!n||!Number.isSafeInteger(n*a[1]))return;edit(function(){state.horloge=D.advance(state.horloge,n*a[1]);});amount.value='';}
     amount.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();apply();}});
-    cmd.appendChild(button('Appliquer','Appliquer les '+a[0].toLowerCase()+'s',apply));
+    cmd.appendChild(button('Appliquer','Appliquer les '+unit.pluriel,apply));
     cmd.appendChild(button('+','Avancer de 1 '+a[0].toLowerCase(),function(){edit(function(){state.horloge=D.advance(state.horloge,a[1]);});}));clockBox.appendChild(cmd);
   });root.appendChild(clockBox);
   var tempBox=el('section','om-temperature');tempBox.appendChild(el('h2','','Température'));
