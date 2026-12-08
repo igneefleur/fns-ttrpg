@@ -17,6 +17,24 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   await context.exposeBinding('backend',async(_,m)=>{if(m.kind==='read')return C.copy(attrs);if(m.kind==='write')attrs[m.data.name]={current:String(m.data.current||''),max:String(m.data.max||'')};});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(url+'/harness');
   const f=page.frameLocator('#monde'),module=f.locator('[data-module="meteo"]'),gear=module.getByRole('button',{name:'Modifier Météo',exact:true});await gear.locator(':scope:enabled').waitFor();
+  assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Clairciel 412');
+  await f.locator('.om-date-depart>summary').click();
+  const monthSelect=f.getByLabel('Mois de début de campagne',{exact:true});assert.deepEqual(await monthSelect.locator('option').allTextContents(),D.mois);
+  await monthSelect.selectOption('12');assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Primétoile 412');
+  await monthSelect.selectOption('1');await f.locator('.om-date-depart>summary').click();
+  for(const unit of D.unitesTemps){
+   await f.getByRole('button',{name:'Unité de temps : '+unit.nom,exact:true}).click();
+   await f.getByRole('button',{name:'Avancer de 1 '+unit.nom.toLowerCase(),exact:true}).click();
+   const next=D.advance(state.horloge,unit.secondes);
+   assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),D.dateTexte(D.dateMonde(next,state.dateDepart)));
+   for(const [key,label] of [['jours','Jour de campagne'],['heures','Heures'],['minutes','Minutes'],['secondes','Secondes']])assert.equal(await f.getByLabel(label,{exact:true}).inputValue(),String(next[key]));
+   await f.getByRole('button',{name:'Reculer de 1 '+unit.nom.toLowerCase(),exact:true}).click();
+   const amount=f.getByLabel(unit.pluriel[0].toUpperCase()+unit.pluriel.slice(1)+' à appliquer',{exact:true});
+   await amount.fill('2');await f.getByRole('button',{name:'Appliquer les '+unit.pluriel,exact:true}).click();
+   assert.equal(await f.getByLabel('Jour de campagne',{exact:true}).inputValue(),String(D.advance(state.horloge,unit.secondes*2).jours));
+   await amount.fill('-2');await amount.press('Enter');
+   assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Clairciel 412');
+  }
   async function checkForecastAlignment(){
    const geometry=await module.locator('.om-forecast-track').evaluate(track=>{
     const svg=track.querySelector('svg'),line=svg.querySelector('polyline'),matrix=svg.getScreenCTM(),cards=[...track.querySelectorAll('.om-forecast-card')];
@@ -44,8 +62,10 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   for(const width of [280,360,620]){await page.locator('#monde').evaluate((n,v)=>n.style.width=v+'px',width);await checkForecastAlignment();await module.locator('.om-forecast-timeline').evaluate(n=>n.scrollLeft=n.scrollWidth);await checkForecastAlignment();assert.ok(await f.locator('body').evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));}
   await page.locator('#monde').evaluate(n=>n.style.width='360px');
   await module.locator('[data-forecast="week"]').click();await page.waitForTimeout(100);assert.equal(await module.locator('.om-forecast-card').count(),7);
+  assert.deepEqual(await module.locator('.om-forecast-label').allTextContents(),D.jours);
   await checkForecastAlignment();
   await module.locator('[data-forecast="year"]').click();await module.locator('.om-forecast-card').nth(11).waitFor();assert.equal(await module.locator('.om-forecast-card').count(),12);
+  assert.deepEqual(await module.locator('.om-forecast-label').allTextContents(),D.mois);
   assert.match(await module.locator('.om-forecast-nav').textContent(),/412/);
   assert.equal(await module.locator('.om-forecast-chart polyline').count(),1);
   assert.equal(await module.locator('.om-forecast-low,.om-forecast-min,.om-forecast-max').count(),0);

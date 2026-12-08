@@ -12,6 +12,20 @@
     return {jours:j,heures:he%24,minutes:m%60,secondes:s%60};
   }
   var DEPART={annee:412,mois:2,jour:3};
+  var MOIS=Object.freeze(['Clairciel','Ondepluie','Vertefeuille','Feusoleil','Hautzénith','Vifazur','Rousséclat','Âtrefeu','Soufflegivre','Soirétoile','Sombreciel','Primétoile']);
+  var JOURS=Object.freeze(['Morndas','Tirdas','Middas','Turdas','Fredas','Loredas','Sundas']);
+  var UNITES_TEMPS=Object.freeze([
+    {nom:'Round',pluriel:'rounds',secondes:3},
+    {nom:'Minute',pluriel:'minutes',secondes:60},
+    {nom:'Heure',pluriel:'heures',secondes:3600},
+    {nom:'Jour',pluriel:'jours',secondes:86400},
+    {nom:'Semaine',pluriel:'semaines',secondes:7*86400},
+    {nom:'Mois',pluriel:'mois',secondes:28*86400},
+    {nom:'Année',pluriel:'années',secondes:336*86400}
+  ].map(Object.freeze));
+  // Convention OWD : le 1er de chaque mois est Morndas (quatre semaines).
+  function jourSemaine(date){return JOURS[((date.jour-1)%7+7)%7];}
+  function dateTexte(date){return jourSemaine(date)+' '+date.jour+' '+MOIS[date.mois-1]+' '+date.annee;}
   function dateDepart(d){
     if(d===undefined)return {annee:DEPART.annee,mois:DEPART.mois,jour:DEPART.jour};
     if(!d||typeof d!=='object'||Array.isArray(d)||!Number.isSafeInteger(d.annee)||d.annee<1||d.annee>1000000000||!Number.isInteger(d.mois)||d.mois<1||d.mois>12||!Number.isInteger(d.jour)||d.jour<1||d.jour>28)throw new Error('Date de départ invalide');
@@ -194,7 +208,7 @@
       out.push({label:h+' h',hour:h,date:dateMonde(a.state.horloge,a.state.dateDepart),min:a.report.temperature,max:a.report.temperature,mean:a.report.temperature,report:a.report});
     }
     else if(period==='week')for(var d=0;d<7;d++)out.push(aggregate(firstDay+offset*7+d,1,null));
-    else for(var m=0;m<12;m++)out.push(aggregate(firstDay-yearDay+offset*336+m*28,28,'Mois '+(m+1)));
+    else for(var m=0;m<12;m++)out.push(aggregate(firstDay-yearDay+offset*336+m*28,28,MOIS[m]));
     if(forecastCache.size>=4)forecastCache.delete(forecastCache.keys().next().value);
     forecastCache.set(key,out);return C.copy(out);
   }
@@ -223,6 +237,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
+  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

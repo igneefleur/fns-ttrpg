@@ -12,6 +12,7 @@ const dayMean=day.reduce((sum,i)=>sum+i.report.temperature,0)/24;
 assert.equal(week[0].mean,dayMean);
 assert.ok(day.every(i=>i.mean===i.report.temperature));
 const year=D.previsions(state,'year',0);assert.equal(year.length,12);assert.deepEqual(year.map(i=>i.date.mois),Array.from({length:12},(_,i)=>i+1));
+assert.deepEqual(year.map(i=>i.label),D.mois);
 assert.ok(year.every(i=>i.date.jour===1&&i.date.annee===412));
 assert.deepEqual(year.map(i=>[i.min,i.max]),[[8,16],[8,16],[8,16],[18,32],[18,32],[18,32],[8,16],[8,16],[8,16],[-6,0],[-6,0],[-6,0]]);
 const auto={...state,meteoChoix:{}},month=D.previsions(auto,'year',0)[1];let monthlyTotal=0;

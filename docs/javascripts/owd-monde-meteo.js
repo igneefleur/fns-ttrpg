@@ -77,11 +77,13 @@
         if(token!==forecastToken||!forecast.open)return;
         try{
           var items=D.previsions(state,view,offset);cards.replaceChildren();cards.dataset.period=view;track.style.setProperty('--forecast-count',items.length);chartFor(items);
-          var date=items[0].date;forecastTitle.textContent=view==='day'?date.jour+' / '+date.mois+' / '+date.annee:view==='week'?'Du '+date.jour+' / '+date.mois+' · 7 jours':String(date.annee);
+          var date=items[0].date;forecastTitle.textContent=view==='day'?D.dateTexte(date):view==='week'?'Du '+date.jour+' '+D.mois[date.mois-1]+' '+date.annee+' · 7 jours':String(date.annee);
           items.forEach(function(item){
-            var card=el('div','om-forecast-card'),label=view==='day'?item.label:view==='year'?item.label:item.date.jour+' / '+item.date.mois,c=forecastIcon(item);
-            card.appendChild(el('span','om-forecast-label',label));card.appendChild(svg(c.icon));card.appendChild(el('strong','om-forecast-temperature',degree(item.mean)));
-            card.title=c.label;card.setAttribute('aria-label',label+' · '+c.label+' · '+(view==='day'?'Température ':'Température moyenne ')+degree(item.mean));
+            var card=el('div','om-forecast-card'),label=view==='day'?item.label:view==='year'?item.label:D.jourSemaine(item.date),c=forecastIcon(item);
+            card.appendChild(el('span','om-forecast-label',label));
+            if(view==='week')card.appendChild(el('span','om-forecast-date',item.date.jour+' '+D.mois[item.date.mois-1]));
+            card.appendChild(svg(c.icon));card.appendChild(el('strong','om-forecast-temperature',degree(item.mean)));
+            card.title=D.dateTexte(item.date)+' · '+c.label;card.setAttribute('aria-label',(view==='day'?label+' · ':'')+(view==='year'?label+' '+item.date.annee:D.dateTexte(item.date))+' · '+c.label+' · '+(view==='day'?'Température ':'Température moyenne ')+degree(item.mean));
             if(view==='day'&&offset===0&&item.hour===state.horloge.heures)card.setAttribute('aria-current','time');cards.appendChild(card);
           });status.textContent='';
         }catch(e){status.textContent='Prévisions indisponibles pour cette période.';forecastKey='';}

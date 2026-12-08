@@ -20,6 +20,26 @@ test('calendrier : origine, changement de mois et année de 336 jours',()=>{
  assert.deepEqual(D.dateMonde(h(0)),{annee:412,mois:2,jour:2,saison:'Printemps'});
  for(const [mois,saison] of [[1,'Printemps'],[3,'Printemps'],[4,'Été'],[6,'Été'],[7,'Automne'],[9,'Automne'],[10,'Hiver'],[12,'Hiver']])assert.equal(D.dateMonde(h(1),{annee:412,mois,jour:1}).saison,saison);
 });
+test('calendrier OWD : noms validés, quatre semaines par mois et continuité annuelle',()=>{
+ assert.deepEqual(D.mois,['Clairciel','Ondepluie','Vertefeuille','Feusoleil','Hautzénith','Vifazur','Rousséclat','Âtrefeu','Soufflegivre','Soirétoile','Sombreciel','Primétoile']);
+ assert.deepEqual(D.jours,['Morndas','Tirdas','Middas','Turdas','Fredas','Loredas','Sundas']);
+ for(let mois=1;mois<=12;mois++)for(let jour=1;jour<=28;jour++){
+  const date=D.dateMonde(empty.horloge,{annee:412,mois,jour});
+  assert.equal(D.jourSemaine(date),D.jours[(jour-1)%7]);
+  assert.equal(D.dateTexte(date),D.jours[(jour-1)%7]+' '+jour+' '+D.mois[mois-1]+' 412');
+ }
+ assert.equal(D.jourSemaine({jour:28}),'Sundas');assert.equal(D.jourSemaine({jour:1}),'Morndas');
+});
+test('unités de Monde : ajouts, retraits et passages de date',()=>{
+ const seconds=[3,60,3600,86400,604800,2419200,29030400];
+ assert.deepEqual(D.unitesTemps.map(u=>u.secondes),seconds);
+ const h={jours:1,heures:23,minutes:59,secondes:59},depart={annee:412,mois:12,jour:28};
+ for(const unit of D.unitesTemps){const next=D.advance(h,unit.secondes);assert.deepEqual(D.advance(next,-unit.secondes),h);assert.equal(next.secondes,unit.nom==='Round'?2:59);}
+ assert.deepEqual(D.dateMonde(D.advance(h,86400),depart),{annee:413,mois:1,jour:1,saison:'Printemps'});
+ assert.deepEqual(D.dateMonde(D.advance(h,7*86400),depart),{annee:413,mois:1,jour:7,saison:'Printemps'});
+ assert.deepEqual(D.dateMonde(D.advance(h,28*86400),depart),{annee:413,mois:1,jour:28,saison:'Printemps'});
+ assert.deepEqual(D.dateMonde(D.advance(h,336*86400),depart),{annee:413,mois:12,jour:28,saison:'Hiver'});
+});
 test('calendrier : saisie, validation et synchronisation sans modifier les anciennes horloges',()=>{
  assert.deepEqual(D.dateDepart(),{annee:412,mois:2,jour:3});
  for(const d of [{annee:1,mois:13,jour:1},{annee:1,mois:1,jour:29},{annee:0,mois:1,jour:1},{annee:1,mois:1}])assert.throws(()=>D.dateDepart(d));
