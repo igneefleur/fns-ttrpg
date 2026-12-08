@@ -169,3 +169,16 @@ button:disabled,input:disabled,select:disabled{cursor:default;opacity:.5}button:
 .om-world-sheet .om-weather .pc-gear{font-variant-emoji:text;filter:grayscale(1)}
 .om-choice-none .om-weather-icon{position:relative}
 .om-choice-none .om-weather-icon::after{content:'';position:absolute;left:8%;top:50%;width:84%;height:1px;background:currentColor;transform:rotate(-45deg)}
+/* Monde 5 : liste des publications et état courant, jetons de la fiche. */
+#monde-panneau.om-publications-layout,#camp-panneau.om-publications-layout{max-width:1100px;grid-template-columns:minmax(220px,280px) minmax(0,1fr);align-items:start}
+.om-world-sidebar,.om-world-current{display:grid;gap:8px;min-width:0}
+.om-world-sidebar{position:sticky;top:6px;max-height:calc(100vh - 12px);grid-template-rows:minmax(100px,1fr) auto}
+.om-history{min-height:180px;overflow:auto}.om-history-list{display:grid;gap:4px}
+.om-history-entry{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;width:100%;font-size:11px}
+.om-history-entry strong{overflow-wrap:anywhere}.om-history-entry span{color:var(--ink-3);font-size:10px}
+.om-history-entry.on{border-color:var(--accent);background:var(--wash)}
+.om-publish{display:grid;gap:6px}.om-publish textarea{min-height:3rem;width:100%;resize:vertical}
+.om-publish .om-time-tabs{margin-top:4px}.om-publish .om-command{margin-top:-6px}
+.om-publication-details p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:639px){#monde-panneau.om-publications-layout,#camp-panneau.om-publications-layout{grid-template-columns:minmax(0,1fr)}.om-world-sidebar{position:static;max-height:none}.om-history{max-height:200px}}
+@media(min-width:640px){.om-world-sidebar{height:calc(100vh - 12px)}}

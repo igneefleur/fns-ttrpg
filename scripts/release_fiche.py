@@ -390,6 +390,8 @@ def main():
     # Concurrence et migration : arrêt avant toute écriture de version.
     if not lancer("Monde collaboratif", ["node", "scripts/test_monde.js"], racine):
         return 1
+    if not lancer("publications historiques de Monde", ["node", "scripts/test_monde_publications.js"], racine):
+        return 1
     if not lancer("climat et soleil de Monde", ["node", "scripts/test_monde_climat.js"], racine):
         return 1
     if not lancer("lunes de Monde", ["node", "scripts/test_monde_lunes.js"], racine):

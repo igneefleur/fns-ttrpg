@@ -7,7 +7,7 @@
     comps:"Compétences", techniques:"Techniques", notes:"Notes", messages:"Messages", text:"Texte", mode:"Format", at:"Date", format:"Format",
     inv:"Inventaire", objets:"Objets", nom:"Nom", qte:"Quantité", ou:"Emplacement", dans:"Contenant", emp:"Accroche", rang:"Rang", groupe:"Groupe", ordre:"Ordre", order:"Ordre",
     attaques:"Attaques", defenses:"Défenses", avantages:"Avantages", modules:"Disposition des modules", modActifs:"Modules actifs", mods:"Mods", modData:"Données des modules",
-    effort:"Effort", horloge:"Horloge", horlogeDigestion:"Digestion", horlogeExposition:"Exposition", horlogeAlcool:"Alcool", temperature:"Température", qualiteSommeil:"Qualité du sommeil",
+    syncMonde:"Synchronisation avec Monde", effort:"Effort", horloge:"Horloge", horlogeDigestion:"Digestion", horlogeExposition:"Exposition", horlogeAlcool:"Alcool", temperature:"Température", qualiteSommeil:"Qualité du sommeil",
     effetsActifs:"Effets actifs", effetsPermanents:"Effets permanents", effParties:"Effondrement", effDesactive:"Désactiver Effondrement", allure:"Allure", allureCran:"Vitesse",
     capsLeviers:"Réglages des capacités", caracsLeviers:"Réglages des caractéristiques", compsLeviers:"Réglages des compétences", combatOptions:"Options de combat", impregnation:"Imprégnation", combatModifiers:"Modificateurs de combat", combatAffichage:"Affichage de combat",
     desTailles:"Dés d’action", desUtilises:"Dés utilisés", v:"Format de fiche", rel:"Version", de:"Jets"
@@ -65,7 +65,7 @@
         row.dataset.id=op.id;
         if(op.at>0&&isFinite(date.getTime())){time.dateTime=date.toISOString();time.textContent=date.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"medium"});}else time.textContent="Date non enregistrée";
         head.appendChild(time);
-        if(op.history)head.appendChild(el("span","pc-journal-status",op.history.action==="undo"?"Annulation":"Rétablissement"));
+        if(op.history)head.appendChild(el("span","pc-journal-status",op.history.kind==="synchronisation"?"Synchronisation avec Monde":op.history.action==="undo"?"Annulation":"Rétablissement"));
         else if(!op.reversible)head.appendChild(el("span","pc-journal-status","Ancienne modification"));
         head.appendChild(el("strong",null,op.actor&&op.actor.name ? op.actor.name : /^token(?:-max)?:/.test(op.id)?"Token · joueur non identifié":"Joueur non identifié"));
         if(conflicts[op.id])head.appendChild(el("span","pc-journal-status","Conflit détecté"));

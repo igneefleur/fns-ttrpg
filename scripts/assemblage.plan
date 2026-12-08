@@ -98,5 +98,6 @@ fin = lf
   src/fiche/socle/280-moteur-mods.js
   src/fiche/socle/290-disposition.js
   src/fiche/socle/300-consentement.js
+  src/fiche/fiche/synchronisation-monde.js
   src/fiche/socle/310-api-publique.js
   src/fiche/socle/320-montage.js

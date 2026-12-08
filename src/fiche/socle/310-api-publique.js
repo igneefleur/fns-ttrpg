@@ -75,6 +75,9 @@
 
   window.Owd = {
     __pret: false,
+    __simuleTemps:tempsSimule,
+    __ouvreSynchronisationMonde:ouvreSynchronisationMonde,
+    __recoitChronologieMonde:recoitChronologieMonde,
     __afficheVue:function(){monteOnglet(window.__owdVueInventaire?null:curTab());refresh(true);},
     __recoitEtat: recoitEtatCollaboratif,
     __defendreDepuisChat: defenseDepuisChat,

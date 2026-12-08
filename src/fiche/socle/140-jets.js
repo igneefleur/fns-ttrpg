@@ -42,6 +42,7 @@
   // aux TEXTES LONGS (description d'une technique, d'un objet). UNE SEULE par
   // carte : le gabarit les indexe par clé.
   function sayChat(title, fields, combat) {
+    if(typeof tempsSimulation!=="undefined"&&tempsSimulation)return;
     var clean = (fields || []).filter(function (f) { return f && String(f[1] == null ? "" : f[1]).trim(); });
     if (combat) {
       combat.v = 1; combat.title = String(title); combat.character = String(state.name || "");

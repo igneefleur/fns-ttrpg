@@ -64,6 +64,13 @@
   var openingStartedAt=window.__owdOpeningAt||Date.now();
   window.__owdCanEdit=function(){return edition&&!gele&&accesInventaire&&ready&&!document.getElementById('owd-ecran');};
   var storageIntent={absolute:{}};
+  // Le lecteur déjà livré sait garder une opération entière par ses valeurs
+  // avant/après (même garde que Ctrl-Z). La synchronisation réutilise ce
+  // contrat : deux fenêtres ne peuvent jamais appliquer deux fois le temps.
+  window.__owdSyncMondeTransaction=function(before){
+    storageIntent={absolute:{},history:{kind:'synchronisation'},syncMondeBefore:C.flatten(before)};
+    Object.keys(storageIntent.syncMondeBefore).forEach(function(k){storageIntent.absolute[k]=true;});
+  };
   window.__owdRecupAccelere=function(id,effet,secondes){
     (storageIntent.recupAccelerations||(storageIntent.recupAccelerations=[])).push({id:id,effet:effet,secondes:secondes});
   };
@@ -120,7 +127,8 @@
       if(!ready||gele||versionBloquee||!window.__owdCanEdit()||!collaboration||!window.Owd)throw Error("Passez en édition pour modifier le personnage.");
       if(!journalPlayer)throw Error("Le joueur doit être identifié pour annuler ses modifications.");
       var data=window.__owdJournal();
-      var plan=C.historyPlan(JSON.parse(mem["owd-perso"]),data.ops,journalPlayer.id,!!redo,data.conflicts);
+      var historyOps=data.ops.map(function(op){if(op.history&&op.history.kind==='synchronisation'){op=C.copy(op);delete op.history;}return op;});
+      var plan=C.historyPlan(JSON.parse(mem["owd-perso"]),historyOps,journalPlayer.id,!!redo,data.conflicts);
       storageIntent={absolute:{},history:plan.history};
       Object.keys(C.flatten(plan.state)).forEach(function(k){storageIntent.absolute[k]=true;});
       window.__owdLocalStorage.setItem("owd-perso",JSON.stringify(plan.state));
@@ -165,7 +173,11 @@
       if(SAVE_KEYS[k]&&mem[k]===String(v)){if(k==='owd-perso')storageIntent={absolute:{}};return;}
       mem[k] = String(v);
       if (collaboration && !collaborationApplique && (edition||miseANiveauDemandee) && k === "owd-perso") {
-        updateStorageMaxima();collaboration.actor=journalPlayer;collaboration.capture(JSON.parse(mem[k]),storageIntent);lastCapturedPerson=mem[k];storageIntent={absolute:{}};actualiseStatutEnregistrement(); modificationLocale = Date.now();
+        updateStorageMaxima();collaboration.actor=journalPlayer;
+        var knownOps=Object.keys(collaboration.pending),syncGuard=storageIntent.syncMondeBefore,nextState=JSON.parse(mem[k]);
+        collaboration.capture(nextState,storageIntent);
+        if(syncGuard)Object.keys(collaboration.pending).forEach(function(id){if(knownOps.indexOf(id)>=0)return;var op=collaboration.pending[id];op.reversible.before=Object.assign({},syncGuard,op.reversible.before);op.reversible.after=Object.assign({},C.flatten(nextState),op.reversible.after);});
+        lastCapturedPerson=mem[k];storageIntent={absolute:{}};actualiseStatutEnregistrement(); modificationLocale = Date.now();
       }
       if (ready && !collaborationApplique && SAVE_KEYS[k]) scheduleSave();
     },

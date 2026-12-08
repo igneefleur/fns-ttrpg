@@ -37,9 +37,9 @@ async function waitFor(fn){for(let i=0;i<400;i++){if(fn())return;await new Promi
   for(const [category,id] of [['sky','covered'],['wind','strong'],['rain','heavy'],['snow','none'],['hail','none'],['fog','present'],['thunder','present']])choose(category,id);
   assert.equal(temp(),'2°C');
   assert.equal(module.querySelectorAll('.om-icon-choices [data-category] svg').length,module.querySelectorAll('.om-icon-choices [data-category]').length);
-  const hour=doc.querySelector('[aria-label="Heures"]');hour.value='0';hour.dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(temp(),'−2°C');
-  choose('rain','none');choose('hail','heavy');assert.equal(temp(),'−2°C');
-  choose('hail','none');choose('snow','light');assert.equal(temp(),'0°C');
+  const hour=doc.querySelector('[aria-label="Heures"]');hour.value='0';hour.dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(temp(),'2°C');
+  choose('rain','none');choose('hail','heavy');assert.equal(temp(),'2°C');
+  choose('hail','none');choose('snow','light');assert.equal(temp(),'4°C');
   const custom=[...module.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')==='Personnalisée');custom.click();
   const seed=module.querySelector('[aria-label="Graine météo personnalisée"]');assert.equal(seed.value,'0');assert.equal(seed.hidden,false);
   seed.value='campagne';seed.dispatchEvent(new w.Event('change',{bubbles:true}));
@@ -56,7 +56,7 @@ async function waitFor(fn){for(let i=0;i<400;i++){if(fn())return;await new Promi
   assert.ok(page.writes.length>0);assert.equal(D.read(attrs).meteoChoix.snow,'light');assert.equal(D.read(attrs).meteoSeedMode,'default');
   assert.equal(D.meteoMonde(D.read(attrs)).provenance.seed,'0');assert.deepEqual(page.errors,[]);
   await w.happyDOM.abort();page=await open(attrs);
-  assert.equal(page.w.document.querySelector('.om-weather-temperature').textContent,'0°C');assert.equal(page.w.document.querySelector('.pc-gear').getAttribute('aria-expanded'),'false');
+  assert.equal(page.w.document.querySelector('.om-weather-temperature').textContent,'4°C');assert.equal(page.w.document.querySelector('.pc-gear').getAttribute('aria-expanded'),'false');
   assert.deepEqual(page.errors,[]);await page.w.happyDOM.abort();page=await open(attrs,true);
   assert.equal(page.w.document.querySelector('.pc-gear').disabled,true);
   assert.ok([...page.w.document.querySelectorAll('.om-region-tile')].every(b=>b.disabled));

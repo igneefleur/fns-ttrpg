@@ -12,6 +12,8 @@
     if (ev.source !== window.top) return;
     var d = ev.data;
     if (!d || d.ns !== "owd" || d.type !== "monde-temperature-result") return;
+    recoitChronologieMonde(d);
+    if(tempsSyncDraftOpen)return;
     var valeur = null, echec = false;
     if (d.mondeData === 1 && d.ready === true) {
       try {
@@ -56,6 +58,7 @@
     // chacune le bandeau normal d'un module de la fiche.
     var b = el("div", "pc-block");
 
+    buildSynchronisationMonde(b);
     // Trois fonctions distinctes, toujours dans le même module : choisir un
     // effort, lire la température, puis faire avancer l'horloge.
     function section(titre) {
@@ -115,8 +118,8 @@
     monde.setAttribute("aria-pressed", state.temperatureMonde === true ? "true" : "false");
     monde.addEventListener("click", function () {
       state.temperatureMonde = state.temperatureMonde !== true;
-      if (state.temperatureMonde) demarreSondeTemperatureMonde();
-      else arreteSondeTemperatureMonde();
+      // La chronologie reste surveillée même sans le lien de température.
+      demarreSondeTemperatureMonde();
       refresh();
     });
     air.appendChild(monde);

@@ -6,6 +6,7 @@
   // repasse pas, le bandeau reste.
   var elSavePanne = null;
   function save() {
+    if(typeof tempsSimulation!=="undefined"&&tempsSimulation)return;
     arronditReservesTemps();
     window.OwdInventoryData.normalizeSlots(state.inv.objets);
     rangeEmplacements(state.inv.objets);

@@ -67,9 +67,54 @@
     // La nuit est nommée par la date de son soir, y compris après minuit.
     return {matin:luneDate(dateDepuisJours(jours-1)),soir:luneDate(date)};
   }
+  function secondesCampagne(h){h=clock(h);return Math.max(0,(h.jours-1)*86400+h.heures*3600+h.minutes*60+h.secondes);}
+  function horlogePersonnage(total){
+    if(!Number.isSafeInteger(total)||total<0)throw new Error('Horloge de personnage invalide');
+    return {jours:Math.floor(total/86400),heures:Math.floor(total%86400/3600),minutes:Math.floor(total%3600/60),secondes:total%60};
+  }
+  function dureeTexte(n){var h=horlogePersonnage(n),out=[];[['jours','j'],['heures','hr'],['minutes','min'],['secondes','s']].forEach(function(k){if(h[k[0]])out.push(h[k[0]]+' '+k[1]);});return out.join(' ')||'0 s';}
+  function contexteTemps(s){var n={v:1};['horloge','dateDepart','temperature','temperatureAuto','temperatureMode','temperatureSaisonMode','temperatureRegion','meteoSeed','meteoSeedMode','meteoChoix'].forEach(function(k){if(s[k]!==undefined)n[k]=C.copy(s[k]);});return n;}
+  function idTemps(){return 't-'+Date.now().toString(36)+'-'+(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2));}
+  function conditionsTemps(s,from,to){
+    if(Math.ceil((to-from)/3600)>100000)throw new Error('Découpez cette durée en plusieurs publications plus courtes.');
+    var base=secondesCampagne(s.horloge),rows=[];
+    for(var t=from;t<to;t=Math.min(to,(Math.floor(t/3600)+1)*3600)){
+      var n=contexteTemps(s);n.horloge=advance(s.horloge,t-base);var m=meteoMonde(n),sun=soleil(n);
+      rows.push({t:t,date:dateMonde(n.horloge,n.dateDepart),lunes:lunes(n),temperature:m.temperature,soleil:sun,meteo:{humidite:m.humidity,nuages:m.cloudCover,vent:m.wind,precipitations:m.precipitation,phenomenes:m.phenomena.selection}});
+    }
+    var chunks=[];for(var i=0;i<rows.length;i+=12)chunks.push({id:'c'+i,donnees:JSON.stringify(rows.slice(i,i+12))});return chunks;
+  }
+  function validePublications(s){
+    if(s.publications===undefined)return;
+    if(!Array.isArray(s.publications))throw new Error('Historique Monde invalide');
+    if(s.publications.length&&(typeof s.chronologieId!=='string'||!s.chronologieId))throw new Error('Historique de temps incomplet : identité absente.');
+    var ids={},last=0;
+    s.publications.forEach(function(p){
+      if(!p||p.format!==1||typeof p.contexte!=='string'||typeof p.id!=='string'||ids[p.id]||typeof p.titre!=='string'||!p.titre.trim()||typeof p.description!=='string'||!Number.isSafeInteger(p.debut)||p.debut!==last||!Number.isSafeInteger(p.fin)||p.fin<=p.debut||!Array.isArray(p.conditions)||!p.conditions.length)throw new Error('Historique de temps incomplet ou concurrent : recharger Monde.');
+      lireConditions(p);ids[p.id]=true;last=p.fin;
+    });
+    if(s.publications.length&&last!==secondesCampagne(s.horloge))throw new Error('L’horloge ne correspond pas à la dernière publication.');
+  }
+  function publierTemps(s,titre,description,secondes){
+    validate(s);if(typeof titre!=='string'||!titre.trim()||titre.length>160)throw new Error('Donnez un titre (160 caractères maximum).');
+    if(typeof description!=='string'||description.length>10000)throw new Error('Description trop longue.');
+    if(!Number.isSafeInteger(secondes)||secondes<=0)throw new Error('Choisissez une durée positive.');
+    var n=C.copy(s),from=secondesCampagne(s.horloge),to=from+secondes;
+    if(!Number.isSafeInteger(to))throw new Error('Durée trop grande');
+    n.publications=n.publications||[];n.chronologieId=n.chronologieId||idTemps();
+    function publication(a,b,title,desc){var conditions=conditionsTemps(s,a,b);return {id:idTemps(),titre:title,description:desc,debut:a,fin:b,contexte:JSON.stringify(contexteTemps(s)),conditions:conditions,nbConditions:conditions.length,creeLe:Date.now(),format:1};}
+    if(!n.publications.length&&from>0)n.publications.push(publication(0,from,'Début de campagne','Temps écoulé avant la première publication.'));
+    n.publications.push(publication(from,to,titre.trim(),description));n.horloge=advance(s.horloge,secondes);validate(n);return n;
+  }
+  function lireConditions(p){
+    if(!Array.isArray(p.conditions)||!Number.isInteger(p.nbConditions)||p.conditions.length!==p.nbConditions)throw new Error('Conditions historiques incomplètes');
+    var rows=[];p.conditions.forEach(function(c,i){if(!c||c.id!=='c'+(i*12)||typeof c.donnees!=='string')throw new Error('Conditions historiques incomplètes');var data=JSON.parse(c.donnees);if(!Array.isArray(data))throw new Error('Conditions historiques invalides');rows=rows.concat(data);});
+    if(rows.length!==1+Math.floor((p.fin-1)/3600)-Math.floor(p.debut/3600)||!rows.length||rows[0].t!==p.debut)throw new Error('Conditions historiques manquantes');
+    rows.forEach(function(r,i){if(!Number.isSafeInteger(r.t)||r.t<p.debut||r.t>=p.fin||i&&r.t!==(Math.floor(rows[i-1].t/3600)+1)*3600||r.temperature!==null&&!Number.isFinite(r.temperature)||!r.soleil)throw new Error('Conditions historiques invalides');});return rows;
+  }
   function validate(s){
     if(!s||s.v!==1)throw new Error('Version de Monde incompatible');
-    var h=clock(s.horloge),t=s.temperature;dateDepart(s.dateDepart);
+    var h=clock(s.horloge),t=s.temperature;validePublications(s);dateDepart(s.dateDepart);
     if(t!==null&&(typeof t!=='number'||!Number.isFinite(t)||Math.abs(t)>999))throw new Error('Température invalide');
     if(s.temperatureAuto!==undefined&&typeof s.temperatureAuto!=='boolean')throw new Error('Mode automatique invalide');
     if(s.temperatureMode!==undefined&&['brut','progressif'].indexOf(s.temperatureMode)<0)throw new Error('Mode de température invalide');
@@ -176,7 +221,7 @@
   // Même calcul et mêmes forçages que l'heure affichée ; aucun tirage autonome.
   var forecastCache=new Map();
   function previsions(s,period,offset){
-    validate(s);offset=offset||0;
+    validate(s);s=contexteTemps(s);offset=offset||0;
     if(['day','week','year'].indexOf(period)<0||!Number.isInteger(offset)||Math.abs(offset)>10000)throw new Error('Période de prévision invalide');
     var cacheState=Object.assign({},s,{horloge:Object.assign({},s.horloge,{heures:0,minutes:0,secondes:0})});
     var key=JSON.stringify([cacheState,period,offset]);
@@ -237,6 +282,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
+  var api={secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

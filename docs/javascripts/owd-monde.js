@@ -17,6 +17,7 @@
     dependency.src=moduleURL.href;dependency.onload=startMonde;
     dependency.onerror=function(){root.textContent='Impossible de charger le module météo. Recharger Monde.';};document.head.appendChild(dependency);return;
   }
+  var preparedSeconds=0,gm=false,selectedPublication=null,worldIncomplete=false;
   var charId=null,session=null,state=null,rights=false,capable=false,autoCapable=false,frozen=false,lastRead=0,timer=null,composing=false,tick=0;
   function post(m){m.ns='owd';if(charId)m.charId=charId;window.top.postMessage(m,'*');}
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
@@ -45,7 +46,7 @@
   var notice=el('p','om-notice'),clockFields={},dateFields={},controls=[],worldDate;
   notice.setAttribute('role','status');root.appendChild(notice);
   function message(t){notice.textContent=t||'';notice.hidden=!t;}
-  function enabled(){return !!session&&rights&&capable&&!frozen;}
+  function enabled(){return !!session&&rights&&capable&&!frozen&&!worldIncomplete;}
   function rendu(force){
     controls.forEach(function(n){n.disabled=!enabled();});
     if(!state)return;
@@ -55,6 +56,8 @@
     worldDate.replaceChildren(el('span','om-date-weekday',D.jourSemaine(date)),el('span','om-date-named',date.jour+' '+D.mois[date.mois-1]+' '+date.annee));
     worldDate.setAttribute('aria-label',D.dateTexte(date));
     seasonBadge.textContent=date.saison;
+    Object.keys(dateFields).forEach(function(k){dateFields[k].disabled=!enabled()||!!(state.publications&&state.publications.length);});
+    renderPublications();
     seasonDay.textContent='Jour '+(((date.mois-1)%3)*28+date.jour)+' / 84';
     var automatique=state.temperatureAuto===true,meteo=D.meteoMonde(state),t=meteo.temperature;
     source.value=automatique?'auto':'manuel';mode.value=state.temperatureMode||'brut';saisonMode.value=state.temperatureSaisonMode||'brut';
@@ -105,9 +108,9 @@
   var clockBox=el('section','om-clock');clockBox.appendChild(el('h2','','Horloge'));
   var row=el('div','om-clock-fields');
   [['jours','Jour de campagne'],['heures','Heures'],['minutes','Minutes'],['secondes','Secondes']].forEach(function(a){
-    var label=el('label','om-unit'),input=el('input','om-number');input.type='number';input.min='0';input.step='1';input.setAttribute('aria-label',a[1]);
+    var label=el('label','om-unit'),input=el('input','om-number');input.type='number';input.min='0';input.step='1';input.readOnly=true;input.setAttribute('aria-label',a[1]);
     var baseSaisie=null;input.addEventListener('focus',function(){baseSaisie=state?C.copy(state.horloge):null;});
-    input.addEventListener('input',function(){var v=Number(input.value);if(input.value===''||!Number.isFinite(v)||v<0)return;
+    input.addEventListener('input',function(){if(input.readOnly)return;var v=Number(input.value);if(input.value===''||!Number.isFinite(v)||v<0)return;
       edit(function(){var h=C.copy(baseSaisie||state.horloge);h[a[0]]=v;state.horloge=D.clock(h);});});
     input.addEventListener('blur',function(){baseSaisie=null;if(!composing)rendu();});
     label.appendChild(input);label.appendChild(el('span','',a[1]));row.appendChild(label);clockFields[a[0]]=input;controls.push(input);
@@ -119,12 +122,12 @@
     var cmd=el('div','om-command');
     var tab=button(a[0],'Unité de temps : '+a[0],function(){timeCommands.forEach(function(n,k){n.hidden=k!==i;timeButtons[k].setAttribute('aria-pressed',k===i?'true':'false');});});
     tab.setAttribute('aria-pressed',i===0?'true':'false');timeTabs.appendChild(tab);timeButtons.push(tab);timeCommands.push(cmd);cmd.hidden=i!==0;
-    cmd.appendChild(button('−','Reculer de 1 '+a[0].toLowerCase(),function(){edit(function(){state.horloge=D.advance(state.horloge,-a[1]);});}));
+    cmd.appendChild(button('−','Reculer de 1 '+a[0].toLowerCase(),function(){prepareTime(-a[1]);}));
     var amount=el('input','om-number');amount.type='text';amount.inputMode='numeric';amount.step='1';amount.placeholder='±';amount.setAttribute('aria-label',unit.pluriel[0].toUpperCase()+unit.pluriel.slice(1)+' à appliquer');controls.push(amount);cmd.appendChild(amount);
-    function apply(){var n=Number(amount.value);if(!Number.isSafeInteger(n)||!n||!Number.isSafeInteger(n*a[1]))return;edit(function(){state.horloge=D.advance(state.horloge,n*a[1]);});amount.value='';}
+    function apply(){var n=Number(amount.value);if(!Number.isSafeInteger(n)||!n||!Number.isSafeInteger(n*a[1]))return;prepareTime(n*a[1]);amount.value='';}
     amount.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();apply();}});
     cmd.appendChild(button('Appliquer','Appliquer les '+unit.pluriel,apply));
-    cmd.appendChild(button('+','Avancer de 1 '+a[0].toLowerCase(),function(){edit(function(){state.horloge=D.advance(state.horloge,a[1]);});}));clockBox.appendChild(cmd);
+    cmd.appendChild(button('+','Avancer de 1 '+a[0].toLowerCase(),function(){prepareTime(a[1]);}));clockBox.appendChild(cmd);
   });root.appendChild(clockBox);
   var tempBox=el('section','om-temperature');tempBox.appendChild(el('h2','','Température'));
   var tempSummary=el('p','om-temp-summary');tempBox.appendChild(tempSummary);
@@ -183,6 +186,46 @@
   root.appendChild(sunBox);root.appendChild(moonBox);
   root.classList.add('perso-fiche','om-world-sheet');
   root.querySelectorAll(':scope > section').forEach(function(section){section.classList.add('pc-block');var heading=section.querySelector(':scope > h2');if(heading)heading.classList.add('pc-block-title');});
+  // Deux volets : publications et préparation à gauche, monde courant à droite.
+  var currentPane=el('div','om-world-current'),leftPane=el('aside','om-world-sidebar');
+  Array.from(root.children).forEach(function(n){if(n!==notice)currentPane.appendChild(n);});
+  var historyBox=el('section','pc-block om-history');historyBox.appendChild(el('h2','pc-block-title','Publications'));
+  var historyList=el('div','om-history-list');historyBox.appendChild(historyList);leftPane.appendChild(historyBox);
+  var publishBox=el('section','pc-block om-publish');publishBox.appendChild(el('h2','pc-block-title','Publier une durée'));
+  var publishTitle=el('input','pc-field'),publishDescription=el('textarea','pc-notes'),preparedInfo=el('p','pc-block-note'),publishError=el('p','pc-block-note');
+  publishTitle.placeholder='Titre';publishTitle.maxLength=160;publishTitle.setAttribute('aria-label','Titre de la publication');
+  publishDescription.placeholder='Description';publishDescription.maxLength=10000;publishDescription.rows=3;publishDescription.setAttribute('aria-label','Description de la publication');
+  publishError.setAttribute('role','status');publishBox.appendChild(publishTitle);publishBox.appendChild(publishDescription);
+  publishBox.appendChild(timeTabs);timeCommands.forEach(function(n){publishBox.appendChild(n);});publishBox.appendChild(preparedInfo);
+  var publishButton=button('Publier','Publier la durée',function(){
+    if(!gm||!enabled()||Object.keys(session.pending).length)return;
+    try{var next=D.publierTemps(state,publishTitle.value,publishDescription.value,preparedSeconds);
+      edit(function(){state=next;});preparedSeconds=0;publishTitle.value='';publishDescription.value='';publishError.textContent='';renderPublications();transmit();
+    }catch(e){publishError.textContent=e.message;}
+  });publishBox.appendChild(publishButton);publishBox.appendChild(publishError);leftPane.appendChild(publishBox);
+  root.appendChild(leftPane);root.appendChild(currentPane);root.classList.add('om-publications-layout');
+  var publicationDetails=el('section','pc-block om-publication-details');publicationDetails.hidden=true;currentPane.insertBefore(publicationDetails,currentPane.firstChild);
+  controls.push(publishTitle,publishDescription);
+  publishTitle.addEventListener('input',function(){renderPublications();});
+  function prepareTime(seconds){if(!enabled()||!gm)return;preparedSeconds=Math.max(0,preparedSeconds+seconds);renderPublications();}
+  function renderPublications(){
+    if(!state||!historyList)return;
+    var pubs=state.publications||[],sig=JSON.stringify(pubs.map(function(p){return [p.id,p.titre,p.debut,p.fin];}));
+    if(historyList.dataset.signature!==sig){
+      historyList.dataset.signature=sig;historyList.replaceChildren();
+      if(!pubs.length)historyList.appendChild(el('p','pc-block-note','Aucune durée publiée.'));
+      pubs.slice().reverse().forEach(function(p){var b=el('button','om-history-entry');b.type='button';b.dataset.publication=p.id;b.appendChild(el('strong','',p.titre));b.appendChild(el('span','',D.dureeTexte(p.fin-p.debut)));b.addEventListener('click',function(){selectedPublication=p.id;renderPublications();});historyList.appendChild(b);});
+    }
+    historyList.querySelectorAll('[data-publication]').forEach(function(b){b.classList.toggle('on',b.dataset.publication===selectedPublication);});
+    var chosen=pubs.find(function(p){return p.id===selectedPublication;});publicationDetails.hidden=!chosen;
+    if(chosen){publicationDetails.replaceChildren(el('h2','pc-block-title',chosen.titre),el('p','',chosen.description),el('p','pc-block-note','Durée : '+D.dureeTexte(chosen.fin-chosen.debut)),el('p','pc-block-note',chosen.conditions.reduce(function(n,c){return n+JSON.parse(c.donnees).length;},0)+' relevés historiques : météo, température et soleil.'));}
+    preparedInfo.textContent='Durée à publier : '+D.dureeTexte(preparedSeconds);
+    if(preparedSeconds&&state){var end=D.advance(state.horloge,preparedSeconds);preparedInfo.textContent+=' · Fin : '+D.dateTexte(D.dateMonde(end,state.dateDepart))+' à '+end.heures+' h '+String(end.minutes).padStart(2,'0');}
+    publishButton.disabled=!enabled()||!gm||!preparedSeconds||!publishTitle.value.trim()||Object.keys(session.pending).length>0;
+    publishTitle.disabled=publishDescription.disabled=!enabled()||!gm;
+    timeButtons.forEach(function(b){b.disabled=!enabled()||!gm;});timeCommands.forEach(function(cmd){cmd.querySelectorAll('button,input').forEach(function(b){b.disabled=!enabled()||!gm;});});
+    if(!gm)publishError.textContent='Seul le MJ peut publier des durées.';
+  }
   document.addEventListener('compositionstart',function(){composing=true;});document.addEventListener('compositionend',function(){composing=false;rendu();});
   function load(){if(charId)post({type:'load',resync:true});}
   function discovery(){post({type:'need-bridge'});post({type:'monde-char'});}
@@ -194,20 +237,20 @@
       if(!d.charId){if(d.pret!==false)message('Créer un personnage Roll20 nommé « Monde » et le partager avec les joueurs.');rights=false;rendu();return;}
       // Une frame reste liée au premier personnage pour toute sa vie.
       if(charId&&charId!==d.charId){stop('Le personnage Monde a changé : rouvrir le panneau.');return;}
-      charId=d.charId;rights=juge(d);capable=d.monde===1;autoCapable=d.mondeData===1;if(!capable){message('Mettre à jour l’extension et recharger Roll20.');rendu();return;}load();
+      gm=d.gm===true;charId=d.charId;rights=juge(d);capable=d.monde===1;autoCapable=d.mondeData===1;if(!capable){message('Mettre à jour l’extension et recharger Roll20.');rendu();return;}load();
     }else if(d.type==='hydrate'&&d.charId===charId){
       if(d.collaboration!==1||d.resync!==true){capable=false;message('Mettre à jour l’extension et recharger Roll20.');rendu();return;}
       if(d.fresh!==true||d.sur!==true||frozen)return;
       try{
         if(!session){state=D.read(d.attrs||{});session=new C.Session(d.attrs||{},state);}
         else{var rec=session.receive(d.attrs||{});if(rec){state=D.validate(rec.state);if(rec.lost)message('Certaines modifications restent en attente de confirmation Roll20.');}}
-        lastRead=Date.now();rendu();
+        worldIncomplete=false;lastRead=Date.now();rendu();
         if(!rights)message('Lecture seule : partager le personnage Monde avec ce joueur.');
         else if(!Object.keys(session.pending).length)message('');
         transmit();
-      }catch(e){stop(e);}
+      }catch(e){if(/Historique de temps|L’horloge ne correspond|Conditions historiques/.test(e.message)){worldIncomplete=true;message('Réception de la publication en cours…');rendu();}else stop(e);}
     }
   });
-  message('Lecture de Monde…');rendu();post({type:'panneau',titre:'Monde',nuit:document.documentElement.classList.contains('night'),w:360,h:650});discovery();
+  message('Lecture de Monde…');rendu();post({type:'panneau',titre:'Monde',nuit:document.documentElement.classList.contains('night'),w:980,h:760});discovery();
   setInterval(function(){if(!charId||++tick%10===0)discovery();load();transmit();if(lastRead&&Date.now()-lastRead>12000)message('La synchronisation ne répond plus. Les modifications locales restent en attente.');},1200);
 })();

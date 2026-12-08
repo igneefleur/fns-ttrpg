@@ -122,6 +122,7 @@
     }
   }
   function init() {
+    if(window.__owdSimulationOnly)return;
     // « perso-fiche » : le mot est GELÉ par roll20-fiche.html, que la coquille
     // signée charge en dur. Les deux côtés doivent dire le même mot.
     var root = document.getElementById("perso-fiche");
