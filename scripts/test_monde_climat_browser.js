@@ -23,9 +23,9 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   await monthSelect.selectOption('12');assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Primétoile 412');
   await monthSelect.selectOption('1');await f.locator('.om-date-depart>summary').click();await gear.click();
   assert.equal(await f.getByRole('button',{name:/Appliquer/}).count(),0);
-  for(const unit of D.unitesTemps){
+  for(const unit of [{nom:'Seconde',secondes:1}].concat(D.unitesTemps)){
    const field=f.getByLabel(unit.nom+' — durée du commit',{exact:true});await field.fill('2');
-   assert.match(await f.locator('.om-publish').innerText(),new RegExp(D.dureeTexte(unit.secondes*2)));
+   assert.equal(await field.inputValue(),'2');
    assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Clairciel 412');await field.fill('');
   }
   async function checkForecastAlignment(){
@@ -74,19 +74,26 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   const images=await module.locator('.om-region-tile img').evaluateAll(nodes=>nodes.map(n=>({src:n.src,loaded:n.complete&&n.naturalWidth>0})));
   assert.ok(images.every(i=>i.loaded),'Les six illustrations locales doivent être chargées');console.log('OK six illustrations du wiki chargées localement.');
   await page.reload();await f.locator('.om-weather-temperature').filter({hasText:'2°C'}).waitFor();assert.equal(await f.locator('.om-weather-editor').isVisible(),false);
-  await f.getByLabel('Minute — durée du commit',{exact:true}).fill('20');
-  await f.getByLabel('Titre du commit',{exact:true}).fill('Voyage vers Berg');await f.getByLabel('Description du commit',{exact:true}).fill('**Vingt minutes** de marche.');
-  await f.getByRole('button',{name:'Markdown',exact:true}).click();await f.getByRole('button',{name:'Aperçu',exact:true}).click();assert.equal(await f.locator('.om-description-preview strong').textContent(),'Vingt minutes');
-  assert.equal(await f.getByLabel('Heures',{exact:true}).inputValue(),'12');
+  const geometry=await f.locator('.om-publish').evaluate(form=>{
+   const selectors=['.om-commit-header','.om-commit-durations','textarea','.om-commit-footer'];
+   return {blocks:selectors.map(s=>form.querySelector(s).getBoundingClientRect().top),fields:[...form.querySelectorAll('.om-commit-durations input')].map(n=>({label:n.getAttribute('aria-label'),x:n.getBoundingClientRect().x,y:n.getBoundingClientRect().y}))};
+  });
+  assert.ok(geometry.blocks.every((y,i,a)=>!i||y>a[i-1]));assert.deepEqual(geometry.fields.map(n=>n.label.split(' —')[0]),['Seconde','Round','Minute','Heure','Jour','Semaine','Mois','Année']);
+  assert.ok(geometry.fields.slice(0,4).every(n=>Math.abs(n.y-geometry.fields[0].y)<1));assert.ok(geometry.fields.slice(4).every(n=>Math.abs(n.y-geometry.fields[4].y)<1));assert.ok(geometry.fields[4].y>geometry.fields[0].y);
+  assert.equal(await f.getByRole('button',{name:/Push|Envoyer les commits|Aperçu/}).count(),0);
+  const sameStyle=await f.locator('.om-commit-footer').evaluate(footer=>{
+   const ref=document.createElement('div');ref.className='pc-segs';ref.style.position='absolute';ref.style.left='-10000px';ref.innerHTML='<button class="c pc-action">Référence fiche</button>';document.getElementById('monde-panneau').appendChild(ref);
+   const styles=n=>{const s=getComputedStyle(n);return ['color','backgroundColor','fontSize','fontWeight','height','borderRadius','boxShadow'].map(k=>s[k]);};const result=JSON.stringify(styles(footer.querySelector('.pc-action')))===JSON.stringify(styles(ref.firstChild));ref.remove();return result;
+  });assert.ok(sameStyle,'Le bouton Commit utilise exactement les règles de la fiche');
+  await f.getByLabel('Seconde — durée du commit',{exact:true}).fill('5');await f.getByLabel('Minute — durée du commit',{exact:true}).fill('20');
+  await f.getByLabel('Titre du commit',{exact:true}).fill('Voyage vers Berg');await f.getByLabel('Description du commit',{exact:true}).fill('**Vingt minutes** de marche.');await f.getByRole('button',{name:'Markdown',exact:true}).click();
   await f.getByRole('button',{name:'Créer le commit',exact:true}).click();await f.locator('.om-history-entry').nth(1).waitFor();
-  assert.equal(await f.getByLabel('Minutes',{exact:true}).inputValue(),'0');
-  let received=false;for(let i=0;i<200;i++){try{received=(D.read(attrs).commitsEnAttente||[]).length===2;}catch(e){}if(received)break;await page.waitForTimeout(100);}assert.ok(received,'Commit enregistré avant push');
-  assert.equal((D.read(attrs).publications||[]).length,0);const queued=D.read(attrs).commitsEnAttente;assert.equal(queued[1].auteur.name,'MJ test');assert.match(queued[1].auteur.avatar,/avatar.svg/);assert.equal(queued[1].mode,'markdown');
-  await f.locator('.om-history-summary').first().click();assert.equal(await f.locator('.om-history-entry').first().locator('.om-history-description strong').textContent(),'Vingt minutes');
+  let received=false;for(let i=0;i<200;i++){try{received=(D.read(attrs).publications||[]).length===2;}catch(e){}if(received)break;await page.waitForTimeout(100);}assert.ok(received,'Un clic Commit envoie directement la durée');
+  const committed=D.read(attrs);assert.equal(committed.commitsEnAttente.length,0);assert.equal(committed.publications[0].titre,'5.0.0b');assert.equal(committed.publications[0].description,'Temps écoulé avant la 5.0.0b');assert.equal(committed.publications[1].auteur.name,'MJ test');assert.match(committed.publications[1].auteur.avatar,/avatar.svg/);assert.equal(committed.publications[1].mode,'markdown');
+  assert.equal(await f.getByLabel('Minutes',{exact:true}).inputValue(),'20');assert.equal(await f.getByLabel('Secondes',{exact:true}).inputValue(),'5');
+  await f.locator('.om-history-summary').first().click();assert.equal(await f.locator('.om-history-summary').first().getAttribute('aria-expanded'),'true');assert.equal(await f.locator('.om-history-entry').first().locator('.om-history-description strong').textContent(),'Vingt minutes');
+  assert.equal(await f.locator('.om-history-entry.pc-attaque-card').count(),2);assert.equal(await f.locator('.om-history-entry .pc-combat-tete').count(),2);assert.equal(await f.locator('.om-history-entry .pc-attaque-detail').count(),2);
   assert.ok(await f.locator('.om-commit-header img').evaluate(img=>img.complete&&img.naturalWidth>0));assert.equal(await f.locator('.om-commit-title').evaluate(n=>getComputedStyle(n).textAlign),'left');
-  await f.getByRole('button',{name:'Envoyer les commits',exact:true}).click();
-  received=false;for(let i=0;i<200;i++){try{received=(D.read(attrs).publications||[]).length===2;}catch(e){}if(received)break;await page.waitForTimeout(100);}assert.ok(received,'Push confirmé sur le serveur');
-  assert.equal(await f.getByLabel('Minutes',{exact:true}).inputValue(),'20');assert.equal(D.read(attrs).publications[1].titre,'Voyage vers Berg');assert.equal(D.read(attrs).commitsEnAttente.length,0);
   if(process.env.OWD_WORLD_SCREENSHOT){await page.setViewportSize({width:1150,height:1800});await page.locator('#monde').evaluate(n=>{n.style.width='1040px';n.style.height='900px';});const sky=await f.locator('.om-dashboard-sky>section').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().y));assert.ok(Math.abs(sky[0]-sky[1])<1,'Soleil et lune sur une même ligne');await f.locator('#monde-panneau').screenshot({path:process.env.OWD_WORLD_SCREENSHOT});}
   assert.deepEqual(errors,[]);console.log('OK navigateur Monde : style fiche, rouage, 6 régions carrées 3×2 à 280/360/620 px, boutons SVG, paramètres masqués, seed 0, prévisions et sauvegarde.');
  }finally{await browser.close();server.close();}

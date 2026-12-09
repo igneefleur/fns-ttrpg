@@ -62,3 +62,15 @@ console.log('OK publications : instantanés horaires immuables, soleil/météo, 
  const attrs={[D.sync.BASE]:JSON.stringify({format:1,state:second})};assert.equal(D.read(attrs).commitsEnAttente[1].titre,'Deuxième commit');
  console.log('OK Commit / Push : identité et Markdown conservés, plusieurs commits en attente, aucun temps diffusé avant Push, conditions figées et file vidée après envoi.');
 }
+
+{
+ const author={id:'mj',name:'MJ'},direct=D.commitTemps(initial,'Direct','Description',61,{auteur:author,mode:'markdown'});
+ assert.equal(D.secondesCampagne(direct.horloge),61);assert.equal(direct.publications.length,1);assert.equal(direct.commitsEnAttente.length,0);assert.equal(direct.publications[0].auteur.name,'MJ');
+ const legacy={id:'legacy',debut:0,fin:100,titre:'Début de campagne',description:'Temps écoulé avant la première publication.'};const before=JSON.stringify(legacy);
+ assert.deepEqual(D.libelleCommit(legacy),{titre:'5.0.0b',description:'Temps écoulé avant la 5.0.0b'});assert.equal(JSON.stringify(legacy),before);
+ const bootstrap=D.commitTemps({...initial,horloge:{jours:1,heures:12,minutes:0,secondes:0}},'Suite','',1);
+ assert.equal(bootstrap.publications[0].titre,'5.0.0b');assert.equal(bootstrap.publications[0].description,'Temps écoulé avant la 5.0.0b');
+ const pending=D.creerCommitTemps(initial,'Ancien commit','',30),recovered=D.commitTemps(pending,'Nouveau commit','',31);
+ assert.deepEqual(recovered.publications.map(p=>p.titre),['Ancien commit','Nouveau commit']);assert.equal(D.secondesCampagne(recovered.horloge),61);
+ console.log('OK Commit direct, secondes, récupération des anciennes attentes et libellé 5.0.0b sans toucher aux conditions historiques.');
+}
