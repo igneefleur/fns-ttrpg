@@ -91,19 +91,45 @@
     return {frame:frame,ready:promise};
   }
   var tempsBarresOrdre=[['pv','PV'],['pe','PE'],['pm','PM'],['pc','PC'],['pr','Repos'],['ps','Satiété'],['ph','Hydratation'],['pi','Innocence'],['expo','Exposition'],['contenance','Contenance'],['effondrement','Effondrement']];
+  // Une même échelle pour les deux valeurs, y compris si le maximum change.
+  function tempsComparaisonJauge(cle,avant,apres){
+    var a=Number.isFinite(avant.valeur)?avant.valeur:0,b=apres&&Number.isFinite(apres.valeur)?apres.valeur:null;
+    var scale=Math.max(1,Math.abs(a),b===null?0:Math.abs(b),Number.isFinite(avant.max)?Math.abs(avant.max):0,apres&&Number.isFinite(apres.max)?Math.abs(apres.max):0);
+    var signed=cle==='expo'||a<0||b!==null&&b<0,min=signed?-scale:0,max=scale;
+    function position(n){return (n-min)/(max-min)*100;}
+    var stops=[0,a];if(b!==null)stops.push(b);stops=stops.filter(function(n,i,all){return all.indexOf(n)===i;}).sort(function(x,y){return x-y;});
+    var segments=[];for(var i=1;i<stops.length;i++){
+      var left=stops[i-1],right=stops[i],mid=(left+right)/2,inBefore=mid>Math.min(0,a)&&mid<Math.max(0,a),inAfter=b!==null&&mid>Math.min(0,b)&&mid<Math.max(0,b);
+      if(!inBefore&&!inAfter)continue;
+      segments.push({left:position(left),width:position(right)-position(left),kind:b===null||inBefore&&inAfter?'base':b>a?'gain':'loss',side:mid<0?'froid':'chaud'});
+    }
+    return {segments:segments,zero:position(0),before:position(a),after:b===null?null:position(b),delta:b===null?null:b-a,signed:signed,min:min,max:max,
+      beforeMax:Number.isFinite(avant.max)?position(avant.max):null,afterMax:apres&&Number.isFinite(apres.max)?position(apres.max):null};
+  }
   function tempsStatBarres(container,before,after){
     container.replaceChildren();
-    var columns=el('div','pc-sync-bar-head');columns.appendChild(el('strong','','AVANT'));columns.appendChild(el('strong','','APRÈS'));container.appendChild(columns);
+    function number(n){return fmtP(n).replace('-','−');}
     tempsBarresOrdre.forEach(function(info){var k=info[0],a=before[k],b=after&&after[k];if(!a)return;
-      var row=el('div','pc-sync-bar');row.dataset.reserve=k;row.appendChild(el('div','pc-block-title',info[1]));
-      [a,b].forEach(function(v,i){var cell=el('div','pc-vital-res pc-surface-info t-'+k),value=el('div','pc-sync-bar-value');cell.dataset.comparaison=i?'apres':'avant';
-        value.appendChild(el('strong','pc-vital-num',v?fmtP(v.valeur):'—'));if(v&&v.max!==null)value.appendChild(el('span','pc-vital-max',' / '+(k==='expo'?'±':'')+fmtP(v.max)));cell.appendChild(value);
-        var meter=el('span','pc-vital-jauge'+(k==='expo'?' pc-expo-jauge':k==='effondrement'?' pc-eff-global-jauge':'')),fill=el('i'),ratio=v&&v.max>0?Math.abs(Number(v.valeur))/v.max:0;
-        fill.style.width=clamp(ratio*100,0,100)+'%';
-        if(k==='expo'&&v){fill.className=v.valeur<0?'froid':'chaud';fill.style.left=(v.valeur<0?100-clamp(ratio*100,0,100):0)+'%';}
-        if(k==='contenance'){meter.classList.add('pc-sync-contenance');meter.style.setProperty('--owd-contenance-taux',String(ratio));}
-        if(k!=='contenance'&&v&&v.max!==null&&Math.abs(v.valeur)>v.max)fill.classList.add('over');meter.appendChild(fill);cell.appendChild(meter);row.appendChild(cell);
-      });container.appendChild(row);
+      var chart=tempsComparaisonJauge(k,a,b),row=el('div','pc-sync-bar pc-vital-res pc-surface-info t-'+k);row.dataset.reserve=k;
+      var head=el('div','pc-sync-bar-heading'),name=el('div','pc-block-title',info[1]),values=el('div','pc-sync-bar-values');head.appendChild(name);
+      var from=el('span','pc-sync-value-before',number(a.valeur)),to=el('strong','pc-sync-value-after',b?number(b.valeur):'—');from.title='Avant';to.title='Après';values.appendChild(from);values.appendChild(el('span','pc-sync-value-arrow','→'));values.appendChild(to);
+      var maxChanged=!!b&&a.max!==b.max;if(!maxChanged&&Number.isFinite(a.max))values.appendChild(el('span','pc-vital-max',' / '+(k==='expo'?'±':'')+number(a.max)));
+      head.appendChild(values);var delta=el('span','pc-sync-delta');
+      if(chart.delta!==null){var sign=chart.delta>0?'+':'';delta.textContent=sign+number(chart.delta);delta.dataset.variation=chart.delta>0?'gain':chart.delta<0?'loss':'stable';delta.title=(chart.delta>0?'Gain de ':chart.delta<0?'Perte de ':'Variation : ')+number(Math.abs(chart.delta));}
+      head.appendChild(delta);row.appendChild(head);
+      var meter=el('div','pc-vital-jauge pc-sync-jauge'+(k==='effondrement'?' pc-eff-global-jauge':''));meter.setAttribute('role','img');
+      meter.setAttribute('aria-label',info[1]+' : avant '+number(a.valeur)+(b?', après '+number(b.valeur)+', variation '+(chart.delta>0?'+':'')+number(chart.delta):', après indisponible')+(Number.isFinite(a.max)?', maximum '+number(a.max):'')+(maxChanged?', nouveau maximum '+(Number.isFinite(b.max)?number(b.max):'non défini'):''));
+      meter.dataset.scaleMin=chart.min;meter.dataset.scaleMax=chart.max;
+      if(k==='contenance'){meter.classList.add('pc-sync-contenance');var current=b||a;meter.style.setProperty('--owd-contenance-taux',String(current.max>0?Math.abs(current.valeur)/current.max:0));}
+      chart.segments.forEach(function(s){var part=el('i','pc-sync-segment '+s.kind+(k==='expo'?' '+s.side:''));part.style.left=s.left+'%';part.style.width=s.width+'%';part.dataset.kind=s.kind;part.title=s.kind==='base'?'Part conservée':s.kind==='gain'?'Gain : +'+number(chart.delta):'Perte : '+number(chart.delta);part.setAttribute('aria-hidden','true');meter.appendChild(part);});
+      function marker(position,kind,title){if(position===null)return;var m=el('span','pc-sync-mark '+kind);m.style.left=clamp(position,0,100)+'%';m.title=title;m.setAttribute('aria-hidden','true');meter.appendChild(m);}
+      if(chart.signed)marker(chart.zero,'zero','Zéro');
+      if(maxChanged){marker(chart.beforeMax,'capacity-before','Ancien maximum : '+number(a.max));marker(chart.afterMax,'capacity-after','Nouveau maximum : '+number(b.max));}
+      else if(Number.isFinite(a.max)&&(Math.abs(a.valeur)>a.max||b&&Math.abs(b.valeur)>b.max))marker(chart.beforeMax,'capacity-after','Maximum : '+number(a.max));
+      if(b&&chart.delta!==0)marker(chart.before,'before','Avant : '+number(a.valeur));if(b)marker(chart.after,'after','Après : '+number(b.valeur));
+      row.appendChild(meter);
+      if(maxChanged)row.appendChild(el('div','pc-sync-max-change','Maximum : '+(Number.isFinite(a.max)?number(a.max):'—')+' → '+(Number.isFinite(b.max)?number(b.max):'—')));
+      container.appendChild(row);
     });
   }
   function ouvreSynchronisationMonde(){
@@ -113,9 +139,9 @@
     var engine;try{engine=tempsMoteurIsole();}catch(e){flash(e.message);return;}
     tempsSyncDraftOpen=true;
     var body=el('div','pc-modal-body pc-time-sync'),intro=el('p','pc-block-note','Préparez vos activités et consommations. La fiche ne changera qu’après la validation finale.'),status=el('div','pc-segs pc-sync-clocks'),columns=el('div','pc-sync-columns'),left=el('div','pc-sync-plan'),right=el('section','pc-block pc-sync-summary');
-    var listBox=el('section','pc-block pc-sync-commits'),editor=el('section','pc-block pc-sync-editor'),inventory=el('section','pc-block pc-sync-inventory'),summaryTitle=el('div','pc-block-title','Bilan complet'),bars=el('div','pc-sync-bars'),error=el('p','pc-block-note pc-sync-status');
-    error.setAttribute('role','status');inventory.hidden=true;right.appendChild(summaryTitle);
-    var backToTotal=button('Bilan complet',function(){stepView=null;drawBars();},'pc-toggle'),backGroup=group(backToTotal);backGroup.hidden=true;right.appendChild(backGroup);right.appendChild(bars);
+    var listBox=el('section','pc-block pc-sync-commits'),editor=el('section','pc-block pc-sync-editor'),inventory=el('section','pc-block pc-sync-inventory'),summaryTitle=el('div','pc-block-title','Bilan'),bars=el('div','pc-sync-bars'),error=el('p','pc-block-note pc-sync-status');
+    error.setAttribute('role','status');inventory.hidden=true;right.appendChild(summaryTitle);var summaryScope=el('p','pc-block-note pc-sync-bilan-scope');summaryScope.hidden=true;right.appendChild(summaryScope);
+    var backToTotal=button('Bilan',function(){stepView=null;drawBars();},'pc-toggle'),backGroup=group(backToTotal);backGroup.hidden=true;right.appendChild(backGroup);right.appendChild(bars);
     left.appendChild(listBox);left.appendChild(editor);left.appendChild(inventory);columns.appendChild(left);columns.appendChild(right);body.appendChild(intro);body.appendChild(status);body.appendChild(columns);body.appendChild(error);
     function pending(){return (world.publications||[]).filter(function(p){return p.fin>tempsSecs(initial.horloge);});}
     function button(text,fn,kind){var b=el('button','c '+(kind||'pc-action'),text);b.type='button';b.addEventListener('click',function(){if(!busy&&!closed&&ficheModifiable())fn();});return b;}
@@ -125,7 +151,7 @@
     function required(p){return p.fin-Math.max(p.debut,tempsSecs(initial.horloge));}
     function canValidate(){return !busy&&!closed&&!historyInvalid&&!!result&&result.complet&&ficheModifiable();}
     function controls(){if(!popup)return;popup.valider.disabled=!canValidate();ignoreButton.disabled=busy||historyInvalid||!ficheModifiable();ignoreButton.classList.toggle('on',ignore);ignoreButton.setAttribute('aria-pressed',String(ignore));right.setAttribute('aria-busy',String(!result));}
-    function changed(){result=null;stepView=null;summaryTitle.textContent='Bilan complet';backGroup.hidden=true;generation++;render();controls();calculate();}
+    function changed(){result=null;stepView=null;summaryTitle.textContent='Bilan';summaryScope.hidden=true;backGroup.hidden=true;generation++;render();controls();calculate();}
     function calculate(){
       var gen=++generation;error.textContent='Calcul de l’aperçu…';controls();
       engine.ready.then(function(api){return new Promise(function(resolve){setTimeout(function(){resolve(api);},0);});}).then(function(api){
@@ -136,7 +162,7 @@
     }
     function drawBars(){
       if(!result)return;var step=stepView&&result.etapes.find(function(s){return s.publication===stepView.publication&&s.index===stepView.index;});
-      summaryTitle.textContent=step?'Activité '+(step.index+1)+' · avant / après':'Bilan complet';backGroup.hidden=!step;
+      summaryTitle.textContent='Bilan';summaryScope.textContent=step?'Étape '+(step.index+1)+' · avant / après':'';summaryScope.hidden=!step;bars.setAttribute('aria-label',step?'Bilan de l’étape '+(step.index+1):'Bilan de toute la synchronisation');backGroup.hidden=!step;
       tempsStatBarres(bars,step?step.avant:result.avant,step?step.apres:result.apres);
       editor.querySelectorAll('[data-preview]').forEach(function(b){var p=pending()[index];b.disabled=!p||!result.etapes.some(function(s){return s.publication===p.id&&s.index===Number(b.dataset.preview);});});
     }

@@ -2,6 +2,23 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const D=require('../docs/javascripts/owd-monde-data.js'),M=require('../docs/javascripts/owd-attr-map.js'),root=path.resolve(__dirname,'..');
+
+// La géométrie conserve les valeurs absolues et n'assimile pas un nouveau maximum à un gain.
+{
+ const vm=require('node:vm'),source=fs.readFileSync('src/fiche/fiche/synchronisation-monde.js','utf8'),start=source.indexOf('  function tempsComparaisonJauge('),end=source.indexOf('  function tempsStatBarres(',start);
+ const compare=vm.runInNewContext('('+source.slice(start,end).trim()+')');
+ const chart=(a,b,ma=100,mb=ma,key='pv')=>JSON.parse(JSON.stringify(compare(key,{valeur:a,max:ma},b===null?null:{valeur:b,max:mb})));
+ assert.deepEqual(chart(80,65).segments.map(s=>[s.kind,s.left,s.width]),[['base',0,65],['loss',65,15]]);
+ assert.deepEqual(chart(65,80).segments.map(s=>[s.kind,s.left,s.width]),[['base',0,65],['gain',65,15]]);
+ assert.equal(chart(65,65).segments.length,1);assert.equal(chart(65,65).delta,0);assert.equal(chart(0,0).segments.length,0);
+ assert.equal(chart(80,80,100,150).delta,0);assert.equal(chart(80,80,100,150).segments.length,1);assert.equal(chart(80,80,100,150).max,150);
+ assert.equal(chart(150,160,100).max,160);assert.equal(chart(0,0,0).max,1);assert.equal(chart(50,null).after,null);assert.equal(chart(50,null).delta,null);
+ const cold=chart(0,-24,120,120,'expo');assert.equal(cold.min,-120);assert.equal(cold.zero,50);assert.equal(cold.segments[0].side,'froid');assert.equal(cold.segments[0].kind,'loss');assert.equal(cold.segments[0].left,40);assert.equal(cold.segments[0].width,10);
+ const recovery=chart(-30,-10);assert.equal(recovery.delta,20);assert.equal(recovery.segments.find(s=>s.kind==='gain').side,'froid');
+ for(const [a,b] of [[-30,20],[20,-30],[-5,-20],[0,30],[30,0],[150,-10]]){const c=chart(a,b);assert.equal(c.delta,b-a);assert.ok(c.segments.every(s=>s.left>=0&&s.width>0&&s.left+s.width<=100.000001));assert.ok(c.segments.reduce((sum,s)=>sum+s.width,0)<=100.000001);}
+ console.log('OK Bilan : pertes, gains, stabilité, maxima variables, dépassement, aperçu absent et valeurs signées.');
+}
+
 let publishOnRead=false;let world=D.publierTemps({v:1,temperature:12,temperatureAuto:false,dateDepart:{annee:412,mois:1,jour:1},horloge:{jours:1,heures:0,minutes:0,secondes:0}},'Voyage','Vers Berg',3600);
 const initial=M.blank();initial.effort='repos';initial.horloge={jours:0,heures:0,minutes:0,secondes:0};initial.etat.pv=30;initial.inv.objets=[{ref:'ration',nom:'Ration',typeObjet:'consommable',sousType:'solide_ingerable',qte:4,places:1,ps:10,ph:0,restaurations:{pv:5},ou:'poches'}];
 function fixture(){const manifest=JSON.parse(fs.readFileSync('docs/owd-manifeste.json'));return `<!doctype html><html class="night"><meta charset="utf-8"><link rel="stylesheet" href="/stylesheets/fonts.css"><link rel="stylesheet" href="/stylesheets/owd-fiche.css"><link rel="stylesheet" href="/stylesheets/owd-roll20.css"><div id="perso-fiche"></div><script>window.__owdCompact=true;window.__owdDataUrl='/owd-creation.json';window.mem={'owd-perso':JSON.stringify(${JSON.stringify(initial)})};window.writes=[];window.__owdLocalStorage={getItem:k=>mem[k]||null,setItem:(k,v)=>{mem[k]=v;if(k==='owd-perso')writes.push(v)},removeItem:k=>delete mem[k]};</script>${['javascripts/owd-sync.js','javascripts/owd-meteo.js','javascripts/owd-monde-data.js'].concat(manifest.bundle.js).map(f=>'<script src="/'+f+'"></script>').join('')}`;}
@@ -20,10 +37,10 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  await choose(1);await ready();
  const geometry=await modal.locator('.pc-sync-columns').evaluate(n=>{const a=n.firstChild.getBoundingClientRect(),b=n.lastChild.getBoundingClientRect();return {left:a.left,right:b.left,y1:a.top,y2:b.top};});assert.ok(geometry.right>geometry.left);assert.ok(Math.abs(geometry.y1-geometry.y2)<1);
  assert.deepEqual(await modal.locator('.pc-sync-bar').evaluateAll(ns=>ns.map(n=>n.dataset.reserve)),['pv','pe','pm','pc','pr','ps','ph','pi','expo','contenance','effondrement']);
- assert.deepEqual(await modal.locator('.pc-sync-bar-head strong').allTextContents(),['AVANT','APRÈS']);
+ assert.equal(await modal.locator('.pc-sync-summary>.pc-block-title').textContent(),'Bilan');assert.equal(await modal.locator('.pc-sync-jauge').count(),11);assert.equal(await modal.locator('.pc-sync-bar-head').count(),0);
  for(const width of [520,760,1100]){await page.locator('#character').evaluate((n,w)=>n.style.width=w+'px',width);const fit=await f.locator('.pc-time-modal').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=window.innerWidth&&n.scrollWidth<=n.clientWidth+1;});assert.ok(fit,'Le popup reste lisible sans débordement à '+width+' px');}
  const footer=await f.locator('.pc-sync-footer').evaluate(n=>{const ignore=n.querySelector('[aria-pressed]').getBoundingClientRect(),validate=n.querySelector('.pc-action').getBoundingClientRect();return {ignore:ignore.left,validate:validate.left,y1:ignore.bottom,y2:validate.bottom};});assert.ok(footer.ignore<footer.validate);assert.ok(Math.abs(footer.y1-footer.y2)<1);
- const colors=await modal.locator('.pc-sync-bar[data-reserve="pv"]').evaluate(n=>[...n.querySelectorAll('.pc-vital-jauge>i')].map(i=>getComputedStyle(i).backgroundColor));assert.deepEqual(colors,['rgb(136, 17, 18)','rgb(136, 17, 18)']);
+ const color=await modal.locator('.pc-sync-bar[data-reserve="pv"] .pc-sync-segment.base').evaluate(n=>getComputedStyle(n).backgroundColor);assert.equal(color,'rgb(136, 17, 18)');
  await modal.getByRole('button',{name:'Diviser l’activité 1',exact:true}).click();await ready();assert.equal(await modal.locator('.pc-sync-action').count(),2);
  assert.equal(await modal.getByLabel('Durée de l’activité 1',{exact:true}).inputValue(),'30');assert.equal(await modal.getByLabel('Durée de l’activité 2',{exact:true}).inputValue(),'30');
  await modal.getByLabel('Durée de l’activité 2',{exact:true}).fill('31');await modal.getByLabel('Durée de l’activité 2',{exact:true}).blur();await modal.getByText('La durée dépasse le temps restant de « Voyage ».',{exact:true}).waitFor();assert.equal(await validate().isDisabled(),true);
@@ -33,7 +50,11 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  if(process.env.OWD_SYNC_INVENTORY_SCREENSHOT)await f.locator('.pc-time-modal').screenshot({path:process.env.OWD_SYNC_INVENTORY_SCREENSHOT});
  await modal.getByRole('button',{name:'Ajouter la consommation',exact:true}).click();await ready();
  assert.equal(await modal.locator('.pc-sync-action').count(),3);assert.equal(JSON.stringify(await read()),baseline);
- await modal.getByRole('button',{name:'Voir les barres',exact:true}).first().click();assert.match(await modal.locator('.pc-sync-summary>.pc-block-title').textContent(),/Activité 1/);await modal.getByRole('button',{name:'Bilan complet',exact:true}).click();
+ await modal.getByRole('button',{name:'Voir les barres',exact:true}).first().click();assert.equal(await modal.locator('.pc-sync-summary>.pc-block-title').textContent(),'Bilan');assert.match(await modal.locator('.pc-sync-bilan-scope').textContent(),/Étape 1/);await modal.getByRole('button',{name:'Bilan',exact:true}).click();
+ assert.equal(await modal.locator('.pc-sync-bar[data-reserve="pv"] .pc-sync-delta').textContent(),'+5');
+ assert.ok(await modal.locator('.pc-sync-bar[data-reserve="pv"] .pc-sync-segment.gain').count()>0);assert.ok(await modal.locator('.pc-sync-segment.loss').count()>0);
+ assert.match(await modal.locator('.pc-sync-bar[data-reserve="pv"] .pc-sync-max-change').textContent(),/100 → 90/);
+ for(const night of [false,true]){await frame.evaluate(n=>document.documentElement.classList.toggle('night',n),night);const patterns=await modal.locator('.pc-sync-segment.loss,.pc-sync-segment.gain').evaluateAll(ns=>ns.map(n=>getComputedStyle(n).backgroundImage));assert.ok(patterns.every(p=>p!=='none'));}
  if(process.env.OWD_SYNC_SCREENSHOT)await f.locator('.pc-time-modal').screenshot({path:process.env.OWD_SYNC_SCREENSHOT});
  world=D.publierTemps(world,'Repos','Après le voyage',1800);await page.waitForTimeout(2200);await modal.getByRole('button',{name:'Commit 2 : Repos',exact:true}).waitFor();assert.equal(await validate().isDisabled(),true);assert.equal(await modal.locator('.pc-sync-action').count(),3);assert.equal(JSON.stringify(await read()),baseline);
  await modal.getByRole('button',{name:'Commit 2 : Repos',exact:true}).click();await choose(1);await ready();await validate().click();await modal.waitFor({state:'detached'});let after=await read();assert.equal(after.inv.objets.find(o=>o.ref==='ration').qte,3);assert.equal(after.syncMonde.secondes,D.secondesCampagne(world.horloge));assert.equal(after.syncMonde.mode,'resolu');assert.notEqual(JSON.stringify(after.etat),JSON.stringify(JSON.parse(baseline).etat));
