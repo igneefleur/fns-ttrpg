@@ -108,6 +108,33 @@
     // Un seul geste public : préparer puis envoyer dans la même sauvegarde.
     return pousserCommits(creerCommitTemps(s,titre,description,secondes,meta));
   }
+  function intervalleCommit(p){
+    var contexte=JSON.parse(p.contexte);
+    function instant(t){var h=advance({jours:1,heures:0,minutes:0,secondes:0},t);return {horloge:h,date:dateMonde(h,contexte.dateDepart)};}
+    return {debut:instant(p.debut),fin:instant(p.fin)};
+  }
+  function synchronisationInvalide(s,cursor){
+    if(!cursor)return false;
+    if(cursor.source&&s.chronologieId&&cursor.source!==s.chronologieId)return true;
+    return !!cursor.publication&&!(s.publications||[]).some(function(p){return p.id===cursor.publication&&p.fin===cursor.secondes;});
+  }
+  function supprimerCommit(s,id){
+    validate(s);
+    // Les anciens commits sont déjà des durées validées par leur auteur.
+    var out=(s.commitsEnAttente||[]).length?pousserCommits(s):C.copy(s),pubs=out.publications||[],index=pubs.findIndex(function(p){return p.id===id;});
+    if(index<0)throw new Error('Ce commit a déjà été supprimé.');
+    var removed=pubs[index],duration=removed.fin-removed.debut;
+    out.publications=pubs.slice(0,index).concat(pubs.slice(index+1).map(function(p){
+      var next=C.copy(p),context=JSON.parse(p.contexte);
+      next.id=idTemps();next.debut-=duration;next.fin-=duration;
+      context.horloge=advance({jours:1,heures:0,minutes:0,secondes:0},next.debut);
+      next.contexte=JSON.stringify(contexteTemps(context));
+      next.conditions=conditionsTemps(context,next.debut,next.fin);next.nbConditions=next.conditions.length;
+      return next;
+    }));
+    out.horloge=advance(out.horloge,-duration);out.commitsEnAttente=[];
+    validate(out);return out;
+  }
   function creerCommitTemps(s,titre,description,secondes,meta){
     validate(s);meta=meta||{};
     var preview=contexteTemps(s),published=s.publications||[],pending=s.commitsEnAttente||[];
@@ -309,6 +336,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={commitTemps:commitTemps,libelleCommit:libelleCommit,creerCommitTemps:creerCommitTemps,pousserCommits:pousserCommits,secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
+  var api={supprimerCommit:supprimerCommit,intervalleCommit:intervalleCommit,synchronisationInvalide:synchronisationInvalide,commitTemps:commitTemps,libelleCommit:libelleCommit,creerCommitTemps:creerCommitTemps,pousserCommits:pousserCommits,secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

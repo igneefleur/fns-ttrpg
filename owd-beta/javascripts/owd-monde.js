@@ -98,7 +98,7 @@
   var seasonInfo=el('div','om-season'),seasonBadge=el('span','pc-chip om-badge'),seasonDay=el('span','om-season-day');seasonInfo.appendChild(seasonBadge);seasonInfo.appendChild(seasonDay);dateBox.appendChild(seasonInfo);
   var start=el('details','om-date-depart'),summary=el('summary','','Date de départ'),startRow=el('div','om-start-fields');start.appendChild(summary);
   [['jour','Jour',28],['mois','Mois',12],['annee','Année',1000000000]].forEach(function(a){
-    var label=el('label','pc-f om-unit'),input=el(a[0]==='mois'?'select':'input',a[0]==='mois'?'om-select':'om-number');
+    var label=el('label','pc-f om-unit'),input=el(a[0]==='mois'?'select':'input',a[0]==='mois'?'pc-saisie om-select':'pc-saisie om-number');
     if(a[0]==='mois')D.mois.forEach(function(n,i){var option=el('option','',n);option.value=String(i+1);input.appendChild(option);});
     else{input.type='number';input.min='1';input.max=String(a[2]);input.step='1';}
     input.setAttribute('aria-label',a[1]+' de début de campagne');
@@ -136,7 +136,7 @@
   mode.addEventListener('change',function(){edit(function(){state.temperatureMode=mode.value;});});
   saisonMode.addEventListener('change',function(){edit(function(){state.temperatureSaisonMode=saisonMode.value;});});
   var tempControls=[];
-  var tempRow=el('div','om-temperature-row'),temperature=el('input','om-number');temperature.type='number';temperature.step='1';temperature.min='-999';temperature.max='999';temperature.placeholder='—';temperature.setAttribute('aria-label','Température en °C');controls.push(temperature);
+  var tempRow=el('div','om-temperature-row'),temperature=el('input','pc-saisie om-number');temperature.type='number';temperature.step='1';temperature.min='-999';temperature.max='999';temperature.placeholder='—';temperature.setAttribute('aria-label','Température en °C');controls.push(temperature);
   temperature.addEventListener('input',function(){var n=Number(temperature.value);if(temperature.value!==''&&(!Number.isFinite(n)||Math.abs(n)>999))return;
     if(!state||state.temperatureAuto===true)return;
     edit(function(){state.temperature=temperature.value===''?null:D.arrondi(n);});});
@@ -159,12 +159,12 @@
   function syncTemperatureChoices(){temperatureChoiceButtons.forEach(function(c){var on=c.select.value===c.option.value;c.button.disabled=c.select.disabled||c.option.disabled;c.button.classList.toggle('on',on);c.button.setAttribute('aria-pressed',String(on));});}
   var sunBox=el('section','om-sun');sunBox.appendChild(el('h2','','Soleil'));
   var sunStatus=el('div','om-sun-status'),sunPhase=el('span','pc-chip om-badge om-sun-phase'),sunTimes=el('div','pc-stat om-sun-times');sunStatus.appendChild(sunPhase);sunBox.appendChild(sunStatus);sunBox.appendChild(sunTimes);
-  function sunStat(label){var box=el('div','c om-sun-stat'),v=el('span','v');box.appendChild(v);box.appendChild(el('span','k',label));sunTimes.appendChild(box);return v;}
+  function sunStat(label){var box=el('div','c pc-surface-info om-sun-stat'),v=el('span','v');box.appendChild(v);box.appendChild(el('span','k',label));sunTimes.appendChild(box);return v;}
   var sunLever=sunStat('Lever'),sunPeak=sunStat('Au plus haut'),sunSet=sunStat('Coucher');
   var moonBox=el('section','om-moon');moonBox.appendChild(el('h2','','Lune blanche'));
   var moonGrid=el('div','pc-stat om-moon-grid'),moonFields={};
   [['matin','Nuit du Matin'],['soir','Nuit du Soir']].forEach(function(a){
-    var card=el('div','c om-moon-night');card.dataset.nuit=a[0];card.setAttribute('role','group');card.setAttribute('aria-label',a[1]);
+    var card=el('div','c pc-surface-info om-moon-night');card.dataset.nuit=a[0];card.setAttribute('role','group');card.setAttribute('aria-label',a[1]);
     card.appendChild(el('span','k',a[1]));
     var image=el('img','om-moon-image');image.width=80;image.height=80;image.alt='';card.appendChild(image);
     var name=el('span','v om-moon-name'),phase=el('span','k om-moon-phase');
@@ -177,25 +177,30 @@
   // Deux volets : historique dépliable et formulaire, tableau météo courant.
   var currentPane=el('div','om-world-current'),leftPane=el('aside','om-world-sidebar');
   Array.from(root.children).forEach(function(n){if(n!==notice)currentPane.appendChild(n);});
-  var historyBox=el('section','pc-block om-history');historyBox.appendChild(el('h2','pc-block-title','Historique'));
+  var historyBox=el('section','pc-block pc-editable om-history'),historyTitle=el('h2','pc-block-title','Historique'),historyEditing=false;
+  historyBox.dataset.module='historique';historyBox.appendChild(historyTitle);
+  var historyGear=button('⚙︎','Modifier Historique',function(){
+    if(!gm||!enabled())return;historyEditing=!historyEditing;renderPublications();
+  });historyGear.className='pc-gear';historyGear.setAttribute('aria-expanded','false');historyTitle.appendChild(historyGear);
   var historyList=el('div','pc-attaques om-history-list');historyBox.appendChild(historyList);leftPane.appendChild(historyBox);
   var publishBox=el('section','pc-block om-publish'),composeHeader=el('div','om-commit-header'),authorAvatar=el('img','om-author-avatar');
   publishBox.setAttribute('aria-label','Prochain commit');
-  var titleField=el('div','pc-f om-title-field'),publishTitle=el('input','pc-edit-field om-commit-title'),publishDescription=el('textarea','pc-notes'),publishError=el('p','pc-block-note');
+  var titleField=el('div','pc-f om-title-field'),publishTitle=el('input','pc-edit-field pc-saisie om-commit-title'),publishDescription=el('textarea','pc-notes pc-saisie'),publishError=el('p','pc-block-note');
   publishTitle.type='text';publishTitle.placeholder='Titre';publishTitle.maxLength=160;publishTitle.setAttribute('aria-label','Titre du commit');
   authorAvatar.alt='Auteur du prochain commit';authorAvatar.width=28;authorAvatar.height=28;composeHeader.appendChild(authorAvatar);titleField.appendChild(publishTitle);composeHeader.appendChild(titleField);publishBox.appendChild(composeHeader);
   var commitUnits=[{nom:'Seconde',secondes:1}].concat(D.unitesTemps),durationFields={},durationsBox=el('div','om-commit-durations');durationsBox.setAttribute('role','group');durationsBox.setAttribute('aria-label','Durée du commit');
-  commitUnits.forEach(function(unit,i){var field=el('div','pc-f'),label=el('label','',unit.nom),input=el('input','pc-edit-field');input.id='om-duration-'+i;label.htmlFor=input.id;input.type='number';input.min='0';input.step='1';input.placeholder='0';input.setAttribute('aria-label',unit.nom+' — durée du commit');field.appendChild(label);field.appendChild(input);durationFields[unit.nom]=input;input.addEventListener('input',renderPublications);durationsBox.appendChild(field);controls.push(input);});publishBox.appendChild(durationsBox);
+  commitUnits.forEach(function(unit,i){var field=el('div','pc-f'),label=el('label','',unit.nom),input=el('input','pc-edit-field pc-saisie');input.id='om-duration-'+i;label.htmlFor=input.id;input.type='number';input.min='0';input.step='1';input.placeholder='0';input.setAttribute('aria-label',unit.nom+' — durée du commit');field.appendChild(label);field.appendChild(input);durationFields[unit.nom]=input;input.addEventListener('input',renderPublications);durationsBox.appendChild(field);controls.push(input);});publishBox.appendChild(durationsBox);
   publishDescription.placeholder='Description';publishDescription.maxLength=10000;publishDescription.rows=4;publishDescription.setAttribute('aria-label','Description du commit');publishBox.appendChild(publishDescription);
   var descriptionMode='plain',modeButtons=[],footer=el('div','om-commit-footer'),modes=el('div','pc-segs');modes.setAttribute('role','group');modes.setAttribute('aria-label','Format de la description');
-  [['plain','Brut'],['markdown','Markdown']].forEach(function(pair){var b=el('button','c pc-toggle',pair[1]);b.type='button';b.addEventListener('click',function(){descriptionMode=pair[0];renderDescription();});modes.appendChild(b);modeButtons.push({button:b,id:pair[0]});});
+  [['plain','Brut'],['markdown','Markdown']].forEach(function(pair){var b=el('button','c pc-toggle');b.type='button';b.setAttribute('aria-label',pair[1]);b.title=pair[1];
+    if(pair[0]==='markdown'){b.appendChild(el('span','om-format-full','Markdown'));var compact=el('span','om-format-short','MD');compact.setAttribute('aria-hidden','true');b.appendChild(compact);}else b.textContent=pair[1];
+    b.addEventListener('click',function(){descriptionMode=pair[0];renderDescription();});modes.appendChild(b);modeButtons.push({button:b,id:pair[0]});});
   function renderDescription(){modeButtons.forEach(function(b){var on=b.id===descriptionMode;b.button.classList.toggle('on',on);b.button.setAttribute('aria-pressed',String(on));});}
   function duration(){var total=0;commitUnits.forEach(function(unit){var value=Number(durationFields[unit.nom].value);if(!Number.isSafeInteger(value)||value<0)throw new Error('Les durées doivent être des nombres entiers positifs ou nuls.');total+=value*unit.secondes;});if(!Number.isSafeInteger(total))throw new Error('Durée trop grande.');return total;}
   var commitButton=button('Commit','Créer le commit',function(){
-    if(!gm||!enabled()||Object.keys(session.pending).length)return;
+    if(!gm||!enabled()||commitButton.disabled||Object.keys(session.pending).length)return;
     try{var counts={};Object.keys(durationFields).forEach(function(k){counts[k]=Number(durationFields[k].value)||0;});var seconds=duration(),next;
-      if(!seconds&&!publishTitle.value.trim()&&(state.commitsEnAttente||[]).length)next=D.pousserCommits(state);
-      else next=D.commitTemps(state,publishTitle.value,publishDescription.value,seconds,{mode:descriptionMode,auteur:currentAuthor,durees:counts});
+      next=D.commitTemps(state,publishTitle.value,publishDescription.value,seconds,{mode:descriptionMode,auteur:currentAuthor,durees:counts});
       edit(function(){state=next;});publishTitle.value='';publishDescription.value='';Object.keys(durationFields).forEach(function(k){durationFields[k].value='';});publishError.textContent='';renderPublications();transmit();
     }catch(e){publishError.textContent=e.message;}
   });commitButton.className='c pc-action';
@@ -207,21 +212,34 @@
   function avatar(img,author){var url=author&&author.avatar||'';try{var parsed=new URL(url,location.href);url=/^https?:$/.test(parsed.protocol)&&url?parsed.href:fallbackAvatar;}catch(e){url=fallbackAvatar;}if(img.getAttribute('src')!==url)img.src=url;img.alt=author&&author.name?'Avatar de '+author.name:'Avatar indisponible';img.title=author&&author.name||'Auteur inconnu';img.referrerPolicy='no-referrer';img.onerror=function(){if(img.src!==fallbackAvatar)img.src=fallbackAvatar;};}
   function renderPublications(){
     if(!state||!historyList)return;
-    var pubs=state.publications||[],pending=state.commitsEnAttente||[],all=pubs.concat(pending),sig=JSON.stringify(all.map(function(p){return [p.id,p.titre,p.description,p.mode,p.auteur,pending.indexOf(p)>=0];}));
+    historyGear.disabled=!gm||!enabled();historyGear.hidden=!gm;
+    if(historyGear.disabled)historyEditing=false;
+    historyBox.classList.toggle('editing',historyEditing);historyGear.setAttribute('aria-expanded',String(historyEditing));historyGear.title=historyEditing?'Terminer les modifications':'Modifier ce module';
+    var pubs=state.publications||[],all=pubs,sig=JSON.stringify(all.map(function(p){return [p.id,p.titre,p.description,p.mode,p.auteur,p.debut,p.fin,p.contexte];}));
     if(historyList.dataset.signature!==sig){
       var expanded=new Set(Array.from(historyList.querySelectorAll('.om-history-summary[aria-expanded="true"]')).map(function(n){return n.closest('[data-commit]').dataset.commit;}));historyList.dataset.signature=sig;historyList.replaceChildren();
       if(!all.length)historyList.appendChild(el('div','pc-empty','Aucun commit.'));
       all.slice().reverse().forEach(function(p){
-        var displayed=D.libelleCommit(p),entry=el('div','pc-attaque-card om-history-entry'),line=el('div','pc-combat-tete'),head=el('button','pc-attaque-tete om-history-summary'),name=el('span','pc-attaque-nom om-history-name'),img=el('img','om-author-avatar'),title=el('span','om-history-title',displayed.titre);
+        var displayed=D.libelleCommit(p),entry=el('div','pc-attaque-card pc-surface-info om-history-entry'),line=el('div','pc-combat-tete'),head=el('button','pc-attaque-tete om-history-summary'),name=el('span','pc-attaque-nom om-history-name'),img=el('img','om-author-avatar'),title=el('span','om-history-title',displayed.titre);
         entry.dataset.commit=p.id;head.type='button';img.width=22;img.height=22;avatar(img,p.auteur);name.appendChild(img);name.appendChild(title);head.appendChild(name);line.appendChild(head);
         var tools=el('div','pc-combat-outils'),arrow=el('button','pc-attaque-chevron pc-combat-ouvrir');arrow.type='button';tools.appendChild(arrow);line.appendChild(tools);entry.appendChild(line);
-        var body=el('div','pc-attaque-detail'),description=el('div','pc-prose-read om-history-description');window.OwdTexte.rendre(description,displayed.description,p.mode||'plain');body.appendChild(description);body.appendChild(el('div','pc-attaque-meta',D.dureeTexte(p.fin-p.debut)+(pending.indexOf(p)>=0?' · À confirmer':'')));entry.appendChild(body);
+        head.appendChild(el('span','pc-attaque-meta om-history-brief',D.dureeTexte(p.fin-p.debut)));
+        var body=el('div','pc-attaque-detail pc-surface-info'),durationInfo=el('div','pc-segs om-history-duration'),durationCell=el('div','c pc-info',D.dureeTexte(p.fin-p.debut));durationCell.setAttribute('aria-label','Durée : '+D.dureeTexte(p.fin-p.debut));durationInfo.appendChild(durationCell);body.appendChild(durationInfo);
+        var period=D.intervalleCommit(p),periodInfo=el('dl','om-history-period');
+        [['debut','Du'],['fin','Au']].forEach(function(pair){var at=period[pair[0]],h=at.horloge,value=el('dd'),hour=[h.heures,h.minutes,h.secondes].map(function(n){return String(n).padStart(2,'0');}).join(':');
+          periodInfo.appendChild(el('dt','',pair[1]));value.appendChild(el('time','',D.dateTexte(at.date)));value.appendChild(el('span','om-history-hour',hour+' · Jour de campagne '+h.jours));periodInfo.appendChild(value);
+        });body.appendChild(periodInfo);
+        if(p.auteur&&p.auteur.name)body.appendChild(el('div','pc-block-note om-history-author',p.auteur.name));
+        var description=el('div','pc-prose-read om-history-description');window.OwdTexte.rendre(description,displayed.description,p.mode||'plain');description.hidden=!displayed.description;body.appendChild(description);entry.appendChild(body);
+        var removeRow=el('div','pc-combat-pied pc-edit-only'),remove=el('button','pc-mini danger','Supprimer');remove.type='button';remove.setAttribute('aria-label','Supprimer le commit '+displayed.titre);
+        remove.addEventListener('click',function(){if(!historyEditing||!gm||!enabled()||Object.keys(session.pending).length)return;edit(function(){state=D.supprimerCommit(state,p.id);});transmit();});removeRow.appendChild(remove);body.appendChild(removeRow);
         var open=expanded.has(p.id);function toggle(){open=!open;syncOpen();}function syncOpen(){body.hidden=!open;head.setAttribute('aria-expanded',String(open));arrow.setAttribute('aria-expanded',String(open));arrow.textContent=open?'▾':'▸';arrow.setAttribute('aria-label',open?'Réduire':'Agrandir');}
         head.addEventListener('click',toggle);arrow.addEventListener('click',toggle);syncOpen();historyList.appendChild(entry);
       });
     }
     avatar(authorAvatar,currentAuthor);var seconds=0,invalid=false;try{seconds=duration();}catch(e){publishError.textContent=e.message;invalid=true;}
-    var oldPending=pending.length&&!seconds&&!publishTitle.value.trim();commitButton.disabled=!enabled()||!gm||invalid||!oldPending&&(!seconds||!publishTitle.value.trim())||Object.keys(session.pending).length>0;
+    var saving=!!session&&Object.keys(session.pending).length>0;commitButton.disabled=!enabled()||!gm||invalid||seconds<=0||!publishTitle.value.trim()||saving;
+    historyList.querySelectorAll('.pc-edit-only button').forEach(function(b){b.disabled=!enabled()||!gm||!historyEditing||saving;});
     publishTitle.disabled=publishDescription.disabled=!enabled()||!gm;Object.keys(durationFields).forEach(function(k){durationFields[k].disabled=!enabled()||!gm;});modeButtons.forEach(function(b){b.button.disabled=!enabled()||!gm;});
     if(!gm)publishError.textContent='Seul le MJ peut créer des commits.';
   }
@@ -247,7 +265,11 @@
         if(d.player){currentAuthor={id:String(d.player.id||''),name:String(d.player.name||''),avatar:String(d.player.avatar||'')};}
         if(!session){state=D.read(d.attrs||{});session=new C.Session(d.attrs||{},state);}
         else{var rec=session.receive(d.attrs||{});if(rec){state=D.validate(rec.state);if(rec.lost)message('Certaines modifications restent en attente de confirmation Roll20.');}}
-        worldIncomplete=false;lastRead=Date.now();rendu();
+        worldIncomplete=false;lastRead=Date.now();
+        // Compatibilité 5.0.1 : un ancien clic Commit est définitif ; aucun
+        // nouveau titre ni bouton de confirmation ne doit être nécessaire.
+        if(gm&&enabled()&&(state.commitsEnAttente||[]).length&&!Object.keys(session.pending).length)edit(function(){state=D.pousserCommits(state);});
+        rendu();
         if(!rights)message('Lecture seule : partager le personnage Monde avec ce joueur.');
         else if(!Object.keys(session.pending).length)message('');
         transmit();
