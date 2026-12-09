@@ -182,3 +182,53 @@ button:disabled,input:disabled,select:disabled{cursor:default;opacity:.5}button:
 .om-publication-details p{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:639px){#monde-panneau.om-publications-layout,#camp-panneau.om-publications-layout{grid-template-columns:minmax(0,1fr)}.om-world-sidebar{position:static;max-height:none}.om-history{max-height:200px}}
 @media(min-width:640px){.om-world-sidebar{height:calc(100vh - 12px)}}
+/* Desktop : même typographie, champs, contrôles et palette que la fiche. */
+#monde-panneau.om-publications-layout,#camp-panneau.om-publications-layout{grid-template-columns:minmax(245px,300px) minmax(0,1fr);gap:.5rem;padding:.3rem;max-width:1180px}
+.om-world-sidebar{gap:0;grid-template-rows:minmax(100px,1fr) auto;border:1px solid var(--hair);border-radius:4px;background:var(--card);overflow:hidden}
+.om-world-sidebar .pc-block{border:0;border-radius:0;box-shadow:none;background:transparent;margin:0;padding:.5rem}
+.om-world-sidebar .om-history{min-height:0;padding-bottom:0}.om-history-list{display:block}
+.om-world-sidebar .om-publish{border-top:1px solid var(--hair);gap:.4rem}
+.om-commit-header{display:flex;align-items:center;gap:.4rem;min-width:0}
+.om-author-avatar{display:block;flex:0 0 auto;width:28px;height:28px;border-radius:50%;object-fit:cover}
+.om-world-sidebar input.om-commit-title{min-height:28px;flex:1;min-width:0;width:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:left;font:inherit;font-size:.66rem;font-weight:400;padding:.1rem .15rem;color:var(--ink)}
+.om-world-sidebar input.om-commit-title:focus{outline:none;border-bottom:2px solid var(--accent);box-shadow:none}
+.om-world-sidebar textarea.pc-tech-rank-desc-input{width:100%;min-height:4rem;padding:.35rem;font:inherit;font-size:.66rem;font-weight:400;text-align:left;border:1px solid var(--line-2);border-radius:3px;background:var(--card);color:var(--ink);resize:vertical}
+.om-description-controls{display:flex;align-items:center;gap:.3rem}.om-description-controls button{font:inherit;font-size:.58rem;min-height:1.35rem;padding:.1rem .3rem}
+.om-description-preview,.om-history-description{font-size:.66rem;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.om-description-preview.pc-notes-markdown,.om-history-description.pc-notes-markdown{white-space:normal}
+.om-commit-durations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem .4rem}
+.om-duration-field{gap:.15rem;text-align:left}.om-duration-field>span{font-size:.52rem;color:var(--ink-3);font-weight:600}
+.om-world-sidebar .om-duration-field>input{min-height:1.4rem;font:inherit;font-size:.66rem;font-weight:400;text-align:left;padding:.1rem .15rem;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.om-world-sidebar .om-duration-field>input:focus{outline:0;border-bottom:2px solid var(--accent)}
+.om-world-sidebar .pc-block-note{font-size:.58rem;margin:.1rem 0;color:var(--ink-3)}
+.om-commit-actions{display:grid;grid-template-columns:1fr 1fr}.om-world-sidebar .om-commit-actions button{font:inherit;font-size:.66rem;min-height:1.8rem;border:0;border-radius:0;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line-2)}
+.om-world-sidebar .om-commit-actions button+button{border-left:1px solid var(--line-2)}
+.om-world-sidebar .om-commit-actions button:not(:disabled):hover{background:var(--wash);color:var(--accent)}
+.om-history-entry{display:block;padding:0;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:transparent;width:100%;margin:0}
+.om-history-summary{display:flex;align-items:center;gap:.4rem;list-style:none;padding:.4rem .1rem;cursor:pointer;min-width:0;color:var(--ink);font-size:.66rem;font-weight:400;text-align:left}
+.om-history-summary::-webkit-details-marker{display:none}.om-history-summary::after{content:'›';margin-left:auto;color:var(--ink-3)}
+.om-history-entry[open]>.om-history-summary::after{transform:rotate(90deg)}
+.om-history-title{overflow-wrap:anywhere;font-weight:400;line-height:1.35;min-width:0}
+.om-history-entry[open]>.om-history-summary,.om-history-summary:hover{background:var(--wash)}
+.om-history-description{padding:0 .2rem .4rem 1.95rem}.om-history-status{padding:0 .2rem .35rem 1.95rem;font-size:.52rem;color:var(--ink-3)}
+.om-history-entry:not([open]) .om-history-status{display:none}
+.om-weather-dashboard{gap:.5rem}.om-weather-dashboard .pc-block{margin:0;padding:.6rem}
+.om-dashboard-date>h2{display:none}.om-dashboard-date .om-date-header{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.om-dashboard-date .om-date-weekday{font-size:.58rem}.om-dashboard-date .om-date-named{font-size:clamp(.8rem,2.4vw,1.05rem);font-weight:600;letter-spacing:0}
+.om-dashboard-hour{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.om-dashboard-hour strong{font-size:1.3rem;font-weight:600;color:var(--ink)}.om-dashboard-hour span{font-size:.52rem;color:var(--ink-3)}
+.om-dashboard-date .om-season{margin-top:.35rem}.om-dashboard-date .om-badge{min-height:1rem;font-size:.52rem;padding:.1rem .3rem;border:0;background:transparent}
+.om-weather-location{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.66rem;margin:.35rem 0}
+.om-weather-location strong{font-weight:600}.om-weather-location button{font:inherit;font-size:.52rem;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:.1rem;min-height:1.2rem;color:var(--ink-3)}
+.om-weather-dashboard .om-weather-now{padding:.35rem 0;margin:0}.om-weather-dashboard .om-weather-hero-icon{width:4rem;height:4rem;flex:0 0 4rem}
+.om-weather-dashboard .om-weather-temperature{font-size:2rem;font-weight:600}.om-weather-dashboard .om-weather-description{font-size:.66rem;line-height:1.4}
+.om-weather-dashboard .om-weather-forecast{margin-top:.55rem}.om-weather-dashboard .om-weather-active{font-size:.58rem}
+.om-dashboard-sky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+.om-dashboard-sky>section{min-width:0}.om-dashboard-sky .om-moon-image{width:42px;height:42px}
+.om-dashboard-sky .om-moon-night{padding:.2rem}.om-dashboard-sky .om-moon-night h3{font-size:.52rem;margin:.15rem 0}
+.om-dashboard-sky .om-moon-name{font-size:.58rem}.om-dashboard-sky .om-moon-phase{font-size:.5rem;margin:.15rem 0}
+.om-dashboard-sky .om-sun-times{margin-top:.4rem}.om-dashboard-sky .om-sun-stat{padding:.35rem .1rem}.om-dashboard-sky .om-sun-stat strong{font-size:.75rem}
+@media(max-width:639px){#monde-panneau.om-publications-layout,#camp-panneau.om-publications-layout{grid-template-columns:minmax(0,1fr)}.om-world-sidebar{height:auto;max-height:none;overflow:visible}.om-world-sidebar .om-history{max-height:12rem;overflow:auto}.om-dashboard-sky{grid-template-columns:minmax(0,1fr)}}
+.om-history-description :is(h1,h2,h3,h4,h5,h6),.om-description-preview :is(h1,h2,h3,h4,h5,h6){text-transform:none;letter-spacing:normal;color:inherit}
+.om-history-summary>.om-history-title{color:var(--ink);font-size:.66rem;font-weight:400}
+.om-dashboard-sky>.om-moon{grid-column:auto}
