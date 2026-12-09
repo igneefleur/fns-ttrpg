@@ -21,6 +21,10 @@
   // Les images importées d'un fichier sont réduites en vignette pour tenir dans
   // la fiche (et dans les Attributes Roll20) ; préférer une URL quand c'est
   // possible.
+  function invVignetteObjet(it){
+    if(!it.img)return el('div','pc-obj-ph','?');
+    var img=el('img');img.alt='';img.draggable=false;img.src=it.img;return img;
+  }
   var INV_NOMS = {
     mainG: "Main gauche", mainD: "Main droite", deuxMains: "2 Mains", ceinture: "Ceinture", dos: "Sac à dos",
     tete: "Tête", mains: "Mains", haut: "Haut", bas: "Bas", pieds: "Pieds",
@@ -494,12 +498,7 @@
       t.addEventListener("keydown", function (e) {
         if (e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey)) ouvreMenu(it, e);
       });
-      if (it.img) {
-        var im = el("img");
-        im.alt = ""; im.draggable = false;
-        im.src = it.img;
-        t.appendChild(im);
-      } else t.appendChild(el("div", "pc-obj-ph", "?"));
+      t.appendChild(invVignetteObjet(it));
       ["hautGauche","hautDroite","basGauche","basDroite"].forEach(function(position){
         var key=O.coins[position];if(key==="aucun")return;
         var badge=el("span","pc-obj-corner "+position);badge.dataset.corner=position;badge.dataset.value=key;t.appendChild(badge);

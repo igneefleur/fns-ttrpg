@@ -16,10 +16,10 @@
     var annuler=miniBtn("Annuler", null, fermer);annuler.setAttribute('data-consultation','1');pied.appendChild(annuler);
     // valider() qui rend explicitement false LAISSE le dialogue ouvert ; toute
     // autre valeur ferme.
-    pied.appendChild(miniBtn(libelleValider || "Valider", null, function () {
+    var validation=miniBtn(libelleValider || "Valider", null, function () {
       if(!over.isConnected||!lecture&&!ficheModifiable()){fermer();return;}
       if (valider() !== false) fermer();
-    }, "primary"));
+    }, "primary");pied.appendChild(validation);
     box.appendChild(pied);
     over.appendChild(box);
     over.addEventListener("mousedown", function (e) { if (e.target === over) fermer(); });
@@ -30,7 +30,7 @@
       var f = box.querySelector("input, textarea, select");
       if (f) { f.focus(); if (f.select) f.select(); }
     }, 0);
-    return { fermer: fermer };
+    return { fermer: fermer, element: box, actions: pied, valider: validation, annuler: annuler };
   }
   function confirmer(titre, texte, libelle, fn) {
     var corps = el("div", "pc-modal-body");
