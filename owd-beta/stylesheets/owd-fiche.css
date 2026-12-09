@@ -2865,12 +2865,30 @@ html.night .pc-stadebar.pc-tech-acquired-bar .seg.on {
 .pc-sync-conditions>summary{cursor:pointer}.pc-sync-action{padding:.4rem;border:1px solid var(--line-2);border-radius:4px;margin:.4rem 0}
 .pc-sync-action>.pc-segs{margin-top:.35rem}.pc-sync-time-fields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,1fr);gap:.3rem;align-items:end}
 .pc-sync-time-fields .pc-f>input,.pc-sync-time-fields .pc-f>select{font-size:var(--fs-body)}
-.pc-sync-bar-head,.pc-sync-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}
-.pc-sync-bar-head{position:sticky;top:0;background:var(--panel);padding:.35rem 0;z-index:1;text-align:center;font-size:var(--fs-title);letter-spacing:.08em}
-.pc-sync-bar{margin-top:.4rem}.pc-sync-bar>.pc-block-title{grid-column:1/-1;margin:0;padding:0}.pc-sync-bar>.pc-vital-res{margin:0;min-width:0;border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
-.pc-sync-bar-value{display:flex;align-items:baseline;justify-content:center;gap:.1rem;padding:.2rem .1rem;font-size:var(--fs-value);font-variant-numeric:tabular-nums}
-.pc-sync-bar-value>.pc-vital-num{width:auto}
-.pc-sync-contenance>i{background:var(--contenance-couleur)}
+/* Bilan : une jauge, la valeur avant/après et la variation exacte. */
+.pc-sync-bar.pc-vital-res{display:block;margin:.5rem 0 0;padding:.35rem .4rem .4rem;border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.pc-sync-bar-heading{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap;margin-bottom:.3rem;min-width:0}
+.pc-sync-bar-heading>.pc-block-title{margin:0;padding:0;flex:1 1 auto}
+.pc-sync-bar-values{display:flex;align-items:baseline;gap:.25rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc-sync-value-before,.pc-sync-value-arrow{font-size:var(--fs-body);color:var(--ink-2)}
+.pc-sync-value-after{font-size:var(--fs-hero);line-height:1;font-weight:800;color:var(--ink)}
+.pc-sync-delta{font-size:var(--fs-body);font-weight:800;min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pc-sync-delta[data-variation="stable"]{color:var(--ink-3);font-weight:500}
+.pc-sync-delta[data-variation="loss"]{text-decoration:underline;text-decoration-style:dashed;text-underline-offset:.2em}
+.pc-sync-jauge{display:block;height:.65rem;overflow:hidden;border-radius:2px;isolation:isolate}
+.pc-sync-jauge>.pc-sync-segment{position:absolute;top:0;bottom:0;height:100%;background:var(--sync-teinte,var(--teinte,var(--or)));transition:none}
+.pc-sync-jauge>.pc-sync-segment.loss{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--ink-2) 3px 4px),color-mix(in srgb,var(--sync-teinte,var(--teinte,var(--or))) 38%,var(--pc-segs-info-bg))}
+.pc-sync-jauge>.pc-sync-segment.gain{background:radial-gradient(circle,var(--ink) .8px,var(--paper) 1.3px,transparent 1.7px) 0 0 / 6px 6px,var(--sync-teinte,var(--teinte,var(--or)))}
+.pc-sync-segment.froid{--sync-teinte:var(--froid)}.pc-sync-segment.chaud{--sync-teinte:var(--chaud)}
+.pc-sync-jauge.pc-sync-contenance{--sync-teinte:var(--contenance-couleur)}
+.pc-sync-mark{position:absolute;top:0;bottom:0;width:1px;transform:translateX(-50%);z-index:2;pointer-events:none}
+.pc-sync-mark.zero{background:var(--ink-3);opacity:.6}
+.pc-sync-mark.before{border-left:1px dashed var(--ink);opacity:.7}
+.pc-sync-mark.after{background:var(--ink);width:2px}
+.pc-sync-mark.capacity-before,.pc-sync-mark.capacity-after{border-left:1px dashed var(--ink-2);top:45%;opacity:.8}
+.pc-sync-mark.capacity-after{border-left-style:solid}
+.pc-sync-max-change{font-size:var(--fs-meta);color:var(--ink-2);text-align:right;margin-top:.25rem;font-variant-numeric:tabular-nums}
+.pc-sync-bilan-scope{margin:.25rem 0}
 .pc-sync-food-grid{--obj-ratio:21 / 32;--obj-cols:4;margin:.4rem 0}.pc-sync-food-grid>button.pc-obj-tile{padding:0;font:inherit;color:var(--ink)}
 .pc-sync-food-grid .pc-obj-foot{flex-wrap:wrap}.pc-sync-food-grid .pc-obj-foot .nm{flex:1 0 100%;white-space:normal}
 .pc-sync-food-detail{font-size:var(--fs-body)}.pc-sync-food-detail:empty{display:none}.pc-sync-food-detail>.pc-f{max-width:7rem;margin:.35rem 0}
