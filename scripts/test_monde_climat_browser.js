@@ -6,9 +6,9 @@ let state={v:1,temperature:18,temperatureAuto:true,dateDepart:{annee:412,mois:1,
 const harness=`<!doctype html><meta charset="utf-8"><script>
 function model(data){return {attributes:{...data},get(k){return this.attributes[k]},set(d){Object.assign(this.attributes,d)},save(_,opts){window.backend({kind:'write',data:this.attributes}).then(()=>opts&&opts.success&&opts.success())}}}
 const collection={models:[],create(data){const m=model(data);this.models.push(m);return m},fetch(opts){window.backend({kind:'read'}).then(attrs=>{this.models=Object.keys(attrs).map(name=>model({name,...attrs[name]}));opts&&opts.success&&opts.success()})}};
-window.is_gm=true;const ch={id:'shared',attribs:collection,get(k){return k==='name'?'Monde':k==='controlledby'?'all':''}};window.Campaign={characters:{get:id=>id==='shared'?ch:null,models:[ch]},players:{models:[]}};
+window.is_gm=true;window.currentPlayer={id:'mj',get:k=>k==='displayname'?'MJ test':k==='avatar'?'/avatar.svg':null};const ch={id:'shared',attribs:collection,get(k){return k==='name'?'Monde':k==='controlledby'?'all':''}};window.Campaign={characters:{get:id=>id==='shared'?ch:null,models:[ch]},players:{models:[]}};
 </script><script src="/docs/javascripts/owd-sync.js"></script><script data-owd-version="4.40.3" data-owd-mode="beta" data-owd-browser="firefox" src="/extension/firefox/beta/roll20-page.js"></script><iframe id="monde" style="width:360px;height:1100px;border:0" src="/docs/roll20-monde.html"></iframe>`;
-const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local');if(u.pathname==='/harness'){res.setHeader('content-type','text/html');return res.end(harness);}let p=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){res.writeHead(404);return res.end();}res.setHeader('content-type',({'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.png':'image/png','.woff2':'font/woff2'})[path.extname(p)]||'application/octet-stream');res.end(fs.readFileSync(p));});
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local');if(u.pathname==='/avatar.svg'){res.setHeader('content-type','image/svg+xml');return res.end('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="16" fill="gold"/></svg>');}if(u.pathname==='/harness'){res.setHeader('content-type','text/html');return res.end(harness);}let p=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){res.writeHead(404);return res.end();}res.setHeader('content-type',({'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.png':'image/png','.woff2':'font/woff2'})[path.extname(p)]||'application/octet-stream');res.end(fs.readFileSync(p));});
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||chromium.executablePath(),args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -18,20 +18,15 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(url+'/harness');
   const f=page.frameLocator('#monde'),module=f.locator('[data-module="meteo"]'),gear=module.getByRole('button',{name:'Modifier Météo',exact:true});await gear.locator(':scope:enabled').waitFor();
   assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Clairciel 412');
-  await f.locator('.om-date-depart>summary').click();
+  await gear.click();await f.locator('.om-date-depart>summary').click();
   const monthSelect=f.getByLabel('Mois de début de campagne',{exact:true});assert.deepEqual(await monthSelect.locator('option').allTextContents(),D.mois);
   await monthSelect.selectOption('12');assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Primétoile 412');
-  await monthSelect.selectOption('1');await f.locator('.om-date-depart>summary').click();
+  await monthSelect.selectOption('1');await f.locator('.om-date-depart>summary').click();await gear.click();
+  assert.equal(await f.getByRole('button',{name:/Appliquer/}).count(),0);
   for(const unit of D.unitesTemps){
-   await f.getByRole('button',{name:'Unité de temps : '+unit.nom,exact:true}).click();
-   await f.getByRole('button',{name:'Avancer de 1 '+unit.nom.toLowerCase(),exact:true}).click();
-   assert.match(await f.locator('.om-publish').innerText(),new RegExp(D.dureeTexte(unit.secondes)));
-   assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Clairciel 412');
-   await f.getByRole('button',{name:'Reculer de 1 '+unit.nom.toLowerCase(),exact:true}).click();
-   const amount=f.getByLabel(unit.pluriel[0].toUpperCase()+unit.pluriel.slice(1)+' à appliquer',{exact:true});
-   await amount.fill('2');await f.getByRole('button',{name:'Appliquer les '+unit.pluriel,exact:true}).click();
-   assert.equal(await f.getByLabel('Jour de campagne',{exact:true}).inputValue(),'1');
-   await amount.fill('-2');await amount.press('Enter');
+   const field=f.getByLabel(unit.nom+' — durée du commit',{exact:true});await field.fill('2');
+   assert.match(await f.locator('.om-publish').innerText(),new RegExp(D.dureeTexte(unit.secondes*2)));
+   assert.equal(await f.locator('.om-date-actuelle').getAttribute('aria-label'),'Morndas 1 Clairciel 412');await field.fill('');
   }
   async function checkForecastAlignment(){
    const geometry=await module.locator('.om-forecast-track').evaluate(track=>{
@@ -39,13 +34,13 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
     return {curveWidth:svg.getBoundingClientRect().width,datesWidth:track.querySelector('.om-forecast-cards').getBoundingClientRect().width,deltas:cards.map((card,i)=>{const p=svg.createSVGPoint(),point=line.points.getItem(i),r=card.querySelector('.om-forecast-label').getBoundingClientRect();p.x=point.x;p.y=point.y;return Math.abs(p.matrixTransform(matrix).x-(r.left+r.width/2));})};
    });assert.ok(Math.abs(geometry.curveWidth-geometry.datesWidth)<1);assert.ok(geometry.deltas.every(d=>d<1),'Chaque point est centré sur sa date');
   }
-  assert.equal(await module.locator('.om-region-tile').count(),6);assert.equal(await module.locator('.om-region-tile:disabled').count(),3);
+  assert.equal(await module.locator('.om-region-tile').count(),6);assert.equal(await module.locator('.om-region-pending').count(),3);
   assert.equal(await module.locator('.om-weather-editor').isVisible(),false);assert.equal(await module.locator('.om-weather-details').isVisible(),false);
   assert.equal(await module.locator('select:visible').count(),0);assert.doesNotMatch(await module.innerText(),/Base|Ressenti|Météo [-+]?\d/);
   for(const width of [280,360,620]){
    await page.locator('#monde').evaluate((n,v)=>n.style.width=v+'px',width);
-   const tiles=await module.locator('.om-region-tile').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
-   assert.ok(tiles.every(t=>Math.abs(t.w-t.h)<1));assert.ok(Math.abs(tiles[0].y-tiles[2].y)<1);assert.ok(Math.abs(tiles[3].y-tiles[5].y)<1);assert.ok(tiles[3].y>tiles[0].y);
+   await gear.click();const tiles=await module.locator('.om-region-tile').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+   assert.ok(tiles.every(t=>Math.abs(t.w-t.h)<1));assert.ok(Math.abs(tiles[0].y-tiles[2].y)<1);assert.ok(Math.abs(tiles[3].y-tiles[5].y)<1);assert.ok(tiles[3].y>tiles[0].y);await gear.click();
    assert.ok(await f.locator('body').evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
   }
   await page.locator('#monde').evaluate(n=>n.style.width='360px');
@@ -56,7 +51,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   assert.equal(await module.locator('[data-category] svg').count(),await module.locator('[data-category]').count());
   await module.getByRole('button',{name:'Personnalisée',exact:true}).click();const seed=module.getByLabel('Graine météo personnalisée',{exact:true});assert.equal(await seed.inputValue(),'0');await seed.fill('test-visuel');await seed.blur();
   await module.getByRole('button',{name:'Par défaut',exact:true}).click();assert.equal(await seed.isVisible(),false);
-  await module.locator('.om-weather-forecast>summary').click();await module.locator('.om-forecast-card').nth(23).waitFor();
+  await module.locator('.om-forecast-card').nth(23).waitFor();
   for(const width of [280,360,620]){await page.locator('#monde').evaluate((n,v)=>n.style.width=v+'px',width);await checkForecastAlignment();await module.locator('.om-forecast-timeline').evaluate(n=>n.scrollLeft=n.scrollWidth);await checkForecastAlignment();assert.ok(await f.locator('body').evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));}
   await page.locator('#monde').evaluate(n=>n.style.width='360px');
   await module.locator('[data-forecast="week"]').click();await page.waitForTimeout(100);assert.equal(await module.locator('.om-forecast-card').count(),7);
@@ -79,15 +74,20 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   const images=await module.locator('.om-region-tile img').evaluateAll(nodes=>nodes.map(n=>({src:n.src,loaded:n.complete&&n.naturalWidth>0})));
   assert.ok(images.every(i=>i.loaded),'Les six illustrations locales doivent être chargées');console.log('OK six illustrations du wiki chargées localement.');
   await page.reload();await f.locator('.om-weather-temperature').filter({hasText:'2°C'}).waitFor();assert.equal(await f.locator('.om-weather-editor').isVisible(),false);
-  await f.getByRole('button',{name:'Unité de temps : Minute',exact:true}).click();
-  await f.getByLabel('Minutes à appliquer',{exact:true}).fill('20');await f.getByRole('button',{name:'Appliquer les minutes',exact:true}).click();
-  await f.getByLabel('Titre de la publication',{exact:true}).fill('Voyage vers Berg');await f.getByLabel('Description de la publication',{exact:true}).fill('Vingt minutes de marche.');
+  await f.getByLabel('Minute — durée du commit',{exact:true}).fill('20');
+  await f.getByLabel('Titre du commit',{exact:true}).fill('Voyage vers Berg');await f.getByLabel('Description du commit',{exact:true}).fill('**Vingt minutes** de marche.');
+  await f.getByRole('button',{name:'Markdown',exact:true}).click();await f.getByRole('button',{name:'Aperçu',exact:true}).click();assert.equal(await f.locator('.om-description-preview strong').textContent(),'Vingt minutes');
   assert.equal(await f.getByLabel('Heures',{exact:true}).inputValue(),'12');
-  await f.getByRole('button',{name:'Publier la durée',exact:true}).click();await f.locator('.om-history-entry').nth(1).waitFor();
-  assert.equal(await f.getByLabel('Minutes',{exact:true}).inputValue(),'20');await page.waitForTimeout(1500);
-  let received=false;for(let i=0;i<150;i++){try{received=D.read(attrs).publications.length===2;}catch(e){}if(received)break;await page.waitForTimeout(100);}assert.ok(received,'Publication confirmée sur le serveur');assert.equal(D.read(attrs).publications[1].titre,'Voyage vers Berg');
-  await f.locator('.om-history-entry').first().click();assert.match(await f.locator('.om-publication-details').innerText(),/Vingt minutes/);
-  if(process.env.OWD_WORLD_SCREENSHOT){await page.setViewportSize({width:1150,height:1800});await page.locator('#monde').evaluate(n=>{n.style.width='1040px';n.style.height='1750px';});await f.locator('#monde-panneau').screenshot({path:process.env.OWD_WORLD_SCREENSHOT});}
+  await f.getByRole('button',{name:'Créer le commit',exact:true}).click();await f.locator('.om-history-entry').nth(1).waitFor();
+  assert.equal(await f.getByLabel('Minutes',{exact:true}).inputValue(),'0');
+  let received=false;for(let i=0;i<200;i++){try{received=(D.read(attrs).commitsEnAttente||[]).length===2;}catch(e){}if(received)break;await page.waitForTimeout(100);}assert.ok(received,'Commit enregistré avant push');
+  assert.equal((D.read(attrs).publications||[]).length,0);const queued=D.read(attrs).commitsEnAttente;assert.equal(queued[1].auteur.name,'MJ test');assert.match(queued[1].auteur.avatar,/avatar.svg/);assert.equal(queued[1].mode,'markdown');
+  await f.locator('.om-history-summary').first().click();assert.equal(await f.locator('.om-history-entry').first().locator('.om-history-description strong').textContent(),'Vingt minutes');
+  assert.ok(await f.locator('.om-commit-header img').evaluate(img=>img.complete&&img.naturalWidth>0));assert.equal(await f.locator('.om-commit-title').evaluate(n=>getComputedStyle(n).textAlign),'left');
+  await f.getByRole('button',{name:'Envoyer les commits',exact:true}).click();
+  received=false;for(let i=0;i<200;i++){try{received=(D.read(attrs).publications||[]).length===2;}catch(e){}if(received)break;await page.waitForTimeout(100);}assert.ok(received,'Push confirmé sur le serveur');
+  assert.equal(await f.getByLabel('Minutes',{exact:true}).inputValue(),'20');assert.equal(D.read(attrs).publications[1].titre,'Voyage vers Berg');assert.equal(D.read(attrs).commitsEnAttente.length,0);
+  if(process.env.OWD_WORLD_SCREENSHOT){await page.setViewportSize({width:1150,height:1800});await page.locator('#monde').evaluate(n=>{n.style.width='1040px';n.style.height='900px';});const sky=await f.locator('.om-dashboard-sky>section').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().y));assert.ok(Math.abs(sky[0]-sky[1])<1,'Soleil et lune sur une même ligne');await f.locator('#monde-panneau').screenshot({path:process.env.OWD_WORLD_SCREENSHOT});}
   assert.deepEqual(errors,[]);console.log('OK navigateur Monde : style fiche, rouage, 6 régions carrées 3×2 à 280/360/620 px, boutons SVG, paramètres masqués, seed 0, prévisions et sauvegarde.');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});

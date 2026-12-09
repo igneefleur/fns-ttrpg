@@ -95,6 +95,7 @@ FICHIERS = [
     "javascripts/owd-meteo.js",
     "javascripts/owd-monde-data.js",
     "javascripts/owd-monde.js",
+    "javascripts/owd-texte.js",
     "javascripts/owd-monde-meteo.js",
     "stylesheets/owd-monde.css",
     "javascripts/owd-inventaire-data.js",

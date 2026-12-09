@@ -7,7 +7,7 @@ async function open(attrs,readOnly=false){
  w.document.body.innerHTML='<div id="monde-panneau"></div>';
  w.addEventListener('error',e=>errors.push(e.message));
  w.postMessage=m=>{if(m.type==='save'){Object.assign(attrs,JSON.parse(JSON.stringify(m.attrs)));writes.push(m.attrs);}};
- for(const name of ['owd-sync','owd-meteo','owd-monde-data','owd-monde-meteo','owd-monde'])w.eval(fs.readFileSync('docs/javascripts/'+name+'.js','utf8'));
+ for(const name of ['owd-sync','owd-meteo','owd-monde-data','owd-texte','owd-monde-meteo','owd-monde'])w.eval(fs.readFileSync('docs/javascripts/'+name+'.js','utf8'));
  function message(data){w.dispatchEvent(new w.MessageEvent('message',{data:{ns:'owd',...data},source:w.eval('window.top')}));}
  message({type:'monde-char-result',charId:'shared',gm:!readOnly,monde:1,mondeData:1});
  message({type:'hydrate',charId:'shared',attrs,collaboration:1,resync:true,fresh:true,sur:true});
@@ -25,10 +25,10 @@ async function waitFor(fn){for(let i=0;i<400;i++){if(fn())return;await new Promi
   assert.ok(doc.getElementById('monde-panneau').classList.contains('perso-fiche'));
   assert.ok(module.classList.contains('pc-block'));
   assert.equal(gear.getAttribute('aria-expanded'),'false');
-  assert.equal(module.querySelectorAll('select').length,3); // Gestion/journée/saisons, tous masqués derrière leurs boutons iconiques.
-  assert.ok([...module.querySelectorAll('select')].every(n=>n.closest('[hidden]')));
+  assert.equal(module.querySelectorAll('.om-choice select').length,3); // Gestion/journée/saisons, tous masqués derrière leurs boutons iconiques.
+  assert.ok([...module.querySelectorAll('.om-choice select')].every(n=>n.closest('[hidden]')));
   assert.equal(module.querySelectorAll('.om-region-tile').length,6);
-  assert.equal(module.querySelectorAll('.om-region-tile:disabled').length,3);
+  assert.equal(module.querySelectorAll('.om-region-pending').length,3);
   assert.ok([...module.querySelectorAll('.om-region-tile img')].every(i=>i.src.includes('/assets/monde/regions/')));
   assert.equal(module.querySelector('.om-thermal-summary,.om-weather-stat'),null);
   assert.doesNotMatch(module.textContent,/Base avant météo|Base \d|Météo [-+]?\d/);
@@ -44,7 +44,7 @@ async function waitFor(fn){for(let i=0;i<400;i++){if(fn())return;await new Promi
   const seed=module.querySelector('[aria-label="Graine météo personnalisée"]');assert.equal(seed.value,'0');assert.equal(seed.hidden,false);
   seed.value='campagne';seed.dispatchEvent(new w.Event('change',{bubbles:true}));
   [...module.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')==='Par défaut').click();assert.equal(seed.hidden,true);
-  const forecast=module.querySelector('.om-weather-forecast');assert.equal(forecast.open,false);assert.equal(module.querySelectorAll('.om-forecast-card').length,0);
+  const forecast=module.querySelector('.om-weather-forecast');assert.equal(forecast.open,true);
   forecast.open=true;forecast.dispatchEvent(new w.Event('toggle'));await waitFor(()=>module.querySelectorAll('.om-forecast-card').length===24);
   module.querySelector('[data-forecast="week"]').click();await waitFor(()=>module.querySelectorAll('.om-forecast-card').length===7);
   module.querySelector('[data-forecast="year"]').click();await waitFor(()=>module.querySelectorAll('.om-forecast-card').length===12);

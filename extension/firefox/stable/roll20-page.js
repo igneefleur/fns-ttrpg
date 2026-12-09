@@ -695,7 +695,11 @@
       var c = w.Campaign || (w.d20 && w.d20.Campaign);
       if (id && c && c.players && c.players.get) p = c.players.get(id) || p;
       var name = p && ((p.get && p.get("displayname")) || (p.attributes && p.attributes.displayname) || p.displayname);
-      return id && name ? {id:String(id), name:String(name)} : null;
+      if(!id||!name)return null;
+      var author={id:String(id),name:String(name)},avatar='';
+      ['avatar','avatarurl','avatar_url','_avatar'].some(function(k){var value=p&&((p.get&&p.get(k))||(p.attributes&&p.attributes[k])||p[k]);if(typeof value==='string'&&value){avatar=value;return true;}return false;});
+      if(avatar){try{var avatarURL=new URL(avatar,(w.location&&w.location.href)||window.location.href);if(/^https?:$/.test(avatarURL.protocol))author.avatar=avatarURL.href;}catch(e){}}
+      return author;
     } catch (e) { return null; }
   }
   function reply(ev, msg) { if(msg.type === "hydrate") {msg.player = journalPlayer();msg.extension=installedExtension;} msg.ns = "owd"; try { ev.source.postMessage(msg, "*"); } catch (e) {} }

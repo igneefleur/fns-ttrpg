@@ -62,7 +62,7 @@ test('panneau Notes : superposition indépendante de la hauteur du chat',()=>{
 
 const C=require('../docs/javascripts/owd-sync.js'),M=require('../docs/javascripts/owd-attr-map.js'),Migr=require('../docs/javascripts/owd-migrations.js');
 const notesContext=vm.createContext({window:{markdownit:require('../src/fiche/vendor/markdown-it.min.js')}});
-vm.runInContext(read('src/fiche/bio/notes.js'),notesContext);
+vm.runInContext(read('src/fiche/bio/markdown.js')+read('src/fiche/bio/notes.js'),notesContext);
 function message(id,text='Texte',mode='plain'){return {id,at:1700000000000,text,mode};}
 test('migration : ancien texte intégral en Brut, identifiant stable et aucune date inventée',()=>{
  const s=M.blank();s.v=17;s.notes='**ancien**\n\n<img src="x">\n  fin  ';
@@ -115,7 +115,7 @@ test('Markdown complet : listes de tâches, tableaux, code et HTML brut neutrali
  assert.match(html,/<input class="pc-md-task-checkbox" type="checkbox" disabled>/);
  assert.ok(html.includes('<table>'));assert.ok(html.includes('<code>42</code>'));assert.ok(html.includes('<pre><code class="language-js">'));
  assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));assert.ok(!html.includes('<script>'));
- const source=read('src/fiche/bio/notes.js');assert.ok(source.includes("'div'"));assert.ok(source.includes("'input'"));assert.ok(source.includes("'class'"));assert.ok(source.includes('ALLOW_DATA_ATTR:false'));
+ const source=read('src/fiche/bio/markdown.js');assert.ok(source.includes("'div'"));assert.ok(source.includes("'input'"));assert.ok(source.includes("'class'"));assert.ok(source.includes('ALLOW_DATA_ATTR:false'));
 });
 test('Rendu Markdown : les conteneurs et cases de tâches passent dans une liste blanche sans HTML libre',()=>{
  let config=null,htmlRendu='';
@@ -131,7 +131,8 @@ test('Rendu Markdown : les conteneurs et cases de tâches passent dans une liste
 });
 test('Markdown dans Notes et Techniques : une seule fonction de rendu partagée',()=>{
  assert.ok(read('src/fiche/art/techniques.js').includes('notesRendu(read, rang.desc || "", rang.mode)'));
- assert.ok(read('src/fiche/bio/notes.js').includes('function notesRendu(target,text,mode)'));
+ assert.ok(read('src/fiche/bio/markdown.js').includes('function notesRendu(target,text,mode)'));
+ assert.ok(read('src/texte/020-fin.js').includes('rendre:notesRendu'));
  const text='::: justify\nUne **description**.\n:::';
  assert.ok(notesContext.moteurNotesMarkdown().render(text).includes('pc-md-align-justify'));
 });

@@ -47,3 +47,18 @@ console.log('OK publications : instantanés horaires immuables, soleil/météo, 
  const op=Object.values(session.pending)[0];assert.equal(op.history.kind,'synchronisation');assert.ok(op.reversible.before['[["k","name"]]']);assert.ok(op.reversible.after['[["k","horloge"]]']);
  console.log('OK amorce réelle : garde armée sans écriture, capture complète uniquement à la sauvegarde finale.');
 }
+{
+ const author={id:'mj',name:'MJ',avatar:'https://example.test/avatar.png'},meta={auteur:author,mode:'markdown',durees:{Heure:1}};
+ const queued=D.creerCommitTemps(initial,'Premier commit','**Description**',3600,meta);
+ assert.equal(D.secondesCampagne(queued.horloge),0);assert.equal((queued.publications||[]).length,0);assert.equal(queued.commitsEnAttente.length,1);
+ assert.deepEqual(queued.commitsEnAttente[0].auteur,author);assert.equal(queued.commitsEnAttente[0].mode,'markdown');
+ const saved=JSON.stringify(queued.commitsEnAttente[0]);author.name='Autre';assert.equal(queued.commitsEnAttente[0].auteur.name,'MJ');
+ const second=D.creerCommitTemps({...queued,temperatureAuto:false,temperature:35},'Deuxième commit','Brut',1800,{auteur:author});
+ assert.equal(second.commitsEnAttente.length,2);assert.equal(second.commitsEnAttente[1].debut,3600);assert.equal(JSON.stringify(second.commitsEnAttente[0]),saved);
+ assert.equal(D.secondesCampagne(second.horloge),0);const pushed=D.pousserCommits(second);
+ assert.equal(pushed.commitsEnAttente.length,0);assert.equal(pushed.publications.length,2);assert.equal(D.secondesCampagne(pushed.horloge),5400);
+ assert.equal(JSON.stringify(pushed.publications[0]),saved);assert.equal(D.lireConditions(pushed.publications[1])[0].temperature,35);
+ assert.throws(()=>D.pousserCommits(pushed));assert.equal(second.commitsEnAttente.length,2);
+ const attrs={[D.sync.BASE]:JSON.stringify({format:1,state:second})};assert.equal(D.read(attrs).commitsEnAttente[1].titre,'Deuxième commit');
+ console.log('OK Commit / Push : identité et Markdown conservés, plusieurs commits en attente, aucun temps diffusé avant Push, conditions figées et file vidée après envoi.');
+}

@@ -74,6 +74,7 @@ fin = lf
   src/fiche/art/techniques.js
   src/fiche/bio/bg.js
   src/fiche/bio/avantages.js
+  src/fiche/bio/markdown.js
   src/fiche/bio/notes.js
   src/fiche/socle/235-listes-organisees.js
   src/fiche/socle/260-dialogue.js
@@ -101,3 +102,12 @@ fin = lf
   src/fiche/fiche/synchronisation-monde.js
   src/fiche/socle/310-api-publique.js
   src/fiche/socle/320-montage.js
+
+[docs/javascripts/owd-texte.js]
+bom = non
+fin = lf
+  src/fiche/vendor/markdown-it.min.js
+  src/fiche/vendor/purify.min.js
+  src/texte/010-ouverture.js
+  src/fiche/bio/markdown.js
+  src/texte/020-fin.js

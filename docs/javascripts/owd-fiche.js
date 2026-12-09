@@ -82,7 +82,7 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.0.0b";
+  var RELEASE = "5.0.1b";
   var SCHEMA = 20;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
@@ -9463,16 +9463,6 @@
     rendu();
     return b;
   }
-  // Un seul bloc Notes ; aucun attribut n'est créé par message.
-  function normaliseNotes(value,strict) {
-    if(typeof value==='string'||value==null){var text=value==null?'':value;return {format:1,messages:text.length?[{id:'legacy',at:0,text:text,mode:'plain'}]:[]};}
-    if(!value||value.format!==1||!Array.isArray(value.messages)){if(strict)throw Error('Format des Notes illisible. Exportez la fiche avant de le remplacer.');return value;}
-    var ids=Object.create(null),invalid=false;
-    value.messages.forEach(function(m){
-      if(!m||typeof m.id!=='string'||!m.id||ids[m.id]||['__proto__','prototype','constructor'].indexOf(m.id)>=0||typeof m.text!=='string'){invalid=true;return;}
-      ids[m.id]=true;if(m.mode!=='markdown')m.mode='plain';if(!Number.isFinite(m.at)||m.at<0||m.at>8640000000000000)m.at=0;
-    });if(invalid&&strict)throw Error("Message de Notes illisible.");return value;
-  }
   // Extensions Markdown communes aux Notes et aux descriptions de Techniques.
   // Les conteneurs d'alignement sont une syntaxe Markdown dédiée : le HTML brut
   // reste désactivé, même si le moteur produit lui-même les balises de rendu.
@@ -9550,6 +9540,16 @@
     });
     Array.prototype.forEach.call(target.querySelectorAll('a'),function(a){a.target='_blank';a.rel='noopener noreferrer';});
     Array.prototype.forEach.call(target.querySelectorAll('img'),function(img){img.loading='lazy';img.decoding='async';});
+  }
+  // Un seul bloc Notes ; aucun attribut n'est créé par message.
+  function normaliseNotes(value,strict) {
+    if(typeof value==='string'||value==null){var text=value==null?'':value;return {format:1,messages:text.length?[{id:'legacy',at:0,text:text,mode:'plain'}]:[]};}
+    if(!value||value.format!==1||!Array.isArray(value.messages)){if(strict)throw Error('Format des Notes illisible. Exportez la fiche avant de le remplacer.');return value;}
+    var ids=Object.create(null),invalid=false;
+    value.messages.forEach(function(m){
+      if(!m||typeof m.id!=='string'||!m.id||ids[m.id]||['__proto__','prototype','constructor'].indexOf(m.id)>=0||typeof m.text!=='string'){invalid=true;return;}
+      ids[m.id]=true;if(m.mode!=='markdown')m.mode='plain';if(!Number.isFinite(m.at)||m.at<0||m.at>8640000000000000)m.at=0;
+    });if(invalid&&strict)throw Error("Message de Notes illisible.");return value;
   }
   var notesVues=Object.create(null);
   function buildNotes(){
@@ -14113,7 +14113,7 @@
               while(position<end){
                 while(rowIndex+1<rows.length&&rows[rowIndex+1].t<=position)rowIndex++;
                 var sample=rows[rowIndex],stop=Math.min(end,rowIndex+1<rows.length?rows[rowIndex+1].t:p.fin);
-                if(sample.temperature===null)throw new Error('Température historique absente : choisissez la synchronisation forcée ou renseignez Monde avant publication.');
+                if(sample.temperature===null)throw new Error('Température historique absente : choisissez la synchronisation forcée ou renseignez Monde avant de créer le commit.');
                 temperatureMondeValeur=sample.temperature;temperatureMondeDisponible=true;state.temperatureMonde=true;
                 var n=stop-position;if(avancerSecondesCalcul(n)!==n)throw new Error('Règles de temps indisponibles.');position=stop;
               }
@@ -14184,10 +14184,10 @@
       var list=pending();index=Math.max(0,Math.min(index,list.length-1));status.textContent='Personnage : '+Dm.dureeTexte(tempsSecs(initial.horloge))+' · Monde : '+Dm.dureeTexte(tempsCible(world))+' depuis le début de campagne.';
       nav.replaceChildren();editor.replaceChildren();nav.hidden=editor.hidden=force;
       if(force)return;
-      if(!list.length){editor.appendChild(el('p','pc-modal-note',tempsSecs(initial.horloge)===tempsCible(world)?'Les horloges correspondent.':'Aucune publication ne couvre cet écart. Utilisez la synchronisation forcée.'));return;}
+      if(!list.length){editor.appendChild(el('p','pc-modal-note',tempsSecs(initial.horloge)===tempsCible(world)?'Les horloges correspondent.':'Aucun commit ne couvre cet écart. Utilisez la synchronisation forcée.'));return;}
       var p=list[index],actions=plans[p.id]||(plans[p.id]=[]),required=p.fin-Math.max(p.debut,tempsSecs(initial.horloge)),used=actions.reduce(function(n,a){return n+(a.type==='temps'?a.secondes:0);},0);
-      nav.appendChild(button('Précédent',function(){index=Math.max(0,index-1);render();renderStepBars();}));nav.appendChild(el('span','','Publication '+(index+1)+' / '+list.length));nav.appendChild(button('Suivant',function(){index=Math.min(list.length-1,index+1);render();renderStepBars();}));
-      editor.appendChild(el('h3','pc-block-title',p.titre));editor.appendChild(el('p','pc-sync-description',p.description));editor.appendChild(el('p','pc-modal-note','À répartir : '+Dm.dureeTexte(Math.max(0,required-used))+' / '+Dm.dureeTexte(required)));
+      nav.appendChild(button('Précédent',function(){index=Math.max(0,index-1);render();renderStepBars();}));nav.appendChild(el('span','','Commit '+(index+1)+' / '+list.length));nav.appendChild(button('Suivant',function(){index=Math.min(list.length-1,index+1);render();renderStepBars();}));
+      editor.appendChild(el('h3','pc-block-title',p.titre));var publicationDescription=el('div','pc-sync-description');notesRendu(publicationDescription,p.description,p.mode||'plain');editor.appendChild(publicationDescription);editor.appendChild(el('p','pc-modal-note','À répartir : '+Dm.dureeTexte(Math.max(0,required-used))+' / '+Dm.dureeTexte(required)));
       var samples=Dm.lireConditions(p),temps=samples.map(function(r){return r.temperature;}).filter(function(t){return t!==null;});
       editor.appendChild(el('p','pc-modal-note','Conditions enregistrées : '+(temps.length?Math.min.apply(null,temps)+' à '+Math.max.apply(null,temps)+' °C':'température absente')+' · '+(samples.some(function(s){return s.soleil.jour;})?'jour':'')+(samples.some(function(s){return !s.soleil.jour;})?' / nuit':'')));
       var conditions=el('details','pc-sync-conditions');conditions.appendChild(el('summary','','Conditions au fil du temps'));
@@ -14223,7 +14223,7 @@
       if(!result||!result.complet){error.textContent='Répartissez toutes les durées, ou choisissez la synchronisation forcée.';return false;}
       busy=true;error.textContent='Vérification de Monde…';var validated=result,signature=JSON.stringify(world),validatedGeneration=generation;
       tempsLireFrais().then(function(w){
-        if(closed)return;if(JSON.stringify(w)!==signature){updated(w);error.textContent='Monde a avancé : terminez les nouvelles publications avant de valider.';return;}
+        if(closed)return;if(JSON.stringify(w)!==signature){updated(w);error.textContent='Monde a avancé : terminez les nouveaux commits avant de valider.';return;}
         if(result!==validated||generation!==validatedGeneration)throw new Error('La préparation a changé : vérifiez puis validez à nouveau.');
         if(!ficheModifiable()||JSON.stringify(state)!==baseline)throw new Error('La fiche a été modifiée pendant la préparation. Fermez puis rouvrez la synchronisation.');
         if(!validated.complet||validated.cible!==tempsCible(w)||tempsSecs(validated.state.horloge)!==tempsCible(w))throw new Error('La synchronisation est incomplète.');
