@@ -74,3 +74,24 @@ console.log('OK publications : instantanés horaires immuables, soleil/météo, 
  assert.deepEqual(recovered.publications.map(p=>p.titre),['Ancien commit','Nouveau commit']);assert.equal(D.secondesCampagne(recovered.horloge),61);
  console.log('OK Commit direct, secondes, récupération des anciennes attentes et libellé 5.0.0b sans toucher aux conditions historiques.');
 }
+{
+ const base={...initial,dateDepart:{annee:412,mois:12,jour:28},temperatureAuto:true,temperatureMode:'progressif',meteoSeed:'suppression'};
+ const first=D.commitTemps(base,'Avant','',23*3600+57),middle=D.commitTemps(first,'À retirer','',3*3600+13),last=D.commitTemps({...middle,temperatureRegion:'enmerkar'},'Après','**Suite**',7200,{mode:'markdown',auteur:{id:'mj',name:'MJ'},durees:{Heure:2}});
+ const snapshot=JSON.stringify(last),removed=last.publications[1],following=last.publications[2],edited=D.supprimerCommit(last,removed.id);
+ assert.equal(JSON.stringify(last),snapshot,'La suppression travaille sur une copie');D.validate(edited);
+ assert.deepEqual(edited.publications[0],last.publications[0]);assert.equal(edited.chronologieId,last.chronologieId);
+ assert.equal(edited.publications.length,2);assert.equal(D.secondesCampagne(edited.horloge),last.publications[2].fin-(removed.fin-removed.debut));
+ const moved=edited.publications[1];assert.equal(moved.debut,removed.debut);assert.equal(moved.fin-moved.debut,7200);assert.notEqual(moved.id,following.id);
+ assert.equal(moved.titre,following.titre);assert.equal(moved.description,following.description);assert.equal(moved.mode,'markdown');assert.deepEqual(moved.auteur,following.auteur);assert.deepEqual(moved.durees,following.durees);
+ const context=JSON.parse(moved.contexte),samples=D.lireConditions(moved);assert.equal(context.temperatureRegion,'enmerkar');assert.equal(samples[0].t,moved.debut);assert.equal(samples[0].temperature,D.meteoMonde(context).temperature);
+ assert.deepEqual(samples[0].date,D.dateMonde(context.horloge,context.dateDepart));assert.equal(samples.at(-1).t,Math.floor((moved.fin-1)/3600)*3600);
+ const period=D.intervalleCommit(moved);assert.equal(period.debut.date.annee,412);assert.equal(period.debut.date.mois,12);assert.equal(period.fin.date.annee,413);assert.equal(period.fin.date.mois,1);
+ assert.equal(D.synchronisationInvalide(edited,{source:last.chronologieId,publication:first.publications[0].id,secondes:first.publications[0].fin}),false);
+ for(const p of [removed,following])assert.equal(D.synchronisationInvalide(edited,{source:last.chronologieId,publication:p.id,secondes:p.fin}),true);
+ const tail=D.supprimerCommit(last,following.id);assert.deepEqual(tail.publications,middle.publications);assert.deepEqual(tail.horloge,middle.horloge);
+ const head=D.supprimerCommit(last,last.publications[0].id);assert.equal(head.publications[0].debut,0);D.validate(head);
+ const empty=D.supprimerCommit(first,first.publications[0].id);assert.equal(empty.publications.length,0);assert.equal(D.secondesCampagne(empty.horloge),0);assert.throws(()=>D.supprimerCommit(empty,'absent'));
+ const queued=D.creerCommitTemps(first,'Ancienne attente','',60),queuedDeletion=D.supprimerCommit(queued,first.publications[0].id);assert.equal(queuedDeletion.commitsEnAttente.length,0);assert.equal(D.secondesCampagne(queuedDeletion.horloge),60);
+ assert.deepEqual(D.read({[D.sync.BASE]:JSON.stringify({format:1,state:edited})}),edited);
+ console.log('OK suppression : durée retirée, calendrier et conditions recalculés, préfixe conservé, curseurs affectés invalidés, aucune mutation de la fiche.');
+}

@@ -31,6 +31,15 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  await modal.getByText('Prêt à valider.',{exact:true}).waitFor();await f.getByRole('button',{name:'Valider la synchronisation',exact:true}).click();await modal.waitFor({state:'detached'});
  const beforeQueued=await read();world=D.creerCommitTemps(world,'Commit non envoyé','**En attente**',60,{mode:'markdown',auteur:{id:'mj',name:'MJ'}});await page.waitForTimeout(2200);assert.deepEqual(await read(),beforeQueued);assert.equal(await f.locator('.pc-world-sync').getAttribute('data-synchronise'),'1');
  world=D.pousserCommits(world);await page.waitForTimeout(2200);assert.deepEqual(await read(),beforeQueued);assert.equal(await f.locator('.pc-world-sync').getAttribute('data-synchronise'),'0');
+ // Une suppression modifie la chronologie, jamais une fiche ou un brouillon déjà ouvert.
+ await frame.evaluate(()=>Owd.__ouvreSynchronisationMonde());modal=f.locator('.pc-time-sync');await modal.getByRole('button',{name:'Ajouter une durée',exact:true}).click();await modal.getByText('Prêt à valider.',{exact:true}).waitFor();
+ const beforeDeletion=await read();world=D.supprimerCommit(world,world.publications[0].id);world=D.commitTemps(world,'Après correction','',7200);
+ await modal.getByText('L’historique a changé. Fermez puis rouvrez la synchronisation.',{exact:true}).waitFor();assert.deepEqual(await read(),beforeDeletion);
+ await f.getByRole('button',{name:'Valider la synchronisation',exact:true}).click();assert.deepEqual(await read(),beforeDeletion);assert.equal(await modal.count(),1);
+ await f.getByRole('button',{name:'Annuler',exact:true}).click();await frame.evaluate(()=>Owd.__ouvreSynchronisationMonde());modal=f.locator('.pc-time-sync');
+ await modal.getByText('La chronologie déjà résolue a changé : utilisez la synchronisation forcée.',{exact:true}).waitFor();assert.deepEqual(await read(),beforeDeletion);
+ await modal.getByLabel('Forcer la synchronisation de l’horloge',{exact:true}).check();await modal.getByText('Prêt à valider.',{exact:true}).waitFor();assert.deepEqual(await read(),beforeDeletion);
+ await f.getByRole('button',{name:'Valider la synchronisation',exact:true}).click();await modal.waitFor({state:'detached'});after=await read();assert.deepEqual(after.etat,beforeDeletion.etat);assert.deepEqual(after.inv,beforeDeletion.inv);assert.equal(after.syncMonde.secondes,D.secondesCampagne(world.horloge));
  const locked=await read();await frame.evaluate(()=>{window.__owdCanEdit=()=>false;Owd.__ouvreSynchronisationMonde();});assert.equal(await f.locator('.pc-time-sync').count(),0);assert.deepEqual(await read(),locked);
  assert.deepEqual(errors,[]);console.log('OK navigateur synchronisation : copie isolée sans écriture avant validation, découpage, ingestion réelle, bilan de barres, ajout en direct, annulation et synchronisation forcée sans effets.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;server.close();});

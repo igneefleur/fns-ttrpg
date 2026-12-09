@@ -54,7 +54,7 @@
     var seedMode='default',customSeed='0';
     var defaultButton=btn('Par défaut','refresh',function(){ctx.edit(function(){ctx.getState().meteoSeedMode='default';});});
     var customButton=btn('Personnalisée','barometer',function(){ctx.edit(function(){var s=ctx.getState();s.meteoSeedMode='custom';if(!s.meteoSeed)s.meteoSeed='0';});});seedRow.appendChild(defaultButton);seedRow.appendChild(customButton);
-    var seed=el('input','pc-field om-seed-input');seed.type='text';seed.maxLength=80;seed.setAttribute('aria-label','Graine météo personnalisée');seed.placeholder='0';
+    var seed=el('input','pc-field pc-saisie om-seed-input');seed.type='text';seed.maxLength=80;seed.setAttribute('aria-label','Graine météo personnalisée');seed.placeholder='0';
     seed.addEventListener('change',function(){var value=seed.value.trim();if(!value){seed.value=customSeed;return;}ctx.edit(function(){ctx.getState().meteoSeed=value;ctx.getState().meteoSeedMode='custom';});});var seedField=el('div','pc-f');seedField.appendChild(seed);seedBox.appendChild(seedField);editor.appendChild(seedBox);
     var details=el('div','om-weather-details');details.setAttribute('aria-label','Détails météo');editor.appendChild(details);var credit=el('a','om-weather-credit','Images : Outward Wiki');credit.href='https://outward.wiki.gg/wiki/Locations';credit.target='_blank';credit.rel='noopener noreferrer';editor.appendChild(credit);
     var temperatureSettings=el('div','om-weather-temperature-settings');editor.appendChild(temperatureSettings);

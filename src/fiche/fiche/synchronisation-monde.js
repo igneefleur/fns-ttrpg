@@ -20,7 +20,7 @@
     else{
       var position=tempsSecs(state.horloge);
       if(position>target)throw new Error('Le personnage est en avance : utilisez la synchronisation forcée.');
-      if(state.syncMonde&&state.syncMonde.source&&w.chronologieId&&state.syncMonde.source!==w.chronologieId)throw new Error('Le personnage est lié à une autre chronologie : utilisez la synchronisation forcée.');
+      if(Dm.synchronisationInvalide(w,state.syncMonde))throw new Error('La chronologie déjà résolue a changé : utilisez la synchronisation forcée.');
       state.inv.objets.forEach(function(it){it._owdSyncFoodRef=it.ref;});
       var publications=w.publications||[],random=Math.random,seed=2166136261;
       JSON.stringify([initial.inv,initial.horloge,w.chronologieId]).split('').forEach(function(c){seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;});
@@ -177,7 +177,7 @@
     var box=el('div','pc-world-sync'),label=el('p','pc-block-note'),button=el('button','c pc-toggle','Synchroniser');button.type='button';button.addEventListener('click',ouvreSynchronisationMonde);box.appendChild(label);box.appendChild(button);parent.appendChild(box);
     function update(){
       if(!tempsWorld){label.textContent='Lecture de l’horloge de Monde…';button.disabled=true;return;}
-      var delta=tempsCible(tempsWorld)-tempsSecs(state.horloge),source=state.syncMonde&&state.syncMonde.source,other=source&&tempsWorld.chronologieId&&source!==tempsWorld.chronologieId;
+      var delta=tempsCible(tempsWorld)-tempsSecs(state.horloge),other=window.OwdMondeData.synchronisationInvalide(tempsWorld,state.syncMonde);
       label.textContent=delta===0&&!other?'Votre personnage est synchronisé avec le monde.':'Votre personnage n’est pas synchronisé avec le monde.';
       button.disabled=!ficheModifiable();button.textContent=delta===0&&!other?'Synchronisé':'Synchroniser';box.dataset.synchronise=delta===0&&!other?'1':'0';
     }

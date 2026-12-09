@@ -1,16 +1,16 @@
-/* Mise en page de Monde uniquement. Couleurs, cartes, champs et boutons : owd-fiche.css. */
+/* Monde : mise en page. Rôles de couleur et composants : owd-fiche.css. */
 html{font-size:18px}body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}
-#monde-panneau.om-world-sheet,#camp-panneau.om-world-sheet{display:grid;grid-template-columns:17rem minmax(0,1fr);align-items:start;gap:.6rem;max-width:1180px;min-height:0;margin:auto;padding:.3rem;background:var(--paper);overflow:visible}
+#monde-panneau.om-world-sheet,#camp-panneau.om-world-sheet{display:grid;grid-template-columns:17rem minmax(0,1fr);align-items:start;gap:var(--gut);max-width:1180px;min-height:100vh;margin:auto;padding:var(--gut);background:var(--paper);overflow:visible}
 .om-notice{grid-column:1/-1;margin:0;padding:.3rem;font-size:var(--fs-meta)}
-.om-world-sidebar{position:sticky;top:.3rem;display:flex;flex-direction:column;min-width:0;height:calc(100vh - .6rem);gap:.4rem}
+.om-world-sidebar{position:sticky;top:var(--gut);display:flex;flex-direction:column;min-width:0;height:calc(100vh - 2*var(--gut));gap:var(--gut)}
 .om-world-sidebar>.om-history{flex:1;min-height:0;overflow:auto}.om-world-sidebar>.om-publish{flex:none}
-.om-world-current{display:grid;min-width:0;gap:.5rem}.om-history-list{display:grid;gap:.15rem}
+.om-world-current{display:grid;min-width:0;gap:var(--gut)}.om-history-list{display:grid;gap:.15rem}
 .om-author-avatar{display:block;flex:none;width:1.55rem;height:1.55rem;object-fit:cover;border-radius:50%}
 .om-history-name{display:flex;align-items:center;gap:.35rem}.om-history-name>.om-author-avatar{width:1.22rem;height:1.22rem}
 .om-history-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .om-history-description{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;margin-bottom:.3rem}
 .om-history-description.pc-notes-markdown{white-space:normal}
-.om-publish{display:grid;gap:.45rem}.om-commit-header{display:flex;align-items:center;gap:.4rem;min-width:0}
+.om-publish{display:grid;gap:.45rem;container-type:inline-size}.om-commit-header{display:flex;align-items:center;gap:.4rem;min-width:0}
 .om-title-field{flex:1;min-width:0}.om-title-field>input{font-size:var(--fs-body);text-align:left}
 .om-commit-durations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem .4rem}
 .om-commit-durations .pc-f>input{width:100%;min-width:0;font-size:var(--fs-body);text-align:left}
@@ -45,13 +45,13 @@ html{font-size:18px}body{margin:0}*{box-sizing:border-box}[hidden]{display:none!
 .om-weather .om-icon-choices>.c,.om-weather .om-seed-options>.c{height:auto;min-height:2.5rem;flex-direction:column;gap:.1rem;padding:.2rem .1rem;white-space:normal}
 .om-choice-label{display:block;max-width:100%;font-size:var(--fs-meta);line-height:1.2;font-weight:600;text-align:center;letter-spacing:0;text-transform:none;white-space:normal}
 .om-weather .om-forecast-tabs>.c{height:auto;min-height:1.7rem;gap:.2rem;white-space:normal;padding:.15rem}
-.om-forecast-tabs .om-weather-icon{width:1rem;height:1rem}.om-weather .pc-gear{font-variant-emoji:text;filter:grayscale(1)}
+.om-forecast-tabs .om-weather-icon{width:1rem;height:1rem}
 .om-choice-none .om-weather-icon{position:relative}.om-choice-none .om-weather-icon::after{content:'';position:absolute;left:8%;top:50%;width:84%;height:1px;background:currentColor;transform:rotate(-45deg)}
 .om-weather-details{display:flex;flex-wrap:wrap;gap:.15rem .5rem;font-size:var(--fs-meta);color:var(--ink-3);margin:.3rem 0}
 .om-weather-details strong{font-weight:400;color:var(--ink-2)}.om-weather-credit{font-size:var(--fs-meta);color:var(--ink-3)}
 .om-weather-temperature-settings>.om-temperature{margin-top:.5rem}.om-weather-temperature-settings h2{font-size:var(--fs-label)}
 .om-temp-settings>summary,.om-climate-info,.om-temp-summary{display:none!important}.om-auto-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
-.om-temperature-row{display:flex;align-items:center;gap:.2rem}.om-temperature-row>input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:center;padding:.3rem}
+.om-temperature-row{display:flex;align-items:center;gap:.2rem}.om-temperature-row>input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line);font:inherit;text-align:center;padding:.3rem}
 .om-temperature[data-automatique='1'] .om-temperature-row>button{display:none}
 .om-weather-forecast{margin-top:.5rem;border-top:1px solid var(--hair);padding-top:.4rem}.om-weather-forecast>summary{cursor:pointer}
 .om-forecast-nav{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:.35rem 0;font-size:var(--fs-meta);color:var(--ink-2)}
@@ -62,7 +62,16 @@ html{font-size:18px}body{margin:0}*{box-sizing:border-box}[hidden]{display:none!
 .om-forecast-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.3rem .1rem;font-size:var(--fs-meta)}
 .om-forecast-card[aria-current]{background:var(--wash);box-shadow:inset 0 -1px 0 var(--accent)}
 .om-forecast-label,.om-forecast-date{white-space:nowrap;color:var(--ink-3)}.om-forecast-temperature{font-size:var(--fs-value);font-weight:700}
-.om-weather [role=status]:empty{display:none}.om-dashboard-sky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+.om-weather [role=status]:empty{display:none}.om-dashboard-sky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gut)}
 .om-dashboard-sky>section{min-width:0}.om-sun-status{margin-bottom:.3rem}.om-moon-image{display:block;width:2.3rem;height:2.3rem;max-width:100%;margin:.25rem auto}
 .om-moon-night .v{font-size:var(--fs-body)}.om-moon-night .k{white-space:normal}
 @media(max-width:639px){#monde-panneau.om-world-sheet,#camp-panneau.om-world-sheet{grid-template-columns:minmax(0,1fr)}.om-world-sidebar{position:static;height:auto}.om-world-sidebar>.om-history{max-height:12rem;overflow:auto}.om-dashboard-sky{grid-template-columns:minmax(0,1fr)}}
+
+/* Une entrée reste une information, y compris ouverte ; pas une surface de saisie. */
+.om-history-period{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem .5rem;margin:.5rem 0;font-size:var(--fs-meta)}
+.om-history-period>dt{color:var(--ink-3);font-weight:700}.om-history-period>dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.om-history-period time,.om-history-hour{display:block}.om-history-hour{color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:.1rem}
+.om-history-brief{font-variant-numeric:tabular-nums}.om-history-duration{margin:0}.om-history-author{margin:.35rem .25rem 0}
+.om-history-description{padding:.35rem .25rem;margin:0}.om-history-entry .pc-combat-pied{margin-top:.3rem}
+.om-format-short{display:none}
+@container (max-width:18rem){.om-format-full{display:none}.om-format-short{display:inline}}

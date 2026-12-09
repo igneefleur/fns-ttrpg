@@ -70,6 +70,8 @@ body:has(#perso-fiche) .md-sidebar--primary { display: none !important; }
   --card:    #ffffff;   /* cartes de section : blanches comme la feuille, tenues par leur filet */
   --panel:   #f5f2ea;   /* encadrés doux, tuiles chiffrées  (= --row-a du livre) */
   --pc-segs-info-bg: color-mix(in srgb, var(--panel) 85%, #000);
+  --pc-saisie-bg: color-mix(in srgb, var(--pc-segs-info-bg) 52%, #000);
+  --pc-saisie-ink: #fff;
   --stripe:  #edeae2;   /* zébrage des lignes, un cran sous le panneau */
   --hair:    #e8e4d8;   /* filets fins */
   --line:    #ddd6c6;   /* bordures et soulignés            (= --trait du livre) */
@@ -349,6 +351,16 @@ body:has(#perso-fiche) .md-sidebar--primary { display: none !important; }
   background: var(--pc-segs-info-bg); color: var(--ink-2); cursor: default; font-weight: 700;
 }
 .pc-segs > .pc-info:hover { background: var(--pc-segs-info-bg); color: var(--ink-2); }
+/* Les mêmes rôles hors d'un segment : saisie sombre, information intermédiaire. */
+.perso-fiche .pc-saisie { background: var(--pc-saisie-bg); color: var(--pc-saisie-ink); }
+.perso-fiche .pc-saisie::placeholder { color: inherit; opacity: .65; }
+.perso-fiche .pc-surface-info,
+.perso-fiche .pc-saisie:disabled,
+.perso-fiche .pc-saisie[readonly] { background: var(--pc-segs-info-bg); color: var(--ink-2); }
+.pc-segs > button:is(.pc-action, .pc-toggle):disabled,
+.pc-segs > button:is(.pc-action, .pc-toggle):disabled:hover {
+  background: var(--pc-segs-info-bg); color: var(--ink-3); cursor: default;
+}
 @media (prefers-reduced-motion: reduce) {
   .pc-segs > button.pc-action.is-confirming::after { animation-duration: .01ms; }
 }
@@ -802,6 +814,7 @@ html.night .pc-vital-res.t-pi, html.night .pc-eff-partie.t-pi { --teinte: #fffff
 .pc-gear, .pc-item-gear {
   margin-left: auto; flex: 0 0 auto; border: none; background: transparent;
   color: var(--ink-3); font: inherit; font-size: .84rem; line-height: 1;
+  font-family: 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; font-variant-emoji: text;
   cursor: pointer; padding: 0 .02rem; transition: color .12s, transform .15s;
 }
 .pc-block > .pc-block-title:has(> .pc-gear:not(.pc-tech-pane-gear)) { padding-inline-end: 1.24rem; }
@@ -2232,8 +2245,8 @@ html.night .pc-attaque-carte .hx-vide { fill-opacity: .12; }
 }
 .perso-fiche :is([data-module="attaque"], [data-module="defense"]) {
   --attaque-lecture: var(--pc-segs-info-bg);
-  --attaque-saisie: color-mix(in srgb, var(--pc-segs-info-bg) 52%, #000);
-  --attaque-saisie-encre: #fff;
+  --attaque-saisie: var(--pc-saisie-bg);
+  --attaque-saisie-encre: var(--pc-saisie-ink);
 }
 .perso-fiche .pc-attaque-edit .pc-attaque-choix .pc-edit-field,
 .perso-fiche .pc-attaque-grille-degats td:has(> .pc-num) {
