@@ -100,6 +100,14 @@
     if(pending.length){var end=check(pending,last);if(end<=secondesCampagne(s.horloge))throw new Error('Historique de temps en attente invalide');}
     else if(s.commitsEnAttente!==undefined&&!Array.isArray(s.commitsEnAttente))throw new Error('Historique de temps en attente invalide');
   }
+  function libelleCommit(p){
+    if(p.debut===0&&p.titre==='Début de campagne'&&/^Temps écoulé avant la première publication\.?$/.test(p.description))return {titre:'5.0.0b',description:'Temps écoulé avant la 5.0.0b'};
+    return {titre:p.titre,description:p.description};
+  }
+  function commitTemps(s,titre,description,secondes,meta){
+    // Un seul geste public : préparer puis envoyer dans la même sauvegarde.
+    return pousserCommits(creerCommitTemps(s,titre,description,secondes,meta));
+  }
   function creerCommitTemps(s,titre,description,secondes,meta){
     validate(s);meta=meta||{};
     var preview=contexteTemps(s),published=s.publications||[],pending=s.commitsEnAttente||[];
@@ -122,7 +130,7 @@
     if(!Number.isSafeInteger(to))throw new Error('Durée trop grande');
     n.publications=n.publications||[];n.chronologieId=n.chronologieId||idTemps();
     function publication(a,b,title,desc){var conditions=conditionsTemps(s,a,b);return {id:idTemps(),titre:title,description:desc,debut:a,fin:b,contexte:JSON.stringify(contexteTemps(s)),conditions:conditions,nbConditions:conditions.length,creeLe:Date.now(),format:1};}
-    if(!n.publications.length&&from>0)n.publications.push(publication(0,from,'Début de campagne','Temps écoulé avant la première publication.'));
+    if(!n.publications.length&&from>0)n.publications.push(publication(0,from,'5.0.0b','Temps écoulé avant la 5.0.0b'));
     n.publications.push(publication(from,to,titre.trim(),description));n.horloge=advance(s.horloge,secondes);validate(n);return n;
   }
   function lireConditions(p){
@@ -301,6 +309,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={creerCommitTemps:creerCommitTemps,pousserCommits:pousserCommits,secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
+  var api={commitTemps:commitTemps,libelleCommit:libelleCommit,creerCommitTemps:creerCommitTemps,pousserCommits:pousserCommits,secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

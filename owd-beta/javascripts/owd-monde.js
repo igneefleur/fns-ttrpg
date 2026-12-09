@@ -92,13 +92,13 @@
     try{fn();D.validate(state);session.capture(state);if(timer)clearTimeout(timer);timer=setTimeout(transmit,400);rendu();}
     catch(e){stop(e);}
   }
-  function button(label,aria,fn){var b=el('button','om-button',label);b.type='button';b.setAttribute('aria-label',aria);b.addEventListener('click',fn);controls.push(b);return b;}
+  function button(label,aria,fn){var b=el('button','pc-mini',label);b.type='button';b.setAttribute('aria-label',aria);b.addEventListener('click',fn);controls.push(b);return b;}
   var dateBox=el('section','om-date');dateBox.appendChild(el('h2','','Date du monde'));
   var dateHeader=el('div','om-date-header');worldDate=el('div','om-date-actuelle');dateHeader.appendChild(worldDate);var worldClockText=el('div','om-dashboard-hour');dateHeader.appendChild(worldClockText);dateBox.appendChild(dateHeader);
-  var seasonInfo=el('div','om-season'),seasonBadge=el('span','om-badge'),seasonDay=el('span','om-season-day');seasonInfo.appendChild(seasonBadge);seasonInfo.appendChild(seasonDay);dateBox.appendChild(seasonInfo);
+  var seasonInfo=el('div','om-season'),seasonBadge=el('span','pc-chip om-badge'),seasonDay=el('span','om-season-day');seasonInfo.appendChild(seasonBadge);seasonInfo.appendChild(seasonDay);dateBox.appendChild(seasonInfo);
   var start=el('details','om-date-depart'),summary=el('summary','','Date de départ'),startRow=el('div','om-start-fields');start.appendChild(summary);
   [['jour','Jour',28],['mois','Mois',12],['annee','Année',1000000000]].forEach(function(a){
-    var label=el('label','om-unit'),input=el(a[0]==='mois'?'select':'input',a[0]==='mois'?'om-select':'om-number');
+    var label=el('label','pc-f om-unit'),input=el(a[0]==='mois'?'select':'input',a[0]==='mois'?'om-select':'om-number');
     if(a[0]==='mois')D.mois.forEach(function(n,i){var option=el('option','',n);option.value=String(i+1);input.appendChild(option);});
     else{input.type='number';input.min='1';input.max=String(a[2]);input.step='1';}
     input.setAttribute('aria-label',a[1]+' de début de campagne');
@@ -158,16 +158,16 @@
   });
   function syncTemperatureChoices(){temperatureChoiceButtons.forEach(function(c){var on=c.select.value===c.option.value;c.button.disabled=c.select.disabled||c.option.disabled;c.button.classList.toggle('on',on);c.button.setAttribute('aria-pressed',String(on));});}
   var sunBox=el('section','om-sun');sunBox.appendChild(el('h2','','Soleil'));
-  var sunStatus=el('div','om-sun-status'),sunPhase=el('span','om-badge om-sun-phase'),sunTimes=el('div','om-sun-times');sunStatus.appendChild(sunPhase);sunBox.appendChild(sunStatus);sunBox.appendChild(sunTimes);
-  function sunStat(label){var box=el('div','om-sun-stat'),v=el('strong');box.appendChild(v);box.appendChild(el('span','',label));sunTimes.appendChild(box);return v;}
+  var sunStatus=el('div','om-sun-status'),sunPhase=el('span','pc-chip om-badge om-sun-phase'),sunTimes=el('div','pc-stat om-sun-times');sunStatus.appendChild(sunPhase);sunBox.appendChild(sunStatus);sunBox.appendChild(sunTimes);
+  function sunStat(label){var box=el('div','c om-sun-stat'),v=el('span','v');box.appendChild(v);box.appendChild(el('span','k',label));sunTimes.appendChild(box);return v;}
   var sunLever=sunStat('Lever'),sunPeak=sunStat('Au plus haut'),sunSet=sunStat('Coucher');
   var moonBox=el('section','om-moon');moonBox.appendChild(el('h2','','Lune blanche'));
-  var moonGrid=el('div','om-moon-grid'),moonFields={};
+  var moonGrid=el('div','pc-stat om-moon-grid'),moonFields={};
   [['matin','Nuit du Matin'],['soir','Nuit du Soir']].forEach(function(a){
-    var card=el('div','om-moon-night');card.dataset.nuit=a[0];card.setAttribute('role','group');card.setAttribute('aria-label',a[1]);
-    card.appendChild(el('h3','',a[1]));
+    var card=el('div','c om-moon-night');card.dataset.nuit=a[0];card.setAttribute('role','group');card.setAttribute('aria-label',a[1]);
+    card.appendChild(el('span','k',a[1]));
     var image=el('img','om-moon-image');image.width=80;image.height=80;image.alt='';card.appendChild(image);
-    var name=el('strong','om-moon-name'),phase=el('p','om-moon-phase');
+    var name=el('span','v om-moon-name'),phase=el('span','k om-moon-phase');
     card.appendChild(name);card.appendChild(phase);moonGrid.appendChild(card);
     moonFields[a[0]]={nom:name,phase:phase,image:image};
   });moonBox.appendChild(moonGrid);
@@ -178,30 +178,29 @@
   var currentPane=el('div','om-world-current'),leftPane=el('aside','om-world-sidebar');
   Array.from(root.children).forEach(function(n){if(n!==notice)currentPane.appendChild(n);});
   var historyBox=el('section','pc-block om-history');historyBox.appendChild(el('h2','pc-block-title','Historique'));
-  var historyList=el('div','om-history-list');historyBox.appendChild(historyList);leftPane.appendChild(historyBox);
+  var historyList=el('div','pc-attaques om-history-list');historyBox.appendChild(historyList);leftPane.appendChild(historyBox);
   var publishBox=el('section','pc-block om-publish'),composeHeader=el('div','om-commit-header'),authorAvatar=el('img','om-author-avatar');
   publishBox.setAttribute('aria-label','Prochain commit');
-  var publishTitle=el('input','pc-edit-field om-commit-title'),publishDescription=el('textarea','pc-notes pc-tech-rank-desc-input'),preparedInfo=el('p','pc-block-note'),publishError=el('p','pc-block-note');
+  var titleField=el('div','pc-f om-title-field'),publishTitle=el('input','pc-edit-field om-commit-title'),publishDescription=el('textarea','pc-notes'),publishError=el('p','pc-block-note');
   publishTitle.type='text';publishTitle.placeholder='Titre';publishTitle.maxLength=160;publishTitle.setAttribute('aria-label','Titre du commit');
-  authorAvatar.alt='Auteur du prochain commit';authorAvatar.width=28;authorAvatar.height=28;composeHeader.appendChild(authorAvatar);composeHeader.appendChild(publishTitle);publishBox.appendChild(composeHeader);
+  authorAvatar.alt='Auteur du prochain commit';authorAvatar.width=28;authorAvatar.height=28;composeHeader.appendChild(authorAvatar);titleField.appendChild(publishTitle);composeHeader.appendChild(titleField);publishBox.appendChild(composeHeader);
+  var commitUnits=[{nom:'Seconde',secondes:1}].concat(D.unitesTemps),durationFields={},durationsBox=el('div','om-commit-durations');durationsBox.setAttribute('role','group');durationsBox.setAttribute('aria-label','Durée du commit');
+  commitUnits.forEach(function(unit,i){var field=el('div','pc-f'),label=el('label','',unit.nom),input=el('input','pc-edit-field');input.id='om-duration-'+i;label.htmlFor=input.id;input.type='number';input.min='0';input.step='1';input.placeholder='0';input.setAttribute('aria-label',unit.nom+' — durée du commit');field.appendChild(label);field.appendChild(input);durationFields[unit.nom]=input;input.addEventListener('input',renderPublications);durationsBox.appendChild(field);controls.push(input);});publishBox.appendChild(durationsBox);
   publishDescription.placeholder='Description';publishDescription.maxLength=10000;publishDescription.rows=4;publishDescription.setAttribute('aria-label','Description du commit');publishBox.appendChild(publishDescription);
-  var descriptionMode='plain',previewing=false,modeRow=el('div','pc-notes-controls om-description-controls'),modeButtons=[],previewButton=el('button','pc-mini','Aperçu'),descriptionPreview=el('div','pc-prose-read om-description-preview');
-  var modes=el('div','pc-notes-modes');modes.setAttribute('role','group');modes.setAttribute('aria-label','Format de la description');
-  [['plain','Brut'],['markdown','Markdown']].forEach(function(pair){var b=el('button','pc-mini',pair[1]);b.type='button';b.addEventListener('click',function(){descriptionMode=pair[0];renderDescription();});modes.appendChild(b);modeButtons.push({button:b,id:pair[0]});});
-  previewButton.type='button';previewButton.addEventListener('click',function(){previewing=!previewing;renderDescription();});modeRow.appendChild(modes);modeRow.appendChild(previewButton);publishBox.appendChild(modeRow);publishBox.appendChild(descriptionPreview);
-  function renderDescription(){modeButtons.forEach(function(b){b.button.setAttribute('aria-pressed',String(b.id===descriptionMode));});previewButton.hidden=descriptionMode!=='markdown';descriptionPreview.hidden=!previewing||descriptionMode!=='markdown';publishDescription.hidden=!descriptionPreview.hidden;previewButton.textContent=descriptionPreview.hidden?'Aperçu':'Écrire';if(!descriptionPreview.hidden)window.OwdTexte.rendre(descriptionPreview,publishDescription.value,descriptionMode);}
-  publishDescription.addEventListener('input',renderDescription);renderDescription();
-  var durationFields={},durationsBox=el('div','om-commit-durations');durationsBox.setAttribute('role','group');durationsBox.setAttribute('aria-label','Durée du commit');
-  D.unitesTemps.forEach(function(unit){var field=el('label','pc-f om-duration-field'),input=el('input','pc-edit-field');input.type='number';input.min='0';input.step='1';input.placeholder='0';input.value='';input.setAttribute('aria-label',unit.nom+' — durée du commit');field.appendChild(el('span','pc-tech-rank-label',unit.nom));field.appendChild(input);durationFields[unit.nom]=input;input.addEventListener('input',renderPublications);durationsBox.appendChild(field);controls.push(input);});publishBox.appendChild(durationsBox);publishBox.appendChild(preparedInfo);
-  function duration(){var total=0;D.unitesTemps.forEach(function(unit){var value=Number(durationFields[unit.nom].value);if(!Number.isSafeInteger(value)||value<0)throw new Error('Les durées doivent être des nombres entiers positifs ou nuls.');total+=value*unit.secondes;});if(!Number.isSafeInteger(total))throw new Error('Durée trop grande.');return total;}
+  var descriptionMode='plain',modeButtons=[],footer=el('div','om-commit-footer'),modes=el('div','pc-segs');modes.setAttribute('role','group');modes.setAttribute('aria-label','Format de la description');
+  [['plain','Brut'],['markdown','Markdown']].forEach(function(pair){var b=el('button','c pc-toggle',pair[1]);b.type='button';b.addEventListener('click',function(){descriptionMode=pair[0];renderDescription();});modes.appendChild(b);modeButtons.push({button:b,id:pair[0]});});
+  function renderDescription(){modeButtons.forEach(function(b){var on=b.id===descriptionMode;b.button.classList.toggle('on',on);b.button.setAttribute('aria-pressed',String(on));});}
+  function duration(){var total=0;commitUnits.forEach(function(unit){var value=Number(durationFields[unit.nom].value);if(!Number.isSafeInteger(value)||value<0)throw new Error('Les durées doivent être des nombres entiers positifs ou nuls.');total+=value*unit.secondes;});if(!Number.isSafeInteger(total))throw new Error('Durée trop grande.');return total;}
   var commitButton=button('Commit','Créer le commit',function(){
     if(!gm||!enabled()||Object.keys(session.pending).length)return;
-    try{var counts={};Object.keys(durationFields).forEach(function(k){counts[k]=Number(durationFields[k].value)||0;});var next=D.creerCommitTemps(state,publishTitle.value,publishDescription.value,duration(),{mode:descriptionMode,auteur:currentAuthor,durees:counts});
-      edit(function(){state=next;});publishTitle.value='';publishDescription.value='';Object.keys(durationFields).forEach(function(k){durationFields[k].value='';});previewing=false;renderDescription();publishError.textContent='';renderPublications();transmit();
+    try{var counts={};Object.keys(durationFields).forEach(function(k){counts[k]=Number(durationFields[k].value)||0;});var seconds=duration(),next;
+      if(!seconds&&!publishTitle.value.trim()&&(state.commitsEnAttente||[]).length)next=D.pousserCommits(state);
+      else next=D.commitTemps(state,publishTitle.value,publishDescription.value,seconds,{mode:descriptionMode,auteur:currentAuthor,durees:counts});
+      edit(function(){state=next;});publishTitle.value='';publishDescription.value='';Object.keys(durationFields).forEach(function(k){durationFields[k].value='';});publishError.textContent='';renderPublications();transmit();
     }catch(e){publishError.textContent=e.message;}
-  });
-  var pushButton=button('Push','Envoyer les commits',function(){if(!gm||!enabled()||Object.keys(session.pending).length)return;try{var next=D.pousserCommits(state);edit(function(){state=next;});publishError.textContent='';renderPublications();transmit();}catch(e){publishError.textContent=e.message;}});
-  var commitActions=el('div','pc-segs om-commit-actions');commitActions.appendChild(commitButton);commitActions.appendChild(pushButton);publishBox.appendChild(commitActions);publishError.setAttribute('role','status');publishBox.appendChild(publishError);leftPane.appendChild(publishBox);
+  });commitButton.className='c pc-action';
+  var actionGroup=el('div','pc-segs');actionGroup.appendChild(commitButton);footer.appendChild(modes);footer.appendChild(actionGroup);publishBox.appendChild(footer);renderDescription();
+  publishError.setAttribute('role','status');publishBox.appendChild(publishError);leftPane.appendChild(publishBox);
   root.appendChild(leftPane);root.appendChild(currentPane);root.classList.add('om-publications-layout');
   controls.push(publishTitle,publishDescription);publishTitle.addEventListener('input',renderPublications);
   var fallbackAvatar='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="16" fill="#777"/><circle cx="16" cy="12" r="6" fill="#ddd"/><path d="M5 30c0-14 22-14 22 0" fill="#ddd"/></svg>');
@@ -210,19 +209,21 @@
     if(!state||!historyList)return;
     var pubs=state.publications||[],pending=state.commitsEnAttente||[],all=pubs.concat(pending),sig=JSON.stringify(all.map(function(p){return [p.id,p.titre,p.description,p.mode,p.auteur,pending.indexOf(p)>=0];}));
     if(historyList.dataset.signature!==sig){
-      var expanded=new Set(Array.from(historyList.querySelectorAll('details[open]')).map(function(n){return n.dataset.commit;}));historyList.dataset.signature=sig;historyList.replaceChildren();
-      if(!all.length)historyList.appendChild(el('p','pc-block-note','Aucun commit.'));
+      var expanded=new Set(Array.from(historyList.querySelectorAll('.om-history-summary[aria-expanded="true"]')).map(function(n){return n.closest('[data-commit]').dataset.commit;}));historyList.dataset.signature=sig;historyList.replaceChildren();
+      if(!all.length)historyList.appendChild(el('div','pc-empty','Aucun commit.'));
       all.slice().reverse().forEach(function(p){
-        var entry=el('details','om-history-entry');entry.dataset.commit=p.id;entry.open=expanded.has(p.id);var head=el('summary','om-history-summary'),img=el('img','om-author-avatar'),title=el('span','om-history-title',p.titre);img.width=26;img.height=26;avatar(img,p.auteur);head.appendChild(img);head.appendChild(title);entry.appendChild(head);
-        var description=el('div','pc-prose-read om-history-description');window.OwdTexte.rendre(description,p.description,p.mode||'plain');entry.appendChild(description);
-        var status=el('div','om-history-status',D.dureeTexte(p.fin-p.debut)+' · '+(pending.indexOf(p)>=0?'En attente de push':'Envoyé'));entry.appendChild(status);historyList.appendChild(entry);
+        var displayed=D.libelleCommit(p),entry=el('div','pc-attaque-card om-history-entry'),line=el('div','pc-combat-tete'),head=el('button','pc-attaque-tete om-history-summary'),name=el('span','pc-attaque-nom om-history-name'),img=el('img','om-author-avatar'),title=el('span','om-history-title',displayed.titre);
+        entry.dataset.commit=p.id;head.type='button';img.width=22;img.height=22;avatar(img,p.auteur);name.appendChild(img);name.appendChild(title);head.appendChild(name);line.appendChild(head);
+        var tools=el('div','pc-combat-outils'),arrow=el('button','pc-attaque-chevron pc-combat-ouvrir');arrow.type='button';tools.appendChild(arrow);line.appendChild(tools);entry.appendChild(line);
+        var body=el('div','pc-attaque-detail'),description=el('div','pc-prose-read om-history-description');window.OwdTexte.rendre(description,displayed.description,p.mode||'plain');body.appendChild(description);body.appendChild(el('div','pc-attaque-meta',D.dureeTexte(p.fin-p.debut)+(pending.indexOf(p)>=0?' · À confirmer':'')));entry.appendChild(body);
+        var open=expanded.has(p.id);function toggle(){open=!open;syncOpen();}function syncOpen(){body.hidden=!open;head.setAttribute('aria-expanded',String(open));arrow.setAttribute('aria-expanded',String(open));arrow.textContent=open?'▾':'▸';arrow.setAttribute('aria-label',open?'Réduire':'Agrandir');}
+        head.addEventListener('click',toggle);arrow.addEventListener('click',toggle);syncOpen();historyList.appendChild(entry);
       });
     }
-    avatar(authorAvatar,currentAuthor);var seconds=0;try{seconds=duration();preparedInfo.textContent='Durée : '+D.dureeTexte(seconds);}catch(e){preparedInfo.textContent=e.message;}
-    commitButton.disabled=!enabled()||!gm||!seconds||!publishTitle.value.trim()||Object.keys(session.pending).length>0;
-    pushButton.disabled=!enabled()||!gm||!pending.length||Object.keys(session.pending).length>0;pushButton.textContent='Push'+(pending.length?' ('+pending.length+')':'');
-    publishTitle.disabled=publishDescription.disabled=!enabled()||!gm;Object.keys(durationFields).forEach(function(k){durationFields[k].disabled=!enabled()||!gm;});modeButtons.forEach(function(b){b.button.disabled=!enabled()||!gm;});previewButton.disabled=!enabled()||!gm;
-    if(!gm)publishError.textContent='Seul le MJ peut créer et envoyer des commits.';
+    avatar(authorAvatar,currentAuthor);var seconds=0,invalid=false;try{seconds=duration();}catch(e){publishError.textContent=e.message;invalid=true;}
+    var oldPending=pending.length&&!seconds&&!publishTitle.value.trim();commitButton.disabled=!enabled()||!gm||invalid||!oldPending&&(!seconds||!publishTitle.value.trim())||Object.keys(session.pending).length>0;
+    publishTitle.disabled=publishDescription.disabled=!enabled()||!gm;Object.keys(durationFields).forEach(function(k){durationFields[k].disabled=!enabled()||!gm;});modeButtons.forEach(function(b){b.button.disabled=!enabled()||!gm;});
+    if(!gm)publishError.textContent='Seul le MJ peut créer des commits.';
   }
   // Un seul tableau courant : date/heure, météo et prévisions, puis soleil/lune.
   currentPane.classList.add('om-weather-dashboard');dateBox.classList.add('om-dashboard-date');clockBox.hidden=true;weatherUI.temperatureSettings.appendChild(start);
