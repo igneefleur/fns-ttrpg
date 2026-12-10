@@ -1,1 +1,16 @@
-[]
+[
+{
+"short": "ca0ac1d",
+"author": "Théo Cavaillès",
+"date": "2026-12-10T10:38:53+01:00",
+"message": "5.0.7b",
+"url": "https://github.com/igneefleur/fns-ttrpg/commit/ca0ac1dc7086423431f6e6bd03dce9215f61caa2",
+"files": [
+{
+"status": "modified",
+"filename": "content/regles/base/caracteristiques.md",
+"url": "content/regles/base/caracteristiques/"
+}
+]
+}
+]

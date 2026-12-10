@@ -82,7 +82,7 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.0.6b";
+  var RELEASE = "5.0.7b";
   var SCHEMA = 20;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
@@ -376,16 +376,15 @@
       // compétences + coût saisi des techniques + points de caractéristique
       // achetés) et ne se range jamais ici :
       // deux endroits pour dire la même chose finiraient par se contredire.
-      xpTotal: 0,
+      xpTotal: 0, prestige: 0,
 
       // ---- caractéristiques ----
       // Les CLÉS sont SANS ACCENT : elles voyagent en nom d'attribut Roll20 et
       // en fragment de macro (@{Perso|owd_resistance}). Les libellés accentués
       // vivent dans LIBELLES_CARAC, jamais dans l'état.
-      // 20 est la moyenne humaine ; l'échelle n'a pas de plafond et la fiche
-      // n'en invente pas — aucune borne haute n'est écrite ici.
-      caracs: { Force: 20, Dexterite: 20, Intelligence: 20, Ferveur: 20,
-                Vigueur: 20, Endurance: 20, Resistance: 20, Chance: 20 },
+      // La répartition commence à zéro ; les valeurs déjà saisies sont conservées.
+      caracs: { Force: 0, Dexterite: 0, Intelligence: 0, Ferveur: 0,
+                Vigueur: 0, Endurance: 0, Resistance: 0, Chance: 0 },
       // LES POINTS ACHETÉS À L'EXPÉRIENCE, par caractéristique, à part de la
       // répartition de création que porte `caracs`. Deux cartes et non une
       // valeur : le prix d'un point dépend de la valeur qu'il fait atteindre,
@@ -394,7 +393,8 @@
       // ÉPARSE : une caractéristique à 0 point acheté n'y figure pas.
       caracsXp: {},
       // LES LEVIERS DU MENEUR, en TABLE À TROIS NIVEAUX : levier, puis boîte,
-      // puis caractéristique. Un seul levier ici, « total », et ses neuf boîtes :
+      // puis caractéristique. Cinq étapes et leurs neuf boîtes : création, valeur, XP, maximum et avantage.
+      // L’ancien levier total reste lisible pour conserver les réglages existants :
       //     forçage  |  a1 a2  ×  m1 m2  |  a3 a4  ×  m3 m4
       // soit  (((base + a1 + a2) × m1 × m2) + a3 + a4) × m3 × m4,
       // et le forçage court-circuite tout.
@@ -697,6 +697,7 @@
     s.notes = normaliseNotes(s.notes);
     if (!s.de) s.de = DE_DEFAUT;
     s.xpTotal = Math.max(0, num(s.xpTotal, 0));
+    s.prestige = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(num(s.prestige, 0))));
     s.effort = String(s.effort == null ? "" : s.effort) || b.effort;
     s.qualiteSommeil = String(s.qualiteSommeil == null ? "" : s.qualiteSommeil) || b.qualiteSommeil;
     var qualitesSommeil = D().temps && Array.isArray(D().temps.qualitesSommeil) ? D().temps.qualitesSommeil : [];
@@ -774,17 +775,17 @@
 
     // ---- caractéristiques ----
     // Les huit du socle, plus toute caractéristique que les règles déclarent
-    // aujourd'hui : une caractéristique ajoutée demain arrive à sa valeur
-    // moyenne sans migration ni montée de schéma.
+    // aujourd'hui : une caractéristique ajoutée demain arrive à zéro
+    // sans modifier les valeurs existantes.
     if (!s.caracs || typeof s.caracs !== "object" || Array.isArray(s.caracs)) s.caracs = b.caracs;
-    var moyenne = num(D().moyenneHumaine, 20);
+    var departCarac = 0;
     var listeCaracs = CARACS.slice();
     caracsData().forEach(function (c) {
       if (c && c.cle && listeCaracs.indexOf(c.cle) < 0) listeCaracs.push(c.cle);
     });
     Object.keys(s.caracs).forEach(function (k) { if (listeCaracs.indexOf(k) < 0) listeCaracs.push(k); });
     listeCaracs.forEach(function (c) {
-      s.caracs[c] = clamp(num(s.caracs[c], moyenne), -9999, 9999);
+      s.caracs[c] = clamp(num(s.caracs[c], departCarac), -9999, 9999);
     });
     // Les points achetés : entiers positifs, et un zéro ne s'écrit pas. Une
     // clé qui n'est plus une caractéristique connue est GARDÉE, comme dans
@@ -793,7 +794,7 @@
       ? s.caracsXp : {};
     s.caracsXp = {};
     Object.keys(achats).forEach(function (c) {
-      var n = clamp(Math.round(num(achats[c], 0)), 0, 99999);
+      var n = clamp(Math.round(num(achats[c], 0)), 0, Number.MAX_SAFE_INTEGER);
       if (n > 0) s.caracsXp[c] = n;
     });
     // LES LEVIERS. Le rangement boucle sur le CATALOGUE, jamais sur l'état : un
@@ -1334,7 +1335,7 @@
   // le catalogue, c'est écrire un réglage qui disparaît au rechargement sans
   // qu'aucune erreur ne paraisse. La valeur est la BORNE des ajouts de ce
   // levier — l'échelle de ce qu'il règle, pas un plafond de jeu.
-  var CARAC_LEVIERS = { total: 9999, xp: 99999 };
+  var CARAC_LEVIERS = { creation: 50, valeur: Number.MAX_SAFE_INTEGER, xp: Number.MAX_SAFE_INTEGER, max: Number.MAX_SAFE_INTEGER, avantage: Number.MAX_SAFE_INTEGER, total: 9999 };
   var CAP_LEVIERS = { max: 99999 };
   var COMP_LEVIERS = { bonus: 999, des: 99, xp: 9999, rupture: 99, offerts: 99 };
 
@@ -1368,7 +1369,7 @@
           if (cles && !cles[cle]) return;
           var v = parseFloat(force[cle]);
           if (!isFinite(v)) return;          // vide = pas de forçage
-          pose("force", cle, clamp(Math.round(v * 100) / 100, -99999, 99999));
+          pose("force", cle, clamp(Math.round(v * 100) / 100, -Math.max(99999, borne), Math.max(99999, borne)));
         });
       }
       BOITES_AJOUT.forEach(function (boite) {
@@ -1646,12 +1647,19 @@
   function lireComp(nom, id) { return lireTable("compsLeviers", nom, id); }
 
   // ---- caractéristiques ----
-  // La valeur d'une caractéristique : sa part de création plus les points
-  // achetés à l'expérience. C'est elle qui entre dans la chaîne des leviers.
-  function caracBase(c) { return num(state.caracs[c], 0); }
+  function caracCreationAuto(c) { return num(state.caracs[c], 0); }
+  function caracBase(c) {
+    var v=chaine(lireCarac('creation',c),caracCreationAuto(c)),cr=creation();
+    return cr?clamp(v,num(cr.min,0),num(cr.max,Infinity)):v;
+  }
   function caracAchat(c) { return Math.max(0, Math.round(num((state.caracsXp || {})[c], 0))); }
-  function caracVal(c) { return caracBase(c) + caracAchat(c); }
+  function caracValeur(c,achat) { return Math.max(0,chaine(lireCarac('valeur',c),achat===undefined?caracAchat(c):achat)); }
+  function caracVal(c,achat) { return caracBase(c)+caracValeur(c,achat); }
   function caracAuto(c) { return caracVal(c); }
+  function prestige() { return Math.max(0,Math.floor(num(state.prestige,0))); }
+  function caracMaxAuto() { var r=D().maximumCarac;if(!r||prestige()>=r.illimite)return Infinity;return r.parPrestige*(prestige()+r.decalage); }
+  function caracMaximum(c) { return Math.max(0,chaine(lireCarac('max',c),caracMaxAuto())); }
+  function caracAvantage(c) { return chaine(lireCarac('avantage',c),0); }
 
   // ---- création ----
   // Budget et bornes viennent des règles. Sans elles, aucun contrôle : la
@@ -1694,22 +1702,22 @@
     var der = tr[tr.length - 1], larg = Math.max(1, num(p.largeur, 1));
     return num(der.xp, 0) + num(p.pas, 0) * Math.ceil((v - num(der.a, 0)) / larg);
   }
-  // Ce que coûtent les points achetés d'une caractéristique, de sa valeur de
-  // création jusqu'à sa valeur actuelle.
-  function caracXpDe(c) {
-    var b = caracBase(c), n = caracAchat(c), t = 0, i, p;
-    for (i = 1; i <= n; i++) { p = prixPointCarac(b + i); t += p === null ? 0 : p; }
-    return t;
+  // Somme du tarif par point, sans boucle proportionnelle à la caractéristique.
+  // La partie fractionnaire des leviers garde aussi son coût proportionnel.
+  function caracCoutCumule(v) {
+    var p=D().progressionCarac,tr=p&&Array.isArray(p.tranches)?p.tranches:[];
+    if(!tr.length)return 0;v=Math.max(0,v);var total=0;
+    tr.forEach(function(t){total+=clamp(v-(t.de-1),0,t.a-t.de+1)*t.xp;});
+    var last=tr[tr.length-1],extra=Math.max(0,v-last.a),width=Math.max(1,p.largeur),blocks=Math.floor(extra/width),rest=extra-blocks*width;
+    return total+width*(blocks*last.xp+p.pas*blocks*(blocks+1)/2)+rest*(last.xp+p.pas*(blocks+1));
   }
-  // Le coût effectif : celui des règles, passé à la chaîne du levier « xp ».
-  function caracXp(c) { return chaine(lireCarac("xp", c), caracXpDe(c)); }
-  function caracsXpDepense() {
-    var t = 0;
-    caracsOrdre().forEach(function (c) { t += caracXp(c); });
-    return t;
-  }
-  function caracTotalBrut(c) { return chaine(lireCarac("total", c), caracVal(c)); }
-  function caracTotal(c) { return pub("caracTotal", caracTotalBrut(c), { carac: c }); }
+  function caracXpDe(c,achat) { var base=caracBase(c);return Math.round((caracCoutCumule(base+caracValeur(c,achat))-caracCoutCumule(base))*100)/100; }
+  function caracXp(c,achat) { return chaine(lireCarac('xp',c),caracXpDe(c,achat)); }
+  function caracsXpDepense() {var t=0;caracsOrdre().forEach(function(c){t+=caracXp(c);});return t;}
+  // L'ancien levier Total garde son sens pour les fiches qui l'employaient.
+  // Le plafond reste appliqué avant le bonus final d’avantage.
+  function caracTotalBrut(c) { return Math.max(0,Math.min(caracMaximum(c),chaine(lireCarac('total',c),caracVal(c)))); }
+  function caracTotal(c) { return pub('caracTotal',caracTotalBrut(c),{carac:c})+caracAvantage(c); }
 
   // ---- capacités dérivées ----
   // UNE SEULE fonction de calcul pour toutes : la formule vient de
@@ -2937,7 +2945,7 @@
     enregistrementEtat=json;
     var out={},caps=card.capacites,caracs=card.caracs;
     function set(id,parts){out[id]=JSON.stringify(parts);}
-    var own={caracs:['caracs','caracsXp','xpTotal'],effort:['effort','qualiteSommeil','horloge'],exposition:['temperature','temperatureMonde','horlogeExposition'],mouvement:['allure','allureCran'],effondrement:['effParties','effAutre','effAlcool','effAlcoolSecondes','horlogeAlcool','effDesactive','effPause'],desaction:['desTailles','desUtilises'],attaque:['attaques'],defense:['defenses'],comps:['comps','compsGroupes'],effets:['effetsActifs','effetsPermanents'],techniques:['techniques'],recettes:['recettes'],notesOrganisees:['notesOrganisees'],avantages:['avantages'],notes:['notes'],jets:['de'],modcaracs:['caracsLeviers'],optcaps:['capsLeviers'],optcomps:['compsLeviers'],modules:['modules','modActifs'],mods:['mods'],bg:['background'],inv:['inv']};
+    var own={caracs:['caracs','caracsXp','xpTotal','prestige'],effort:['effort','qualiteSommeil','horloge'],exposition:['temperature','temperatureMonde','horlogeExposition'],mouvement:['allure','allureCran'],effondrement:['effParties','effAutre','effAlcool','effAlcoolSecondes','horlogeAlcool','effDesactive','effPause'],desaction:['desTailles','desUtilises'],attaque:['attaques'],defense:['defenses'],comps:['comps','compsGroupes'],effets:['effetsActifs','effetsPermanents'],techniques:['techniques'],recettes:['recettes'],notesOrganisees:['notesOrganisees'],avantages:['avantages'],notes:['notes'],jets:['de'],modcaracs:['caracsLeviers'],optcaps:['capsLeviers'],optcomps:['compsLeviers'],modules:['modules','modActifs'],mods:['mods'],bg:['background'],inv:['inv']};
     Object.keys(own).forEach(function(id){set(id,own[id].map(function(k){return state[k];}));});
     Object.keys(state.modData||{}).forEach(function(id){set(id,[out[id],state.modData[id]]);});
     function add(id,value){set(id,[out[id],value]);}
@@ -4045,7 +4053,13 @@
       if (isFinite(v)) { state.xpTotal = Math.max(0, v); refresh(); }
     });
     hooks.push(function () { if (document.activeElement !== xpIn) xpIn.value = state.xpTotal; });
-    mrow.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
+    var ruptureColumn=el('div','pc-id-rupture-prestige');
+    ruptureColumn.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
+    var prestigeInput=el('input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
+    prestigeInput.addEventListener('input',function(){var n=Number(prestigeInput.value);if(prestigeInput.value!==''&&Number.isSafeInteger(n)&&n>=0){state.prestige=n;refresh();}});
+    prestigeInput.addEventListener('blur',function(){prestigeInput.value=prestige();});
+    hooks.push(function(){if(document.activeElement!==prestigeInput)prestigeInput.value=prestige();});
+    ruptureColumn.appendChild(fld('Prestige',prestigeInput));mrow.appendChild(ruptureColumn);
     mrow.appendChild(meter("XP dépensé",xpDepense,function(){return state.xpTotal;},"Expérience dépensée / totale",xpIn));
     var mrow2=el("div","pc-id-meters pc-id-portage");
     mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));
@@ -4641,7 +4655,7 @@
       creationInput.addEventListener("input", function () {
         var v = parseInt(creationInput.value, 10);
         if (!isFinite(v)) return;
-        var avant = caracBase(name), cr = creation();
+        var avant = caracCreationAuto(name), cr = creation();
         v = Math.round(v);
         if (v === avant) return;
         if (cr) {
@@ -4649,10 +4663,10 @@
           if (v > avant) {
             var libre = creationPoints() - creationDepense() + avant;
             if (v > libre) v = Math.max(avant, libre);
-            if (v <= avant) { flash("Points de création épuisés."); return; }
+            if (v <= avant) { creationInput.value=avant;flash("Points de création épuisés."); return; }
           }
         }
-        state.caracs[name] = clamp(v, -9999, 9999);
+        creationInput.value=v;state.caracs[name] = clamp(v, -9999, 9999);
         refresh();
       });
       cVal.appendChild(val);
@@ -4675,13 +4689,10 @@
         apres = Math.max(0, Math.round(apres));
         if (apres === avant) return;
         if (apres > avant) {
-          var base = caracBase(name), cout = 0, i, prix;
-          for (i = avant + 1; i <= apres; i++) {
-            prix = prixPointCarac(base + i);
-            if (prix === null) return;
-            cout += prix;
-          }
-          if (xpRestant() < cout) { flash("XP insuffisant."); return; }
+          if(prixPointCarac(caracVal(name,apres))===null){xpInput.value=avant;return;}
+          if(caracVal(name,apres)>caracMaximum(name)){xpInput.value=avant;flash('Maximum de '+libCarac(name)+' atteint ('+fmtP(caracMaximum(name))+').');return;}
+          var cout=caracXp(name,apres)-caracXp(name);
+          if(xpRestant()<cout){xpInput.value=avant;flash('XP insuffisant.');return;}
         }
         if (!state.caracsXp) state.caracsXp = {};
         if (apres > 0) state.caracsXp[name] = apres;
@@ -4696,16 +4707,15 @@
       row.appendChild(top);
 
       hooks.push(function () {
-        var regle = levierRegleDe(lireCarac("total", name));
+        var regle = ["creation","valeur","total","max","avantage"].some(function(k){return levierRegleDe(lireCarac(k,name));});
         var total = caracTotal(name);
         var bonus = Math.floor(total / 5);
         val.textContent = String(total);
         mod.textContent = (bonus > 0 ? "+" : "") + String(bonus);
         val.classList.toggle("adj", regle);
-        val.title = "Valeur — " + chaineTexteDe(lireCarac("total", name), "valeur", caracVal(name)) +
-                    (regle ? " = " + fmtP(total) : "");
+        val.title='Création '+fmtP(caracBase(name))+' · Valeur '+fmtP(caracValeur(name))+' · Maximum '+(caracMaximum(name)===Infinity?'∞':fmtP(caracMaximum(name)))+' · Avantage '+sign(caracAvantage(name));
         mod.title = "Modificateur — floor(" + total + " / 5) = " + bonus;
-        if (document.activeElement !== creationInput) creationInput.value = caracBase(name);
+        if (document.activeElement !== creationInput) creationInput.value = caracCreationAuto(name);
         if (document.activeElement !== xpInput) xpInput.value = caracAchat(name);
       });
       b.appendChild(row);
@@ -12477,17 +12487,18 @@
                        borne, titre, reg);
   }
   // Un champ de FORÇAGE : vide = valeur calculée (undefined, distinct de 0).
-  function champForceVal(lire, ecrire, auto, titre, reg) {
+  function champForceVal(lire, ecrire, auto, titre, reg, borne) {
+    borne=borne===undefined?99999:borne;
     var inp = el("input", "force");
     champNombreSigne(inp); inp.step = "any";
     inp.title = titre;
     inp.addEventListener("input", function () {
       var v = litNombreSigne(inp.value);
-      ecrire(isFinite(v) ? clamp(Math.round(v * 100) / 100, -99999, 99999) : undefined);
+      ecrire(isFinite(v) ? clamp(Math.round(v * 100) / 100, -borne, borne) : undefined);
       refresh();
     });
     (reg || hooks).push(function () {
-      inp.placeholder = fmtP(auto());
+      var automatique=auto();inp.placeholder = automatique===Infinity?"∞":fmtP(automatique);
       var cur = lire();
       if (document.activeElement !== inp) inp.value = cur === undefined ? "" : cur;
     });
@@ -12772,7 +12783,7 @@
         function () { return lire("force"); },
         function (v) { opts.ecrire(cle, "force", v); },
         function () { return opts.auto(cle); },
-        "Valeur imposée — vide = valeur calculée.", reg));
+        "Valeur imposée — vide = valeur calculée.", reg, Math.max(99999,opts.borne||99999)));
       ["a1", "a2"].forEach(function (bx) { row.appendChild(ajout(bx)); });
       row.appendChild(el("span", "rule"));
       ["m1", "m2"].forEach(function (bx) { row.appendChild(facteur(bx)); });
@@ -12805,63 +12816,33 @@
       }
     });
   }
-  // ---- 16. Réglages des caractéristiques ----
-  // LE TABLEAU DE BORD DU MENEUR, première moitié. Une rangée par
-  // caractéristique, et sur chaque rangée la chaîne à neuf boîtes :
-  //
-  //     forçage  |  ＋ ＋  ×  × ×  |  ＋ ＋  ×  × ×
-  //
-  // MÊME GRILLE que les compétences et les capacités, et c'est voulu : régler
-  // une caractéristique, une compétence ou un maximum sont le même geste, et le
-  // meneur n'a pas à apprendre trois dispositions.
-  //
-  // DEUX LEVIERS, donc une bande d'onglets comme celle des compétences :
-  //   Total  la valeur de la caractéristique
-  //   XP     ce que ses points achetés à l'expérience ont coûté
+  // ---- Réglages des caractéristiques : mêmes leviers, cinq étapes distinctes. ----
   function buildModCaracs() {
-    var b = block("Réglages des caractéristiques");
-    var B = boitesTable("caracsLeviers");
-    var bande = bandeOnglets(b);
-    function onglet(titre, nom, mot, borne, auto, rendu) {
-      bande.onglet(titre, "", function (page) {
-        grilleLevier(page, {
-          cls: "levier",
-          entete: ["Carac.", "Caractéristique"],
-          lignes: caracsOrdre().map(function (name) {
-            return { cle: name, nom: abbrCarac(name), titre: libCarac(name) };
-          }),
-          rangee: function (hote, cls, ligne, i) {
-            return rangeeSigle(hote, cls, ligne.nom, i, ligne.titre);
-          },
-          lire: function (c) { return B.lire(nom, c); },
-          ecrire: function (c, boite, v) { B.ecrire(nom, boite, c, v); },
-          mot: mot,
-          borne: borne,
-          auto: auto,
-          rendu: rendu
-        });
+    var b=block('Réglages des caractéristiques'),B=boitesTable('caracsLeviers'),bande=bandeOnglets(b);
+    function texte(v){return v===Infinity?'∞':fmtP(v);}
+    function grid(page,nom,mot,borne,auto,rendu,lignes){
+      grilleLevier(page,{cls:'levier',entete:['Carac.','Caractéristique'],
+        lignes:(lignes||caracsOrdre()).map(function(c){return {cle:c,nom:abbrCarac(c),titre:libCarac(c)};}),
+        rangee:function(hote,cls,ligne,i){return rangeeSigle(hote,cls,ligne.nom,i,ligne.titre);},
+        lire:function(c){return B.lire(nom,c);},ecrire:function(c,boite,v){B.ecrire(nom,boite,c,v);},
+        mot:mot,borne:borne,auto:auto,rendu:rendu});
+    }
+    function onglet(label,nom,mot,borne,auto,valeur,extra){
+      bande.onglet(label,'',function(page){page.dataset.caracReglage=nom;
+        grid(page,nom,mot,borne,auto,function(c){var v=valeur(c);return {texte:texte(v),zero:v===0,titre:chaineTexteDe(lireCarac(nom,c),'Base',texte(auto(c)))};});
+        if(extra)extra(page);
       });
     }
-    onglet("Total", "total", ["Total", "Total effectif de la caractéristique"], 9999,
-      function (c) { return caracAuto(c); },
-      function (c) {
-        return {
-          texte: fmtP(caracTotal(c)),
-          titre: chaineTexteDe(lireCarac("total", c), "valeur", caracVal(c))
-        };
-      });
-    onglet("XP", "xp", ["Coût", "Coût effectif en xp"], 99999,
-      function (c) { return caracXpDe(c); },
-      function (c) {
-        return {
-          texte: fmtP(caracXp(c)),
-          zero: !caracXp(c),
-          titre: chaineTexteDe(lireCarac("xp", c), fmtP(caracAchat(c)) + " points achetés :",
-                               caracXpDe(c))
-        };
-      });
-    bande.montre(0);
-    return b;
+    onglet('Création','creation',['Création','Points de création effectifs'],50,caracCreationAuto,caracBase);
+    onglet('Valeur','valeur',['Valeur','Valeur hors points de création'],Number.MAX_SAFE_INTEGER,caracAchat,caracValeur,function(page){
+      var anciens=caracsOrdre().filter(function(c){return levierRegleDe(lireCarac('total',c));});if(!anciens.length)return;
+      var details=el('details');details.appendChild(el('summary','pc-block-note','Anciens réglages de total'));page.appendChild(details);
+      grid(details,'total',['Total','Ancien réglage, avant le plafond'],9999,caracVal,function(c){return {texte:texte(chaine(lireCarac('total',c),caracVal(c))),titre:'Réglage conservé de la fiche précédente'};},anciens);
+    });
+    onglet('XP','xp',['Coût','XP dépensé pour la valeur acquise'],Number.MAX_SAFE_INTEGER,caracXpDe,caracXp);
+    onglet('Maximum','max',['Maximum','Maximum avant les avantages'],Number.MAX_SAFE_INTEGER,caracMaxAuto,caracMaximum);
+    onglet('Avantage','avantage',['Bonus','Bonus ajouté après tous les calculs'],Number.MAX_SAFE_INTEGER,function(){return 0;},caracAvantage);
+    bande.montre(0);return b;
   }
   // ---- 17. Affichage (Roll20 seulement) ----
   // window.__owdNight n'existe que sous roll20-fiche.html : sur le site, le
@@ -13457,7 +13438,7 @@
   var journalVue = {query:"", page:0, ouverts:{}};
   var JOURNAL_LIBELLES = {
     name:"Nom", age:"Âge", espece:"Espèce", genre:"Genre", sexe:"Sexe", taille:"Taille", portrait:"Portrait", background:"Bio",
-    caracs:"Caractéristiques", caracsXp:"XP des caractéristiques", xpTotal:"XP", etat:"Réserves", pv:"PV", pe:"PE", pm:"PM", ps:"PS", pr:"PR", ph:"PH", pi:"PI", pc:"PC",
+    caracs:"Caractéristiques", caracsXp:"XP des caractéristiques", xpTotal:"XP", prestige:"Prestige", etat:"Réserves", pv:"PV", pe:"PE", pm:"PM", ps:"PS", pr:"PR", ph:"PH", pi:"PI", pc:"PC",
     comps:"Compétences", techniques:"Techniques", notes:"Notes", messages:"Messages", text:"Texte", mode:"Format", at:"Date", format:"Format",
     inv:"Inventaire", objets:"Objets", nom:"Nom", qte:"Quantité", ou:"Emplacement", dans:"Contenant", emp:"Accroche", rang:"Rang", groupe:"Groupe", ordre:"Ordre", order:"Ordre",
     attaques:"Attaques", defenses:"Défenses", avantages:"Avantages", modules:"Disposition des modules", modActifs:"Modules actifs", mods:"Mods", modData:"Données des modules",
@@ -14472,6 +14453,7 @@
     // DOM mesurerait la MISE EN FORME autant que le calcul.
     __calculs: {
       caracTotal: caracTotal, caracXp: caracXp, creationDepense: creationDepense,
+      caracBase:caracBase, caracValeur:caracValeur, caracMaximum:caracMaximum, caracAvantage:caracAvantage, prixPointCarac:prixPointCarac, creationPoints:creationPoints,
       compBonus: compBonus, compDes: compDes, compXp: compXp,
       pvMax: pvMax, peMax: peMax, pmMax: pmMax, piMax: piMax,
       prMax: prMax, psMax: psMax, phMax: phMax,

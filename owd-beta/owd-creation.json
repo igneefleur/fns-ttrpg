@@ -81,7 +81,7 @@
  ],
  "moyenneHumaine": 20,
  "creation": {
-  "points": 160,
+  "points": 150,
   "min": 0,
   "max": 50
  },
@@ -89,27 +89,32 @@
   "tranches": [
    {
     "de": 1,
-    "a": 100,
+    "a": 50,
     "xp": 5
    },
    {
-    "de": 101,
-    "a": 200,
+    "de": 51,
+    "a": 100,
     "xp": 6
    },
    {
-    "de": 201,
-    "a": 300,
+    "de": 101,
+    "a": 150,
     "xp": 7
    },
    {
-    "de": 301,
-    "a": 400,
+    "de": 151,
+    "a": 200,
     "xp": 8
    }
   ],
   "pas": 1,
-  "largeur": 100
+  "largeur": 50
+ },
+ "maximumCarac": {
+  "parPrestige": 100,
+  "decalage": 1,
+  "illimite": 10
  },
  "avantages": {
   "points": 4

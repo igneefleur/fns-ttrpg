@@ -55,9 +55,9 @@
     
       <link rel="stylesheet" href="../../../../stylesheets/cartes.css?v=24">
     
-      <link rel="stylesheet" href="../../../../stylesheets/owd-fiche.css?v=361">
+      <link rel="stylesheet" href="../../../../stylesheets/owd-fiche.css?v=363">
     
-      <link rel="stylesheet" href="../../../../stylesheets/owd-des3d.css?v=361">
+      <link rel="stylesheet" href="../../../../stylesheets/owd-des3d.css?v=363">
     
     <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -704,6 +704,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#maximum-et-prestige" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maximum et prestige
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonus-d-avantage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonus d'avantage
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1151,6 +1173,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#maximum-et-prestige" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maximum et prestige
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bonus-d-avantage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bonus d'avantage
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1174,7 +1218,7 @@
 <p>Chaque famille d'armes et chaque forme de magie demande une caractéristique : un personnage qui ne l'a pas assez haute ne s'en sert pas.</p>
 <div class="keep">
 <h3 id="lechelle">L'échelle</h3>
-<p>Une caractéristique se note à partir de 0, et 20 est la moyenne humaine : un homme ordinaire, ni chétif ni remarquable, porte 20 partout. L'échelle n'a pas de plafond, et rien n'interdit à une caractéristique de monter aussi haut qu'on la mène.</p>
+<p>Une caractéristique se note à partir de 0, et 20 est la moyenne humaine : un homme ordinaire, ni chétif ni remarquable, porte 20 partout. L'échelle est ouverte. Le prestige fixe le plafond de progression du personnage, avant les bonus d'avantage.</p>
 </div>
 <h3 id="les-quatre-maitrises">Les quatre maîtrises</h3>
 <p>Les quatre premières caractéristiques décident de ce que le personnage emploie et de ce que cela inflige. Chacune gouverne une famille, deux d'armes et deux de magie.</p>
@@ -1190,7 +1234,7 @@
 <p>La Chance donne une réserve que le personnage dépense pour infléchir un résultat.</p>
 <div class="keep">
 <h3 id="la-creation">La création</h3>
-<p>À la création, le joueur répartit 160 points entre les huit caractéristiques. Chacune reçoit de 0 à 50 points.</p>
+<p>À la création, le joueur répartit 150 points entre les huit caractéristiques. Chacune reçoit de 0 à 50 points. Sur une nouvelle fiche, les huit caractéristiques commencent à 0 avant la répartition.</p>
 </div>
 <div class="keep">
 <h3 id="monter-une-caracteristique">Monter une caractéristique</h3>
@@ -1205,28 +1249,87 @@
 </thead>
 <tbody>
 <tr>
-<td>1 à 100</td>
+<td>1 à 50</td>
 <td>5 XP</td>
 </tr>
 <tr>
-<td>101 à 200</td>
+<td>51 à 100</td>
 <td>6 XP</td>
 </tr>
 <tr>
-<td>201 à 300</td>
+<td>101 à 150</td>
 <td>7 XP</td>
 </tr>
 <tr>
-<td>301 à 400</td>
+<td>151 à 200</td>
 <td>8 XP</td>
 </tr>
 </tbody>
 </table>
-<p>Au-delà de 400, le prix d'un point augmente de 1 XP à chaque tranche de 100.</p>
+<p>Au-delà de 200, le prix d'un point augmente de 1 XP à chaque tranche de 50. La valeur atteinte inclut les points de création et les points acquis, mais pas les bonus d’avantage. Seuls les points acquis coûtent de l’XP.</p>
 </div>
 <div class="memo">
-<p>Exemple. Un personnage mène sa Force de 98 à 102. Les points qui la portent à 99 et à 100 coûtent 5 XP chacun, ceux qui la portent à 101 et à 102 coûtent 6 XP chacun : 22 XP en tout.</p>
+<p>Exemple. Un personnage mène sa Force de 48 à 52. Les points qui la portent à 49 et à 50 coûtent 5 XP chacun, ceux qui la portent à 51 et à 52 coûtent 6 XP chacun : 22 XP en tout. Avec 50 points de création et aucun point acquis, le premier point acheté porte la caractéristique à 51 et coûte donc 6 XP.</p>
 </div>
+<h3 id="maximum-et-prestige">Maximum et prestige</h3>
+<p>Le maximum d'une caractéristique vaut 100 × (prestige + 1) jusqu'au prestige 9. À partir du prestige 10, ce maximum est sans limite.</p>
+<table>
+<thead>
+<tr>
+<th>Prestige</th>
+<th>Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>100</td>
+</tr>
+<tr>
+<td>1</td>
+<td>200</td>
+</tr>
+<tr>
+<td>2</td>
+<td>300</td>
+</tr>
+<tr>
+<td>3</td>
+<td>400</td>
+</tr>
+<tr>
+<td>4</td>
+<td>500</td>
+</tr>
+<tr>
+<td>5</td>
+<td>600</td>
+</tr>
+<tr>
+<td>6</td>
+<td>700</td>
+</tr>
+<tr>
+<td>7</td>
+<td>800</td>
+</tr>
+<tr>
+<td>8</td>
+<td>900</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td>10 et plus</td>
+<td>Sans limite</td>
+</tr>
+</tbody>
+</table>
+<p>Le plafond porte sur la somme des points de création et de la valeur acquise. Un point qui dépasserait ce plafond ne peut pas être acheté.</p>
+<h3 id="bonus-d-avantage">Bonus d'avantage</h3>
+<p>Chaque caractéristique possède un bonus d'avantage, égal à 0 par défaut. Ce bonus s'ajoute après l'application du maximum et des autres calculs : il peut donc porter la caractéristique au-dessus du plafond. Il ne consomme aucun point de création et n'augmente pas le coût d'XP.</p>
 </div>
 
 
@@ -1329,21 +1432,21 @@
       
         <script src="../../../../javascripts/night.js"></script>
       
-        <script src="../../../../javascripts/owd-migrations.js?v=361"></script>
+        <script src="../../../../javascripts/owd-migrations.js?v=363"></script>
       
-        <script src="../../../../javascripts/owd-mods.js?v=361"></script>
+        <script src="../../../../javascripts/owd-mods.js?v=363"></script>
       
-        <script src="../../../../javascripts/owd-des3d.js?v=361"></script>
+        <script src="../../../../javascripts/owd-des3d.js?v=363"></script>
       
-        <script src="../../../../javascripts/owd-sync.js?v=361"></script>
+        <script src="../../../../javascripts/owd-sync.js?v=363"></script>
       
-        <script src="../../../../javascripts/owd-meteo.js?v=361"></script>
+        <script src="../../../../javascripts/owd-meteo.js?v=363"></script>
       
-        <script src="../../../../javascripts/owd-monde-data.js?v=361"></script>
+        <script src="../../../../javascripts/owd-monde-data.js?v=363"></script>
       
-        <script src="../../../../javascripts/owd-inventaire-data.js?v=361"></script>
+        <script src="../../../../javascripts/owd-inventaire-data.js?v=363"></script>
       
-        <script src="../../../../javascripts/owd-fiche.js?v=361"></script>
+        <script src="../../../../javascripts/owd-fiche.js?v=363"></script>
       
         <script src="../../../../javascripts/copybtn.js"></script>
       

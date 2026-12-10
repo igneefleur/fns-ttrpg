@@ -82,7 +82,7 @@
   // même version, la beta étant ce que le stable recevra à la fusion) : ce qui
   // compare des versions doit donc l'ôter avant de lire les nombres, et c'est
   // exactement ce que fait OwdMods.compareVersions.
-  var RELEASE_DEFAUT = "5.0.6b";
+  var RELEASE_DEFAUT = "5.0.7b";
   // Entier INDÉPENDANT de la release : il ne monte qu'au changement de forme de
   // l'état du personnage, jamais parce que le majeur a bougé. Ajouter une clé
   // racine avec un défaut n'en est PAS un : normalize() complète une clé
@@ -139,7 +139,7 @@
     ["portrait", "portrait", "s"],
     ["background", "background", "s"], ["notes", "notes", "j"],
     ["de", "de", "s"],
-    ["xpTotal", "xp_total", "n"],
+    ["xpTotal", "xp_total", "n"], ["prestige", "prestige", "n"],
     ["effAutre", "eff_autre", "n"],
     ["effDesactive", "eff_desactive", "b"],
     ["effAlcool", "eff_alcool", "n"], ["effAlcoolSecondes", "eff_alcool_secondes", "n"],
@@ -264,7 +264,7 @@
       // achetés) et ne se range jamais dans
       // l'état : deux endroits pour dire la même chose finiraient par se
       // contredire.
-      xpTotal: 0,
+      xpTotal: 0, prestige: 0,
 
       // ---- l'effort et l'air ----
       effort: "leger", temperature: 20, temperatureMonde: false, qualiteSommeil: "confortable",
@@ -290,14 +290,13 @@
       // Les CLÉS sont SANS ACCENT : elles voyagent en nom d'attribut Roll20 et
       // en fragment de macro (@{Perso|owd_resistance}). Les libellés accentués
       // vivent dans la table d'affichage du bundle, jamais dans l'état.
-      // 20 est la moyenne humaine ; l'échelle n'a pas de plafond et la carte
-      // n'en invente pas — aucune borne haute n'est écrite ici.
-      caracs: { Force: 20, Dexterite: 20, Intelligence: 20, Ferveur: 20,
-                Vigueur: 20, Endurance: 20, Resistance: 20, Chance: 20 },
+      // La répartition commence à zéro ; les valeurs déjà saisies sont conservées.
+      caracs: { Force: 0, Dexterite: 0, Intelligence: 0, Ferveur: 0,
+                Vigueur: 0, Endurance: 0, Resistance: 0, Chance: 0 },
       // Les points achetés à l'expérience, épars : { Force: 3 }.
       caracsXp: {},
-      // LES LEVIERS DES CARACTÉRISTIQUES, même table à trois niveaux. Deux
-      // leviers : « total », et « xp » pour le coût des points achetés.
+      // Cinq étapes : création, valeur, XP, maximum et avantage.
+      // L’ancien total reste conservé pour les fiches qui l’utilisaient.
       caracsLeviers: {},
 
       // ---- ce que le personnage porte à l'instant ----
