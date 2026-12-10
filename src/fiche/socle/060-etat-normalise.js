@@ -200,7 +200,8 @@
     // enregistrement, sans un mot. C'est le prix d'un état qui ne grossit pas
     // tout seul, et c'est pourquoi le catalogue se tient à jour AVANT d'écrire
     // le module qui pose le levier.
-    s.caracsLeviers = tableLeviers(s.caracsLeviers, CARAC_LEVIERS);
+    s.caracsLeviers = tableLeviers(s.caracsLeviers, Object.assign({total:9999}, CARAC_LEVIERS));
+    reprendValeursCaracs(s);
 
     // ---- valeurs courantes ----
     if (!s.etat || typeof s.etat !== "object" || Array.isArray(s.etat)) s.etat = b.etat;
@@ -725,15 +726,57 @@
     var n = parseFloat(v);
     return isFinite(n) ? clamp(Math.round(n * 100) / 100, -9999, 9999) : 0;
   }
-  // Carte de FORÇAGES : le vide EFFACE la clé (absent = calculé), une valeur la
-  // pose. Zéro est une valeur légitime — « forcé à 0 » n'est pas « pas forcé ».
+  // L'ancien levier Total rejoint Valeur, sans couche de calcul supplémentaire.
+  // La création n'est comptée qu'une fois ; les avantages restent indépendants.
+  function reprendValeursCaracs(s) {
+    var tables=s.caracsLeviers, total=tables.total;
+    if(!total)return;
+    var valeur=tables.valeur||{},cles={};
+    Object.keys(total).forEach(function(b){Object.keys(total[b]).forEach(function(c){cles[c]=true;});});
+    function lire(t,c){return function(b){return t&&t[b]?t[b][c]:undefined;};}
+    function affine(l){
+      if(l('force')!==undefined)return {a:0,b:l('force'),force:true};
+      var p=chaineMul(l('m1'))*chaineMul(l('m2')),q=chaineMul(l('m3'))*chaineMul(l('m4'));
+      return {a:p*q,b:((chaineAdd(l('a1'))+chaineAdd(l('a2')))*p+chaineAdd(l('a3'))+chaineAdd(l('a4')))*q};
+    }
+    Object.keys(cles).forEach(function(c){
+      var cr=creation(),base=chaine(lire(tables.creation,c),num(s.caracs[c],0));
+      if(cr)base=clamp(base,num(cr.min,0),num(cr.max,Infinity));
+      var lv=lire(valeur,c),lt=lire(total,c),v=affine(lv),t=affine(lt);
+      var regleValeur=Object.keys(valeur).some(function(k){return valeur[k][c]!==undefined;});
+      var a=t.a*v.a,b=t.a*(base+v.b)+t.b-base;
+      var achat=num(s.caracsXp[c],0),effectif=Math.max(0,chaine(lire(valeur,c),achat));
+      var cible=Math.max(0,chaine(lire(total,c),base+effectif)-base);
+      Object.keys(valeur).forEach(function(k){delete valeur[k][c];});
+      function pose(k,n){if(!valeur[k])valeur[k]={};valeur[k][c]=n;}
+      // Les cas constants et les bornes non linéaires gardent leur résultat exact.
+      if(v.force||t.force||!isFinite(a)||!isFinite(b)||Math.abs(a)>MULT_BORNE||
+         Math.abs(Math.round(Math.max(0,a*achat+b)*100)/100-cible)>.005){pose('force',cible);}
+      else if(!regleValeur){
+        // Conserver les cases existantes lorsque seule la base change.
+        var p=chaineMul(lt('m1'))*chaineMul(lt('m2')),q=chaineMul(lt('m3'))*chaineMul(lt('m4'));
+        if(q){
+          Object.keys(total).forEach(function(k){if(total[k][c]!==undefined)pose(k,total[k][c]);});
+          var ajout=chaineAdd(lt('a3'))+base*p-base/q;
+          if(ajout!==0)pose('a3',ajout);
+        }else pose('force',cible);
+      }else {if(a!==1)pose('m1',a);if(b!==0)pose('a3',b);}
+      var range=tableLeviers({valeur:valeur},CARAC_LEVIERS).valeur;
+      if(Math.abs(Math.max(0,chaine(lire(range,c),achat))-cible)>.005){
+        Object.keys(valeur).forEach(function(k){delete valeur[k][c];});pose('force',cible);
+      }
+    });
+    tables.valeur=valeur;delete tables.total;
+    s.caracsLeviers=tableLeviers(tables,CARAC_LEVIERS);
+  }
+
   // ---------- LES TROIS CATALOGUES DE LEVIERS ----------
   // UN LEVIER ABSENT D'ICI EST JETÉ EN SILENCE au premier rangement : le
   // rangement boucle sur ces tables, jamais sur l'état. Écrire le module avant
   // le catalogue, c'est écrire un réglage qui disparaît au rechargement sans
   // qu'aucune erreur ne paraisse. La valeur est la BORNE des ajouts de ce
   // levier — l'échelle de ce qu'il règle, pas un plafond de jeu.
-  var CARAC_LEVIERS = { creation: 50, valeur: Number.MAX_SAFE_INTEGER, xp: Number.MAX_SAFE_INTEGER, max: Number.MAX_SAFE_INTEGER, avantage: Number.MAX_SAFE_INTEGER, total: 9999 };
+  var CARAC_LEVIERS = { creation: 50, valeur: Number.MAX_SAFE_INTEGER, xp: Number.MAX_SAFE_INTEGER, max: Number.MAX_SAFE_INTEGER, avantage: Number.MAX_SAFE_INTEGER };
   var CAP_LEVIERS = { max: 99999 };
   var COMP_LEVIERS = { bonus: 999, des: 99, xp: 9999, rupture: 99, offerts: 99 };
 
@@ -795,6 +838,7 @@
     return out;
   }
 
+  // Carte de forçages : zéro est une valeur explicite, le vide efface la clé.
   function carteForcages(src) {
     var out = {};
     if (!src || typeof src !== "object" || Array.isArray(src)) return out;

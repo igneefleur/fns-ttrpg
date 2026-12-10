@@ -116,9 +116,8 @@
   function caracXpDe(c,achat) { var base=caracBase(c);return Math.round((caracCoutCumule(base+caracValeur(c,achat))-caracCoutCumule(base))*100)/100; }
   function caracXp(c,achat) { return chaine(lireCarac('xp',c),caracXpDe(c,achat)); }
   function caracsXpDepense() {var t=0;caracsOrdre().forEach(function(c){t+=caracXp(c);});return t;}
-  // L'ancien levier Total garde son sens pour les fiches qui l'employaient.
   // Le plafond reste appliqué avant le bonus final d’avantage.
-  function caracTotalBrut(c) { return Math.max(0,Math.min(caracMaximum(c),chaine(lireCarac('total',c),caracVal(c)))); }
+  function caracTotalBrut(c) { return Math.max(0,Math.min(caracMaximum(c),caracVal(c))); }
   function caracTotal(c) { return pub('caracTotal',caracTotalBrut(c),{carac:c})+caracAvantage(c); }
 
   // ---- capacités dérivées ----

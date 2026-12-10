@@ -5,14 +5,8 @@
     var tete = el("div", "pc-crow-top pc-caracs-tete head");
     tete.appendChild(el("span", null, "Nom"));
     var libelles = el("div", "pc-carac-legendes");
-    function teteCase(jeu, edit) {
-      var c = el("span");
-      c.appendChild(el("span", "pc-jeu-only", jeu));
-      c.appendChild(el("span", "pc-edit-only", edit));
-      libelles.appendChild(c);
-    }
-    teteCase("VAL", "Création");
-    teteCase("MOD", "XP");
+    libelles.appendChild(el("span", null, "VAL"));
+    libelles.appendChild(el("span", null, "MOD"));
     tete.appendChild(libelles);
     b.appendChild(tete);
 
@@ -27,9 +21,9 @@
 
       var duo = el("div", "pc-segs pc-carac-segs");
 
-      // CASE 1 : VALEUR en jeu, CRÉATION sous le rouage.
+      // Le total reste visible, y compris pendant les réglages.
       var cVal = el("span", "c pc-info");
-      var val = el("span", "pc-jeu-only pc-carac-val", "");
+      var val = el("span", "pc-carac-val", "");
       val.title = "Valeur";
       var creationInput = el("input", "pc-edit-only pc-edit-field pc-carac-input");
       creationInput.type = "number";
@@ -53,12 +47,11 @@
         refresh();
       });
       cVal.appendChild(val);
-      cVal.appendChild(creationInput);
       duo.appendChild(cVal);
 
-      // CASE 2 : MOD en jeu, XP sous le rouage.
+      // Le modificateur utilise le total, avantages compris.
       var cMod = el("span", "c pc-info");
-      var mod = el("span", "pc-jeu-only pc-carac-mod", "");
+      var mod = el("span", "pc-carac-mod", "");
       mod.title = "Modificateur";
       var xpInput = el("input", "pc-edit-only pc-edit-field pc-carac-input");
       xpInput.type = "number";
@@ -83,14 +76,17 @@
         refresh();
       });
       cMod.appendChild(mod);
-      cMod.appendChild(xpInput);
       duo.appendChild(cMod);
 
       top.appendChild(duo);
       row.appendChild(top);
+      var edition=el("div","pc-carac-edition pc-edit-only");
+      edition.appendChild(fld("Création",creationInput));
+      edition.appendChild(fld("XP",xpInput));
+      row.appendChild(edition);
 
       hooks.push(function () {
-        var regle = ["creation","valeur","total","max","avantage"].some(function(k){return levierRegleDe(lireCarac(k,name));});
+        var regle = ["creation","valeur","max","avantage"].some(function(k){return levierRegleDe(lireCarac(k,name));});
         var total = caracTotal(name);
         var bonus = Math.floor(total / 5);
         val.textContent = String(total);
