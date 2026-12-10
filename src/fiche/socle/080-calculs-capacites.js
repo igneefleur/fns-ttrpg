@@ -49,12 +49,19 @@
   function lireComp(nom, id) { return lireTable("compsLeviers", nom, id); }
 
   // ---- caractéristiques ----
-  // La valeur d'une caractéristique : sa part de création plus les points
-  // achetés à l'expérience. C'est elle qui entre dans la chaîne des leviers.
-  function caracBase(c) { return num(state.caracs[c], 0); }
+  function caracCreationAuto(c) { return num(state.caracs[c], 0); }
+  function caracBase(c) {
+    var v=chaine(lireCarac('creation',c),caracCreationAuto(c)),cr=creation();
+    return cr?clamp(v,num(cr.min,0),num(cr.max,Infinity)):v;
+  }
   function caracAchat(c) { return Math.max(0, Math.round(num((state.caracsXp || {})[c], 0))); }
-  function caracVal(c) { return caracBase(c) + caracAchat(c); }
+  function caracValeur(c,achat) { return Math.max(0,chaine(lireCarac('valeur',c),achat===undefined?caracAchat(c):achat)); }
+  function caracVal(c,achat) { return caracBase(c)+caracValeur(c,achat); }
   function caracAuto(c) { return caracVal(c); }
+  function prestige() { return Math.max(0,Math.floor(num(state.prestige,0))); }
+  function caracMaxAuto() { var r=D().maximumCarac;if(!r||prestige()>=r.illimite)return Infinity;return r.parPrestige*(prestige()+r.decalage); }
+  function caracMaximum(c) { return Math.max(0,chaine(lireCarac('max',c),caracMaxAuto())); }
+  function caracAvantage(c) { return chaine(lireCarac('avantage',c),0); }
 
   // ---- création ----
   // Budget et bornes viennent des règles. Sans elles, aucun contrôle : la
@@ -97,22 +104,22 @@
     var der = tr[tr.length - 1], larg = Math.max(1, num(p.largeur, 1));
     return num(der.xp, 0) + num(p.pas, 0) * Math.ceil((v - num(der.a, 0)) / larg);
   }
-  // Ce que coûtent les points achetés d'une caractéristique, de sa valeur de
-  // création jusqu'à sa valeur actuelle.
-  function caracXpDe(c) {
-    var b = caracBase(c), n = caracAchat(c), t = 0, i, p;
-    for (i = 1; i <= n; i++) { p = prixPointCarac(b + i); t += p === null ? 0 : p; }
-    return t;
+  // Somme du tarif par point, sans boucle proportionnelle à la caractéristique.
+  // La partie fractionnaire des leviers garde aussi son coût proportionnel.
+  function caracCoutCumule(v) {
+    var p=D().progressionCarac,tr=p&&Array.isArray(p.tranches)?p.tranches:[];
+    if(!tr.length)return 0;v=Math.max(0,v);var total=0;
+    tr.forEach(function(t){total+=clamp(v-(t.de-1),0,t.a-t.de+1)*t.xp;});
+    var last=tr[tr.length-1],extra=Math.max(0,v-last.a),width=Math.max(1,p.largeur),blocks=Math.floor(extra/width),rest=extra-blocks*width;
+    return total+width*(blocks*last.xp+p.pas*blocks*(blocks+1)/2)+rest*(last.xp+p.pas*(blocks+1));
   }
-  // Le coût effectif : celui des règles, passé à la chaîne du levier « xp ».
-  function caracXp(c) { return chaine(lireCarac("xp", c), caracXpDe(c)); }
-  function caracsXpDepense() {
-    var t = 0;
-    caracsOrdre().forEach(function (c) { t += caracXp(c); });
-    return t;
-  }
-  function caracTotalBrut(c) { return chaine(lireCarac("total", c), caracVal(c)); }
-  function caracTotal(c) { return pub("caracTotal", caracTotalBrut(c), { carac: c }); }
+  function caracXpDe(c,achat) { var base=caracBase(c);return Math.round((caracCoutCumule(base+caracValeur(c,achat))-caracCoutCumule(base))*100)/100; }
+  function caracXp(c,achat) { return chaine(lireCarac('xp',c),caracXpDe(c,achat)); }
+  function caracsXpDepense() {var t=0;caracsOrdre().forEach(function(c){t+=caracXp(c);});return t;}
+  // L'ancien levier Total garde son sens pour les fiches qui l'employaient.
+  // Le plafond reste appliqué avant le bonus final d’avantage.
+  function caracTotalBrut(c) { return Math.max(0,Math.min(caracMaximum(c),chaine(lireCarac('total',c),caracVal(c)))); }
+  function caracTotal(c) { return pub('caracTotal',caracTotalBrut(c),{carac:c})+caracAvantage(c); }
 
   // ---- capacités dérivées ----
   // UNE SEULE fonction de calcul pour toutes : la formule vient de

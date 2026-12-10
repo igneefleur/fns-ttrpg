@@ -27,16 +27,15 @@
       // compétences + coût saisi des techniques + points de caractéristique
       // achetés) et ne se range jamais ici :
       // deux endroits pour dire la même chose finiraient par se contredire.
-      xpTotal: 0,
+      xpTotal: 0, prestige: 0,
 
       // ---- caractéristiques ----
       // Les CLÉS sont SANS ACCENT : elles voyagent en nom d'attribut Roll20 et
       // en fragment de macro (@{Perso|owd_resistance}). Les libellés accentués
       // vivent dans LIBELLES_CARAC, jamais dans l'état.
-      // 20 est la moyenne humaine ; l'échelle n'a pas de plafond et la fiche
-      // n'en invente pas — aucune borne haute n'est écrite ici.
-      caracs: { Force: 20, Dexterite: 20, Intelligence: 20, Ferveur: 20,
-                Vigueur: 20, Endurance: 20, Resistance: 20, Chance: 20 },
+      // La répartition commence à zéro ; les valeurs déjà saisies sont conservées.
+      caracs: { Force: 0, Dexterite: 0, Intelligence: 0, Ferveur: 0,
+                Vigueur: 0, Endurance: 0, Resistance: 0, Chance: 0 },
       // LES POINTS ACHETÉS À L'EXPÉRIENCE, par caractéristique, à part de la
       // répartition de création que porte `caracs`. Deux cartes et non une
       // valeur : le prix d'un point dépend de la valeur qu'il fait atteindre,
@@ -45,7 +44,8 @@
       // ÉPARSE : une caractéristique à 0 point acheté n'y figure pas.
       caracsXp: {},
       // LES LEVIERS DU MENEUR, en TABLE À TROIS NIVEAUX : levier, puis boîte,
-      // puis caractéristique. Un seul levier ici, « total », et ses neuf boîtes :
+      // puis caractéristique. Cinq étapes et leurs neuf boîtes : création, valeur, XP, maximum et avantage.
+      // L’ancien levier total reste lisible pour conserver les réglages existants :
       //     forçage  |  a1 a2  ×  m1 m2  |  a3 a4  ×  m3 m4
       // soit  (((base + a1 + a2) × m1 × m2) + a3 + a4) × m3 × m4,
       // et le forçage court-circuite tout.

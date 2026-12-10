@@ -237,7 +237,7 @@
         function () { return lire("force"); },
         function (v) { opts.ecrire(cle, "force", v); },
         function () { return opts.auto(cle); },
-        "Valeur imposée — vide = valeur calculée.", reg));
+        "Valeur imposée — vide = valeur calculée.", reg, Math.max(99999,opts.borne||99999)));
       ["a1", "a2"].forEach(function (bx) { row.appendChild(ajout(bx)); });
       row.appendChild(el("span", "rule"));
       ["m1", "m2"].forEach(function (bx) { row.appendChild(facteur(bx)); });

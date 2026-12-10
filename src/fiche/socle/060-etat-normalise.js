@@ -95,6 +95,7 @@
     s.notes = normaliseNotes(s.notes);
     if (!s.de) s.de = DE_DEFAUT;
     s.xpTotal = Math.max(0, num(s.xpTotal, 0));
+    s.prestige = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(num(s.prestige, 0))));
     s.effort = String(s.effort == null ? "" : s.effort) || b.effort;
     s.qualiteSommeil = String(s.qualiteSommeil == null ? "" : s.qualiteSommeil) || b.qualiteSommeil;
     var qualitesSommeil = D().temps && Array.isArray(D().temps.qualitesSommeil) ? D().temps.qualitesSommeil : [];
@@ -172,17 +173,17 @@
 
     // ---- caractéristiques ----
     // Les huit du socle, plus toute caractéristique que les règles déclarent
-    // aujourd'hui : une caractéristique ajoutée demain arrive à sa valeur
-    // moyenne sans migration ni montée de schéma.
+    // aujourd'hui : une caractéristique ajoutée demain arrive à zéro
+    // sans modifier les valeurs existantes.
     if (!s.caracs || typeof s.caracs !== "object" || Array.isArray(s.caracs)) s.caracs = b.caracs;
-    var moyenne = num(D().moyenneHumaine, 20);
+    var departCarac = 0;
     var listeCaracs = CARACS.slice();
     caracsData().forEach(function (c) {
       if (c && c.cle && listeCaracs.indexOf(c.cle) < 0) listeCaracs.push(c.cle);
     });
     Object.keys(s.caracs).forEach(function (k) { if (listeCaracs.indexOf(k) < 0) listeCaracs.push(k); });
     listeCaracs.forEach(function (c) {
-      s.caracs[c] = clamp(num(s.caracs[c], moyenne), -9999, 9999);
+      s.caracs[c] = clamp(num(s.caracs[c], departCarac), -9999, 9999);
     });
     // Les points achetés : entiers positifs, et un zéro ne s'écrit pas. Une
     // clé qui n'est plus une caractéristique connue est GARDÉE, comme dans
@@ -191,7 +192,7 @@
       ? s.caracsXp : {};
     s.caracsXp = {};
     Object.keys(achats).forEach(function (c) {
-      var n = clamp(Math.round(num(achats[c], 0)), 0, 99999);
+      var n = clamp(Math.round(num(achats[c], 0)), 0, Number.MAX_SAFE_INTEGER);
       if (n > 0) s.caracsXp[c] = n;
     });
     // LES LEVIERS. Le rangement boucle sur le CATALOGUE, jamais sur l'état : un
@@ -732,7 +733,7 @@
   // le catalogue, c'est écrire un réglage qui disparaît au rechargement sans
   // qu'aucune erreur ne paraisse. La valeur est la BORNE des ajouts de ce
   // levier — l'échelle de ce qu'il règle, pas un plafond de jeu.
-  var CARAC_LEVIERS = { total: 9999, xp: 99999 };
+  var CARAC_LEVIERS = { creation: 50, valeur: Number.MAX_SAFE_INTEGER, xp: Number.MAX_SAFE_INTEGER, max: Number.MAX_SAFE_INTEGER, avantage: Number.MAX_SAFE_INTEGER, total: 9999 };
   var CAP_LEVIERS = { max: 99999 };
   var COMP_LEVIERS = { bonus: 999, des: 99, xp: 9999, rupture: 99, offerts: 99 };
 
@@ -766,7 +767,7 @@
           if (cles && !cles[cle]) return;
           var v = parseFloat(force[cle]);
           if (!isFinite(v)) return;          // vide = pas de forçage
-          pose("force", cle, clamp(Math.round(v * 100) / 100, -99999, 99999));
+          pose("force", cle, clamp(Math.round(v * 100) / 100, -Math.max(99999, borne), Math.max(99999, borne)));
         });
       }
       BOITES_AJOUT.forEach(function (boite) {

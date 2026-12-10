@@ -148,6 +148,7 @@
     // DOM mesurerait la MISE EN FORME autant que le calcul.
     __calculs: {
       caracTotal: caracTotal, caracXp: caracXp, creationDepense: creationDepense,
+      caracBase:caracBase, caracValeur:caracValeur, caracMaximum:caracMaximum, caracAvantage:caracAvantage, prixPointCarac:prixPointCarac, creationPoints:creationPoints,
       compBonus: compBonus, compDes: compDes, compXp: compXp,
       pvMax: pvMax, peMax: peMax, pmMax: pmMax, piMax: piMax,
       prMax: prMax, psMax: psMax, phMax: phMax,

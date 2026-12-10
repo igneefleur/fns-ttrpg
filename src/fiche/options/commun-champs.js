@@ -23,17 +23,18 @@
                        borne, titre, reg);
   }
   // Un champ de FORÇAGE : vide = valeur calculée (undefined, distinct de 0).
-  function champForceVal(lire, ecrire, auto, titre, reg) {
+  function champForceVal(lire, ecrire, auto, titre, reg, borne) {
+    borne=borne===undefined?99999:borne;
     var inp = el("input", "force");
     champNombreSigne(inp); inp.step = "any";
     inp.title = titre;
     inp.addEventListener("input", function () {
       var v = litNombreSigne(inp.value);
-      ecrire(isFinite(v) ? clamp(Math.round(v * 100) / 100, -99999, 99999) : undefined);
+      ecrire(isFinite(v) ? clamp(Math.round(v * 100) / 100, -borne, borne) : undefined);
       refresh();
     });
     (reg || hooks).push(function () {
-      inp.placeholder = fmtP(auto());
+      var automatique=auto();inp.placeholder = automatique===Infinity?"∞":fmtP(automatique);
       var cur = lire();
       if (document.activeElement !== inp) inp.value = cur === undefined ? "" : cur;
     });

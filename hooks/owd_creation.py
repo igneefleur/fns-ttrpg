@@ -246,7 +246,7 @@ def _caracs(txt):
 
 
 def _creation(txt):
-    """« répartit 160 points entre les huit caractéristiques. Chacune reçoit de
+    """« répartit 150 points entre les huit caractéristiques. Chacune reçoit de
     0 à 50 points » : le budget de départ et les deux bornes d'une
     caractéristique à la création."""
     corps = _section(txt, "La création", "création")
@@ -256,6 +256,15 @@ def _creation(txt):
     if mini > maxi:
         raise ErreurRegles(f"création : la borne basse ({mini}) dépasse la haute ({maxi})")
     return {"points": budget, "min": mini, "max": maxi}
+
+
+def _maximum_caracs(txt):
+    corps = _section(txt, "Maximum et prestige", "maximum des caractéristiques")
+    regle = _un(r"vaut (\d+) × \(prestige \+ (\d+)\) jusqu'au prestige (\d+)", corps, "maximum : progression par prestige")
+    illimite = int(_un(r"À partir du prestige (\d+), ce maximum est sans limite", corps, "maximum : prestige sans limite").group(1))
+    if int(regle.group(3)) != illimite - 1:
+        raise ErreurRegles("maximum : les prestiges limités et illimités ne se suivent pas")
+    return {"parPrestige": int(regle.group(1)), "decalage": int(regle.group(2)), "illimite": illimite}
 
 
 # « | 51 à 100 | 6 XP | »
@@ -1066,6 +1075,7 @@ def _jeu(docs):
                                         "la moyenne humaine").group(1))
         jeu["creation"] = _creation(carac_md)
         jeu["progressionCarac"] = _progression(carac_md)
+        jeu["maximumCarac"] = _maximum_caracs(carac_md)
 
     # « le joueur reçoit 4 points d'avantage » : le budget des avantages
     if av_md is not None:

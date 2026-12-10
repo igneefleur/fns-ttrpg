@@ -38,7 +38,7 @@
       creationInput.addEventListener("input", function () {
         var v = parseInt(creationInput.value, 10);
         if (!isFinite(v)) return;
-        var avant = caracBase(name), cr = creation();
+        var avant = caracCreationAuto(name), cr = creation();
         v = Math.round(v);
         if (v === avant) return;
         if (cr) {
@@ -46,10 +46,10 @@
           if (v > avant) {
             var libre = creationPoints() - creationDepense() + avant;
             if (v > libre) v = Math.max(avant, libre);
-            if (v <= avant) { flash("Points de création épuisés."); return; }
+            if (v <= avant) { creationInput.value=avant;flash("Points de création épuisés."); return; }
           }
         }
-        state.caracs[name] = clamp(v, -9999, 9999);
+        creationInput.value=v;state.caracs[name] = clamp(v, -9999, 9999);
         refresh();
       });
       cVal.appendChild(val);
@@ -72,13 +72,10 @@
         apres = Math.max(0, Math.round(apres));
         if (apres === avant) return;
         if (apres > avant) {
-          var base = caracBase(name), cout = 0, i, prix;
-          for (i = avant + 1; i <= apres; i++) {
-            prix = prixPointCarac(base + i);
-            if (prix === null) return;
-            cout += prix;
-          }
-          if (xpRestant() < cout) { flash("XP insuffisant."); return; }
+          if(prixPointCarac(caracVal(name,apres))===null){xpInput.value=avant;return;}
+          if(caracVal(name,apres)>caracMaximum(name)){xpInput.value=avant;flash('Maximum de '+libCarac(name)+' atteint ('+fmtP(caracMaximum(name))+').');return;}
+          var cout=caracXp(name,apres)-caracXp(name);
+          if(xpRestant()<cout){xpInput.value=avant;flash('XP insuffisant.');return;}
         }
         if (!state.caracsXp) state.caracsXp = {};
         if (apres > 0) state.caracsXp[name] = apres;
@@ -93,16 +90,15 @@
       row.appendChild(top);
 
       hooks.push(function () {
-        var regle = levierRegleDe(lireCarac("total", name));
+        var regle = ["creation","valeur","total","max","avantage"].some(function(k){return levierRegleDe(lireCarac(k,name));});
         var total = caracTotal(name);
         var bonus = Math.floor(total / 5);
         val.textContent = String(total);
         mod.textContent = (bonus > 0 ? "+" : "") + String(bonus);
         val.classList.toggle("adj", regle);
-        val.title = "Valeur — " + chaineTexteDe(lireCarac("total", name), "valeur", caracVal(name)) +
-                    (regle ? " = " + fmtP(total) : "");
+        val.title='Création '+fmtP(caracBase(name))+' · Valeur '+fmtP(caracValeur(name))+' · Maximum '+(caracMaximum(name)===Infinity?'∞':fmtP(caracMaximum(name)))+' · Avantage '+sign(caracAvantage(name));
         mod.title = "Modificateur — floor(" + total + " / 5) = " + bonus;
-        if (document.activeElement !== creationInput) creationInput.value = caracBase(name);
+        if (document.activeElement !== creationInput) creationInput.value = caracCreationAuto(name);
         if (document.activeElement !== xpInput) xpInput.value = caracAchat(name);
       });
       b.appendChild(row);

@@ -270,7 +270,13 @@
       if (isFinite(v)) { state.xpTotal = Math.max(0, v); refresh(); }
     });
     hooks.push(function () { if (document.activeElement !== xpIn) xpIn.value = state.xpTotal; });
-    mrow.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
+    var ruptureColumn=el('div','pc-id-rupture-prestige');
+    ruptureColumn.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
+    var prestigeInput=el('input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
+    prestigeInput.addEventListener('input',function(){var n=Number(prestigeInput.value);if(prestigeInput.value!==''&&Number.isSafeInteger(n)&&n>=0){state.prestige=n;refresh();}});
+    prestigeInput.addEventListener('blur',function(){prestigeInput.value=prestige();});
+    hooks.push(function(){if(document.activeElement!==prestigeInput)prestigeInput.value=prestige();});
+    ruptureColumn.appendChild(fld('Prestige',prestigeInput));mrow.appendChild(ruptureColumn);
     mrow.appendChild(meter("XP dépensé",xpDepense,function(){return state.xpTotal;},"Expérience dépensée / totale",xpIn));
     var mrow2=el("div","pc-id-meters pc-id-portage");
     mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));

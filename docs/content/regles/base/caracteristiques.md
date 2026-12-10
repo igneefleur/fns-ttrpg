@@ -10,7 +10,7 @@ Chaque famille d'armes et chaque forme de magie demande une caractéristique : u
 
 ### L'échelle
 
-Une caractéristique se note à partir de 0, et 20 est la moyenne humaine : un homme ordinaire, ni chétif ni remarquable, porte 20 partout. L'échelle n'a pas de plafond, et rien n'interdit à une caractéristique de monter aussi haut qu'on la mène.
+Une caractéristique se note à partir de 0, et 20 est la moyenne humaine : un homme ordinaire, ni chétif ni remarquable, porte 20 partout. L'échelle est ouverte. Le prestige fixe le plafond de progression du personnage, avant les bonus d'avantage.
 
 </div>
 
@@ -42,7 +42,7 @@ La Chance donne une réserve que le personnage dépense pour infléchir un résu
 
 ### La création {#la-creation}
 
-À la création, le joueur répartit 160 points entre les huit caractéristiques. Chacune reçoit de 0 à 50 points.
+À la création, le joueur répartit 150 points entre les huit caractéristiques. Chacune reçoit de 0 à 50 points. Sur une nouvelle fiche, les huit caractéristiques commencent à 0 avant la répartition.
 
 </div>
 
@@ -56,19 +56,43 @@ La table ci-dessous donne le prix d'un point selon la valeur atteinte.
 
 | Valeur atteinte | Prix d'un point |
 |---|---|
-| 1 à 100 | 5 XP |
-| 101 à 200 | 6 XP |
-| 201 à 300 | 7 XP |
-| 301 à 400 | 8 XP |
+| 1 à 50 | 5 XP |
+| 51 à 100 | 6 XP |
+| 101 à 150 | 7 XP |
+| 151 à 200 | 8 XP |
 
-Au-delà de 400, le prix d'un point augmente de 1 XP à chaque tranche de 100.
+Au-delà de 200, le prix d'un point augmente de 1 XP à chaque tranche de 50. La valeur atteinte inclut les points de création et les points acquis, mais pas les bonus d’avantage. Seuls les points acquis coûtent de l’XP.
 
 </div>
 
 <div class="memo" markdown>
 
-Exemple. Un personnage mène sa Force de 98 à 102. Les points qui la portent à 99 et à 100 coûtent 5 XP chacun, ceux qui la portent à 101 et à 102 coûtent 6 XP chacun : 22 XP en tout.
+Exemple. Un personnage mène sa Force de 48 à 52. Les points qui la portent à 49 et à 50 coûtent 5 XP chacun, ceux qui la portent à 51 et à 52 coûtent 6 XP chacun : 22 XP en tout. Avec 50 points de création et aucun point acquis, le premier point acheté porte la caractéristique à 51 et coûte donc 6 XP.
 
 </div>
+
+### Maximum et prestige {#maximum-et-prestige}
+
+Le maximum d'une caractéristique vaut 100 × (prestige + 1) jusqu'au prestige 9. À partir du prestige 10, ce maximum est sans limite.
+
+| Prestige | Maximum |
+|---|---|
+| 0 | 100 |
+| 1 | 200 |
+| 2 | 300 |
+| 3 | 400 |
+| 4 | 500 |
+| 5 | 600 |
+| 6 | 700 |
+| 7 | 800 |
+| 8 | 900 |
+| 9 | 1 000 |
+| 10 et plus | Sans limite |
+
+Le plafond porte sur la somme des points de création et de la valeur acquise. Un point qui dépasserait ce plafond ne peut pas être acheté.
+
+### Bonus d'avantage {#bonus-d-avantage}
+
+Chaque caractéristique possède un bonus d'avantage, égal à 0 par défaut. Ce bonus s'ajoute après l'application du maximum et des autres calculs : il peut donc porter la caractéristique au-dessus du plafond. Il ne consomme aucun point de création et n'augmente pas le coût d'XP.
 
 </div>

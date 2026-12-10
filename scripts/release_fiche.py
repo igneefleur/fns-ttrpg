@@ -454,6 +454,8 @@ def main():
     if not lancer("Exposition et récupérations", ["node", "scripts/test_exposition_recuperations.js"], racine):
         return 1
 
+    if not lancer("Caractéristiques : création, XP et prestige", ["node", "scripts/test_caracteristiques.js"], racine):
+        return 1
     if not lancer("Journal des changements", ["node", "scripts/test_journal.js"], racine):
         return 1
 
