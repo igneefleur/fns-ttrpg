@@ -863,8 +863,8 @@ html.night .pc-vital-res.t-pi, html.night .pc-eff-partie.t-pi { --teinte: #fffff
 
 /* ---- caractéristiques ----
    Une ligne = le sigle puis DEUX cases soudées. Comme dans MIA, une seule
-   entête reprend exactement le même squelette : [VALEUR | MOD] en jeu,
-   [CRÉATION | XP] sous le rouage. */
+   entête reprend exactement le même squelette : [VALEUR | MOD].
+   Les champs de réglage apparaissent en dessous, sans masquer le total. */
 [data-module="caracs"] { --pc-carac-espacement: .24rem; }
 .pc-crow { display: flex; flex-direction: column; gap: .1rem; padding: .18rem .1rem var(--pc-carac-espacement); }
 .pc-crow-top { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: stretch; gap: .35rem; }
@@ -874,21 +874,19 @@ html.night .pc-vital-res.t-pi, html.night .pc-eff-partie.t-pi { --teinte: #fffff
   font-variant-numeric: tabular-nums; letter-spacing: 0;
 }
 .pc-carac-val, .pc-carac-mod { color: #fff; }
-html:not(.night) [data-module="caracs"]:not(.editing) .pc-carac-segs > .c:has(> .pc-jeu-only) {
+html:not(.night) [data-module="caracs"] .pc-carac-segs > .c:has(> .pc-carac-val, > .pc-carac-mod) {
   background: color-mix(in srgb, var(--pc-segs-info-bg) 48%, #000);
 }
 .pc-carac-segs > .pc-carac-abbr,
 .pc-carac-segs > .pc-carac-abbr:hover {
   background: var(--sur-bandeau); color: #1a1a1a;
 }
-.pc-block[data-module="caracs"].editing .pc-carac-segs > .c:has(> input) {
-  background: var(--card); padding: 0;
+.pc-carac-edition {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem;
+  margin-inline-start: 2.95rem; padding-block: .1rem .2rem;
 }
-/* Sous le rouage, la lecture disparaît réellement : une case porte soit son
-   résultat, soit son champ, jamais les deux. */
-.pc-block[data-module="caracs"].editing .pc-jeu-only { display: none !important; }
 .pc-carac-input {
-  width: 100%; min-width: 0; height: 100%; box-sizing: border-box;
+  width: 100%; min-width: 0; box-sizing: border-box;
   border: 0; border-radius: 0; background: transparent; color: var(--ink);
   font: inherit; font-size: .66rem; font-weight: 700; line-height: 1;
   text-align: center; font-variant-numeric: tabular-nums;
