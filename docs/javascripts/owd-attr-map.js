@@ -82,7 +82,7 @@
   // même version, la beta étant ce que le stable recevra à la fusion) : ce qui
   // compare des versions doit donc l'ôter avant de lire les nombres, et c'est
   // exactement ce que fait OwdMods.compareVersions.
-  var RELEASE_DEFAUT = "5.0.8b";
+  var RELEASE_DEFAUT = "5.0.9b";
   // Entier INDÉPENDANT de la release : il ne monte qu'au changement de forme de
   // l'état du personnage, jamais parce que le majeur a bougé. Ajouter une clé
   // racine avec un défaut n'en est PAS un : normalize() complète une clé
@@ -185,6 +185,7 @@
     // d'Outward n'en donnant aucune. Le perdre au repli effacerait des noms que
     // le joueur seul a écrits, et que rien d'autre ne sait redire.
     ["comps", "competences"],
+    ["compsDisposition", "competences_disposition"],
     // LA TABLE DE LEVIERS des compétences : bonus, dés, xp et rupture.
     ["compsLeviers", "comps_leviers"],
     ["techniques", "techniques"],
@@ -322,6 +323,7 @@
       // ses modificateurs du même geste, sans un mot.
       // Une entrée : { id, nom, groupe, rang }, rang entier de 0 à 5.
       comps: [],
+      compsDisposition: null,
       // LES LEVIERS DES COMPÉTENCES, indexés par l'ID de la compétence et jamais
       // par son nom — un nom se renomme, un levier ne doit pas se perdre avec.
       // Quatre leviers : bonus, dés, xp, rupture.

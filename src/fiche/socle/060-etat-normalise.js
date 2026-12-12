@@ -78,6 +78,38 @@
     });
     return out;
   }
+  // Les diviseurs organisent une liste de références : jamais de faux rangs,
+  // de coûts ou de compétences fictives dans les calculs et les armes.
+  function rangeDispositionComps(s) {
+    var comps=s.comps||[],parId={},vus={},ordre=[],resultat=[],groupe="";
+    comps.forEach(function(c){parId[c.id]=c;});
+    var source=s.compsDisposition;
+    if(!Array.isArray(source)){
+      source=[];var groupes=[];
+      comps.forEach(function(c){var g=c.groupe||"";if(groupes.indexOf(g)<0)groupes.push(g);});
+      groupes.forEach(function(g){
+        if(g)source.push({id:uid("cd"),type:"divider",nom:g,replie:false});
+        else if(source.length)source.push({id:uid("cd"),type:"divider",nom:"Sans groupe",replie:false});
+        comps.forEach(function(c){if((c.groupe||"")===g)source.push({id:c.id,type:"comp"});});
+      });
+    }
+    source.forEach(function(x){
+      if(!x||typeof x!=="object")return;
+      var id=String(x.id||"");
+      if(x.type==="divider"){
+        if(!id||vus[id]||parId[id])id=uid("cd");
+        vus[id]=true;ordre.push({id:id,type:"divider",nom:String(x.nom||"").trim(),replie:x.replie===true});
+      }else if(parId[id]&&!vus[id]){vus[id]=true;ordre.push({id:id,type:"comp"});}
+    });
+    comps.forEach(function(c){if(!vus[c.id]){vus[c.id]=true;ordre.push({id:c.id,type:"comp"});}});
+    ordre.forEach(function(x){
+      if(x.type==="divider")groupe=x.nom;
+      else {var c=parId[x.id];c.groupe=groupe;resultat.push(c);}
+    });
+    s.compsDisposition=ordre;s.comps=resultat;
+    return ordre;
+  }
+
   function normalize(s) {
     var b = blank();
     if (!s || typeof s !== "object") return b;
@@ -239,6 +271,7 @@
     });
     // Les leviers ne parlent que de compétences qui existent : une clé orpheline
     // (compétence supprimée par une version qui l'ignorait) voyagerait pour rien.
+    rangeDispositionComps(s);
     s.compsLeviers = tableLeviers(s.compsLeviers, COMP_LEVIERS, vusComps);
 
     if (s.taille === "enorme") s.taille = "tres-grande";

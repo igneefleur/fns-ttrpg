@@ -1,9 +1,4 @@
-  // ---- 8. Compétences ----
-  // LES RÈGLES NE DONNENT AUCUNE LISTE DE COMPÉTENCES : le joueur nomme les
-  // siennes, et la fiche n'en propose pas — une liste d'exemples passerait pour
-  // une règle du livre alors qu'elle n'y est pas. D'où un tableau d'entrées à
-  // id stable, un champ « groupe » libre pour que chacun range comme il veut,
-  // et des groupes repliables dont l’ordre vient de ce même tableau.
+  // ---- Compétences : liste libre, avec les diviseurs des Arts / Recettes / Notes. ----
   function xpJusque(r) {
     var t = 0, tab = rangs(), i;
     for (i = 1; i <= r && i < tab.length; i++) t += num(tab[i].xp, 0);
@@ -31,36 +26,23 @@
       return { type: "comp", id: item.id };
     }, row));
     nameBox.appendChild(label);
-    // RENOMMAGE EN PLACE, au double-clic, en édition seulement. Jamais
-    // prompt() : muet dans l'iframe Roll20 sous Chrome. Le renommage ne touche
-    // PAS l'id — rang, modificateurs, forçages et les armes qui pointent dessus
-    // survivent tous.
-    label.addEventListener("dblclick", function () {
-      if (!isEdit(mod)) return;
-      var inp = el("input", "nmedit");
-      inp.type = "text";
-      inp.value = item.nom;
-      inp.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") { e.preventDefault(); inp.blur(); }
-        else if (e.key === "Escape") { inp.value = item.nom; inp.blur(); }
+    if(mod === "comps") {
+      var nom = el("input", "nmedit pc-edit-only pc-edit-field");
+      nom.type="text";nom.value=item.nom||"";nom.setAttribute("aria-label","Nom de la compétence");
+      nom.addEventListener("input",function(){
+        if(!isEdit(mod))return;
+        item.nom=nom.value;label.textContent=item.nom||"Sans nom";refresh();
       });
-      inp.addEventListener("blur", function () {
-        var v = capFirst(inp.value.trim());
-        if (v) item.nom = v;
-        if (inp.parentNode) inp.parentNode.replaceChild(label, inp);
-        refresh();
-        if (opts.onDrop) opts.onDrop();
-        if (optCompsRebuild) optCompsRebuild();
-      });
-      nameBox.replaceChild(inp, label);
-      setTimeout(function () { inp.focus(); inp.select(); }, 0);
-    });
+      nom.addEventListener("blur",function(){item.nom=capFirst(item.nom.trim());nom.value=item.nom;refresh();if(optCompsRebuild)optCompsRebuild();});
+      nameBox.appendChild(nom);
+    }
     var del = el("button", "pc-comp-del pc-edit-only", "✕");
     del.type = "button";
     del.title = "Retirer cette compétence";
     del.addEventListener("click", function () {
       // LISTER ce qui sera perdu : la ligne ne montre ni les modificateurs, ni
       // le point de rupture d'un Rang Max, ni les armes qui s'en servent.
+      if (!isEdit(mod)) return;
       var perdu = [];
       if (compRang(item) > 0) perdu.push(fmtP(compXp(item)) + " XP investis");
       if (compRupture(item) > 0) perdu.push(fmtP(compRupture(item)) + " point de rupture");
@@ -70,6 +52,7 @@
       if (armes.length) perdu.push("le lien de " + armes.length + (armes.length > 1 ? " armes" : " arme"));
       function retire() {
         state.comps = state.comps.filter(function (c) { return c.id !== item.id; });
+        if(Array.isArray(state.compsDisposition))state.compsDisposition=state.compsDisposition.filter(function(x){return x.id!==item.id;});
         // Les réglages actuels sont rangés par levier, boîte puis compétence.
         // Ne pas toucher aux réglages des autres compétences.
         Object.keys(state.compsLeviers || {}).forEach(function (nom) {
@@ -145,7 +128,7 @@
     row.appendChild(total);
 
     if (mod === "comps") cibleComp(row, function (e) {
-      if (dragComp.type !== "comp" || dragComp.id === item.id) return false;
+      if (dragComp.id === item.id) return false;
       return e.clientY < row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2 ? "avant" : "apres";
     }, function (e, position) {
       deplaceComp(dragComp.id, item.id, position === "avant");
@@ -175,22 +158,13 @@
         (regle ? " = " + sign(b) : "") +
         (desRegle ? " · dés " + n : "") +
         " — clic : lancer " + deDe(n) + " " + sign(b);
+      label.textContent=c.nom||"Sans nom";
+      if(nom && document.activeElement!==nom)nom.value=c.nom||"";
       label.title = (c.nom || "Sans nom") + " · rang " + rang +
                     (info.nom ? " (" + info.nom + ")" : "") +
                     " · " + (compGroupe(c) || "sans groupe");
     });
     return row;
-  }
-  // Le repli est local à cette fiche ouverte ; aucun attribut de personnage.
-  function compGroupeReplie(groupe, replie) {
-    var noms = preferenceModule("comps", "groupesReplies");
-    if (!Array.isArray(noms)) noms = [];
-    if (replie === undefined) return noms.indexOf(groupe) >= 0;
-    if (replie) {
-      if (noms.indexOf(groupe) < 0) preferenceModule("comps", "groupesReplies", noms.concat(groupe));
-    } else if (noms.indexOf(groupe) >= 0) {
-      preferenceModule("comps", "groupesReplies", noms.filter(function (nom) { return nom !== groupe; }));
-    }
   }
   var dragComp = null;
   function finDragComp() {
@@ -234,40 +208,46 @@
       if (optCompsRebuild) optCompsRebuild();
     });
   }
-  function groupesComps() {
-    var ordre = [];
-    state.comps.forEach(function (c) { var g = compGroupe(c); if (ordre.indexOf(g) < 0) ordre.push(g); });
-    return ordre;
+  // Déplacement d'une seule ligne : un diviseur ne déplace ni ne supprime
+  // les compétences placées à sa suite, comme dans la colonne Arts.
+  function deplaceComp(id,cibleId,avant) {
+    var liste=rangeDispositionComps(state),from=liste.findIndex(function(x){return x.id===id;});
+    if(from<0||id===cibleId)return;
+    var ligne=liste.splice(from,1)[0],to=cibleId?liste.findIndex(function(x){return x.id===cibleId;}):-1;
+    liste.splice(to<0?liste.length:to+(avant?0:1),0,ligne);
+    rangeDispositionComps(state);save();
   }
-  function deplaceComp(id, cibleId, avant) {
-    var m = compDeDans(state.comps, id), cible = compDeDans(state.comps, cibleId);
-    if (!m || !cible || m === cible) return;
-    m.groupe = compGroupe(cible);
-    state.comps.splice(state.comps.indexOf(m), 1);
-    var k = state.comps.indexOf(cible);
-    state.comps.splice(avant ? k : k + 1, 0, m);
-    save();
-  }
-  function compVersGroupe(id, groupe) {
-    var m = compDeDans(state.comps, id); if (!m || compGroupe(m) === groupe) return;
-    state.comps.splice(state.comps.indexOf(m), 1);
-    m.groupe = groupe;
-    var k = state.comps.length;
-    state.comps.forEach(function (c, i) { if (compGroupe(c) === groupe) k = i + 1; });
-    state.comps.splice(k, 0, m); save();
-  }
-  function deplaceGroupe(groupe, cible, avant) {
-    var ordre = groupesComps(), from = ordre.indexOf(groupe);
-    if (groupe === cible || from < 0 || ordre.indexOf(cible) < 0) return;
-    ordre.splice(from, 1); ordre.splice(ordre.indexOf(cible) + (avant ? 0 : 1), 0, groupe);
-    var resultat = [];
-    ordre.forEach(function (g) { state.comps.forEach(function (c) { if (compGroupe(c) === g) resultat.push(c); }); });
-    state.comps = resultat; save();
-  }
-  function compDeDans(liste, id) {
-    var out = null;
-    liste.forEach(function (c) { if (c.id === id) out = c; });
-    return out;
+  function diviseurComp(item) {
+    var row=el("div","pc-tech-divider pc-comp-divider"),arrow,label;
+    row.dataset.id=item.id;row.dataset.collapsed=String(item.replie);
+    row.classList.toggle("collapsed",item.replie);
+    row.appendChild(poigneeComp("Glisser pour réordonner ce diviseur",function(){return {type:"divider",id:item.id};},row));
+    var toggle=el("button","pc-tech-divider-toggle");toggle.type="button";
+    arrow=el("span","pc-tech-divider-arrow",item.replie?"▸":"▾");
+    label=el("span","pc-tech-divider-label",item.nom||"Diviseur sans nom");
+    toggle.appendChild(arrow);toggle.appendChild(label);toggle.setAttribute("aria-expanded",String(!item.replie));
+    toggle.setAttribute("aria-label","Replier ou déplier "+(item.nom||"ce diviseur"));
+    toggle.addEventListener("click",function(){item.replie=!item.replie;save();rebuildComps();});
+    row.appendChild(toggle);
+    var name=el("input","pc-edit-field pc-tech-divider-name");name.type="text";name.value=item.nom;
+    name.placeholder="Nom du groupe";name.setAttribute("aria-label","Nom du diviseur");
+    name.addEventListener("input",function(){
+      if(!isEdit("comps"))return;
+      item.nom=name.value;label.textContent=name.value||"Diviseur sans nom";
+      var groupe="";state.compsDisposition.forEach(function(x){if(x.type==="divider")groupe=x.nom;else{var c=compDe(x.id);if(c)c.groupe=groupe;}});
+      save();
+    });
+    row.appendChild(name);
+    row.appendChild(miniBtn("×","Supprimer ce diviseur",function(){
+      if(!isEdit("comps"))return;
+      state.compsDisposition=state.compsDisposition.filter(function(x){return x.id!==item.id;});
+      rangeDispositionComps(state);save();rebuildComps();if(optCompsRebuild)optCompsRebuild();
+    },"danger pc-edit-only pc-tech-divider-del"));
+    cibleComp(row,function(e){
+      if(dragComp.id===item.id)return false;
+      var r=row.getBoundingClientRect();return e.clientY<r.top+r.height/2?"avant":"apres";
+    },function(e,p){deplaceComp(dragComp.id,item.id,p==="avant");});
+    return row;
   }
 
   var compBox = null;
@@ -305,112 +285,55 @@
     head.appendChild(el("span", "pc-comp-rang-head", "Rang"));
     head.appendChild(el("span", null, "Total"));
     compBox.appendChild(head);
-    var flt = filtreDe(compFilter);
-    var liste = state.comps.filter(function (c) {
-      if (compOnly() && !compInvestie(c)) return false;
-      if (flt && pli(c.nom).indexOf(flt) < 0 && pli(c.groupe).indexOf(flt) < 0) return false;
-      return true;
+    var flt=filtreDe(compFilter),ordre=rangeDispositionComps(state);
+    var visibles={},nombre=0;
+    state.comps.forEach(function(c){
+      if(compOnly()&&!compInvestie(c))return;
+      if(flt&&pli(c.nom).indexOf(flt)<0&&pli(c.groupe).indexOf(flt)<0)return;
+      visibles[c.id]=true;nombre++;
     });
-    if (!liste.length) {
-      // le message NOMME le filtre coupable : sans cela, le joueur cherche une
-      // compétence qu'il a bien saisie et qu'un réglage masque
-      compBox.appendChild(el("div", "pc-empty",
-        !state.comps.length
-          ? (isEdit("comps") ? "Aucune compétence : la ligne du bas en ajoute."
-                             : "Aucune compétence. Le rouage en ajoute.")
-          : flt ? "Aucune compétence ne correspond à la recherche."
-                : "Aucune compétence investie : la puce « Investies » masque les autres."));
-    } else {
-      // Par GROUPE, dans l'ordre où les groupes apparaissent : c'est le
-      // rangement du joueur, la fiche n'en impose aucun et n'en trie aucun.
-      groupesComps().forEach(function (g) {
-        var visibles = liste.filter(function (c) { return compGroupe(c) === g; });
-        if (!visibles.length) return;
-        var groupe = el("section", "pc-comp-groupe"); groupe.dataset.groupe = g;
-        var titre = el("div", "pc-comp-champ");
-        titre.appendChild(poigneeComp("Déplacer le groupe", function () { return { type: "groupe", groupe: g }; }, groupe));
-        titre.appendChild(el("span", "pc-comp-groupe-nom", g || "Sans groupe"));
-        titre.appendChild(el("span", "pc-comp-groupe-trait"));
-        var bouton = el("button", "pc-comp-repli", compGroupeReplie(g) ? "▸" : "▾");
-        bouton.type = "button";
-        bouton.setAttribute("aria-expanded", String(!compGroupeReplie(g)));
-        bouton.setAttribute("aria-label", (compGroupeReplie(g) ? "Déplier " : "Replier ") + (g || "Sans groupe"));
-        var toggle = function () { compGroupeReplie(g, !compGroupeReplie(g)); save(); rebuildComps(); };
-        bouton.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
-        titre.addEventListener("dblclick", function (e) {
-          if (e.target.closest("button")) return;
-          e.preventDefault(); toggle();
-        });
-        titre.appendChild(bouton); groupe.appendChild(titre);
-        cibleComp(titre, function (e) {
-          if (dragComp.type === "comp") return "depot";
-          if (dragComp.groupe === g) return false;
-          var r = titre.getBoundingClientRect(); return e.clientY < r.top + r.height / 2 ? "avant" : "apres";
-        }, function (e, p) {
-          if (dragComp.type === "comp") compVersGroupe(dragComp.id, g);
-          else deplaceGroupe(dragComp.groupe, g, p === "avant");
-        });
-        // Toute la surface du groupe reçoit un groupe déplacé, y compris replié.
-        cibleComp(groupe, function (e) {
-          if (dragComp.type !== "groupe" || dragComp.groupe === g) return false;
-          var r = groupe.getBoundingClientRect(); return e.clientY < r.top + r.height / 2 ? "avant" : "apres";
-        }, function (e, p) { deplaceGroupe(dragComp.groupe, g, p === "avant"); });
-        if (!compGroupeReplie(g)) visibles.forEach(function (c, i) {
-          groupe.appendChild(compRow(c, i % 2 === 1, { module: "comps", reg: compHooks }));
-        });
-        compBox.appendChild(groupe);
-      });
-    }
-    if (isEdit("comps") && groupesComps().indexOf("") < 0 && state.comps.length) {
-      var libre = el("div", "pc-comp-sans-groupe", "Déposer ici pour retirer le groupe");
-      cibleComp(libre, function () { return dragComp.type === "comp" ? "depot" : false; },
-        function () { compVersGroupe(dragComp.id, ""); });
-      compBox.appendChild(libre);
-    }
-    // AJOUT, en édition seulement : un nom, un groupe, et c'est tout.
-    if (isEdit("comps")) {
-      var add = el("div", "pc-comp-add");
-      var nom = el("input");
-      nom.type = "text"; nom.placeholder = "Nouvelle compétence…";
-      var grp = el("select", "pc-select"); grp.setAttribute("aria-label", "Groupe de la nouvelle compétence");
-      var choix = el("option", null, "Sans groupe"); choix.value = "sans"; grp.appendChild(choix);
-      var existants = groupesComps().filter(function (g) { return g !== ""; });
-      existants.forEach(function (g, i) { var o = el("option", null, g); o.value = "g" + i; grp.appendChild(o); });
-      var nouveau = el("option", null, "Nouveau groupe…"); nouveau.value = "nouveau"; grp.appendChild(nouveau);
-      var nouveauNom = el("input"); nouveauNom.type = "text";
-      nouveauNom.placeholder = "Nom du nouveau groupe"; nouveauNom.setAttribute("aria-label", "Nom du nouveau groupe");
-      nouveauNom.hidden = true;
-      grp.addEventListener("change", function () { nouveauNom.hidden = grp.value !== "nouveau"; if (!nouveauNom.hidden) nouveauNom.focus(); });
-      add.appendChild(nom);
-      add.appendChild(grp);
-      add.appendChild(nouveauNom);
-      // Une EXPRESSION de fonction, pas une déclaration : une déclaration dans
-      // un bloc est refusée par le mode strict d'ES5, que le vieux moteur d'une
-      // iframe Roll20 peut encore appliquer à la lettre.
-      var ajoute = function () {
-        var n = capFirst(nom.value.trim());
-        if (!n) return;
-        // refus d'un doublon, insensible à la casse ET aux accents
-        var doublon = false;
-        state.comps.forEach(function (c) { if (pli(c.nom) === pli(n)) doublon = true; });
-        if (doublon) { flash("« " + n + " » existe déjà."); return; }
-        var g = grp.value === "nouveau" ? nouveauNom.value.trim() : grp.value === "sans" ? "" : existants[Number(grp.value.slice(1))];
-        if (grp.value === "nouveau" && !g) { nouveauNom.focus(); return; }
-        state.comps.push({ id: uid("c"), nom: n, groupe: g, rang: 0 });
-        compGroupeReplie(g, false);
-        nom.value = "";
-        // ne jamais ajouter une compétence qui resterait invisible
-        if (compOnly()) preferenceModule("comps", "investies", false);
-        if (filtreDe(compFilter)) compFilter = "";
-        refresh();
-        rebuildComps();
-        if (optCompsRebuild) optCompsRebuild();
-      };
-      nom.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ajoute(); } });
-      nouveauNom.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ajoute(); } });
-      add.appendChild(miniBtn("+", "Ajouter cette compétence", ajoute));
-      compBox.appendChild(add);
-    }
+    var replie=false,index=0;
+    ordre.forEach(function(item,pos){
+      if(item.type==="divider"){
+        var suivant=pos+1,visible=false;
+        while(suivant<ordre.length&&ordre[suivant].type!=="divider"){
+          if(visibles[ordre[suivant].id])visible=true;suivant++;
+        }
+        // En édition, un diviseur vide reste librement supprimable/déplaçable.
+        if(isEdit("comps")||visible)compBox.appendChild(diviseurComp(item));
+        replie=item.replie===true;
+      }else if(visibles[item.id]){
+        var row=compRow(compDe(item.id),index++%2===1,{module:"comps",reg:compHooks});
+        // La recherche trouve aussi les compétences d'une section repliée.
+        row.hidden=replie&&!flt;compBox.appendChild(row);
+      }
+    });
+    if(!nombre)compBox.appendChild(el("div","pc-empty",!state.comps.length?
+      "Aucune compétence. Le rouage en ajoute.":flt?"Aucune compétence ne correspond à la recherche.":
+      "Aucune compétence investie : la puce « Investies » masque les autres."));
+    var fin=el("div","pc-comp-fin pc-edit-only","Déposer ici en fin de liste");
+    cibleComp(fin,function(){return "depot";},function(){deplaceComp(dragComp.id,null,false);});
+    compBox.appendChild(fin);
+    var ajouts=el("div","pc-comp-ajouts pc-edit-only");
+    ajouts.appendChild(miniBtn("+ Compétence","Ajouter une compétence",function(){
+      if(!isEdit("comps"))return;
+      var n="Nouvelle compétence",i=2;
+      while(state.comps.some(function(c){return pli(c.nom)===pli(n);}))n="Nouvelle compétence "+i++;
+      var c={id:uid("c"),nom:n,groupe:"",rang:0};state.comps.push(c);
+      state.compsDisposition.push({id:c.id,type:"comp"});
+      // Une nouvelle ligne doit être visible, même après un repli ou un filtre.
+      for(var j=state.compsDisposition.length-2;j>=0;j--){if(state.compsDisposition[j].type==="divider"){state.compsDisposition[j].replie=false;break;}}
+      preferenceModule("comps","investies",false);compFilter="";
+      save();rebuildComps();if(optCompsRebuild)optCompsRebuild();
+      var champ=compBox.querySelector('[data-id="'+c.id+'"] input.nmedit');if(champ){champ.focus();champ.select();}
+    },"pc-tech-add"));
+    ajouts.appendChild(miniBtn("+ Diviseur","Ajouter un diviseur",function(){
+      if(!isEdit("comps"))return;
+      state.compsDisposition.push({id:uid("cd"),type:"divider",nom:"Nouveau groupe",replie:false});
+      save();rebuildComps();
+      var champs=compBox.querySelectorAll('.pc-tech-divider-name'),champ=champs[champs.length-1];if(champ){champ.focus();champ.select();}
+    },"pc-tech-add"));
+    compBox.appendChild(ajouts);
     refresh();
   }
   function buildComps() {
@@ -436,7 +359,7 @@
     l1.appendChild(puce);
     tools.appendChild(l1);
     b.appendChild(tools);
-    compBox = el("div");
+    compBox = el("div","pc-comp-liste");
     b.appendChild(compBox);
     rebuildComps();
     return b;

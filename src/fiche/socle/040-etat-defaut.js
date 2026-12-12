@@ -130,6 +130,7 @@
       //          owd-creation.json, jamais d'une table écrite ici.
       // L'ordre du tableau EST l'ordre d'affichage dans son groupe.
       comps: [],
+      compsDisposition: null,
       // LES LEVIERS DES COMPÉTENCES, même table à trois niveaux, indexée par
       // l'ID de la compétence et jamais par son nom — un nom se renomme, un
       // levier ne doit pas se perdre avec. CINQ leviers :

@@ -6,7 +6,7 @@ function fixture(){const s=M.blank();s.comps=[{id:'retirer',nom:'Survie',rang:0,
 function ui(state){
  let refreshes=0,saved=null,confirmation=null,rebuilds=0;
  const make=(tag,cls,text)=>({tag,className:cls||'',textContent:text||'',setAttribute(){},dataset:{},children:[],listeners:{},classList:{add(){},remove(){},toggle(){}},appendChild(child){this.children.push(child);child.parentNode=this;},addEventListener(type,fn){this.listeners[type]=fn;}});
- const ctx={state,el:make,compHooks:[],rangs:()=>[{xp:0,rupture:0},{xp:10,rupture:0},{xp:20,rupture:1}],rangMax:()=>2,num:(n,d)=>Number.isFinite(Number(n))?Number(n):d,clamp:(n,min,max)=>Math.max(min,Math.min(max,n)),pub:(_,v)=>v,
+ const ctx={state,isEdit:()=>true,el:make,compHooks:[],rangs:()=>[{xp:0,rupture:0},{xp:10,rupture:0},{xp:20,rupture:1}],rangMax:()=>2,num:(n,d)=>Number.isFinite(Number(n))?Number(n):d,clamp:(n,min,max)=>Math.max(min,Math.min(max,n)),pub:(_,v)=>v,
  lireComp:(name,id)=>{const out={};Object.entries(state.compsLeviers?.[name]||{}).forEach(([box,values])=>{if(id in values)out[box]=values[id];});return out;},chaine:(x,v)=>x?.force??v,levierRegleDe:x=>Object.keys(x||{}).length>0,fmtP:String,rangInitiale:(_,i)=>String(i),rangTitre:()=>'',
  refresh(){refreshes++;saved=C.copy(state);},confirmer(titre,texte,libelle,fn){confirmation={titre,texte,libelle,fn};},optCompsRebuild(){rebuilds++;}};
  vm.createContext(ctx);vm.runInContext(fs.readFileSync('src/fiche/socle/090-calculs-comps.js','utf8'),ctx);vm.runInContext(fs.readFileSync('src/fiche/fiche/comps.js','utf8'),ctx);ctx.rebuildComps=()=>rebuilds++;
