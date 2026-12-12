@@ -2423,6 +2423,16 @@ html.night .t-pi { --palier-plein: #30343b; }
 /* Les consommables n’ont pas de séparateur entre les effets (7–8 inclus) et la restauration PV. */
 .pc-obj-body .pc-obj-subtype-card > .pc-obj-effets-grid + .pc-obj-restauration { border-top:0; padding-top:0; }
 
+/* Compétences : mêmes champs, diviseurs et actions que les listes Arts. */
+[data-module="comps"].editing .pc-comp-label { display:none; }
+.pc-comp-liste > [hidden] { display:none!important; }
+.pc-comp-divider.avant { box-shadow:0 -2px var(--accent); }
+.pc-comp-divider.apres { box-shadow:0 2px var(--accent); }
+.pc-comp-ajouts { display:flex; flex-direction:column; }
+.pc-comp-ajouts .pc-tech-add { margin-inline:0; }
+.pc-comp-fin { padding:.3rem; text-align:center; color:var(--ink-3); font-size:var(--fs-label); border:1px dashed var(--line-2); }
+.pc-comp-fin.depot { border-color:var(--accent); background:var(--wash); }
+
 /* Compétences : commandes et rangs partagent une même case. */
 .pc-comp-row { --comp-case: calc(6.2rem / 6); --comp-hauteur: .98rem; }
 .pc-comp-name { align-items: center; }
