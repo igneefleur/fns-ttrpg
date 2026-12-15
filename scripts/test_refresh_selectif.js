@@ -76,7 +76,7 @@ assert.deepEqual(calls, [''], 'un état inchangé ne doit rafraîchir que les ho
 calls.length = 0;
 context.state.caracsBase = { Body: 10, Mind: 10 };
 context.refresh();
-assert.deepEqual(calls, ['', 'caracs', 'initiative', 'tuiles', 'modcaracs', 'creation']);
+assert.deepEqual(calls, ['', 'caracs', 'langues', 'initiative', 'tuiles', 'pv', 'armescomp', 'comps', 'modcaracs', 'creation', 'optcomps', 'comps', 'optcomps']);
 calls.length = 0;
 context.state.caracsBase = { Mind: 10, Body: 10 };
 context.refresh();
@@ -105,3 +105,13 @@ assert.ok(calls.includes('caracs') && calls.includes('pv') && calls.includes('bg
 // Un remontage complet doit invalider les empreintes du DOM précédent.
 assert.match(montage, /refreshEmpreintes\s*=\s*null/);
 console.log('OK refresh sélectif : aucun rafraîchissement sans changement, empreintes canoniques, dépendances JJK et repli sûr sur clé inconnue');
+
+// Un rouage peut recréer du DOM sans modifier l'état ; seule sa vue est forcée.
+delete context.state.nouvelleCle;
+context.refresh();
+calls.length = 0;
+context.refresh("initiative");
+assert.deepEqual(calls, ["", "initiative"]);
+calls.length = 0;
+context.refresh();
+assert.deepEqual(calls, [""]);

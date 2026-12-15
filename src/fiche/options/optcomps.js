@@ -219,7 +219,7 @@
           optOnly ? "Aucune compétence investie ne correspond — décocher « Investies » pour toutes les voir."
                   : "Aucune compétence ne correspond."));
       }
-      refresh();   // les lignes viennent de naître : leurs totaux se peuplent ici
+      refresh("optcomps");   // les lignes viennent de naître : leurs totaux se peuplent ici
     };
     optCompsRebuild();
     return bMC;

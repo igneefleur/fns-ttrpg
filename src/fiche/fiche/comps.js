@@ -60,7 +60,7 @@
       }));
       compBox.appendChild(addRow);
     });
-    refresh();
+    refresh("comps");
   }
   function buildComps() {
     // jeu : filtres (outils de vue) et totaux-jets ; édition : stades, ajout

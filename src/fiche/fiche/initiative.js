@@ -24,7 +24,7 @@
         rollLabel: "Initiative"
       }));
       applyEdit(b, "initiative");
-      refresh();
+      refresh("initiative");
     }
     hooks.push(function () { initHooks.forEach(function (f) { f(); }); });
     rendre();

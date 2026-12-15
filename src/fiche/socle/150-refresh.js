@@ -97,6 +97,20 @@
     modules: ["modules", "modActifs"],
     optcomps: ["artsOrganises", "comps", "customComps", "compsMod", "compsMod2", "compsXpMod2", "compsForce", "compsXpForce", "compsXpMod", "armesComps", "langues"]
   };
+  // Les valeurs dérivées doivent suivre leurs entrées, même sans changement
+  // de donnée propre au module (ex. Body -> PV, poids -> compétences).
+  var DEPENDANCES_CARACS = ["caracsBase", "caracsXp", "caracsMod", "caracsMod2",
+    "caracsForce", "caracsPlafondMod", "caracsPlafondForce"];
+  ["pv", "tuiles", "initiative", "langues", "armescomp", "comps", "optcomps"].forEach(function (id) {
+    DEPENDANCES_CARACS.forEach(function (k) {
+      if (VUE_DEPENDANCES[id].indexOf(k) < 0) VUE_DEPENDANCES[id].push(k);
+    });
+  });
+  ["tuiles", "initiative", "langues", "armescomp", "comps", "optcomps"].forEach(function (id) {
+    ["armes", "armures", "inv", "inventaire", "divers", "armesComps"].forEach(function (k) {
+      if (VUE_DEPENDANCES[id].indexOf(k) < 0) VUE_DEPENDANCES[id].push(k);
+    });
+  });
   var DEPENDANCES_CONNues = { v: 1, rel: 1, portrait: 1 };
   Object.keys(VUE_DEPENDANCES).forEach(function (id) {
     VUE_DEPENDANCES[id].forEach(function (k) { DEPENDANCES_CONNues[k] = 1; });
@@ -137,7 +151,9 @@
     var tout = invalidStamp || force === true || premierePasse || modulesPersoActifs() || cleInconnue;
     refreshEmpreintes = invalidStamp ? null : stamps;
     function doit(id) {
-      if (tout) return true;
+      // Une reconstruction d'interface ne change pas forcément l'état : son
+      // module demande explicitement une passe pour ses nouvelles lignes.
+      if (tout || force === id) return true;
       if (VUE_DEPENDANCES[id]) return changes.some(function (k) { return VUE_DEPENDANCES[id].indexOf(k) >= 0; });
       // Les clés d'identité ne concernent que les registres hors module et
       // « Personnalité » / « Notes », déjà traités explicitement ci-dessus.

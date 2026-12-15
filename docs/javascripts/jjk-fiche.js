@@ -79,7 +79,7 @@
   // site il est. Il ne change PAS le rang : « 3.6.0b » et « 3.6.0 » sont de
   // même version, parce que la beta est ce que le site stable recevra à la
   // fusion (JjkMods.compareVersions tient cette règle).
-  var RELEASE = "4.6.7b";
+  var RELEASE = "4.6.8b";
   var SCHEMA = 4;
 
   var XP_CREATION = 500;      // xp de départ (le total reste modifiable)
@@ -2015,6 +2015,20 @@
     modules: ["modules", "modActifs"],
     optcomps: ["artsOrganises", "comps", "customComps", "compsMod", "compsMod2", "compsXpMod2", "compsForce", "compsXpForce", "compsXpMod", "armesComps", "langues"]
   };
+  // Les valeurs dérivées doivent suivre leurs entrées, même sans changement
+  // de donnée propre au module (ex. Body -> PV, poids -> compétences).
+  var DEPENDANCES_CARACS = ["caracsBase", "caracsXp", "caracsMod", "caracsMod2",
+    "caracsForce", "caracsPlafondMod", "caracsPlafondForce"];
+  ["pv", "tuiles", "initiative", "langues", "armescomp", "comps", "optcomps"].forEach(function (id) {
+    DEPENDANCES_CARACS.forEach(function (k) {
+      if (VUE_DEPENDANCES[id].indexOf(k) < 0) VUE_DEPENDANCES[id].push(k);
+    });
+  });
+  ["tuiles", "initiative", "langues", "armescomp", "comps", "optcomps"].forEach(function (id) {
+    ["armes", "armures", "inv", "inventaire", "divers", "armesComps"].forEach(function (k) {
+      if (VUE_DEPENDANCES[id].indexOf(k) < 0) VUE_DEPENDANCES[id].push(k);
+    });
+  });
   var DEPENDANCES_CONNues = { v: 1, rel: 1, portrait: 1 };
   Object.keys(VUE_DEPENDANCES).forEach(function (id) {
     VUE_DEPENDANCES[id].forEach(function (k) { DEPENDANCES_CONNues[k] = 1; });
@@ -2055,7 +2069,9 @@
     var tout = invalidStamp || force === true || premierePasse || modulesPersoActifs() || cleInconnue;
     refreshEmpreintes = invalidStamp ? null : stamps;
     function doit(id) {
-      if (tout) return true;
+      // Une reconstruction d'interface ne change pas forcément l'état : son
+      // module demande explicitement une passe pour ses nouvelles lignes.
+      if (tout || force === id) return true;
       if (VUE_DEPENDANCES[id]) return changes.some(function (k) { return VUE_DEPENDANCES[id].indexOf(k) >= 0; });
       // Les clés d'identité ne concernent que les registres hors module et
       // « Personnalité » / « Notes », déjà traités explicitement ci-dessus.
@@ -2231,6 +2247,8 @@
       g.title = isEdit(id) ? "Terminer les modifications" : "Modifier ce module";
       applyEdit(scope, id);
       if (onToggle) onToggle();
+      // Initialise aussi les champs recréés sans modification du personnage.
+      refresh(id);
     });
     // resynchronise aussi les éléments recréés par les rebuilds internes
     hooks.push(function () { applyEdit(scope, id); });
@@ -4362,7 +4380,7 @@
         rollLabel: "Initiative"
       }));
       applyEdit(b, "initiative");
-      refresh();
+      refresh("initiative");
     }
     hooks.push(function () { initHooks.forEach(function (f) { f(); }); });
     rendre();
@@ -4506,7 +4524,7 @@
         box.appendChild(addRow);
       }
       applyEdit(b, "armescomp");
-      refresh();
+      refresh("armescomp");
     }
     hooks.push(function () { armHooks.forEach(function (f) { f(); }); });
     rendre();
@@ -4636,7 +4654,7 @@
         box.appendChild(addRow);
       }
       applyEdit(b, "langues");
-      refresh();
+      refresh("langues");
     }
     hooks.push(function () { langHooks.forEach(function (f) { f(); }); });
     rendre();
@@ -5010,7 +5028,7 @@
       }));
       compBox.appendChild(addRow);
     });
-    refresh();
+    refresh("comps");
   }
   function buildComps() {
     // jeu : filtres (outils de vue) et totaux-jets ; édition : stades, ajout
@@ -7038,7 +7056,7 @@
           optOnly ? "Aucune compétence investie ne correspond — décocher « Investies » pour toutes les voir."
                   : "Aucune compétence ne correspond."));
       }
-      refresh();   // les lignes viennent de naître : leurs totaux se peuplent ici
+      refresh("optcomps");   // les lignes viennent de naître : leurs totaux se peuplent ici
     };
     optCompsRebuild();
     return bMC;

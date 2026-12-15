@@ -32,6 +32,8 @@
       g.title = isEdit(id) ? "Terminer les modifications" : "Modifier ce module";
       applyEdit(scope, id);
       if (onToggle) onToggle();
+      // Initialise aussi les champs recréés sans modification du personnage.
+      refresh(id);
     });
     // resynchronise aussi les éléments recréés par les rebuilds internes
     hooks.push(function () { applyEdit(scope, id); });

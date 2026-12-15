@@ -101,7 +101,7 @@
         box.appendChild(addRow);
       }
       applyEdit(b, "armescomp");
-      refresh();
+      refresh("armescomp");
     }
     hooks.push(function () { armHooks.forEach(function (f) { f(); }); });
     rendre();

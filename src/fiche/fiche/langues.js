@@ -121,7 +121,7 @@
         box.appendChild(addRow);
       }
       applyEdit(b, "langues");
-      refresh();
+      refresh("langues");
     }
     hooks.push(function () { langHooks.forEach(function (f) { f(); }); });
     rendre();
