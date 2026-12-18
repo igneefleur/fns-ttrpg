@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "source": "OWD Boutique",
   "effets": [
     {
@@ -5797,7 +5797,7 @@
       "taille": "Très petite",
       "volume": 2.0,
       "img": "assets/equipements/backpacks-primitive-satchel.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 1.0,
@@ -5829,7 +5829,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Adventurer Backpack",
@@ -5841,7 +5842,7 @@
       "taille": "Très petite",
       "volume": 2.0,
       "img": "assets/equipements/backpacks-adventurer-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 1.0,
@@ -5875,7 +5876,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Nomad Backpack",
@@ -5887,7 +5889,7 @@
       "taille": "Très petite",
       "volume": 4.0,
       "img": "assets/equipements/backpacks-nomad-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 2.0,
@@ -5919,7 +5921,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Alchemist Backpack",
@@ -5931,7 +5934,7 @@
       "taille": "Petite",
       "volume": 65.0,
       "img": "assets/equipements/backpacks-alchemist-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 3.0,
@@ -5965,7 +5968,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Scaled Satchel",
@@ -5977,7 +5981,7 @@
       "taille": "Très petite",
       "volume": 4.0,
       "img": "assets/equipements/backpacks-scaled-satchel.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 2.0,
@@ -6011,7 +6015,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Strongbox Backpack",
@@ -6023,7 +6028,7 @@
       "taille": "Petite",
       "volume": 65.0,
       "img": "assets/equipements/backpacks-strongbox-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 4.0,
@@ -6056,7 +6061,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Brigand's Backpack",
@@ -6068,7 +6074,7 @@
       "taille": "Très petite",
       "volume": 2.0,
       "img": "assets/equipements/backpacks-brigand-s-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 1.0,
@@ -6106,7 +6112,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Boozu Hide Backpack",
@@ -6118,7 +6125,7 @@
       "taille": "Très petite",
       "volume": 4.0,
       "img": "assets/equipements/backpacks-boozu-hide-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 2.0,
@@ -6154,7 +6161,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Brass-Wolf Backpack",
@@ -6166,7 +6174,7 @@
       "taille": "Petite",
       "volume": 75.0,
       "img": "assets/equipements/backpacks-brass-wolf-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 4.0,
@@ -6199,7 +6207,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Glowstone Backpack",
@@ -6211,7 +6220,7 @@
       "taille": "Très petite",
       "volume": 4.0,
       "img": "assets/equipements/backpacks-glowstone-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 2.0,
@@ -6245,7 +6254,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Light Mender's Backpack",
@@ -6257,7 +6267,7 @@
       "taille": "Très petite",
       "volume": 4.0,
       "img": "assets/equipements/backpacks-light-mender-s-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 2.0,
@@ -6296,7 +6306,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Preservation Backpack",
@@ -6308,7 +6319,7 @@
       "taille": "Petite",
       "volume": 75.0,
       "img": "assets/equipements/backpacks-preservation-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 3.0,
@@ -6342,7 +6353,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Prospector Backpack",
@@ -6354,7 +6366,7 @@
       "taille": "Très petite",
       "volume": 20.0,
       "img": "assets/equipements/backpacks-prospector-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 3.0,
@@ -6384,7 +6396,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Chalcedony Backpack",
@@ -6396,7 +6409,7 @@
       "taille": "Petite",
       "volume": 85.0,
       "img": "assets/equipements/backpacks-chalcedony-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 3.0,
@@ -6429,7 +6442,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Dusk Backpack",
@@ -6441,7 +6455,7 @@
       "taille": "Très petite",
       "volume": 4.0,
       "img": "assets/equipements/backpacks-dusk-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 2.0,
@@ -6478,7 +6492,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Weaver's Backpack",
@@ -6490,7 +6505,7 @@
       "taille": "Très petite",
       "volume": 4.0,
       "img": "assets/equipements/backpacks-weaver-s-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 2.0,
@@ -6522,7 +6537,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Zhorn's Hunting Backpack",
@@ -6534,7 +6550,7 @@
       "taille": "Très petite",
       "volume": 24.0,
       "img": "assets/equipements/backpacks-zhorn-s-hunting-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 4.0,
@@ -6572,7 +6588,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Trader Backpack",
@@ -6584,7 +6601,7 @@
       "taille": "Petite",
       "volume": 36.0,
       "img": "assets/equipements/backpacks-trader-backpack.png",
-      "typeObjet": "survetement",
+      "typeObjet": "sac",
       "sousType": "sac",
       "sac": true,
       "poids": 8.0,
@@ -6614,7 +6631,8 @@
       "equipCases": [
         "dos"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Astral Dagger",
@@ -70430,7 +70448,7 @@
       "volume": 0.9,
       "img": "assets/equipements/t-te-scavenger-scarf.png",
       "typeObjet": "survetement",
-      "sousType": "tete",
+      "sousType": "echarpe",
       "vet": "tete",
       "poids": 3,
       "achat": 31,
@@ -70488,7 +70506,8 @@
       "equipCases": [
         "surCou"
       ],
-      "equipMode": "tous"
+      "equipMode": "tous",
+      "ceint": false
     },
     {
       "nom": "Scholar Circlet",
@@ -115973,8 +115992,8 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "survetement",
-      "sousType": "ceint",
-      "ceint": true,
+      "sousType": "baudrier",
+      "ceint": false,
       "typeRangement": "baldric",
       "famille": "Nomad",
       "origine": "Homebrew",
@@ -116001,7 +116020,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Baudriers",
       "equipCases": [
-        "ceinture"
+        "surTorse"
       ],
       "equipMode": "tous"
     },
@@ -116141,8 +116160,8 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "survetement",
-      "sousType": "ceint",
-      "ceint": true,
+      "sousType": "baudrier",
+      "ceint": false,
       "typeRangement": "baldric",
       "famille": "Brigand's",
       "origine": "Homebrew",
@@ -116169,7 +116188,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Baudriers",
       "equipCases": [
-        "ceinture"
+        "surTorse"
       ],
       "equipMode": "tous"
     },
@@ -116225,8 +116244,8 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "survetement",
-      "sousType": "ceint",
-      "ceint": true,
+      "sousType": "baudrier",
+      "ceint": false,
       "typeRangement": "baldric",
       "famille": "Brass-Wolf",
       "origine": "Homebrew",
@@ -116253,7 +116272,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Baudriers",
       "equipCases": [
-        "ceinture"
+        "surTorse"
       ],
       "equipMode": "tous"
     },
@@ -116393,8 +116412,8 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "survetement",
-      "sousType": "ceint",
-      "ceint": true,
+      "sousType": "baudrier",
+      "ceint": false,
       "typeRangement": "baldric",
       "famille": "Zhorn's Hunting",
       "origine": "Homebrew",
@@ -116421,7 +116440,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Baudriers",
       "equipCases": [
-        "ceinture"
+        "surTorse"
       ],
       "equipMode": "tous"
     },
@@ -117013,7 +117032,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -117065,7 +117084,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1.5,
@@ -117117,7 +117136,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1.5,
@@ -117169,7 +117188,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -117221,7 +117240,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1.5,
@@ -117273,7 +117292,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 2,
@@ -117325,7 +117344,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1.5,
@@ -117377,7 +117396,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.8,
       "volume": 1,
@@ -117429,7 +117448,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 0.7,
@@ -117481,7 +117500,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -117533,7 +117552,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1,
@@ -117585,7 +117604,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -117637,7 +117656,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1.5,
@@ -117689,7 +117708,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.1,
       "volume": 0.7,
@@ -117741,7 +117760,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -117793,7 +117812,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -117845,7 +117864,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -117897,7 +117916,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -117949,7 +117968,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118001,7 +118020,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 2,
@@ -118053,7 +118072,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 0.7,
@@ -118105,7 +118124,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118157,7 +118176,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118209,7 +118228,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 1.5,
@@ -118261,7 +118280,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -118313,7 +118332,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -118365,7 +118384,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1,
@@ -118417,7 +118436,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118469,7 +118488,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 0.7,
@@ -118521,7 +118540,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 1.5,
@@ -118573,7 +118592,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 1.5,
@@ -118625,7 +118644,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -118677,7 +118696,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -118729,7 +118748,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 1.5,
@@ -118781,7 +118800,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -118833,7 +118852,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118885,7 +118904,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118937,7 +118956,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118989,7 +119008,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119041,7 +119060,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1.5,
@@ -119093,7 +119112,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1.5,
@@ -119145,7 +119164,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -119197,7 +119216,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1.5,
@@ -119249,7 +119268,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1.5,
@@ -119301,7 +119320,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -119353,7 +119372,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119405,7 +119424,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -119457,7 +119476,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -119509,7 +119528,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119561,7 +119580,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -119613,7 +119632,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119665,7 +119684,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 1.5,
@@ -119717,7 +119736,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 0.7,
@@ -119769,7 +119788,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -119821,7 +119840,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -119873,7 +119892,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1,
@@ -119925,7 +119944,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -119977,7 +119996,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.5,
@@ -120029,7 +120048,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1.5,
@@ -120081,7 +120100,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -120133,7 +120152,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -120185,7 +120204,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -120237,7 +120256,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -120289,7 +120308,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -120341,7 +120360,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -120393,7 +120412,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 1.5,
@@ -120445,7 +120464,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1.5,
@@ -120497,7 +120516,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.8,
       "volume": 1,
@@ -120549,7 +120568,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "sousvet",
+      "sousType": "robe",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,

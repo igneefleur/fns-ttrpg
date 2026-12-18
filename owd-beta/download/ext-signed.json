@@ -1,14 +1,14 @@
 {
-  "version": "5.0.1",
-  "hash": "8d67f1d5e38edbf023a284caf12440fa9448cf0b49476c4a912763dfe18ccde2",
+  "version": "5.1.2",
+  "hash": "f80de7db75cc3db72cb9e5d250b7489bd5e80505f7058cfb9d5a4fc908e2bd99",
   "parties": {
     "stable": {
-      "version": "5.0.1",
-      "hash": "d30d20ce4156cfa1fc61636a5efa7b5602af3286b9ac737af78edd39107b2cb3"
+      "version": "5.1.2",
+      "hash": "91ff916671ba94ca5ba10600b57489290c47306a9230066299454b92264354dd"
     },
     "beta": {
-      "version": "5.0.1b",
-      "hash": "17a8765407e71376c0f810834a88e2190b2842de832fca347051ddaf48696fdf"
+      "version": "5.1.2b",
+      "hash": "e7da01d3a69a961354044591f29794dc26ff6ea74a7bed6bcfdce68963d070da"
     }
   }
 }
