@@ -34,20 +34,44 @@
     };
   }
   function isCarried(items,item){return carrier(items)(item);}
-  function backpack(items){return items.filter(function(o){return o.sac&&!o.dans&&Number(o.qte)===1&&o.ou==='dos';})[0]||null;}
+  // Le sac par défaut sert uniquement aux anciens ou="sac" sans référence.
+  // Toutes les opérations explicites désignent le contenant par son ref.
+  function bags(items){return portageSlots.map(function(k){return items.find(function(o){return o.sac&&!o.dans&&Number(o.qte)===1&&o.ou===k;});}).filter(Boolean);}
+  function backpack(items){return bags(items)[0]||null;}
+  function bagFor(items,lieu){
+    var all=bags(items),m=/^sac(?:ep)?:(.+)$/.exec(String(lieu||''));
+    return m?all.find(function(o){return o.ref===m[1];})||null:all[0]||null;
+  }
+  function bagFits(o,bag){
+    if(!o||!bag||o===bag||o.ref&&o.ref===bag.ref)return false;
+    var max=bag.tailleInterieure||(bag.cap>=100?'Moyenne':bag.cap>=50?'Petite':'Très petite');
+    return !o.taille||TAILLES.indexOf(o.taille)<=TAILLES.indexOf(max);
+  }
+  function bagAccepts(items,o,bag){
+    if(!bagFits(o,bag))return false;
+    if(!o.ref||!items.some(function(x){return x.ref===o.ref;}))return true;
+    try{return !group({objets:items},o.ref).some(function(x){return x.ref===bag.ref;});}catch(e){return false;}
+  }
+  function storageLieu(o){return o.dans&&(o.ou==='sac'||o.ou==='sacep')?o.ou+':'+o.dans:o.ou;}
   function weight(items,item){var tree=group({objets:items},item.ref);tree[0].dans='';return tree.reduce(function(n,o){return n+(Number(o.poids)||0)*totalQuantity(tree,o);},0);}
-  function bind(items){var bag=backpack(items);items.forEach(function(o){
+  function bind(items){var all=bags(items);items.forEach(function(o){
     if(o.ou==='poches'&&!o.dans&&!pocketFits(o)){o.ou='terre';o.emp=-1;}
-    if(o!==bag&&!o.dans&&(o.ou==='sac'||o.ou==='sacep')){
-      if(bag){var max=bag.tailleInterieure||(bag.cap>=100?'Moyenne':bag.cap>=50?'Petite':'Très petite');
-        if(o.ou==='sac'&&o.taille&&TAILLES.indexOf(o.taille)>TAILLES.indexOf(max)){o.ou='terre';o.emp=-1;}
-        else o.dans=bag.ref;
-      }else{o.ou='terre';o.emp=-1;}
+    // Une destination explicite ne bascule jamais silencieusement vers un
+    // autre contenant. Les liens existants suivent le sac sur le sol.
+    var target=/^(sac|sacep):(.+)$/.exec(String(o.ou||''));
+    if(target){
+      var bag=bagFor(items,o.ou);
+      if(bag&&bag!==o&&(target[1]==='sacep'||bagAccepts(items,o,bag))){o.ou=target[1];o.dans=bag.ref;}
+      else{o.ou='terre';o.dans='';o.emp=-1;}
+    }
+    if(!o.dans&&(o.ou==='sac'||o.ou==='sacep')){
+      var dest=all.find(function(b){return o!==b&&(o.ou==='sacep'||bagAccepts(items,o,b));});
+      if(dest)o.dans=dest.ref;else{o.ou='terre';o.emp=-1;}
     }
   });} 
   // Les descendants décrivent le contenu d'UN exemplaire de la pile.
-  // Deux couches habillées exactement identiques ; les mains et le sac à
-  // dos ont leurs propres cases, hors des quatre onglets anatomiques.
+  // Deux couches habillées aux mêmes zones ; les mains et le portage
+  // ont leurs propres cases, hors des quatre onglets anatomiques.
   var clothingZones=['Tete','Visage','Cou','Torse','BrasD','BrasG','MainD','MainG','Taille','JambeD','JambeG','PiedD','PiedG'];
   var equipGroups={
     sousvetement:clothingZones.map(function(k){return 'sv'+k;}),
@@ -55,21 +79,23 @@
     survetement:['surCou','surCorps','surTorse','surHautDos','ceinture','surBrasD','surBrasG','surJambeD','surJambeG'],
     accessoire:['aCheveux','aFront','aOeilD','aOeilG','aOreilleD','aOreilleG','aCou','aPoitrine','aBrasD','aBrasG','aPoignetD','aPoignetG','aMainD1','aMainD2','aMainG1','aMainG2','aJambeD','aJambeG','aChevilleD','aChevilleG']
   };
-  var independentSlots=['mainD','mainG','dos'];
+  var handSlots=['mainD','mainG'],portageSlots=['dos','ventre','flancD','flancG'];
+  var independentSlots=handSlots.concat(portageSlots);
   var equipSlots=Object.keys(equipGroups).reduce(function(a,k){return a.concat(equipGroups[k]);},[]).concat(independentSlots);
-  function equipmentGroup(type){return type==='sac'?['dos']:equipGroups[type];}
+  function equipmentGroup(type){return type==='sac'?['dos','ventre']:type==='besace'?['flancD','flancG']:equipGroups[type];}
   var aliases={tete:'vTete',haut:'vTorse',mains:'vMainD',bas:'vJambeD',pieds:'vPiedD',sousvet:'svTorse',oreilles:'aOreilleD',collier:'aCou',poignetG:'aPoignetG',poignetD:'aPoignetD',bagueG:'aMainG1',bagueD:'aMainD1',chevilleG:'aChevilleG',chevilleD:'aChevilleD',cape:'surHautDos'};
   var garment={tete:['Tete'],haut:['Torse','BrasD','BrasG'],mains:['MainD','MainG'],bas:['JambeD','JambeG'],pieds:['PiedD','PiedG'],hautbas:['Torse','BrasD','BrasG','JambeD','JambeG']};
-  // Les 23 types de vêtements : une seule définition partagée par la
+  // Les 25 types de vêtements : une seule définition partagée par la
   // Boutique, la migration et l'éditeur. vTete reste la clé stable du crâne.
   // Les types latéralisés peuvent occuper droite, gauche ou les deux côtés.
   var clothingTypes={
     couvre_chef:{label:'Couvre-chef',zones:['Tete']},
     masque:{label:'Masque',zones:['Visage']},
     casque:{label:'Casque',zones:['Tete','Visage']},
+    masque_col:{label:'Masque à col',zones:['Visage','Cou']},
     col:{label:'Col',zones:['Cou']},
     passe_montagne:{label:'Passe-montagne',zones:['Tete','Cou']},
-    cache_face:{label:'Cache-face',zones:['Tete','Visage','Cou']},
+    cache_face:{label:'Passe-montagne intégral',zones:['Tete','Visage','Cou']},
     haut_sans_manches:{label:'Haut sans manches',zones:['Torse']},
     haut:{label:'Haut',zones:['Torse','BrasD','BrasG']},
     haut_montant_sans_manches:{label:'Haut montant sans manches',zones:['Cou','Torse']},
@@ -78,15 +104,45 @@
     bolero:{label:'Boléro',zones:['BrasD','BrasG']},
     gant:{label:'Gant',side:['Main']},
     gant_montant:{label:'Gant montant',side:['Main','Bras']},
-    culotte:{label:'Culotte',zones:['Taille']},
+    culotte:{label:'Pagne',zones:['Taille']},
     bas:{label:'Bas',zones:['Taille','JambeD','JambeG']},
+    bas_integral:{label:'Bas intégral',zones:['Taille','JambeD','JambeG','PiedD','PiedG']},
     jambiere:{label:'Jambière',side:['Jambe']},
     chaussure:{label:'Chaussure',side:['Pied']},
     cuissarde:{label:'Cuissarde',side:['Pied','Jambe']},
-    body_sans_manches:{label:'Body sans manches',zones:['Torse','Taille']},
-    body_manches:{label:'Body à manches',zones:['Torse','Taille','BrasD','BrasG']},
+    body_sans_manches:{label:'Justaucorps sans manches',zones:['Torse','Taille']},
+    body_manches:{label:'Justaucorps',zones:['Torse','Taille','BrasD','BrasG']},
     robe_sans_manches:{label:'Robe sans manches',zones:['Torse','Taille','JambeD','JambeG']},
     robe:{label:'Robe',zones:['Torse','Taille','BrasD','BrasG','JambeD','JambeG']}
+  };
+  // Les sous-vêtements ont leur propre nomenclature et leurs propres
+  // empreintes, non une traduction automatique des types de vêtements.
+  // Une pièce anatomique unilatérale n'est jamais une paire : deux
+  // manchons, deux chaussettes, etc. sont des objets indépendants.
+  var underwearTypes={
+    sous_bonnet:{label:'Sous-bonnet',zones:['Tete']},
+    sous_masque:{label:'Sous-masque',zones:['Visage']},
+    cache_cou:{label:'Cache-cou',zones:['Cou']},
+    cache_tete:{label:'Cache-tête',zones:['Tete','Cou']},
+    cache_face:{label:'Cache-face',zones:['Visage','Cou']},
+    cache_tete_integral:{label:'Cache-tête intégral',zones:['Tete','Visage','Cou']},
+    camisole:{label:'Camisole',zones:['Torse']},
+    chemise:{label:'Chemise',zones:['Torse','BrasD','BrasG']},
+    camisole_montante:{label:'Camisole montante',zones:['Cou','Torse']},
+    chemise_montante:{label:'Chemise montante',zones:['Cou','Torse','BrasD','BrasG']},
+    manchon_bras:{label:'Manchon de bras',side:['Bras'],single:true},
+    sous_gant:{label:'Sous-gant',side:['Main'],single:true},
+    sous_gant_montant:{label:'Sous-gant montant',side:['Main','Bras'],single:true},
+    culotte:{label:'Culotte',zones:['Taille']},
+    braies:{label:'Braies',zones:['Taille','JambeD','JambeG']},
+    manchon_jambe:{label:'Manchon de jambe',side:['Jambe'],single:true},
+    chaussette:{label:'Chaussette',side:['Pied'],single:true},
+    chausse:{label:'Chausse',side:['Pied','Jambe'],single:true},
+    collant:{label:'Collant',zones:['Taille','JambeD','JambeG','PiedD','PiedG']},
+    body_sans_manches:{label:'Body sans manches',zones:['Torse','Taille']},
+    body_manches:{label:'Body à manches',zones:['Torse','Taille','BrasD','BrasG']},
+    combinaison_sans_manches:{label:'Combinaison sans manches',zones:['Torse','Taille','JambeD','JambeG']},
+    combinaison:{label:'Combinaison',zones:['Torse','Taille','BrasD','BrasG','JambeD','JambeG']}
   };
   var outerwearTypes={
     echarpe:{label:'Écharpe',zones:['surCou']},
@@ -102,7 +158,7 @@
     harnais_integral:{label:'Harnais intégral',zones:['surTorse','ceinture','surJambeD','surJambeG']}
   };
   function equipmentTypes(type){
-    return type==='vetement'||type==='sousvetement'?clothingTypes:type==='survetement'?outerwearTypes:null;
+    return type==='vetement'?clothingTypes:type==='sousvetement'?underwearTypes:type==='survetement'?outerwearTypes:null;
   }
   function presetCases(type,key,side){
     var t=(equipmentTypes(type)||{})[key];if(!t)return [];
@@ -164,13 +220,14 @@
     if(!o)return o;
     if(!Array.isArray(o.equipCases)){migrateEquipment(o);return o;}
     var old=o.equipCases.slice(),prev=o.ou;
-    if(o.sac||o.typeObjet==='sac'){
-      o.typeObjet='sac';o.sac=true;o.ceint=false;o.sousType='sac';o.equipCases=['dos'];o.equipMode='tous';
-      if(old.indexOf(prev)>=0&&!o.dans&&independentSlots.indexOf(prev)<0)o.ou='dos';
+    if(o.sac||o.typeObjet==='sac'||o.typeObjet==='besace'){
+      var type=o.typeObjet==='besace'?'besace':'sac',zones=equipmentGroup(type);
+      o.typeObjet=type;o.sac=true;o.ceint=false;o.sousType=type;o.equipCases=zones;o.equipMode='un';
+      if(!o.dans&&old.indexOf(prev)>=0&&handSlots.indexOf(prev)<0&&zones.indexOf(prev)<0)o.ou=zones[0];
       return o;
     }
     if(o.typeObjet==='sousvetement'){
-      if(o.sousType!=='personnalise'&&sameCases(old,['svTorse','svBrasD','svBrasG','svJambeD','svJambeG'])&&o.equipMode!=='un')applyClothingType(o,'robe');
+      if(o.sousType!=='personnalise'&&sameCases(old,['svTorse','svBrasD','svBrasG','svJambeD','svJambeG'])&&o.equipMode!=='un')applyClothingType(o,'combinaison');
       else if(o.sousType!=='personnalise')o.sousType=inferClothingType(o);
     }
     if(o.typeObjet==='rangement'&&o.ceint)o.typeObjet='survetement';
@@ -226,12 +283,27 @@
     });
     return items;
   }
+  function upgradeStyles(items,restored){
+    // Migration unique ; deux anciennes besaces du catalogue sont des
+    // contenants latéraux. Les références et les enfants restent intacts.
+    var occupied=Object.create(null),move=[];
+    items.forEach(function(o){if(!o)return;
+      if(restored&&restored.indexOf(o)>=0){if(o.sac&&!o.dans&&portageSlots.indexOf(o.ou)>=0)occupied[o.ou]=true;return;}
+      migrateEquipment(o);
+      if(o.typeObjet==='sac'&&(o.nom==='Primitive Satchel'||o.nom==='Scaled Satchel')){
+        var was=o.ou;o.typeObjet='besace';o.sousType='besace';o.equipCases=equipmentGroup('besace');o.equipMode='un';
+        if(!o.dans&&portageSlots.indexOf(was)>=0)move.push(o);
+      }else if(o.sac&&!o.dans&&portageSlots.indexOf(o.ou)>=0)occupied[o.ou]=true;
+    });
+    move.forEach(function(o){var place=['flancD','flancG'].find(function(k){return !occupied[k];});o.ou=place||'terre';if(place)occupied[place]=true;});
+    return items;
+  }
   var accessories={oreilles:['aOreilleD','aOreilleG'],collier:['aCou'],poignet:['aPoignetD','aPoignetG'],bague:['aMainD1','aMainD2','aMainG1','aMainG2'],cheville:['aChevilleD','aChevilleG']};
   function migrateEquipment(o){
     var type=o.typeObjet, list=[],mode='tous',legacy=o.ou;
     if(Array.isArray(o.equipCases)){
       if(type==='rangement'){type=o.typeObjet=o.sac?'sac':'survetement';if(!o.equipCases.length)o.equipCases=[o.sac?'dos':'ceinture'];}
-      if(type==='sousvetement'||type==='survetement'||type==='sac'||o.sac)upgradeLayers(o);
+      if(type==='sousvetement'||type==='survetement'||type==='sac'||type==='besace'||o.sac)upgradeLayers(o);
       type=o.typeObjet;var allowed=equipmentGroup(type);
       if(allowed)o.equipCases=o.equipCases.filter(function(k,i,a){return allowed.indexOf(k)>=0&&a.indexOf(k)===i;});
       else o.equipCases=[];
@@ -246,7 +318,7 @@
     else if(acc==='sousvet'||type==='sousvetement'){
       type='sousvetement';list=['svTorse','svBrasD','svBrasG','svTaille','svJambeD','svJambeG'];
     }else if(o.sac||o.ceint||type==='rangement'||acc==='cape'){
-      type=o.sac?'sac':'survetement';list=[o.sac?'dos':o.ceint?'ceinture':'surHautDos'];
+      type=o.sac?(type==='besace'?'besace':'sac'):'survetement';list=[type==='besace'?'flancD':o.sac?'dos':o.ceint?'ceinture':'surHautDos'];
     }else if(o.vet&&garment[o.vet]){
       type='vetement';o.typeObjet=type;applyClothingType(o,legacyClothingType(o),'DG');list=o.equipCases;
     }else if(accessories[acc]){
@@ -255,7 +327,7 @@
     if(list.length){o.typeObjet=type;o.equipCases=list;o.equipMode=mode;}
     if(aliases[legacy]&&o.ou===legacy)o.ou=list.indexOf(aliases[legacy])>=0?aliases[legacy]:(list[0]||aliases[legacy]);
     if(type==='vetement')o.sousType=inferClothingType(o);
-    else if(type==='sousvetement'||type==='survetement'||type==='sac')upgradeLayers(o);
+    else if(type==='sousvetement'||type==='survetement'||type==='sac'||type==='besace')upgradeLayers(o);
     return o;
   }
   function equipmentCases(o){return (Array.isArray(o.equipCases)?o:migrateEquipment(Object.assign({},o))).equipCases||[];}
@@ -310,6 +382,6 @@
     for(var i=items.length-1;i>=0;i--)if(refs.indexOf(items[i].ref)>=0)items.splice(i,1);return target;}
   function totalQuantity(items,item){var q=Number(item.qte)||0,seen={},p=item;while(p&&p.dans){if(seen[p.ref])return 0;seen[p.ref]=true;p=items.filter(function(o){return o.ref===p.dans;})[0];if(p)q*=Number(p.qte)||0;}return q;}
   function takeCost(item){var hands=item&&item.mains;if(hands==null&&item&&item.arme)hands=item.arme.mains;return Math.max(0,(hands==='2 obligatoires'?3:Number(hands)===2?2:1)-(item&&item.rapide?1:0));}
-  var api={outerwearTypes:outerwearTypes,equipmentTypes:equipmentTypes,presetCases:presetCases,equipmentGroup:equipmentGroup,independentSlots:independentSlots,upgradeLayers:upgradeLayers,upgradeInventory:upgradeInventory,remapAttachments:remapAttachments,clothingTypes:clothingTypes,clothingCases:clothingCases,clothingSide:clothingSide,inferClothingType:inferClothingType,applyClothingType:applyClothingType,upgradeClothing:upgradeClothing,equipGroups:equipGroups,equipSlots:equipSlots,migrateEquipment:migrateEquipment,equipmentCases:equipmentCases,equipmentMode:equipmentMode,legacySlots:aliases,newRef:newRef,canContain:canContain,takeCost:takeCost,equipped:equipped,isolate:isolate,isolateAncestors:isolateAncestors,normalizeSlots:normalizeSlots,signature:signature,canMerge:canMerge,merge:merge,totalQuantity:totalQuantity,backpack:backpack,pocketFits:pocketFits,carrier:carrier,isCarried:isCarried,weight:weight,bind:bind,split:split,copy:copy,stable:stable,group:group,prepare:prepare,received:received,committed:committed,removed:removed,cancelled:function(state,job){return removed(state,{items:job.dest});}};
+  var api={underwearTypes:underwearTypes,portageSlots:portageSlots,handSlots:handSlots,bags:bags,bagFor:bagFor,bagFits:bagFits,bagAccepts:bagAccepts,storageLieu:storageLieu,upgradeStyles:upgradeStyles,outerwearTypes:outerwearTypes,equipmentTypes:equipmentTypes,presetCases:presetCases,equipmentGroup:equipmentGroup,independentSlots:independentSlots,upgradeLayers:upgradeLayers,upgradeInventory:upgradeInventory,remapAttachments:remapAttachments,clothingTypes:clothingTypes,clothingCases:clothingCases,clothingSide:clothingSide,inferClothingType:inferClothingType,applyClothingType:applyClothingType,upgradeClothing:upgradeClothing,equipGroups:equipGroups,equipSlots:equipSlots,migrateEquipment:migrateEquipment,equipmentCases:equipmentCases,equipmentMode:equipmentMode,legacySlots:aliases,newRef:newRef,canContain:canContain,takeCost:takeCost,equipped:equipped,isolate:isolate,isolateAncestors:isolateAncestors,normalizeSlots:normalizeSlots,signature:signature,canMerge:canMerge,merge:merge,totalQuantity:totalQuantity,backpack:backpack,pocketFits:pocketFits,carrier:carrier,isCarried:isCarried,weight:weight,bind:bind,split:split,copy:copy,stable:stable,group:group,prepare:prepare,received:received,committed:committed,removed:removed,cancelled:function(state,job){return removed(state,{items:job.dest});}};
   root.OwdInventoryData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
