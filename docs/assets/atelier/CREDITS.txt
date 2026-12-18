@@ -1,0 +1,21 @@
+OWD - Icônes de l’Atelier
+
+Source : Game-icons.net - https://game-icons.net/
+Licence : Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+Modifications : suppression du fond noir, adaptation de la couleur par masque CSS dans OWD ; tracés originaux inchangés.
+
+textile.svg — Rolled cloth icon — Delapouite — https://game-icons.net/1x1/delapouite/rolled-cloth.html
+peau.svg — Animal hide icon — Delapouite — https://game-icons.net/1x1/delapouite/animal-hide.html
+metal.svg — Metal bar icon — Lorc — https://game-icons.net/1x1/lorc/metal-bar.html
+bois.svg — Wood Pile icon — Delapouite — https://game-icons.net/1x1/delapouite/wood-pile.html
+os.svg — Crossed bones icon — Lorc — https://game-icons.net/1x1/lorc/crossed-bones.html
+ecaille.svg — Fish scales icon — Delapouite — https://game-icons.net/1x1/delapouite/fish-scales.html
+mineral.svg — Crystal cluster icon — Lorc — https://game-icons.net/1x1/lorc/crystal-cluster.html
+couture.svg — Sewing needle icon — Lorc — https://game-icons.net/1x1/lorc/sewing-needle.html
+lacage.svg — Knot icon — Delapouite — https://game-icons.net/1x1/delapouite/knot.html
+fixation.svg — Hammer and nails icon — Lorc — https://game-icons.net/1x1/lorc/hammer-nails.html
+collage.svg — Paint brush icon — Delapouite — https://game-icons.net/1x1/delapouite/paint-brush.html
+soudage.svg — Anvil impact icon — Lorc — https://game-icons.net/1x1/lorc/anvil-impact.html
+emboitement.svg — Puzzle icon — Delapouite — https://game-icons.net/1x1/delapouite/puzzle.html
+faconnage.svg — Chisel icon — Delapouite — https://game-icons.net/1x1/delapouite/chisel.html

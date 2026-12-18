@@ -236,7 +236,7 @@
         b.setAttribute("aria-pressed",String(it.id===current));
         if(icons){
           var icon=add(b,"span","oa-icon");icon.setAttribute("aria-hidden","true");
-          icon.style.maskImage="url("+new URL(it.id+".svg",iconUrl).href+")";
+          icon.style.maskImage="url("+new URL(it.id+".svg?v=6",iconUrl).href+")";
         }
         add(b,"span","",it.label);
       });
@@ -342,7 +342,7 @@
         var t=craft.techniques[k],c=state.craft.components[k],auto=t.rule==="Emplacements cousus";
         var row=add(ab,"div","oa-assembly-row");
         var tl=add(row,"div","oa-assembly-label");var ti=add(tl,"span","oa-icon");
-        ti.setAttribute("aria-hidden","true");ti.style.maskImage="url("+new URL(k+".svg",iconUrl).href+")";
+        ti.setAttribute("aria-hidden","true");ti.style.maskImage="url("+new URL(k+".svg?v=6",iconUrl).href+")";
         add(tl,"strong","",t.label);
         var af=add(row,"div","oa-craft-fields");
         nameField(af,"Composant",c.name,function(v){c.name=v;});
