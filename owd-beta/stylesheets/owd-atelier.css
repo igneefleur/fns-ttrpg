@@ -66,3 +66,57 @@
   .oa-cost {text-align:left;}
   .oa-add select {width:0;}
 }
+
+/* Barème : onglets et diagrammes rectangulaires. L'échelle est fixe
+   (0 à 1,6) pour que les propriétés restent comparables entre elles. */
+.oa-bareme {color:var(--ink);font-size:.72rem;font-variant-numeric:tabular-nums;margin:1rem 0;}
+.oa-bareme * {box-sizing:border-box;}
+.oa-chart-tabs,.oa-chart-subtabs {display:flex;flex-wrap:wrap;gap:1px;}
+.oa-chart-tabs {padding:.22rem;background:var(--bandeau);border:1px solid var(--bandeau);}
+.oa-chart-tab {color:inherit;font:inherit;font-weight:650;cursor:pointer;border:0;padding:.43rem .63rem;min-height:1.75rem;text-align:center;line-height:1.2;}
+.oa-chart-tabs .oa-chart-tab {background:var(--bandeau);color:var(--sur-bandeau);flex:1 0 auto;}
+.oa-chart-tabs .oa-chart-tab:hover {background:#414141;}
+.oa-chart-tabs .oa-chart-tab[aria-selected="true"] {background:var(--or-vif);color:#262626;}
+.oa-chart-tab:focus-visible {outline:2px solid var(--or-titre);outline-offset:-2px;}
+.oa-chart-panel {border:1px solid var(--trait);border-top:0;background:var(--paper);}
+.oa-chart-subtabs {background:var(--row-a);padding:.22rem;gap:.2rem;border-bottom:1px solid var(--trait);}
+.oa-chart-subtabs[hidden] {display:none!important;}
+.oa-chart-subtabs .oa-chart-tab {background:var(--paper);color:var(--ink);border:1px solid var(--trait);flex:1 0 auto;}
+.oa-chart-subtabs .oa-chart-tab[aria-selected="true"] {border-color:var(--or-titre);color:var(--or-titre);box-shadow:inset 0 -2px var(--or-titre);}
+.oa-chart-subtabs .oa-chart-tab:hover {border-color:var(--or-titre);}
+.oa-chart-content {padding:.65rem .8rem .7rem;}
+.oa-chart-top {display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;}
+.oa-bareme .oa-chart-title {font-size:1.05rem;margin:0;color:var(--or-titre);font-weight:750;}
+.oa-chart-metrics {display:flex;gap:.28rem;flex-wrap:wrap;}
+.oa-chart-metric {display:flex;flex-direction:column;justify-content:center;min-width:5.2rem;padding:.25rem .45rem;border:1px solid var(--trait);background:var(--row-a);}
+.oa-chart-metric span {font-size:.58rem;color:var(--ink-2);}
+.oa-chart-metric strong {font-size:.69rem;}
+.oa-rect-chart {display:grid;gap:.14rem;}
+.oa-chart-grid {display:grid;grid-template-columns:minmax(5.1rem,7rem) minmax(0,1fr) 2.45rem;gap:.4rem;align-items:center;}
+.oa-chart-axis {font-size:.62rem;color:var(--ink-2);min-height:1rem;}
+.oa-chart-axis-label {text-align:left;}
+.oa-chart-axis-value {text-align:right;}
+.oa-chart-ticks {position:relative;height:.85rem;}
+.oa-chart-ticks>span {position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;line-height:.85rem;}
+.oa-chart-ticks>span:first-child {transform:none;}
+.oa-chart-ticks>span:last-child {transform:translateX(-100%);}
+.oa-chart-row {min-height:1.28rem;padding:.1rem 0;}
+.oa-chart-label {line-height:1.15;}
+.oa-chart-track {position:relative;height:.88rem;background:repeating-linear-gradient(to right,var(--row-a) 0,var(--row-a) calc(25% - 1px),var(--trait) calc(25% - 1px),var(--trait) 25%);border:1px solid var(--trait);overflow:hidden;}
+.oa-chart-rect {position:absolute;inset:0 auto 0 0;background:var(--or-titre);max-width:100%;}
+.oa-chart-neutral {position:absolute;inset:0 auto 0 62.5%;border-left:2px dashed var(--ink);opacity:.85;}
+.oa-chart-value {text-align:right;font-size:.73rem;white-space:nowrap;}
+.oa-chart-legend {display:flex;justify-content:space-between;align-items:center;gap:.35rem;flex-wrap:wrap;font-size:.63rem;color:var(--ink-2);border-top:1px solid var(--trait);padding-top:.45rem;margin-top:.4rem;}
+.oa-chart-ref {display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;}
+.oa-chart-ref i {display:block;border-left:2px dashed var(--ink);height:.7rem;}
+.oa-reference-table {margin:.6rem 0;border:1px solid var(--trait);padding:.45rem;}
+.oa-reference-table>summary {cursor:pointer;font-weight:650;color:var(--or-titre);}
+.oa-reference-table .md-typeset__table {max-width:100%;overflow-x:auto;}
+@media(max-width:550px) {
+  .oa-chart-tab {font-size:.65rem;padding:.4rem .42rem;}
+  .oa-chart-content {padding:.45rem .45rem .55rem;}
+  .oa-chart-grid {grid-template-columns:minmax(4.4rem,5.1rem) minmax(0,1fr) 2.1rem;gap:.25rem;}
+  .oa-chart-label {font-size:.65rem;}
+  .oa-chart-value {font-size:.65rem;}
+  .oa-chart-ticks {font-size:.55rem;}
+}
