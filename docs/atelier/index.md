@@ -5,5 +5,5 @@
   <p>Chargement du générateur de vêtements…</p>
 </div>
 
-[Consulter le barème complet des vêtements](bareme.md)
+[Consulter le barème et les règles de fabrication des vêtements](bareme.md)
 

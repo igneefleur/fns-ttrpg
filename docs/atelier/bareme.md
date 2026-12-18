@@ -20,7 +20,7 @@ Le barème de l'Atelier est provisoire. Il ne concerne que les vêtements, pas l
 - Les propriétés finales sont additionnées une seule fois par vêtement. Les deux côtés des bras, mains, jambes et pieds ont le même coefficient, mais leur progression est indépendante.
 - Perte signifie une **réduction** de la perte ; Gain signifie une augmentation du gain. Les malus donnant des points ne sont pas autorisés pour l'instant.
 
-Les tarifs des propriétés sans équivalent direct dans Outward (notamment les gains, certaines pertes et les poches) sont des estimations de travail. Les coefficients anatomiques sont également provisoires, sauf la résistance établie en discussion et les pieds à ×0,8 pour la vitesse. Pour une propriété rare, le coût de base fait déjà office de frein : il n'est pas nécessaire de rendre tous ses coefficients mauvais.
+Les tarifs des propriétés sans équivalent direct dans Outward (notamment les gains, certaines pertes et les poches) restent des estimations de travail. Les coefficients anatomiques ci-dessous sont ceux retenus lors de la comparaison des 13 emplacements. Le cou conserve sa répartition actuelle, sans spécialité supplémentaire.
 
 ## Tableau de référence
 
@@ -28,13 +28,13 @@ Les colonnes bras, main, jambe et pied représentent chacune les deux emplacemen
 
 | Propriété | Unité | Coût initial | Palier | Crâne | Visage | Cou | Torse | Bras | Main | Taille | Jambe | Pied |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Protection physique | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Protection feu | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Protection froid | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Protection éclair | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Protection décomposition | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Protection éthéré | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Protection brut | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
+| Protection physique | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 1.0 | 0.8 | 1.2 | 1.2 | 1.0 | 1.4 |
+| Protection feu | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 1.0 | 0.8 | 1.2 | 1.2 | 1.0 | 1.4 |
+| Protection froid | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 1.0 | 0.8 | 1.2 | 1.2 | 1.0 | 1.4 |
+| Protection éclair | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 1.0 | 0.8 | 1.2 | 1.2 | 1.0 | 1.4 |
+| Protection décomposition | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 1.0 | 0.8 | 1.2 | 1.2 | 1.0 | 1.4 |
+| Protection éthéré | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 1.0 | 0.8 | 1.2 | 1.2 | 1.0 | 1.4 |
+| Protection brut | pt | 50 | 5 | 1.2 | 1.4 | 1.6 | 1.0 | 0.8 | 1.2 | 1.2 | 1.0 | 1.4 |
 | Résistance physique | % | 25 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
 | Résistance feu | % | 25 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
 | Résistance froid | % | 25 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
@@ -42,37 +42,88 @@ Les colonnes bras, main, jambe et pied représentent chacune les deux emplacemen
 | Résistance décomposition | % | 25 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
 | Résistance éthéré | % | 25 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
 | Résistance brut | % | 25 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Puissance physique | pt | 75 | 5 | 1.4 | 1.6 | 1.6 | 1.2 | 1.0 | 0.8 | 1.2 | 1.4 | 1.4 |
-| Puissance feu | pt | 75 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Puissance froid | pt | 75 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Puissance éclair | pt | 75 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Puissance décomposition | pt | 75 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Puissance éthéré | pt | 75 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Puissance brut | pt | 75 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Amplification physique | % | 50 | 5 | 1.4 | 1.6 | 1.6 | 1.2 | 1.0 | 0.8 | 1.2 | 1.4 | 1.4 |
-| Amplification feu | % | 50 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Amplification froid | % | 50 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Amplification éclair | % | 50 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Amplification décomposition | % | 50 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Amplification éthéré | % | 50 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Amplification brut | % | 50 | 5 | 0.8 | 1.2 | 1.2 | 1.0 | 1.2 | 1.0 | 1.4 | 1.4 | 1.6 |
-| Perte PV | % | 25 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Perte PE | % | 25 | 5 | 1.4 | 1.6 | 1.4 | 0.8 | 1.2 | 1.4 | 1.0 | 1.0 | 1.2 |
-| Perte PM | % | 25 | 5 | 0.8 | 1.4 | 1.2 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 | 1.6 |
-| Perte PI | % | 25 | 5 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 |
-| Perte PS | % | 25 | 5 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 |
-| Perte PH | % | 25 | 5 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 |
-| Perte PR | % | 25 | 5 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 |
-| Gain PV | % | 25 | 5 | 1.2 | 1.4 | 1.6 | 0.8 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 |
-| Gain PE | % | 25 | 5 | 1.4 | 1.6 | 1.4 | 0.8 | 1.2 | 1.4 | 1.0 | 1.0 | 1.2 |
-| Gain PM | % | 25 | 5 | 0.8 | 1.4 | 1.2 | 1.0 | 1.2 | 1.0 | 1.2 | 1.4 | 1.6 |
-| Gain PI | % | 25 | 5 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 |
-| Gain PS | % | 25 | 5 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 |
-| Gain PH | % | 25 | 5 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 |
-| Gain PR | % | 25 | 5 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 | 1.2 |
-| Défense chaud | °C | 5 | 5 | 0.8 | 1.0 | 1.2 | 0.8 | 1.2 | 1.4 | 1.0 | 1.2 | 1.4 |
-| Défense froid | °C | 5 | 5 | 0.8 | 0.8 | 0.8 | 0.8 | 1.0 | 1.0 | 1.2 | 1.0 | 1.0 |
-| Vitesse | pas | 500 | 1 | 1.6 | 1.6 | 1.6 | 1.4 | 1.4 | 1.6 | 1.2 | 1.0 | 0.8 |
-| Récupération d'action | DA | 1250 | 1 | 1.4 | 1.6 | 1.6 | 1.2 | 1.4 | 1.4 | 1.4 | 1.4 | 1.4 |
-| Poches | L | 25 | 5 | 1.6 | 1.6 | 1.6 | 0.8 | 1.2 | 1.4 | 0.8 | 1.0 | 1.6 |
+| Puissance physique | pt | 75 | 5 | 1.0 | 1.4 | 1.6 | 1.4 | 1.0 | 0.8 | 1.4 | 1.2 | 1.2 |
+| Puissance feu | pt | 75 | 5 | 1.0 | 1.4 | 1.6 | 1.4 | 1.0 | 0.8 | 1.4 | 1.2 | 1.2 |
+| Puissance froid | pt | 75 | 5 | 1.0 | 1.4 | 1.6 | 1.4 | 1.0 | 0.8 | 1.4 | 1.2 | 1.2 |
+| Puissance éclair | pt | 75 | 5 | 1.0 | 1.4 | 1.6 | 1.4 | 1.0 | 0.8 | 1.4 | 1.2 | 1.2 |
+| Puissance décomposition | pt | 75 | 5 | 1.0 | 1.4 | 1.6 | 1.4 | 1.0 | 0.8 | 1.4 | 1.2 | 1.2 |
+| Puissance éthéré | pt | 75 | 5 | 1.0 | 1.4 | 1.6 | 1.4 | 1.0 | 0.8 | 1.4 | 1.2 | 1.2 |
+| Puissance brut | pt | 75 | 5 | 1.0 | 1.4 | 1.6 | 1.4 | 1.0 | 0.8 | 1.4 | 1.2 | 1.2 |
+| Amplification physique | % | 50 | 5 | 0.8 | 1.4 | 1.6 | 1.0 | 1.2 | 1.0 | 1.2 | 1.2 | 1.4 |
+| Amplification feu | % | 50 | 5 | 0.8 | 1.4 | 1.6 | 1.0 | 1.2 | 1.0 | 1.2 | 1.2 | 1.4 |
+| Amplification froid | % | 50 | 5 | 0.8 | 1.4 | 1.6 | 1.0 | 1.2 | 1.0 | 1.2 | 1.2 | 1.4 |
+| Amplification éclair | % | 50 | 5 | 0.8 | 1.4 | 1.6 | 1.0 | 1.2 | 1.0 | 1.2 | 1.2 | 1.4 |
+| Amplification décomposition | % | 50 | 5 | 0.8 | 1.4 | 1.6 | 1.0 | 1.2 | 1.0 | 1.2 | 1.2 | 1.4 |
+| Amplification éthéré | % | 50 | 5 | 0.8 | 1.4 | 1.6 | 1.0 | 1.2 | 1.0 | 1.2 | 1.2 | 1.4 |
+| Amplification brut | % | 50 | 5 | 0.8 | 1.4 | 1.6 | 1.0 | 1.2 | 1.0 | 1.2 | 1.2 | 1.4 |
+| Perte PV | % | 25 | 5 | 1.0 | 1.6 | 1.0 | 0.8 | 1.2 | 1.4 | 0.8 | 1.2 | 1.4 |
+| Perte PE | % | 25 | 5 | 1.4 | 1.6 | 1.6 | 1.0 | 1.2 | 1.4 | 1.2 | 0.8 | 1.0 |
+| Perte PM | % | 25 | 5 | 0.8 | 0.8 | 1.0 | 1.0 | 1.4 | 1.2 | 1.2 | 1.4 | 1.6 |
+| Perte PI | % | 25 | 5 | 0.8 | 0.8 | 1.0 | 1.0 | 1.4 | 1.2 | 1.2 | 1.4 | 1.6 |
+| Perte PS | % | 25 | 5 | 1.0 | 1.6 | 1.0 | 0.8 | 1.2 | 1.4 | 0.8 | 1.2 | 1.4 |
+| Perte PH | % | 25 | 5 | 1.0 | 1.6 | 1.0 | 0.8 | 1.2 | 1.4 | 0.8 | 1.2 | 1.4 |
+| Perte PR | % | 25 | 5 | 0.8 | 0.8 | 1.0 | 1.0 | 1.4 | 1.2 | 1.2 | 1.4 | 1.6 |
+| Gain PV | % | 25 | 5 | 1.0 | 1.6 | 1.0 | 0.8 | 1.2 | 1.4 | 0.8 | 1.2 | 1.4 |
+| Gain PE | % | 25 | 5 | 1.4 | 1.6 | 1.6 | 1.0 | 1.2 | 1.4 | 1.2 | 0.8 | 1.0 |
+| Gain PM | % | 25 | 5 | 0.8 | 0.8 | 1.0 | 1.0 | 1.4 | 1.2 | 1.2 | 1.4 | 1.6 |
+| Gain PI | % | 25 | 5 | 0.8 | 0.8 | 1.0 | 1.0 | 1.4 | 1.2 | 1.2 | 1.4 | 1.6 |
+| Gain PS | % | 25 | 5 | 1.0 | 1.6 | 1.0 | 0.8 | 1.2 | 1.4 | 0.8 | 1.2 | 1.4 |
+| Gain PH | % | 25 | 5 | 1.0 | 1.6 | 1.0 | 0.8 | 1.2 | 1.4 | 0.8 | 1.2 | 1.4 |
+| Gain PR | % | 25 | 5 | 0.8 | 0.8 | 1.0 | 1.0 | 1.4 | 1.2 | 1.2 | 1.4 | 1.6 |
+| Défense chaud | °C | 5 | 5 | 0.8 | 0.8 | 1.0 | 0.8 | 1.2 | 1.6 | 1.2 | 1.0 | 1.4 |
+| Défense froid | °C | 5 | 5 | 1.4 | 1.6 | 1.2 | 0.8 | 1.0 | 1.2 | 1.0 | 0.8 | 1.2 |
+| Vitesse | pas | 500 | 1 | 1.6 | 1.6 | 1.6 | 1.4 | 1.4 | 1.2 | 1.2 | 1.0 | 0.8 |
+| Récupération d'action | DA | 1250 | 1 | 0.8 | 1.0 | 1.0 | 1.2 | 1.4 | 1.2 | 1.4 | 1.6 | 1.6 |
+| Poches | L | 25 | 5 | 1.6 | 1.6 | 1.6 | 0.8 | 1.2 | 1.6 | 1.0 | 0.8 | 1.4 |
 
+## Fabrication
+
+Chaque emplacement couvert comporte de une à trois couches, de l'intérieur vers l'extérieur. Une couche utilise un matériau individuel, une technique compatible et une rigidité. Les côtés gauche et droit sont indépendants. Les couches ne remplacent pas les catégories d'équipement.
+
+### Quantités de structure
+
+| Emplacement | Unités par couche |
+| --- | ---: |
+| Crâne | 2 |
+| Visage | 1 |
+| Cou | 1 |
+| Torse | 10 |
+| Bras | 3 |
+| Main | 1 |
+| Taille | 4 |
+| Jambe | 6 |
+| Pied | 1 |
+
+Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les poids des autres matériaux individuels ne sont pas encore calibrés : on peut renseigner leur masse unitaire à titre provisoire.
+
+### Familles, rigidités et techniques
+
+| Famille | Rigidités | Techniques compatibles | Masse de référence (kg) |
+| --- | --- | --- | ---: |
+| Textile | Souple, Ferme | Couture, Laçage, Fixation, Collage, Façonnage | 0.1 |
+| Peau | Souple, Ferme | Couture, Laçage, Fixation, Collage, Façonnage | — |
+| Métal | Ferme, Rigide | Laçage, Fixation, Soudage, Emboîtement, Façonnage | — |
+| Bois | Rigide | Laçage, Fixation, Collage, Emboîtement, Façonnage | — |
+| Os | Rigide | Laçage, Fixation, Collage, Emboîtement, Façonnage | — |
+| Écaille | Ferme, Rigide | Couture, Laçage, Fixation, Collage, Façonnage | — |
+| Minéral | Rigide | Laçage, Fixation, Collage, Emboîtement, Façonnage | — |
+
+Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est retenu comme rigide par défaut dans ce premier barème. Une cotte de mailles est ferme.
+
+### Assemblage
+
+| Technique | Composant | Règle de quantité |
+| --- | --- | --- |
+| Couture | Fil | Emplacements cousus |
+| Laçage | Cordon ou lanière | À définir |
+| Fixation | Rivet, vis ou agrafe | À définir |
+| Collage | Colle | À définir |
+| Soudage | Métal d'apport (facultatif) | À définir |
+| Emboîtement | — | Aucun |
+| Façonnage | — | Aucun |
+
+La couture nécessite une unité de fil par emplacement utilisant la couture, même lorsque plusieurs couches sont cousues sur cet emplacement. Les autres quantités et masses de composants sont à renseigner provisoirement pour chaque couche ; le calculateur ne les invente pas.
+
+Chaque pied couvert nécessite exactement une semelle ferme ou rigide, indépendamment du nombre de couches. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la couche ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.
+
+Les affinités futures appartiendront aux matériaux individuels, pas aux familles. Aucune valeur d'affinité, règle de volume, quantité d'assemblage non validée ou conversion entre matériaux et budget de propriétés n'est encore fixée. Le budget reste fondé sur le prix d'achat saisi.

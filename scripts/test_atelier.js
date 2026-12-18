@@ -14,7 +14,7 @@ assert.equal(p["Puissance physique"].base,75);
 assert.equal(p["Amplification feu"].base,50);
 assert.equal(p["Vitesse"].base,500);
 assert.equal(p["Récupération d'action"].base,1250);
-assert.equal(atelier.cost(p["Protection physique"],"Torse",6),280);
+assert.equal(atelier.cost(p["Protection physique"],"Torse",6),350);
 assert.equal(atelier.cost(p["Résistance physique"],"Torse",5),100);
 assert.equal(atelier.cost(p["Résistance physique"],"BrasG",4),100);
 assert.equal(atelier.cost(p["Vitesse"],"PiedD",1),400);
@@ -59,6 +59,244 @@ for(const name of Object.keys(inv.clothingTypes)){
     }
   }
 }
+
+// Répartition validée : toutes les variantes élémentaires d'une famille
+// emploient les mêmes coefficients ; perte et gain partagent les mêmes zones.
+const expectedByFamily={
+  "protection": [
+    1.2,
+    1.4,
+    1.6,
+    1,
+    0.8,
+    1.2,
+    1.2,
+    1,
+    1.4
+  ],
+  "resistance": [
+    1.2,
+    1.4,
+    1.6,
+    0.8,
+    1,
+    1.2,
+    1,
+    1.2,
+    1.4
+  ],
+  "puissance": [
+    1,
+    1.4,
+    1.6,
+    1.4,
+    1,
+    0.8,
+    1.4,
+    1.2,
+    1.2
+  ],
+  "amplification": [
+    0.8,
+    1.4,
+    1.6,
+    1,
+    1.2,
+    1,
+    1.2,
+    1.2,
+    1.4
+  ],
+  "chaud": [
+    0.8,
+    0.8,
+    1,
+    0.8,
+    1.2,
+    1.6,
+    1.2,
+    1,
+    1.4
+  ],
+  "froid": [
+    1.4,
+    1.6,
+    1.2,
+    0.8,
+    1,
+    1.2,
+    1,
+    0.8,
+    1.2
+  ],
+  "vitesse": [
+    1.6,
+    1.6,
+    1.6,
+    1.4,
+    1.4,
+    1.2,
+    1.2,
+    1,
+    0.8
+  ],
+  "action": [
+    0.8,
+    1,
+    1,
+    1.2,
+    1.4,
+    1.2,
+    1.4,
+    1.6,
+    1.6
+  ],
+  "poches": [
+    1.6,
+    1.6,
+    1.6,
+    0.8,
+    1.2,
+    1.6,
+    1,
+    0.8,
+    1.4
+  ],
+  "centre": [
+    1,
+    1.6,
+    1,
+    0.8,
+    1.2,
+    1.4,
+    0.8,
+    1.2,
+    1.4
+  ],
+  "tete": [
+    0.8,
+    0.8,
+    1,
+    1,
+    1.4,
+    1.2,
+    1.2,
+    1.4,
+    1.6
+  ],
+  "jambes": [
+    1.4,
+    1.6,
+    1.6,
+    1,
+    1.2,
+    1.4,
+    1.2,
+    0.8,
+    1
+  ]
+};
+function familyFor(name){
+  const n=name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(n.startsWith("protection "))return "protection";
+  if(n.startsWith("resistance "))return "resistance";
+  if(n.startsWith("puissance "))return "puissance";
+  if(n.startsWith("amplification "))return "amplification";
+  if(n==="defense chaud")return "chaud";
+  if(n==="defense froid")return "froid";
+  if(n==="vitesse")return "vitesse";
+  if(n==="recuperation d'action")return "action";
+  if(n==="poches")return "poches";
+  if(/^(perte|gain) (pv|ps|ph)$/.test(n))return "centre";
+  if(/^(perte|gain) (pm|pr|pi)$/.test(n))return "tete";
+  if(/^(perte|gain) pe$/.test(n))return "jambes";
+  throw Error("Propriété inconnue : "+name);
+}
+const zoneKeys=["Tete","Visage","Cou","Torse","Bras","Main","Taille","Jambe","Pied"];
+let verified=0;
+for (const prop of Object.values(p)) {
+  const values=expectedByFamily[familyFor(prop.name)];
+  assert.deepEqual(zoneKeys.map(k=>prop.weights[k]),values.map(n=>Math.round(n*5)),prop.name);
+  for (const row of atelier.chartRows(prop)) {
+    const k=row.slot.replace(/[GD]$/,"");
+    const coefficient=values[zoneKeys.indexOf(k)];
+    assert.equal(row.fifths,Math.round(coefficient*5),prop.name+" / "+row.slot);
+    assert.equal(atelier.cost(prop,row.slot,prop.step+1),(prop.base/5)*Math.round(coefficient*5)*(prop.step+2),prop.name+" / "+row.slot);
+    verified++;
+  }
+}
+assert.equal(verified,47*13);
+
+// Fabrication : le barème est la source de vérité des quantités, des familles,
+// des techniques et des rigidités ; toutes les masses encore inconnues restent null.
+const c=d.craft;
+assert.deepEqual(c.quantities,{Tete:2,Visage:1,Cou:1,Torse:10,Bras:3,Main:1,Taille:4,Jambe:6,Pied:1});
+assert.equal(c.maxLayers,3);
+const expectedFamilies={
+  textile:[["Souple","Ferme"],["couture","lacage","fixation","collage","faconnage"]],
+  peau:[["Souple","Ferme"],["couture","lacage","fixation","collage","faconnage"]],
+  metal:[["Ferme","Rigide"],["lacage","fixation","soudage","emboitement","faconnage"]],
+  bois:[["Rigide"],["lacage","fixation","collage","emboitement","faconnage"]],
+  os:[["Rigide"],["lacage","fixation","collage","emboitement","faconnage"]],
+  ecaille:[["Ferme","Rigide"],["couture","lacage","fixation","collage","faconnage"]],
+  mineral:[["Rigide"],["lacage","fixation","collage","emboitement","faconnage"]]
+};
+for(const [id,[rigidities,techniques]] of Object.entries(expectedFamilies)){
+  assert.deepEqual(c.families[id].rigidities,rigidities);
+  assert.deepEqual(c.families[id].techniques,techniques);
+  assert.equal(c.families[id].weight,id==="textile"?.1:null);
+  assert(fs.existsSync(path.join(root,"docs/assets/atelier",id+".svg")));
+}
+for(const id of Object.keys(c.techniques))assert(fs.existsSync(path.join(root,"docs/assets/atelier",id+".svg")));
+const allSlots=atelier.chartRows(p["Vitesse"]).map(r=>r.slot);
+const complete=atelier.normalizeCraft(c,allSlots,null);
+let ct=atelier.craftTotals(c,allSlots,complete);
+assert.equal(ct.structure,40);
+assert.equal(ct.layerCount,13);
+assert.equal(ct.used.couture,13);
+assert.equal(ct.items.find(r=>r.kind==="assemblage").quantity,13);
+assert.equal(ct.items.find(r=>r.kind==="semelle").quantity,2);
+assert.equal(ct.rigidity,"Ferme");
+assert.equal(ct.knownWeight,4);
+assert.equal(ct.weight,null);
+for(const slot of allSlots)complete.layers[slot].push(atelier.makeLayer(c,"textile"),atelier.makeLayer(c,"textile"));
+complete.components.couture.weight=.01;
+complete.soles.PiedD.weight=.3;
+complete.soles.PiedG.weight=.3;
+ct=atelier.craftTotals(c,allSlots,complete);
+assert.equal(ct.structure,120);
+assert.equal(ct.used.couture,13);
+assert.equal(ct.weight,12.73);
+const torso=atelier.normalizeCraft(c,["Torse"],null);
+torso.layers.Torse.push({...atelier.makeLayer(c,"metal"),rigidity:"Rigide",technique:"fixation",weight:.2,
+  component:{name:"Rivet",quantity:null,weight:null}});
+ct=atelier.craftTotals(c,["Torse"],torso);
+assert.equal(ct.structure,20);
+assert.equal(ct.rigidity,"Rigide");
+assert.equal(ct.knownWeight,3);
+assert.equal(ct.weight,null);
+assert.equal(ct.items.find(r=>r.name.includes("Rivet")).quantity,null);
+torso.components.couture.weight=.01;
+torso.layers.Torse[1].component.quantity=4;
+torso.layers.Torse[1].component.weight=.02;
+ct=atelier.craftTotals(c,["Torse"],torso);
+assert.equal(ct.weight,3.09);
+assert.deepEqual(atelier.normalizeCraft(c,["Torse"],JSON.parse(JSON.stringify(torso))),torso);
+torso.layers.Torse.push({...atelier.makeLayer(c,"peau"),rigidity:"Ferme",technique:"fixation",weight:.15,
+  component:{name:"Agrafe",quantity:2,weight:.005}});
+ct=atelier.craftTotals(c,["Torse"],torso);
+assert.equal(ct.weight,4.6);
+assert.equal(ct.items.find(r=>r.name==="Rivet").quantity,4);
+assert.equal(ct.items.find(r=>r.name==="Agrafe").quantity,2);
+const corrupt=atelier.normalizeCraft(c,["PiedD"],{layers:{PiedD:Array(9).fill({family:"metal",rigidity:"Souple",technique:"couture",weight:-1}),Torse:torso.layers.Torse},soles:{PiedD:{rigidity:"Souple"}}});
+assert.deepEqual(Object.keys(corrupt.layers),["PiedD"]);
+assert.equal(corrupt.layers.PiedD.length,3);
+assert.equal(corrupt.layers.PiedD[0].rigidity,"Ferme");
+assert.equal(corrupt.layers.PiedD[0].technique,"lacage");
+assert.equal(corrupt.layers.PiedD[0].weight,null);
+assert.equal(corrupt.soles.PiedD.rigidity,"Ferme");
+console.log("Fabrication : 7 familles, 7 techniques, 14 SVG, 40 unités/corps, trois couches, semelles, fil, poids partiel et sauvegarde — OK.");
+
 const broken=structuredClone(tables);broken[1][1][2]="51";
 assert.throws(()=>atelier.parseTables(broken),/Tarif invalide/);
 console.log("Atelier : 47 propriétés, 25 types, tarifs exacts, paliers et côtés indépendants, total sans doublons — OK.");
