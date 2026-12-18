@@ -1597,7 +1597,7 @@
 </tbody>
 </table>
 <h2 id="fabrication">Fabrication</h2>
-<p>Chaque emplacement couvert comporte de une à trois couches, de l'intérieur vers l'extérieur. Une couche utilise un matériau individuel, une technique compatible et une rigidité. Les côtés gauche et droit sont indépendants. Les couches ne remplacent pas les catégories d'équipement.</p>
+<p>Chaque emplacement couvert comporte de une à trois couches, de l'intérieur vers l'extérieur. Une couche utilise un matériau individuel, une technique compatible et une rigidité. Les côtés gauche et droit sont indépendants. Les couches ne remplacent pas les catégories d'équipement. De futurs arts pourront éventuellement étendre la limite des couches ; cette extension n'est pas encore implémentée.</p>
 <h3 id="quantites-de-structure">Quantités de structure</h3>
 <table>
 <thead>
@@ -1647,6 +1647,7 @@
 </table>
 <p>Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les poids des autres matériaux individuels ne sont pas encore calibrés : on peut renseigner leur masse unitaire à titre provisoire.</p>
 <h3 id="familles-rigidites-et-techniques">Familles, rigidités et techniques</h3>
+<p><strong>Souple</strong> : facilement pliable ; <strong>Ferme</strong> : pliable avec une certaine résistance ; <strong>Rigide</strong> : non pliable.</p>
 <table>
 <thead>
 <tr>
@@ -1677,9 +1678,9 @@
 </tr>
 <tr>
 <td>Bois</td>
-<td>Rigide</td>
+<td>Ferme, Rigide</td>
 <td>Laçage, Fixation, Collage, Emboîtement, Façonnage</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">-</td>
 </tr>
 <tr>
 <td>Os</td>
@@ -1701,7 +1702,7 @@
 </tr>
 </tbody>
 </table>
-<p>Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est retenu comme rigide par défaut dans ce premier barème. Une cotte de mailles est ferme.</p>
+<p>Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est ferme lorsqu'il est assemblé sous forme de lamelles pliables ou articulées, et rigide lorsqu'il est constitué de pièces non pliables. Le liège est réservé aux composants comme les semelles. Une cotte de mailles est ferme.</p>
 <h3 id="assemblage">Assemblage</h3>
 <table>
 <thead>
@@ -1749,9 +1750,9 @@
 </tr>
 </tbody>
 </table>
-<p>La couture nécessite une unité de fil par emplacement utilisant la couture, même lorsque plusieurs couches sont cousues sur cet emplacement. Les autres quantités et masses de composants sont à renseigner provisoirement pour chaque couche ; le calculateur ne les invente pas.</p>
+<p>La couture nécessite une unité de fil par emplacement utilisant la couture, même lorsque plusieurs couches sont cousues sur cet emplacement. Les autres quantités et masses de composants sont à renseigner provisoirement pour chaque couche ; le calculateur ne les invente pas. Un composant obligatoire ne peut pas être renseigné à zéro ; un apport de soudage facultatif peut l'être. Un calcul incomplet peut être exporté comme brouillon, sans prétendre donner un poids final.</p>
 <p>Chaque pied couvert nécessite exactement une semelle ferme ou rigide, indépendamment du nombre de couches. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la couche ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.</p>
-<p>Les affinités futures appartiendront aux matériaux individuels, pas aux familles. Aucune valeur d'affinité, règle de volume, quantité d'assemblage non validée ou conversion entre matériaux et budget de propriétés n'est encore fixée. Le budget reste fondé sur le prix d'achat saisi.</p>
+<p>Les affinités futures appartiendront aux matériaux individuels, pas aux familles : une technique privilégiée pourra apporter un avantage, sans pénaliser les autres techniques compatibles. Aucune valeur d'affinité, règle de volume, quantité d'assemblage non validée ou conversion entre matériaux et budget de propriétés n'est encore fixée. Le budget reste fondé sur le prix d'achat saisi.</p>
 
 
 
@@ -1869,7 +1870,7 @@
       
         <script src="../../javascripts/owd-fiche.js?v=370"></script>
       
-        <script src="../../javascripts/owd-atelier.js?v=3"></script>
+        <script src="../../javascripts/owd-atelier.js?v=4"></script>
       
         <script src="../../javascripts/copybtn.js"></script>
       

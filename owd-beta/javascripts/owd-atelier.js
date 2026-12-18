@@ -75,9 +75,17 @@
     return {quantities:quantities,families:families,techniques:techniques,maxLayers:3};
   }
   function textValue(s,fallback) { return typeof s==="string"?s.slice(0,120):fallback; }
+  function componentQuantity(technique,value) {
+    var q=optionalNumber(value);
+    if(q===null)return null;
+    q=Math.floor(q);
+    // L'apport de soudage est facultatif. En revanche une technique qui
+    // exige un composant ne peut pas être déclarée complète avec zéro unité.
+    return technique.rule==="À définir"&&technique.id!=="soudage"&&q<1?null:q;
+  }
   function makeComponent(technique,old) {
-    old=old||{};var q=optionalNumber(old.quantity);
-    return {name:textValue(old.name,technique.component),quantity:q===null?null:Math.floor(q),weight:optionalNumber(old.weight)};
+    old=old||{};
+    return {name:textValue(old.name,technique.component),quantity:componentQuantity(technique,old.quantity),weight:optionalNumber(old.weight)};
   }
   function makeLayer(craft,id) {
     var f=craft.families[id]||craft.families.textile;
@@ -123,8 +131,9 @@
         if(t.rule==="À définir"){
           // Une technique peut employer des composants différents sur chaque
           // couche. Les quantités inconnues ne sont jamais additionnées à zéro.
-          item(JSON.stringify(["component",l.technique,a.name,a.weight,a.quantity===null?slot+":"+layerCount:""]),
-            a.name||t.component,a.quantity,a.weight,"assemblage");
+          var q=componentQuantity(t,a.quantity);
+          item(JSON.stringify(["component",l.technique,a.name,a.weight,q===null?slot+":"+layerCount:""]),
+            a.name||t.component,q,a.weight,"assemblage");
         }
       });
       taken.forEach(function(t){used[t]=(used[t]||0)+1;});
@@ -234,13 +243,18 @@
       return row;
     }
     function heading(parent,title) {return add(parent,"h3","oa-craft-label",title);}
-    function number(parent,title,val,fn,integer) {
+    function number(parent,title,val,fn,integer,minimum) {
       var e=input(parent,"number",title,val===null?"":val);
-      e.min="0";e.max="10000000";e.step=integer?"1":"0.001";
+      e.min=String(minimum||0);e.max="10000000";e.step=integer?"1":"0.001";
       e.placeholder="À définir";
+      function value(){
+        var v=optionalNumber(e.value);v=v===null?null:integer?Math.floor(v):v;
+        return v!==null&&v<(minimum||0)?null:v;
+      }
       e.addEventListener("input",function(){
-        var v=optionalNumber(e.value);fn(v===null?null:integer?Math.floor(v):v);onChange();
+        fn(value());onChange();
       });
+      e.addEventListener("change",function(){if(value()===null)e.value="";});
       return e;
     }
     function nameField(parent,title,val,fn) {
@@ -302,7 +316,7 @@
         heading(editor,"Composant d'assemblage de cette couche");
         var cf=add(editor,"div","oa-craft-fields"),ac=layer.component;
         nameField(cf,"Composant",ac.name,function(v){ac.name=v;});
-        number(cf,"Quantité (provisoire)",ac.quantity,function(v){ac.quantity=v;},true);
+        number(cf,"Quantité (provisoire)",ac.quantity,function(v){ac.quantity=v;},true,technique.id==="soudage"?0:1);
         number(cf,"Masse unitaire (kg)",ac.weight,function(v){ac.weight=v;},false);
       }
       var paste=button(body,"Copier ces couches aux autres emplacements",function(){
@@ -418,7 +432,8 @@
       var payload={format:"owd-atelier-v2",nom:state.name,type:state.type,cote:state.side,
         prix:state.price,budget:state.price*data.rate,cout:t.spent,
         emplacements:slots(),attributions:state.allocations,proprietes:t.stats,
-        fabrication:state.craft, materiaux:ct.items, rigidite:ct.rigidity, poids:ct.weight, poidsConnu:ct.knownWeight};
+        fabrication:state.craft, materiaux:ct.items, rigidite:ct.rigidity, poids:ct.weight, poidsConnu:ct.knownWeight,
+        fabricationComplete:ct.complete};
       var u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       var a=el("a");a.href=u;a.download="vetement-owd.json";a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);
     });
@@ -443,6 +458,7 @@
       meter.setAttribute("aria-valuenow",String(Math.min(t.spent,Math.max(budget,1))));
       status.textContent=remaining<0?"Budget dépassé de "+fmt(-remaining)+" points.":remaining===0?"Budget entièrement utilisé.":"Budget restant : "+fmt(remaining)+" points.";
       status.classList.toggle("oa-over",remaining<0); exportBtn.disabled=remaining<0;
+      exportBtn.textContent=ct.complete?"Exporter le vêtement (JSON)":"Exporter le brouillon (JSON)";
       statList.replaceChildren();
       var props=Object.keys(data.props).filter(function(n){return t.stats[n]>0;});
       if(!props.length)add(statList,"p","oa-muted","Aucune propriété attribuée.");
