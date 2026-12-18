@@ -93,7 +93,7 @@ extra_javascript:
   - javascripts/owd-monde-data.js?v=370
   - javascripts/owd-inventaire-data.js?v=370
   - javascripts/owd-fiche.js?v=370
-  - javascripts/owd-atelier.js?v=3
+  - javascripts/owd-atelier.js?v=4
   - javascripts/copybtn.js
 hooks:
   - hooks/changelog.py

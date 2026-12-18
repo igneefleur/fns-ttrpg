@@ -236,7 +236,7 @@ const expectedFamilies={
   textile:[["Souple","Ferme"],["couture","lacage","fixation","collage","faconnage"]],
   peau:[["Souple","Ferme"],["couture","lacage","fixation","collage","faconnage"]],
   metal:[["Ferme","Rigide"],["lacage","fixation","soudage","emboitement","faconnage"]],
-  bois:[["Rigide"],["lacage","fixation","collage","emboitement","faconnage"]],
+  bois:[["Ferme","Rigide"],["lacage","fixation","collage","emboitement","faconnage"]],
   os:[["Rigide"],["lacage","fixation","collage","emboitement","faconnage"]],
   ecaille:[["Ferme","Rigide"],["couture","lacage","fixation","collage","faconnage"]],
   mineral:[["Rigide"],["lacage","fixation","collage","emboitement","faconnage"]]
@@ -295,6 +295,53 @@ assert.equal(corrupt.layers.PiedD[0].rigidity,"Ferme");
 assert.equal(corrupt.layers.PiedD[0].technique,"lacage");
 assert.equal(corrupt.layers.PiedD[0].weight,null);
 assert.equal(corrupt.soles.PiedD.rigidity,"Ferme");
+const wood=atelier.normalizeCraft(c,["Torse"],{layers:{Torse:[{family:"bois",rigidity:"Ferme",technique:"lacage"}]}});
+assert.equal(wood.layers.Torse[0].rigidity,"Ferme");
+assert.equal(atelier.craftTotals(c,["Torse"],wood).rigidity,"Ferme");
+wood.layers.Torse[0].rigidity="Rigide";
+assert.equal(atelier.craftTotals(c,["Torse"],wood).rigidity,"Rigide");
+// Audit exhaustif : chacune des 60 combinaisons famille/rigidité/technique
+// validées est effectivement conservée et calculable.
+let combos=0;
+for(const [family,[rigidities,techniques]] of Object.entries(expectedFamilies)){
+  for(const rigidity of rigidities)for(const technique of techniques){
+    const restored=atelier.normalizeCraft(c,["Torse"],{layers:{Torse:[{family,rigidity,technique,weight:.1,
+      component:{name:"Composant test",quantity:1,weight:.01}}]},components:{couture:{weight:.01}}});
+    const layer=restored.layers.Torse[0];
+    assert.equal(layer.family,family);
+    assert.equal(layer.rigidity,rigidity);
+    assert.equal(layer.technique,technique);
+    const result=atelier.craftTotals(c,["Torse"],restored);
+    assert.equal(result.rigidity,rigidity);
+    assert.equal(result.structure,10);
+    assert.equal(result.complete,true);
+    combos++;
+  }
+}
+assert.equal(combos,60);
+// Les quantités inconnues sont des brouillons ; 0 est seulement permis
+// pour le soudage où le métal d'apport peut être absent.
+for(const technique of ["lacage","fixation","collage","soudage"]){
+  const family=technique==="soudage"?"metal":"textile";
+  const s=atelier.normalizeCraft(c,["Torse"],{layers:{Torse:[{family,technique,weight:.1,
+    component:{quantity:0,weight:.02}}]}});
+  const result=atelier.craftTotals(c,["Torse"],s);
+  assert.equal(s.layers.Torse[0].component.quantity,technique==="soudage"?0:null);
+  assert.equal(result.weight,technique==="soudage"?1:null);
+}
+// Chaque vêtement et chaque côté ne compte que leurs propres emplacements,
+// et une semelle par pied, jamais par couche.
+for(const type of Object.keys(inv.clothingTypes))for(const side of ["D","G","DG"]){
+  const slots=atelier.slotsFor(inv,type,side);
+  assert.equal(new Set(slots).size,slots.length);
+  const s=atelier.normalizeCraft(c,slots,null);
+  const r=atelier.craftTotals(c,slots,s);
+  assert.equal(r.structure,slots.reduce((sum,k)=>sum+c.quantities[k.replace(/[GD]$/,"")],0));
+  assert.equal(r.used.couture,slots.length);
+  assert.equal(Object.keys(s.soles).length,slots.filter(k=>k.startsWith("Pied")).length);
+  assert.equal(r.rigidity,Object.keys(s.soles).length?"Ferme":"Souple");
+}
+console.log("Audit : 60 combinaisons de fabrication, 75 variantes de vêtements/côtés, assemblages obligatoires et poids incomplet — OK.");
 console.log("Fabrication : 7 familles, 7 techniques, 14 SVG, 40 unités/corps, trois couches, semelles, fil, poids partiel et sauvegarde — OK.");
 
 const broken=structuredClone(tables);broken[1][1][2]="51";

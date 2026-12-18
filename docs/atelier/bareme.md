@@ -78,7 +78,7 @@ Les colonnes bras, main, jambe et pied représentent chacune les deux emplacemen
 
 ## Fabrication
 
-Chaque emplacement couvert comporte de une à trois couches, de l'intérieur vers l'extérieur. Une couche utilise un matériau individuel, une technique compatible et une rigidité. Les côtés gauche et droit sont indépendants. Les couches ne remplacent pas les catégories d'équipement.
+Chaque emplacement couvert comporte de une à trois couches, de l'intérieur vers l'extérieur. Une couche utilise un matériau individuel, une technique compatible et une rigidité. Les côtés gauche et droit sont indépendants. Les couches ne remplacent pas les catégories d'équipement. De futurs arts pourront éventuellement étendre la limite des couches ; cette extension n'est pas encore implémentée.
 
 ### Quantités de structure
 
@@ -98,17 +98,19 @@ Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraite
 
 ### Familles, rigidités et techniques
 
+**Souple** : facilement pliable ; **Ferme** : pliable avec une certaine résistance ; **Rigide** : non pliable.
+
 | Famille | Rigidités | Techniques compatibles | Masse de référence (kg) |
 | --- | --- | --- | ---: |
 | Textile | Souple, Ferme | Couture, Laçage, Fixation, Collage, Façonnage | 0.1 |
 | Peau | Souple, Ferme | Couture, Laçage, Fixation, Collage, Façonnage | — |
 | Métal | Ferme, Rigide | Laçage, Fixation, Soudage, Emboîtement, Façonnage | — |
-| Bois | Rigide | Laçage, Fixation, Collage, Emboîtement, Façonnage | — |
+| Bois | Ferme, Rigide | Laçage, Fixation, Collage, Emboîtement, Façonnage | - |
 | Os | Rigide | Laçage, Fixation, Collage, Emboîtement, Façonnage | — |
 | Écaille | Ferme, Rigide | Couture, Laçage, Fixation, Collage, Façonnage | — |
 | Minéral | Rigide | Laçage, Fixation, Collage, Emboîtement, Façonnage | — |
 
-Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est retenu comme rigide par défaut dans ce premier barème. Une cotte de mailles est ferme.
+Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est ferme lorsqu'il est assemblé sous forme de lamelles pliables ou articulées, et rigide lorsqu'il est constitué de pièces non pliables. Le liège est réservé aux composants comme les semelles. Une cotte de mailles est ferme.
 
 ### Assemblage
 
@@ -122,8 +124,8 @@ Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; o
 | Emboîtement | — | Aucun |
 | Façonnage | — | Aucun |
 
-La couture nécessite une unité de fil par emplacement utilisant la couture, même lorsque plusieurs couches sont cousues sur cet emplacement. Les autres quantités et masses de composants sont à renseigner provisoirement pour chaque couche ; le calculateur ne les invente pas.
+La couture nécessite une unité de fil par emplacement utilisant la couture, même lorsque plusieurs couches sont cousues sur cet emplacement. Les autres quantités et masses de composants sont à renseigner provisoirement pour chaque couche ; le calculateur ne les invente pas. Un composant obligatoire ne peut pas être renseigné à zéro ; un apport de soudage facultatif peut l'être. Un calcul incomplet peut être exporté comme brouillon, sans prétendre donner un poids final.
 
 Chaque pied couvert nécessite exactement une semelle ferme ou rigide, indépendamment du nombre de couches. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la couche ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.
 
-Les affinités futures appartiendront aux matériaux individuels, pas aux familles. Aucune valeur d'affinité, règle de volume, quantité d'assemblage non validée ou conversion entre matériaux et budget de propriétés n'est encore fixée. Le budget reste fondé sur le prix d'achat saisi.
+Les affinités futures appartiendront aux matériaux individuels, pas aux familles : une technique privilégiée pourra apporter un avantage, sans pénaliser les autres techniques compatibles. Aucune valeur d'affinité, règle de volume, quantité d'assemblage non validée ou conversion entre matériaux et budget de propriétés n'est encore fixée. Le budget reste fondé sur le prix d'achat saisi.
