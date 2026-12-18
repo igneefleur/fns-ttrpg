@@ -1287,18 +1287,16 @@
   // le repli gelé de roll20-fiche.html ne nomme pas le moteur, et une fiche
   // sans moteur doit s'ouvrir quand même.
   function avecMigrations(cb) {
-    if (window.OwdMigr && window.OwdMigr.resume) { cb(); return; }
-    var u = null;
-    (specCourant().js || []).forEach(function (x) { if (!u && /owd-migrations/.test(x)) u = x; });
-    if (!u) { cb(); return; }
-    var fini = false;
-    function une() { if (fini) return; fini = true; cb(); }
-    var s = document.createElement("script");
-    s.src = u;
-    s.onload = une;
-    s.onerror = une;
-    document.body.appendChild(s);
-    setTimeout(une, 3000);
+    var urls=(specCourant().js||[]), pending=[];
+    if(!window.OwdInventoryData){var inv=urls.find(function(x){return /owd-inventaire-data/.test(x);});if(inv)pending.push(inv);}
+    if(!(window.OwdMigr&&window.OwdMigr.resume)){var migr=urls.find(function(x){return /owd-migrations/.test(x);});if(migr)pending.push(migr);}
+    function next(){
+      if(!pending.length){cb();return;}
+      var done=false,s=document.createElement("script");s.src=pending.shift();
+      function once(){if(done)return;done=true;next();}
+      s.onload=once;s.onerror=once;document.body.appendChild(s);setTimeout(once,3000);
+    }
+    next();
   }
 
   // La migration se prépare en mémoire ; le pont publie une photographie

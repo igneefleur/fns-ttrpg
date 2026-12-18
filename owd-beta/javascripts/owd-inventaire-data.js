@@ -46,8 +46,47 @@
     }
   });} 
   // Les descendants décrivent le contenu d'UN exemplaire de la pile.
-  var slots=['mainG','mainD','ceinture','dos','tete','haut','mains','bas','pieds','oreilles','collier','sousvet','poignetG','poignetD','bagueG','bagueD','chevilleG','chevilleD','cape','ceint','sacep'];
-  function equipped(o){return slots.indexOf(o.ou)>=0&&(!o.dans||o.ou==='sacep');}
+  // Les 55 zones anatomiques : ordre indépendant des emplacements de rangement.
+  var equipGroups={
+    sousvetement:['svTete','svTorse','svBrasD','svBrasG','svMainD','svMainG','svJambeD','svJambeG','svPiedD','svPiedG'],
+    vetement:['vTete','vTorse','vBrasD','vBrasG','vMainD','vMainG','vJambeD','vJambeG','vPiedD','vPiedG'],
+    survetement:['surCou','surEpauleD','surEpauleG','surCorps','surTorse','surHautDos','dos','surVentre','ceinture','surBrasD','surBrasG','mainD','mainG','surJambeD','surJambeG'],
+    accessoire:['aCheveux','aFront','aOeilD','aOeilG','aOreilleD','aOreilleG','aCou','aPoitrine','aBrasD','aBrasG','aPoignetD','aPoignetG','aMainD1','aMainD2','aMainG1','aMainG2','aJambeD','aJambeG','aChevilleD','aChevilleG']
+  };
+  var equipSlots=Object.keys(equipGroups).reduce(function(a,k){return a.concat(equipGroups[k]);},[]);
+  var aliases={tete:'vTete',haut:'vTorse',mains:'vMainD',bas:'vJambeD',pieds:'vPiedD',sousvet:'svTorse',oreilles:'aOreilleD',collier:'aCou',poignetG:'aPoignetG',poignetD:'aPoignetD',bagueG:'aMainG1',bagueD:'aMainD1',chevilleG:'aChevilleG',chevilleD:'aChevilleD',cape:'surHautDos'};
+  var garment={tete:['Tete'],haut:['Torse','BrasD','BrasG'],mains:['MainD','MainG'],bas:['JambeD','JambeG'],pieds:['PiedD','PiedG'],hautbas:['Torse','BrasD','BrasG','JambeD','JambeG']};
+  var accessories={oreilles:['aOreilleD','aOreilleG'],collier:['aCou'],poignet:['aPoignetD','aPoignetG'],bague:['aMainD1','aMainD2','aMainG1','aMainG2'],cheville:['aChevilleD','aChevilleG']};
+  function migrateEquipment(o){
+    var type=o.typeObjet, list=[],mode='tous',legacy=o.ou;
+    if(Array.isArray(o.equipCases)){
+      if(type==='rangement'){type=o.typeObjet='survetement';if(!o.equipCases.length)o.equipCases=[o.sac?'dos':'ceinture'];}
+      if(equipGroups[type])o.equipCases=o.equipCases.filter(function(k,i,a){return equipGroups[type].indexOf(k)>=0&&a.indexOf(k)===i;});
+      else o.equipCases=[];
+      o.equipMode=o.equipMode==='un'?'un':'tous';
+      if(aliases[legacy])o.ou=o.equipCases.indexOf(aliases[legacy])>=0?aliases[legacy]:(o.equipCases[0]||aliases[legacy]);
+      return o;
+    }
+    var acc=String(o.acc||'').replace(/[GD]$/,'');
+    if(o.vet==='tete'&&o.nom==='Scavenger Scarf'){type='survetement';list=['surCou'];if(legacy==='tete')o.ou='surCou';}
+    else if(o.vet==='tete'&&o.nom==='Scholar Circlet'){type='accessoire';list=['aFront'];if(legacy==='tete')o.ou='aFront';}
+    else if(acc==='sousvet'||type==='sousvetement'){
+      type='sousvetement';list=garment.hautbas.map(function(k){return 'sv'+k;});
+    }else if(o.sac||o.ceint||type==='rangement'||acc==='cape'){
+      type='survetement';list=[o.sac?'dos':o.ceint?'ceinture':'surHautDos'];
+    }else if(o.vet&&garment[o.vet]){
+      type='vetement';list=garment[o.vet].map(function(k){return 'v'+k;});
+    }else if(accessories[acc]){
+      type='accessoire';list=accessories[acc].slice();mode=acc==='oreilles'?'tous':'un';
+    }else if(equipGroups[type])list=[equipGroups[type][0]];
+    if(list.length){o.typeObjet=type;o.equipCases=list;o.equipMode=mode;}
+    if(aliases[legacy]&&o.ou===legacy)o.ou=aliases[legacy];
+    return o;
+  }
+  function equipmentCases(o){return (Array.isArray(o.equipCases)?o:migrateEquipment(Object.assign({},o))).equipCases||[];}
+  function equipmentMode(o){return (Array.isArray(o.equipCases)?o:migrateEquipment(Object.assign({},o))).equipMode||'tous';}
+  var slots=equipSlots.concat(Object.keys(aliases),['ceint','sacep']);
+  function equipped(o){return (slots.indexOf(o.ou)>=0||String(o.ou||'').indexOf('attache:')===0)&&(!o.dans||o.ou==='sacep'||o.ou==='attache');}
   // Les anciennes références peuvent encore exister dans le Journal après une fusion.
   // Un espace aléatoire par vue et un compteur évitent aussi les collisions entre fenêtres.
   var refNamespace='',refSerial=0;
@@ -96,6 +135,6 @@
     for(var i=items.length-1;i>=0;i--)if(refs.indexOf(items[i].ref)>=0)items.splice(i,1);return target;}
   function totalQuantity(items,item){var q=Number(item.qte)||0,seen={},p=item;while(p&&p.dans){if(seen[p.ref])return 0;seen[p.ref]=true;p=items.filter(function(o){return o.ref===p.dans;})[0];if(p)q*=Number(p.qte)||0;}return q;}
   function takeCost(item){var hands=item&&item.mains;if(hands==null&&item&&item.arme)hands=item.arme.mains;return Math.max(0,(hands==='2 obligatoires'?3:Number(hands)===2?2:1)-(item&&item.rapide?1:0));}
-  var api={newRef:newRef,canContain:canContain,takeCost:takeCost,equipped:equipped,isolate:isolate,isolateAncestors:isolateAncestors,normalizeSlots:normalizeSlots,signature:signature,canMerge:canMerge,merge:merge,totalQuantity:totalQuantity,backpack:backpack,pocketFits:pocketFits,carrier:carrier,isCarried:isCarried,weight:weight,bind:bind,split:split,copy:copy,stable:stable,group:group,prepare:prepare,received:received,committed:committed,removed:removed,cancelled:function(state,job){return removed(state,{items:job.dest});}};
+  var api={equipGroups:equipGroups,equipSlots:equipSlots,migrateEquipment:migrateEquipment,equipmentCases:equipmentCases,equipmentMode:equipmentMode,legacySlots:aliases,newRef:newRef,canContain:canContain,takeCost:takeCost,equipped:equipped,isolate:isolate,isolateAncestors:isolateAncestors,normalizeSlots:normalizeSlots,signature:signature,canMerge:canMerge,merge:merge,totalQuantity:totalQuantity,backpack:backpack,pocketFits:pocketFits,carrier:carrier,isCarried:isCarried,weight:weight,bind:bind,split:split,copy:copy,stable:stable,group:group,prepare:prepare,received:received,committed:committed,removed:removed,cancelled:function(state,job){return removed(state,{items:job.dest});}};
   root.OwdInventoryData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
