@@ -79,6 +79,8 @@ jobs:
           node scripts/test_session_ui.js
           node scripts/test_upgrade_waits.js
           node scripts/test_performance_sync.js
+          node scripts/test_temperature_monde_bridge.js
+          node scripts/test_sync_transport.js
           node scripts/test_monde.js
           node scripts/test_monde_climat.js
           node scripts/build_meteo.js --verifie

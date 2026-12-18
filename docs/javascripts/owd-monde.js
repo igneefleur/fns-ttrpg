@@ -4,6 +4,7 @@
   'use strict';
   var D=window.OwdMondeData,C=D&&D.sync,root=document.getElementById('monde-panneau')||document.getElementById('camp-panneau');
   if(!root)return;
+  var Transport=window.OwdSync.Transport,cadence=Transport.cadence,worldWire=new Transport.Client();
   // Le repli gelé du panneau ne nomme que l'ancien script Monde.
   // Charger les nouvelles dépendances ici sans modifier cet amorceur.
   var sourceURL=document.currentScript&&document.currentScript.src||Array.from(document.scripts).map(function(s){return s.src;}).find(function(s){return /owd-monde\.js(?:\?|$)/.test(s);});
@@ -18,7 +19,7 @@
     dependency.onerror=function(){root.textContent='Impossible de charger le module météo. Recharger Monde.';};document.head.appendChild(dependency);return;
   }
   var gm=false,worldIncomplete=false,currentAuthor={id:'',name:'',avatar:''};
-  var charId=null,session=null,state=null,rights=false,capable=false,autoCapable=false,frozen=false,lastRead=0,timer=null,composing=false,tick=0;
+  var charId=null,session=null,state=null,rights=false,capable=false,autoCapable=false,frozen=false,lastRead=0,timer=null,composing=false,ackTimer=null;
   function post(m){m.ns='owd';if(charId)m.charId=charId;window.top.postMessage(m,'*');}
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
   var imagesLune={};
@@ -86,10 +87,12 @@
   function transmit(){
     timer=null;if(!enabled())return;
     var lot=session.outgoing();if(Object.keys(lot).length)post({type:'save',attrs:lot});
+    // La veille est lente, mais la confirmation d'une écriture locale est active.
+    if(Object.keys(session.pending).length&&!ackTimer)ackTimer=setTimeout(function(){ackTimer=null;if(!session||!Object.keys(session.pending).length)return;load(true);transmit();},cadence.character);
   }
   function edit(fn){
     if(!enabled())return;
-    try{fn();D.validate(state);session.capture(state);if(timer)clearTimeout(timer);timer=setTimeout(transmit,400);rendu();}
+    try{fn();D.validate(state);session.capture(state);if(timer)clearTimeout(timer);timer=setTimeout(transmit,cadence.save);rendu();}
     catch(e){stop(e);}
   }
   function button(label,aria,fn){var b=el('button','pc-mini',label);b.type='button';b.setAttribute('aria-label',aria);b.addEventListener('click',fn);controls.push(b);return b;}
@@ -247,7 +250,7 @@
   currentPane.classList.add('om-weather-dashboard');dateBox.classList.add('om-dashboard-date');clockBox.hidden=true;weatherUI.temperatureSettings.appendChild(start);
   var skyDetails=el('div','om-dashboard-sky');skyDetails.appendChild(sunBox);skyDetails.appendChild(moonBox);currentPane.appendChild(skyDetails);
   document.addEventListener('compositionstart',function(){composing=true;});document.addEventListener('compositionend',function(){composing=false;rendu();});
-  function load(){if(charId)post({type:'load',resync:true});}
+  function load(force){if(charId)post(worldWire.request({type:'load',resync:true,forceRead:force===true},worldIncomplete||frozen));}
   function discovery(){post({type:'need-bridge'});post({type:'monde-char'});}
   function juge(d){return d.gm===true||String(d.controlledby||'').split(',').some(function(s){return s==='all'||(d.moi&&s===d.moi);});}
   window.addEventListener('message',function(ev){
@@ -257,14 +260,17 @@
       if(!d.charId){if(d.pret!==false)message('Créer un personnage Roll20 nommé « Monde » et le partager avec les joueurs.');rights=false;rendu();return;}
       // Une frame reste liée au premier personnage pour toute sa vie.
       if(charId&&charId!==d.charId){stop('Le personnage Monde a changé : rouvrir le panneau.');return;}
-      gm=d.gm===true;charId=d.charId;rights=juge(d);capable=d.monde===1;autoCapable=d.mondeData===1;if(!capable){message('Mettre à jour l’extension et recharger Roll20.');rendu();return;}load();
+      var first=!charId,permissionChanged=gm!==(d.gm===true)||rights!==juge(d);gm=d.gm===true;charId=d.charId;rights=juge(d);capable=d.monde===1;autoCapable=d.mondeData===1;if(!capable){message('Mettre à jour l’extension et recharger Roll20.');rendu();return;}if(first)load(true);else if(permissionChanged)rendu();
     }else if(d.type==='hydrate'&&d.charId===charId){
       if(d.collaboration!==1||d.resync!==true){capable=false;message('Mettre à jour l’extension et recharger Roll20.');rendu();return;}
       if(d.fresh!==true||d.sur!==true||frozen)return;
       try{
         if(d.player){currentAuthor={id:String(d.player.id||''),name:String(d.player.name||''),avatar:String(d.player.avatar||'')};}
-        if(!session){state=D.read(d.attrs||{});session=new C.Session(d.attrs||{},state);}
-        else{var rec=session.receive(d.attrs||{});if(rec){state=D.validate(rec.state);if(rec.lost)message('Certaines modifications restent en attente de confirmation Roll20.');}}
+        var received=worldWire.receive(d);if(!received){worldWire.reset();load(true);return;}
+        var pending=!!session&&Object.keys(session.pending).length>0;
+        if(!session){state=D.read(received.attrs);session=new C.Session(received.attrs,state);}
+        else if(received.changed||pending||worldIncomplete){var rec=session.receive(received.attrs);if(rec){state=D.validate(rec.state);if(rec.lost)message('Certaines modifications restent en attente de confirmation Roll20.');}}
+        else{lastRead=Date.now();if(!rights)message('Lecture seule : partager le personnage Monde avec ce joueur.');else message('');return;}
         worldIncomplete=false;lastRead=Date.now();
         // Compatibilité 5.0.1 : un ancien clic Commit est définitif ; aucun
         // nouveau titre ni bouton de confirmation ne doit être nécessaire.
@@ -273,9 +279,9 @@
         if(!rights)message('Lecture seule : partager le personnage Monde avec ce joueur.');
         else if(!Object.keys(session.pending).length)message('');
         transmit();
-      }catch(e){if(/Historique de temps|L’horloge ne correspond|Conditions historiques/.test(e.message)){worldIncomplete=true;message('Réception des commits en cours…');rendu();}else stop(e);}
+      }catch(e){worldWire.reset();if(/Historique de temps|L’horloge ne correspond|Conditions historiques/.test(e.message)){worldIncomplete=true;message('Réception des commits en cours…');rendu();}else stop(e);}
     }
   });
   message('Lecture de Monde…');rendu();post({type:'panneau',titre:'Monde',nuit:document.documentElement.classList.contains('night'),w:980,h:760});discovery();
-  setInterval(function(){if(!charId||++tick%10===0)discovery();load();transmit();if(lastRead&&Date.now()-lastRead>12000)message('La synchronisation ne répond plus. Les modifications locales restent en attente.');},1200);
+  setInterval(function(){discovery();load();transmit();if(lastRead&&Date.now()-lastRead>cadence.readTimeout)message('La synchronisation ne répond plus. Les modifications locales restent en attente.');},cadence.world);
 })();

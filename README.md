@@ -591,9 +591,9 @@ Les fichiers de `essai/` sont des paquets de développement non signés ; ils ne
 
 ## Ouverture et édition — 4.14.0b
 
-Chaque vue Roll20 s’ouvre en Mode Consultation. Le bouton Passer en Mode Edition autorise ses modifications ; plusieurs joueurs peuvent éditer simultanément. Le bandeau distingue les joueurs en édition et en consultation. L’attribut séparé `owd_presence` contient leurs présences par vue, renouvelées toutes les dix secondes et expirées après trente secondes, sans alimenter le Journal du personnage.
+Chaque vue Roll20 s’ouvre en Mode Consultation. Le bouton Passer en Mode Edition autorise ses modifications ; plusieurs joueurs peuvent éditer simultanément. Le bandeau distingue les joueurs en édition et en consultation. L’attribut séparé `owd_presence` contient leurs présences par vue, renouvelées toutes les douze secondes et expirées après trente-six secondes, sans alimenter le Journal du personnage.
 
-Le chargement vérifie l’extension puis la version du personnage, avec un délai de dix secondes. Toute mise à jour du personnage demande une confirmation ; sa sauvegarde de secours est vérifiée sur Roll20 avant migration. Une version archivée absente ne peut pas être ouverte. Les trois bandeaux concernent uniquement l’enregistrement en attente, l’échec d’enregistrement et l’autorisation des mods. Les opérations non confirmées restent en mémoire pendant la session et ne sont pas rejouées après rechargement.
+Le chargement vérifie l’extension puis la version du personnage, avec un délai de 36 secondes. Toute mise à jour du personnage demande une confirmation ; sa sauvegarde de secours est vérifiée sur Roll20 avant migration. Une version archivée absente ne peut pas être ouverte. Les trois bandeaux concernent uniquement l’enregistrement en attente, l’échec d’enregistrement et l’autorisation des mods. Les opérations non confirmées restent en mémoire pendant la session et ne sont pas rejouées après rechargement.
 
 
 ## Mesures de performances — 4.15.0b
@@ -617,3 +617,8 @@ Après construction du site, `CHROMIUM_EXECUTABLE=/chemin/vers/chromium node scr
 ### Confirmation et délais — 4.18.0b
 
 `node scripts/test_upgrade_waits.js` vérifie la publication de la version confirmée indépendamment des autres opérations en attente, l’absence de publication anticipée, les délais de 36 secondes, les erreurs de sauvegarde tardives et les liens vers les pages Extension beta/stable. Ce test fait partie des contrôles de publication et de CI. Le bandeau d’enregistrement apparaît après 12 secondes ; les erreurs connues restent immédiates. Le test `scripts/test_versions_reserves_browser.js` vérifie aussi une mise à jour dont le catalogue arrive après onze secondes. Les tests navigateur utilisent un serveur Roll20 simulé.
+
+
+## Synchronisation unifiée — 5.1.1b
+
+Le contrat `OwdSync.Transport` dans `docs/javascripts/owd-sync.js` (copie identique `extension/firefox/sync-engine.js`) fixe toutes les cadences : personnages 2 s, Monde et présence 12 s, sauvegarde 400 ms. Toute nouvelle vue/lecture réutilise `Transport.Client`, `Transport.Revisions`, `Transport.sameAttrs` et `Transport.decorate` ; aucune nouvelle empreinte ou horloge spécifique. Une lecture inchangée confirme la révision sans décoder, recalculer ou reconstruire. Les demandes explicites et les vérifications d’écriture utilisent une lecture fraîche ; la veille ne doit pas retarder une transaction. Ne pas incrémenter le schéma : les données persistées ne changent pas. Une nouvelle signature de l’extension met en service la cadence réseau et le partage des lectures côté pont.

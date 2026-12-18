@@ -72,7 +72,7 @@
     function renderForecast(){
       if(!forecast.open||!state)return;
       viewButtons.forEach(function(b){var on=b.id===view;b.button.classList.toggle('on',on);b.button.setAttribute('aria-pressed',String(on));});
-      var normalized=Object.assign({},state,{horloge:Object.assign({},state.horloge,{minutes:0,secondes:0})}),key=JSON.stringify([normalized,view,offset]);if(key===forecastKey)return;forecastKey=key;var token=++forecastToken;
+      var normalized=Object.assign({},D.contexteTemps(state),{horloge:Object.assign({},state.horloge,{minutes:0,secondes:0})}),key=JSON.stringify([normalized,view,offset]);if(key===forecastKey)return;forecastKey=key;var token=++forecastToken;
       status.textContent='Chargement…';
       // Laisser le changement de vue s'afficher avant le calcul annuel.
       setTimeout(function(){

@@ -44,6 +44,10 @@
   window.__owdBridge = true;
   var bridgeTag=typeof document!=='undefined'?document.currentScript:null;
   var installedExtension={version:bridgeTag&&bridgeTag.getAttribute('data-owd-version'),mode:bridgeTag&&bridgeTag.getAttribute('data-owd-mode'),browser:bridgeTag&&bridgeTag.getAttribute('data-owd-browser'),sessionUi:1};
+  // Le codec chargé AVANT le pont porte le seul contrat de lecture et les cadences.
+  // Repli uniquement pour les anciens harnais qui chargent ce fichier sans codec.
+  var Transport=window.OwdSync&&window.OwdSync.Transport;
+  var cadence=Transport?Transport.cadence:{character:2000,world:12000,presence:12000,save:400,retry:12000,presenceExpiry:36000,readTimeout:36000};
   var PREFIX = "owd_";
   var WRITE_DELAY = 60;   // ms entre deux écritures d'attribut
 
@@ -535,7 +539,7 @@
     var owner=storageOwner();observePresenceOwner(owner);
     if(owner&&owner.rows)return owner.rows(ch.id);
     var now=Date.now(),known=mergePresence(presenceKnown[ch.id],presenceData(attrs),now);known=mergePresence(known,presenceLocal[ch.id],now);presenceKnown[ch.id]=known;
-    var rows=Object.keys(known).map(function(k){return known[k];}).filter(function(r){return !r.left&&now-r.at<30000;});
+    var rows=Object.keys(known).map(function(k){return known[k];}).filter(function(r){return !r.left&&now-r.at<cadence.presenceExpiry;});
     return rows.map(function(r){return Object.assign({},r,presenceChoice(rows,r.player));});
   }
   function notifyPresence(ch,attrs){
@@ -1000,19 +1004,48 @@
 
   // Les collections locales ne sont pas un abonnement aux autres joueurs.
   // Le site demande la cadence ; le pont borne les requêtes par personnage.
-  var RESYNC_MIN = 1500, resyncJobs = {}, readSubscriptions = new WeakMap();
+  var RESYNC_MIN = cadence.character, resyncJobs = {}, readSubscriptions = new WeakMap();
   var readRevisions={},readRevisionCounter=0,readRevisionSession=Math.random().toString(36).slice(2);
+  var revisionsPartagees=typeof Transport!=='undefined'&&Transport?new Transport.Revisions():null;
+  // Les fiches qui lisent Monde et le panneau Monde partagent la même lecture
+  // serveur, même si leurs fenêtres sont différentes. Pas de sondes concurrentes.
+  var worldReadCache=Object.create(null),worldReadWaiters=Object.create(null);
+  function mondeResponse(source,request,entry){
+    var rep={type:'monde-temperature-result',found:true,ready:entry.ok,available:false,temperature:null,mondeData:1,status:entry.ok?'sur':'echec',fresh:entry.ok,readAt:entry.at,requestId:request.requestId||null};
+    if(entry.ok){if(Transport)Transport.decorate(rep,request,entry.attrs,entry.revision);else{rep.attrs=entry.attrs;}}
+    reply({source:source},rep);
+  }
+  function lectureMondeConfirmee(ch,attrs,ok,at,startedAt){
+    var waiting=worldReadWaiters[ch.id];
+    if(!waiting&&!worldReadCache[ch.id]&&ch.id!==campId)return;
+    var filtered=ok?donneesMondeDepuisAttrs(attrs):null,entry={ok:!!ok,at:at,attrs:filtered,revision:ok?revisionLecture('monde:'+ch.id,filtered):null};
+    worldReadCache[ch.id]=entry;delete worldReadWaiters[ch.id];
+    var next=[];(waiting||[]).forEach(function(r){if(r.request.forceRead&&ok&&startedAt<r.requestedAt)next.push(r);else mondeResponse(r.source,r.request,entry);});
+    if(next.length){worldReadWaiters[ch.id]=next;resynchronise(ch,true,true);}
+  }
+  function demandeLectureMonde(ev,d,monde){
+    var status=monde?etatAttributs(monde):'absent';
+    if(status!=='sur'){reply(ev,{type:'monde-temperature-result',found:!!monde,ready:false,available:false,temperature:null,mondeData:1,status:status,fresh:false,requestId:d.requestId||null});return;}
+    var entry=worldReadCache[monde.id];
+    if(!d.forceRead&&entry&&entry.ok&&Date.now()-entry.at<cadence.world){mondeResponse(ev.source,d,entry);return;}
+    var wait=worldReadWaiters[monde.id]||(worldReadWaiters[monde.id]=[]);
+    // Une demande explicite garde son identifiant ; une veille ne l'écrase pas.
+    if(!wait.some(function(r){return r.source===ev.source&&r.request.requestId===d.requestId;}))wait.push({source:ev.source,request:d,requestedAt:Date.now()});
+    resynchronise(monde,!!d.forceRead,true);
+  }
   function revisionLecture(id,attrs){
+    if(revisionsPartagees)return revisionsPartagees.read(id,attrs);
     var old=readRevisions[id],keys=Object.keys(attrs).filter(function(k){return k!=='owd_presence';});
     var same=old&&keys.length===old.keys.length&&keys.every(function(k){return old.attrs[k]&&attrs[k].current===old.attrs[k].current&&attrs[k].max===old.attrs[k].max;});
     if(!same)readRevisions[id]={attrs:attrs,keys:keys,revision:readRevisionSession+':'+(++readRevisionCounter)};
     return readRevisions[id].revision;
   }
-  function publieLecture(ch, ok) {
+  function publieLecture(ch, ok, startedAt) {
     menage(); var attrs = readAll(ch.id), at = Date.now();
     if(ok&&typeof backupVerifiedRead==='function')backupVerifiedRead(ch,attrs);
     if(ok){presenceRead(ch,attrs);if(Object.keys(presenceLocal[ch.id]||{}).length)publishPresence(ch);if(typeof notifyPresence==='function')notifyPresence(ch,attrs);}
     var revision=ok?revisionLecture(ch.id,attrs):null;
+    if(typeof campId!=='undefined')lectureMondeConfirmee(ch,attrs,ok,at,startedAt==null?at:startedAt);
     var cleanup=null;
     if(ok&&attrs.owd_storage&&inventoryAccess(ch)){storageConfirmLocal(ch,attrs);storageFresh[ch.id]={at:at,attrs:attrs};try{cleanup=storageCleanup(ch);}catch(e){cleanup={status:'error',error:String(e.message||e)};}}
     srcFrames.forEach(function (w, i) {
@@ -1023,25 +1056,27 @@
       }
       var msg = {}; Object.keys(base).forEach(function(k){msg[k]=base[k];});
       delete msg.lightRead;delete msg.readRevision;
-      if(ok&&base.lightRead===1&&base.readRevision===revision){delete msg.attrs;msg.unchanged=true;}else msg.attrs=attrs;
-      if(ok)msg.revision=revision;
+      if(typeof Transport!=='undefined'&&Transport)Transport.decorate(msg,base,attrs,revision);
+      else{if(ok&&base.lightRead===1&&base.readRevision===revision){delete msg.attrs;msg.unchanged=true;}else msg.attrs=attrs;if(ok)msg.revision=revision;}
       msg.presence=presenceRead(ch,attrs); msg.fresh = !!ok; msg.readAt = ok ? at : 0;
       if (inventoryFrames.has(w)) msg.inventoryAccess = true;
       reply({source:w}, msg);
       if(cleanup)reply({source:w},Object.assign({type:'storage-cleanup-status',charId:ch.id},cleanup));
     });
   }
-  function resynchronise(ch) {
+  function resynchronise(ch,force,world) {
     if (!ch || !ch.attribs || typeof ch.attribs.fetch !== 'function') {
       if (ch) publieLecture(ch, false); return false;
     }
     var job = resyncJobs[ch.id] || (resyncJobs[ch.id] = {last:0,running:false,timer:null,serial:0});
-    if (job.running || job.timer) return true;
-    var delay = RESYNC_MIN - (Date.now() - job.last);
-    if (delay > 0) {job.timer=setTimeout(function(){job.timer=null;resynchronise(ch);},delay);return true;}
+    if(job.running)return true;
+    if(job.timer){if(!force)return true;clearTimeout(job.timer);job.timer=null;}
+    var interval=world||typeof campId!=='undefined'&&ch.id===campId?(typeof cadence!=='undefined'?cadence.world:RESYNC_MIN):RESYNC_MIN;
+    var delay=(force?RESYNC_MIN:interval)-(Date.now()-job.last);
+    if (job.last&&delay > 0) {job.timer=setTimeout(function(){job.timer=null;resynchronise(ch,force,world);},delay);return true;}
     job.last=Date.now();job.running=true;var serial=++job.serial, timeout;
-    function done(ok){if(serial!==job.serial||!job.running)return;clearTimeout(timeout);job.running=false;publieLecture(ch,ok);}
-    timeout=setTimeout(function(){done(false);},36000);
+    function done(ok){if(serial!==job.serial||!job.running)return;clearTimeout(timeout);job.running=false;publieLecture(ch,ok,job.last);}
+    timeout=setTimeout(function(){done(false);},typeof cadence!=='undefined'?cadence.readTimeout:36000);
     try {ch.attribs.fetch({success:function(){done(true);},error:function(){done(false);}});}
     catch(e){done(false);}
     return true;
@@ -1050,9 +1085,9 @@
   // dans la partie, et ne dépend pas des timers d'une iframe en arrière-plan.
   setInterval(function(){
     menage();var seen={};srcFrames.forEach(function(w,i){var id=srcIds[i];if(seen[id]||!readSubscriptions.has(w))return;
-      var ch=getChar(id);if(ch && (!inventoryFrames.has(w)||inventoryAccess(ch))){seen[id]=true;resynchronise(ch);}
+      var ch=getChar(id);if(ch && (!inventoryFrames.has(w)||inventoryAccess(ch))){seen[id]=true;var job=resyncJobs[id];if(!job||Date.now()-job.last>=(id===campId?cadence.world:cadence.character))resynchronise(ch,false,id===campId);}
     });
-  },1500);
+  },cadence.character);
 
   // ---------- le ménage des attributs du camp ----------
   // Deux causes, deux remèdes, et la SEULE opération destructrice de ce fichier
@@ -1306,18 +1341,7 @@
         return;
       }
       if (d.type === "monde-temperature") {
-        var monde = campChar();
-        var temperatureRep = { type: "monde-temperature-result", found: !!monde, ready: false,
-          available: false, temperature: null, mondeData: 1, status: monde ? "attente" : "absent" };
-        if (monde) {
-          var etatMonde = etatAttributs(monde);
-          temperatureRep.status = etatMonde;
-          temperatureRep.ready = etatMonde === "sur";
-          if (temperatureRep.ready) {
-            temperatureRep.attrs = donneesMondeDepuisAttrs(readAll(monde.id));
-          }
-        }
-        reply(ev, temperatureRep);
+        demandeLectureMonde(ev,d,campChar());
         return;
       }
       if (d.type === "inventory-characters") {
@@ -1369,7 +1393,7 @@
         var chl = getChar(d.charId);
         if (!chl) return;
         storageRegisterView(ev.source,chl,d.viewId);
-        var rl = { type: "hydrate", charId: d.charId, attrs: readAll(d.charId), resync: true, collaboration: 1, storageBlocks: 2, storageVolatile: 1, storageVersion:1, storageImport:1, localBackups:1, localBackupRelay:1, sharedMode:1, tokenEdits:1, storageCleanup:3, storageSession: storageSessionName() };
+        var rl = { type: "hydrate", charId: d.charId, attrs: d.resync===true&&d.allege!==true?{}:readAll(d.charId), resync: true, collaboration: 1, storageBlocks: 2, storageVolatile: 1, storageVersion:1, storageImport:1, localBackups:1, localBackupRelay:1, sharedMode:1, tokenEdits:1, storageCleanup:3, storageSession: storageSessionName() };
         if (inventoryFrames.has(ev.source)) {
           rl.inventoryAccess = true;
           if (etatAttributs(chl) !== "sur") return;
@@ -1398,7 +1422,7 @@
         }
         if(d.lightRead===1){rl.lightRead=1;rl.readRevision=typeof d.readRevision==='string'?d.readRevision:null;}
         readSubscriptions.set(ev.source, rl);
-        if (d.resync === true) {resynchronise(chl);return;}
+        if (d.resync === true) {resynchronise(chl,d.forceRead===true,chl.id===campId);return;}
         rl.fresh = false;reply(ev,rl);
       } else if (d.type === "presence") {
         if(!liee(ev.source,d.charId)||!inventoryAccess(getChar(d.charId)))return;

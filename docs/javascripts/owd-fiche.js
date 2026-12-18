@@ -82,7 +82,7 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.1.0b";
+  var RELEASE = "5.1.1b";
   var SCHEMA = 21;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
@@ -5630,21 +5630,26 @@
   // taux et les paliers viennent des données.
   // l'affichage d'un effort dont le nom ne tient pas dans sa case
   var EFFORT_COURT = { intermediaire: "Inter" };
-  var temperatureMondeSondeTimer = null, temperatureMondeSondeEcoute = false;
+  var temperatureMondeSondeTimer = null, temperatureMondeSondeEcoute = false, temperatureMondeDernierEtat=null;
   function recoitTemperatureMonde(ev) {
     if (ev.source !== window.top) return;
     var d = ev.data;
     if (!d || d.ns !== "owd" || d.type !== "monde-temperature-result") return;
-    recoitChronologieMonde(d);
+    var lecture=recoitChronologieMonde(d);
     if(tempsSyncDraftOpen)return;
+    if(lecture&&lecture.state===temperatureMondeDernierEtat)return;
     var valeur = null, echec = false;
     if (d.mondeData === 1 && d.ready === true) {
       try {
         if (!window.OwdMondeData) throw new Error("Moteur Monde du site indisponible");
-        valeur = window.OwdMondeData.temperatureMonde(window.OwdMondeData.read(d.attrs || {}));
-      } catch (e) { echec = true; }
+        if(!lecture)throw new Error("Lecture Monde non confirmée");
+        // Le contexte courant est déjà validé : ne pas reparcourir l historique.
+        valeur=window.OwdMondeData.temperatureMonde(window.OwdMondeData.contexteTemps(lecture.state));
+        temperatureMondeDernierEtat=lecture.state;
+      } catch (e) { echec = true; temperatureMondeDernierEtat=null; }
     } else if (d.available === true) valeur = d.temperature;
     if (typeof valeur !== "number" || !Number.isFinite(valeur) || Math.abs(valeur) > 999) valeur = null;
+    if(!lecture)temperatureMondeDernierEtat=null;
     var disponible = valeur !== null;
     var etat = !d.found ? "absent" : echec || d.status === "echec" ? "echec" :
       d.status !== "sur" ? "attente" : disponible ? "disponible" : "sans-valeur";
@@ -5654,8 +5659,8 @@
     temperatureMondeEtat = etat;
     if (state.temperatureMonde === true) refresh();
   }
-  function demandeTemperatureMonde() {
-    try { window.top.postMessage({ ns: "owd", type: "monde-temperature" }, "*"); } catch (e) {}
+  function demandeTemperatureMonde(force,id) {
+    try { window.top.postMessage(clientLectureMonde().request({ns:'owd',type:'monde-temperature',forceRead:force===true,requestId:id||null}), '*'); } catch (e) {}
   }
   function demarreSondeTemperatureMonde() {
     if (!COMPACT || window.top === window) return;
@@ -5668,7 +5673,7 @@
     temperatureMondeDisponible = false;
     temperatureMondeEtat = "attente";
     demandeTemperatureMonde();
-    temperatureMondeSondeTimer = window.setInterval(demandeTemperatureMonde, 2000);
+    temperatureMondeSondeTimer = window.setInterval(demandeTemperatureMonde, window.OwdSync.Transport.cadence.world);
   }
   function arreteSondeTemperatureMonde() {
     if (temperatureMondeSondeTimer !== null) {
@@ -14028,7 +14033,8 @@
   var tempsSimulation = window.__owdSimulationOnly === true;
   var tempsSyncDraftOpen = false, tempsWorld = null, tempsWorldAt = 0, tempsWorldListeners = [], tempsReadWaiters = [];
   var tempsScript = document.currentScript && document.currentScript.src;
-  var tempsPopup = null;
+  var tempsPopup = null, tempsOpenPending=false, tempsReadSequence=0;
+  var tempsWorldWire=null; // Le même client de révision que toutes les fiches.
   function tempsCopie(v){return JSON.parse(JSON.stringify(v));}
   function tempsSecs(h){h=h||{};return (Number(h.jours)||0)*86400+(Number(h.heures)||0)*3600+(Number(h.minutes)||0)*60+(Number(h.secondes)||0);}
   function tempsDernier(w){var a=w.publications||[];return a.length?a[a.length-1].id:null;}
@@ -14095,17 +14101,30 @@
     if(complete)state.syncMonde={source:w.chronologieId||null,publication:tempsDernier(w),secondes:target,mode:force?'force':'resolu'};
     return {state:tempsCopie(state),avant:before,apres:tempsEtatStat(state),etapes:steps,complet:complete,cible:target};
   }
+  function clientLectureMonde(){return tempsWorldWire||(tempsWorldWire=new window.OwdSync.Transport.Client());}
+  function confirmeLectureMonde(d,error,w){
+    // Les lectures explicites attendent leur propre réponse, pas un ancien heartbeat.
+    var pending=tempsReadWaiters.filter(function(r){return d.fresh===undefined||d.requestId===r.id;});
+    tempsReadWaiters=tempsReadWaiters.filter(function(r){return pending.indexOf(r)<0;});
+    pending.forEach(function(r){r.received(error,w);});
+  }
   function recoitChronologieMonde(d){
-    if(!d||!d.ready||d.status!=='sur'||!d.attrs)return;
-    try{var w=window.OwdMondeData.read(d.attrs);tempsWorld=w;tempsWorldAt=Date.now();
-      tempsWorldListeners.slice().forEach(function(fn){fn(w);});
-      tempsReadWaiters.splice(0).forEach(function(fn){fn(null,w);});
-    }catch(e){tempsReadWaiters.splice(0).forEach(function(fn){fn(e);});}
+    if(!d||!d.ready||d.status!=='sur')return null;
+    try{
+      var wire=clientLectureMonde(),r=wire.receive(d);
+      if(!r){wire.reset();demandeTemperatureMonde(true,d.requestId);return null;}
+      var changed=r.changed||!tempsWorld;
+      if(changed)tempsWorld=window.OwdMondeData.read(r.attrs);
+      tempsWorldAt=Date.now();
+      if(changed)tempsWorldListeners.slice().forEach(function(fn){fn(tempsWorld);});
+      confirmeLectureMonde(d,null,tempsWorld);return {state:tempsWorld,changed:changed};
+    }catch(e){if(tempsWorldWire)tempsWorldWire.reset();tempsWorldAt=0;confirmeLectureMonde(d,e);return null;}
   }
   function tempsLireFrais(){return new Promise(function(resolve,reject){
-    var done=false;function received(e,w){if(done)return;done=true;clearTimeout(timer);if(e)reject(e);else resolve(w);}
-    var timer=setTimeout(function(){var i=tempsReadWaiters.indexOf(received);if(i>=0)tempsReadWaiters.splice(i,1);received(new Error('Monde ne répond pas. Aucune modification appliquée.'));},8000);
-    tempsReadWaiters.push(received);demandeTemperatureMonde();
+    var id='world-'+(++tempsReadSequence),done=false,entry={id:id,received:received};
+    function received(e,w){if(done)return;done=true;clearTimeout(timer);if(e)reject(e);else resolve(w);}
+    var timer=setTimeout(function(){var i=tempsReadWaiters.indexOf(entry);if(i>=0)tempsReadWaiters.splice(i,1);received(new Error('Monde ne répond pas. Aucune modification appliquée.'));},window.OwdSync.Transport.cadence.readTimeout);
+    tempsReadWaiters.push(entry);demandeTemperatureMonde(true,id);
   });}
   function tempsMoteurIsole(){
     var frame=el('iframe');frame.hidden=true;frame.setAttribute('aria-hidden','true');frame.setAttribute('sandbox','allow-scripts allow-same-origin');
@@ -14152,9 +14171,10 @@
       row.appendChild(meter);container.appendChild(row);
     });
   }
-  function ouvreSynchronisationMonde(){
+  function ouvreSynchronisationMonde(fresh){
     if(!ficheModifiable()||tempsPopup)return;
-    if(!tempsWorld||Date.now()-tempsWorldAt>10000){tempsLireFrais().then(ouvreSynchronisationMonde).catch(function(e){flash(e.message);});return;}
+    if(fresh!==true){if(tempsOpenPending)return;tempsOpenPending=true;tempsLireFrais().then(function(){tempsOpenPending=false;ouvreSynchronisationMonde(true);}).catch(function(e){tempsOpenPending=false;flash(e.message);});return;}
+    if(!tempsWorld)return;
     var Dm=window.OwdMondeData,baseline=JSON.stringify(state),initial=tempsCopie(state),world=tempsCopie(tempsWorld),plans={},ignore=false,index=0,result=null,generation=0,busy=false,closed=false,historyInvalid=false,stepView=null,beforeStats=null,previewTimer=null,foodDraft=null;
     var engine;try{engine=tempsMoteurIsole();}catch(e){flash(e.message);return;}
     tempsSyncDraftOpen=true;

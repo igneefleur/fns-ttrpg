@@ -7,21 +7,26 @@
   // taux et les paliers viennent des données.
   // l'affichage d'un effort dont le nom ne tient pas dans sa case
   var EFFORT_COURT = { intermediaire: "Inter" };
-  var temperatureMondeSondeTimer = null, temperatureMondeSondeEcoute = false;
+  var temperatureMondeSondeTimer = null, temperatureMondeSondeEcoute = false, temperatureMondeDernierEtat=null;
   function recoitTemperatureMonde(ev) {
     if (ev.source !== window.top) return;
     var d = ev.data;
     if (!d || d.ns !== "owd" || d.type !== "monde-temperature-result") return;
-    recoitChronologieMonde(d);
+    var lecture=recoitChronologieMonde(d);
     if(tempsSyncDraftOpen)return;
+    if(lecture&&lecture.state===temperatureMondeDernierEtat)return;
     var valeur = null, echec = false;
     if (d.mondeData === 1 && d.ready === true) {
       try {
         if (!window.OwdMondeData) throw new Error("Moteur Monde du site indisponible");
-        valeur = window.OwdMondeData.temperatureMonde(window.OwdMondeData.read(d.attrs || {}));
-      } catch (e) { echec = true; }
+        if(!lecture)throw new Error("Lecture Monde non confirmée");
+        // Le contexte courant est déjà validé : ne pas reparcourir l historique.
+        valeur=window.OwdMondeData.temperatureMonde(window.OwdMondeData.contexteTemps(lecture.state));
+        temperatureMondeDernierEtat=lecture.state;
+      } catch (e) { echec = true; temperatureMondeDernierEtat=null; }
     } else if (d.available === true) valeur = d.temperature;
     if (typeof valeur !== "number" || !Number.isFinite(valeur) || Math.abs(valeur) > 999) valeur = null;
+    if(!lecture)temperatureMondeDernierEtat=null;
     var disponible = valeur !== null;
     var etat = !d.found ? "absent" : echec || d.status === "echec" ? "echec" :
       d.status !== "sur" ? "attente" : disponible ? "disponible" : "sans-valeur";
@@ -31,8 +36,8 @@
     temperatureMondeEtat = etat;
     if (state.temperatureMonde === true) refresh();
   }
-  function demandeTemperatureMonde() {
-    try { window.top.postMessage({ ns: "owd", type: "monde-temperature" }, "*"); } catch (e) {}
+  function demandeTemperatureMonde(force,id) {
+    try { window.top.postMessage(clientLectureMonde().request({ns:'owd',type:'monde-temperature',forceRead:force===true,requestId:id||null}), '*'); } catch (e) {}
   }
   function demarreSondeTemperatureMonde() {
     if (!COMPACT || window.top === window) return;
@@ -45,7 +50,7 @@
     temperatureMondeDisponible = false;
     temperatureMondeEtat = "attente";
     demandeTemperatureMonde();
-    temperatureMondeSondeTimer = window.setInterval(demandeTemperatureMonde, 2000);
+    temperatureMondeSondeTimer = window.setInterval(demandeTemperatureMonde, window.OwdSync.Transport.cadence.world);
   }
   function arreteSondeTemperatureMonde() {
     if (temperatureMondeSondeTimer !== null) {

@@ -18,7 +18,7 @@ assert.equal(progress(0),0);assert.equal(progress(12000),.75);assert.ok(progress
 console.log('OK contours : départ ciblé, dépendances, réinitialisation, confirmation ancienne refusée, lecture incomplète, miroir de jeton, coalescence, ¾ en 12 s et attente sans faux succès.');
 // Le libellé global attend lui aussi les miroirs, comme les contours.
 const fs=require('node:fs'),vm=require('node:vm'),boot=fs.readFileSync('docs/javascripts/owd-roll20-boot.js','utf8'),messages=[];
-const ctx={updateSaveContours(){},collaboration:{pending:{}},saveContours:{records:{pe:{phase:'pending'}}},firstPendingAt:1,saveFailure:'',preparationFailed:false,Date:{now:()=>1000},statutEnregistrement:s=>messages.push(s),afficheErreurEnregistrement(){},document:{getElementById:()=>null}};
+const ctx={cadence:require("../docs/javascripts/owd-sync.js").Transport.cadence,updateSaveContours(){},collaboration:{pending:{}},saveContours:{records:{pe:{phase:'pending'}}},firstPendingAt:1,saveFailure:'',preparationFailed:false,Date:{now:()=>1000},statutEnregistrement:s=>messages.push(s),afficheErreurEnregistrement(){},document:{getElementById:()=>null}};
 vm.createContext(ctx);vm.runInContext(boot.slice(boot.indexOf('  function actualiseStatutEnregistrement('),boot.indexOf('  function scheduleSave(')),ctx);
 ctx.actualiseStatutEnregistrement();assert.equal(messages.at(-1),'Enregistrement en cours…');ctx.saveContours.records.pe.phase='finishing';ctx.actualiseStatutEnregistrement();assert.equal(messages.at(-1),'Enregistré');
 console.log('OK statut : aucune annonce de réussite tant que le miroir du module attend sa confirmation.');

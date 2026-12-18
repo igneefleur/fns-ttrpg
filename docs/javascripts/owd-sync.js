@@ -377,7 +377,7 @@ this.pendingAt[id]=this.now();this.clock=Math.max(this.clock,remote.clock+1);thi
       op.reversible.before[p]=before===undefined?null:legacy.copy(before);
       op.reversible.after[p]=['v',value];
       if(this.actor)op.actor=legacy.copy(this.actor);this.pending[id]=op;this.pendingAt[id]=this.now();this.clock=Math.max(this.clock,op.clock);var f=legacy.copy(this.local);f[p]=['v',value];this.local=f;};
-    Session.prototype.receive=function(attrs,verified){var r;try{r=verified||this.reader.read(attrs);}catch(e){if(!this.hasBase)return null;throw e;}if(!r)return null;if(this.hasBase&&this.epoch!==r.meta.epoch&&Object.keys(this.pending).length)throw Error('La fiche a changé de format avec des opérations locales en attente ; exportez avant de recharger.');this.hasBase=true;this.attrs=attrs;this.epoch=r.meta.epoch;this.clock=Math.max(this.clock,r.clock);var self=this,lost=false;Object.keys(this.pending).forEach(function(id){if(r.ids[id]){delete self.pending[id];delete self.published[id];delete self.pendingAt[id];}});Object.keys(this.payloads).forEach(function(k){if(attrs[k]&&val(attrs[k])===val(self.payloads[k]))delete self.payloads[k];});var temp=Object.assign({},attrs);temp[OPS+'pending']=attr({epoch:this.epoch,ops:Object.keys(this.pending).map(function(id){return self.pending[id];})});Object.keys(this.payloads).forEach(function(k){if(!temp[k])temp[k]=self.payloads[k];});var merged=r;if(Object.keys(this.pending).length||Object.keys(this.payloads).length){var pendingReader=new Reader();pendingReader.previous=this.reader.previous;pendingReader.boxes=Object.assign(Object.create(null),this.reader.boxes);merged=pendingReader.read(temp);}this.local=merged.flat;return {state:merged.state,lost:Object.keys(this.pending).some(function(id){return self.now()-(self.pendingAt[id]||self.pending[id].at||self.now())>10000;}),conflict:r.conflicts.length>0,incomplete:r.incomplete,conflicts:r.conflicts};};
+    Session.prototype.receive=function(attrs,verified){var r;try{r=verified||this.reader.read(attrs);}catch(e){if(!this.hasBase)return null;throw e;}if(!r)return null;if(this.hasBase&&this.epoch!==r.meta.epoch&&Object.keys(this.pending).length)throw Error('La fiche a changé de format avec des opérations locales en attente ; exportez avant de recharger.');this.hasBase=true;this.attrs=attrs;this.epoch=r.meta.epoch;this.clock=Math.max(this.clock,r.clock);var self=this,lost=false;Object.keys(this.pending).forEach(function(id){if(r.ids[id]){delete self.pending[id];delete self.published[id];delete self.pendingAt[id];}});Object.keys(this.payloads).forEach(function(k){if(attrs[k]&&val(attrs[k])===val(self.payloads[k]))delete self.payloads[k];});var temp=Object.assign({},attrs);temp[OPS+'pending']=attr({epoch:this.epoch,ops:Object.keys(this.pending).map(function(id){return self.pending[id];})});Object.keys(this.payloads).forEach(function(k){if(!temp[k])temp[k]=self.payloads[k];});var merged=r;if(Object.keys(this.pending).length||Object.keys(this.payloads).length){var pendingReader=new Reader();pendingReader.previous=this.reader.previous;pendingReader.boxes=Object.assign(Object.create(null),this.reader.boxes);merged=pendingReader.read(temp);}this.local=merged.flat;return {state:merged.state,lost:Object.keys(this.pending).some(function(id){return self.now()-(self.pendingAt[id]||self.pending[id].at||self.now())>cadence.retry;}),conflict:r.conflicts.length>0,incomplete:r.incomplete,conflicts:r.conflicts};};
     // Le transport conserve les parents des tables éparses et la liste des
     // récupérations après suppression du dernier ajout. La fiche, elle, nettoie
     // ces conteneurs vides. Leur présence seule n'est pas une autre édition.
@@ -433,7 +433,38 @@ this.pendingAt[id]=this.now();this.clock=Math.max(this.clock,remote.clock+1);thi
     return {BASE:META,PREFIX:OPS,BLOCK:BLOCK,STACK:STACK,format:FORMAT,Reader:Reader,encode:encode,snapshot:snapshot,read:read,hash:hash,stable:stable,flatten:legacy.flatten,rebuild:legacy.rebuild,copy:legacy.copy,Session:Session,historyPlan:historyPlan};
   }
 
+  // CONTRAT UNIQUE DE SYNCHRONISATION (site ET extension signée).
+  // Nouveau panneau, module ou flux : réutiliser Transport.cadence, Client et Revisions.
+  // Ne jamais créer une autre boucle périodique ni une autre empreinte des attributs.
+  // Les lectures confirment une révision ; une révision inchangée n'est pas un nouvel état.
+  // Les lectures explicites (ouverture/validation) restent fraîches ; les sauvegardes
+  // sont immédiates après le debounce, indépendantes de la cadence de veille.
+  var cadence=Object.freeze({character:2000,world:12000,presence:12000,save:400,retry:12000,presenceExpiry:36000,readTimeout:36000});
+  function attrKeys(a){return Object.keys(a||{}).filter(function(k){return k!=='owd_presence';});}
+  function sameAttrs(a,b){
+    if(!a||!b)return false;if(a===b)return true;
+    var keys=attrKeys(a);if(keys.length!==attrKeys(b).length)return false;
+    return keys.every(function(k){var x=a[k],y=b[k];return x!=null&&y!=null&&(typeof x==='object'&&typeof y==='object'?String(x.current)===String(y.current)&&String(x.max)===String(y.max):String(x)===String(y));});
+  }
+  function Revisions(){this.rows=Object.create(null);this.serial=0;this.session=Math.random().toString(36).slice(2);}
+  Revisions.prototype.read=function(id,attrs){var old=this.rows[id];if(!old||!sameAttrs(old.attrs,attrs))old=this.rows[id]={attrs:attrs,revision:this.session+':'+(++this.serial)};return old.revision;};
+  function decorateReading(reply,request,attrs,revision){
+    if(revision!=null){reply.revision=revision;if(request.lightRead===1&&request.readRevision===revision){delete reply.attrs;reply.unchanged=true;return reply;}}
+    reply.attrs=attrs;return reply;
+  }
+  function Client(){this.reset();}
+  Client.prototype.reset=function(){this.attrs=null;this.revision=null;};
+  Client.prototype.request=function(message,forceFull){message.lightRead=1;message.readRevision=!forceFull&&this.attrs?this.revision:null;return message;};
+  Client.prototype.receive=function(message){
+    if(message.unchanged){if(!this.attrs||message.revision!==this.revision)return null;return {attrs:this.attrs,changed:false};}
+    if(!message.attrs)return null;
+    var changed=!sameAttrs(this.attrs,message.attrs);this.attrs=message.attrs;this.revision=typeof message.revision==='string'?message.revision:null;
+    return {attrs:this.attrs,changed:changed};
+  };
+  var Transport=Object.freeze({cadence:cadence,sameAttrs:sameAttrs,Revisions:Revisions,Client:Client,decorate:decorateReading});
+
   var api = create();
+  api.Transport = Transport;
   api.Compact = compactEngine(api);
   var legacyRead=api.read;api.read=function(attrs){return attrs&&attrs[api.Compact.BASE]?api.Compact.read(attrs):legacyRead(attrs);};
   root.OwdSync = api;
