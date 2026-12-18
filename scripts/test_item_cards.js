@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),root=require('node:path').resolve(__dirname,'..');
-function packedFixtures(){let state={comps:[{id:'blade',nom:'Lames'}]},ctx={btoa,atob,TextEncoder,TextDecoder,Uint8Array,URL,window:{location:{href:'https://example.test/roll20-fiche.html'}},state,venteNum:v=>v==null?null:Number(v),INV_NOMS:{haut:'Haut'},pnum:x=>Math.max(0,parseFloat(x)||0),fmtP:x=>String(Number(x)||0),monnaie:()=>"pièces d’argent",prixVente:it=>it.vente==null?Math.floor((it.achat||0)/3):it.vente};vm.createContext(ctx);
+function packedFixtures(){let state={comps:[{id:'blade',nom:'Lames'}]},ctx={btoa,atob,TextEncoder,TextDecoder,Uint8Array,URL,window:{OwdInventoryData:require("../docs/javascripts/owd-inventaire-data.js"),location:{href:'https://example.test/roll20-fiche.html'}},state,venteNum:v=>v==null?null:Number(v),INV_NOMS:{haut:'Haut'},pnum:x=>Math.max(0,parseFloat(x)||0),fmtP:x=>String(Number(x)||0),monnaie:()=>"pièces d’argent",prixVente:it=>it.vente==null?Math.floor((it.achat||0)/3):it.vente};vm.createContext(ctx);
 let tools=fs.readFileSync(root+'/src/fiche/socle/030-outils.js','utf8');vm.runInContext(tools.slice(tools.indexOf('  function venteNum('),tools.indexOf('  // nombre SIGNÉ')),ctx);
 const combat=fs.readFileSync(root+'/src/fiche/fiche/defense.js','utf8');
 vm.runInContext(combat.slice(combat.indexOf('  function combatTypes('),combat.indexOf('  function combatType(')),Object.assign(ctx,{capFirst:t=>t[0].toUpperCase()+t.slice(1)}));

@@ -23,7 +23,7 @@ console.log('OK '+list.length+' objets : données, cartes et réception concorde
 // Les propriétés doivent survivre à la normalisation et à une sauvegarde, pas seulement au lien Prendre.
 const registry=require('../docs/data/owd-boutique.json');
 const inv=fs.readFileSync(path.join(root,'src/fiche/equipement/inv-nouveaux.js'),'utf8');
-const ctx={D:()=>({equipements:registry.equipements.filter(o=>o.typeObjet!=='consommable'),consommables:registry.equipements.filter(o=>o.typeObjet==='consommable'),catalogueVersion:registry.version}),pnum:v=>Math.max(0,Number(v)||0),snum:v=>Number(v)||0,num:(v,d=0)=>v==null?d:Number(v),combatTypes:()=>['physique','feu','froid','eclair','decomposition','ethere','brut'],armesData:()=>registry.typesArmes,pli:s=>String(s).toLowerCase()};
+const ctx={window:{OwdInventoryData:require("../docs/javascripts/owd-inventaire-data.js")},D:()=>({equipements:registry.equipements.filter(o=>o.typeObjet!=='consommable'),consommables:registry.equipements.filter(o=>o.typeObjet==='consommable'),catalogueVersion:registry.version}),pnum:v=>Math.max(0,Number(v)||0),snum:v=>Number(v)||0,num:(v,d=0)=>v==null?d:Number(v),combatTypes:()=>['physique','feu','froid','eclair','decomposition','ethere','brut'],armesData:()=>registry.typesArmes,pli:s=>String(s).toLowerCase()};
 vm.createContext(ctx);vm.runInContext(inv.slice(0,inv.indexOf('  function invChoix('))+';this.normalize=enrichitObjet;',ctx);
 const authored=registry.equipements.find(o=>o.nom==='Adventurer Underwear');
 const priced=ctx.normalize({...authored,achat:12,vente:4},{...authored,achat:12,vente:4});

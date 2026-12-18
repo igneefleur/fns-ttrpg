@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const data=require('../docs/data/owd-boutique.json');
-const clothes=data.equipements.filter(o=>o.typeObjet==='vetement');
+const clothes=data.equipements.filter(o=>!!o.vet);
 const get=n=>clothes.find(o=>o.nom===n);
 assert.equal(clothes.length,430);
 assert.equal(new Set(clothes.map(o=>o.id)).size,430);

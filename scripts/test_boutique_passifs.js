@@ -3,13 +3,13 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=req
 const root=path.resolve(__dirname,'..'),data=require('../docs/data/owd-boutique.json');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const cap=read('src/fiche/socle/080-calculs-capacites.js');
-const helper=cap.slice(cap.indexOf('  function equipementsPortes()'),cap.indexOf('  function capPoches()'));
+const helper=cap.slice(cap.indexOf('  function vetementsPortes()'),cap.indexOf('  function capPoches()'));
 const fx=read('src/fiche/fiche/effets.js');const code=fx.slice(0,fx.indexOf('  function selectEffet('));
 const get=n=>structuredClone(data.equipements.find(o=>o.nom===n));
 const bag=get('Boozu Hide Backpack');bag.ou='dos';
 const sword=get('Astral Dagger');sword.ou='mainD';
 const state={inv:{objets:[bag,sword]},effetsActifs:[]};
-const ctx={uid:()=>"effect-test",clamp:(n,a,b)=>Math.min(b,Math.max(a,n)),state,D:()=>({effets:data.effets}),num:(v,d=0)=>Number(v)||d,pnum:v=>Math.max(0,Number(v)||0),vetementsPortes:()=>[],casePermise:(o,where)=>where==='dos'?!!o.sac:['mainG','mainD'].includes(where),casesDe:o=>[o.ou]};
+const ctx={window:{OwdInventoryData:require("../docs/javascripts/owd-inventaire-data.js")},uid:()=>"effect-test",clamp:(n,a,b)=>Math.min(b,Math.max(a,n)),state,D:()=>({effets:data.effets}),num:(v,d=0)=>Number(v)||d,pnum:v=>Math.max(0,Number(v)||0),vetementsPortes:()=>[],casePermise:(o,where)=>where==='dos'?!!o.sac:['mainG','mainD'].includes(where),casesDe:o=>[o.ou]};
 const invSource=read('src/fiche/equipement/inv-nouveaux.js');
 const typeHelper=invSource.slice(invSource.indexOf('  function invType('),invSource.indexOf('  function invFormeConsommable('));
 vm.createContext(ctx);vm.runInContext(typeHelper+helper+code+';this.bonus=effetBonus;this.sources=effetsSources;',ctx);

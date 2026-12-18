@@ -14,8 +14,9 @@
     poignet: ["poignetG", "poignetD"],
     bague: ["bagueG", "bagueD"], cheville: ["chevilleG", "chevilleD"], cape: ["cape"]
   };
-  var INV_CASES = ["mainG", "mainD", "ceinture", "dos"].concat(INV_VETEMENTS, INV_ACCESSOIRES);
+  var INV_CASES = window.OwdInventoryData.equipSlots.slice();
   var INV_EP = ["ceint", "sacep"];
+  function invEstEp(ou){return INV_EP.indexOf(ou)>=0||String(ou||"").indexOf("attache:")===0;}
   var INV_LIEUX = INV_CASES.concat(INV_EP, ["poches", "sac", "terre"]);
   function accType(v) {
     if (aClef(INV_ACC_TYPES, v)) return v;
@@ -524,6 +525,7 @@
     }
     effetsNormalise(s);
     s.inv.objets = s.inv.objets.filter(function (o) { return o && typeof o === "object"; }).map(function (o) {
+      window.OwdInventoryData.migrateEquipment(o);
       var a = o.arme && typeof o.arme === "object" && !Array.isArray(o.arme) ? o.arme : null;
       return enrichitObjet({
         id: String(o.id == null ? "" : o.id),   // LIBRE et facultatif : c'est le joueur qui le pose
@@ -552,7 +554,7 @@
         dans: o.dans == null ? "" : String(o.dans),
         achat: venteNum(o.achat), vente: venteNum(o.vente),
         desc: o.desc == null ? "" : String(o.desc),
-        ou: INV_LIEUX.indexOf(o.ou) >= 0 ? o.ou : "terre",
+        ou: INV_LIEUX.indexOf(o.ou) >= 0 || invEstEp(o.ou) ? o.ou : "terre",
         // le rang de l'EMPLACEMENT qu'il tient, dans la ceinture ou sur le sac
         emp: Math.max(-1, Math.floor(num(o.emp, -1))),
         rapide: !!o.rapide,

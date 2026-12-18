@@ -51,7 +51,7 @@ test('Par terre et objets imbriqués persistent dans les attributs Roll20',()=>{
   assert.deepEqual(loaded.inv.objets.map(x=>D.isCarried(loaded.inv.objets,x)),[false,false,false,true]);
 });
 test('fusion Consommable : neuf valeurs anciennes sans perte de données',()=>{
-  const sandbox={D:()=>({}),pnum:v=>Number(v)||0,snum:v=>Number(v)||0,
+  const sandbox={window:{OwdInventoryData:D},D:()=>({}),pnum:v=>Number(v)||0,snum:v=>Number(v)||0,
     num:(v,d)=>Number(v)||d,combatTypes:()=>['physique','feu','froid','eclair','decomposition','ethere','brut']};
   vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../src/fiche/equipement/inv-nouveaux.js'),'utf8'),sandbox);
   for(const t of ['solide','pate','liquide'])for(const sous of ['ingerable','consommable','autre']){

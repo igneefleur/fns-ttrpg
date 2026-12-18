@@ -1,8 +1,12 @@
   // Propriétés communes ajoutées sans réinterpréter les anciennes clés de stockage.
   var INV_TAILLES = ["Minuscule","Très petite","Petite","Moyenne","Grande","Très grande","Gigantesque"];
-  var INV_TYPES_OBJETS = {arme:"Arme",vetement:"Vêtement",accessoire:"Accessoire",rangement:"Rangement",contenant:"Contenant",consommable:"Consommable",munition:"Munition",autre:"Objet divers"};
+  var INV_TYPES_OBJETS = {arme:"Arme",sousvetement:"Sous-vêtement",vetement:"Vêtement",survetement:"Survêtement",accessoire:"Accessoire",contenant:"Contenant",consommable:"Consommable",munition:"Munition",autre:"Objet divers"};
   function invType(o) {
     var ancien=String(o.typeObjet||"");
+    if(Array.isArray(o.equipCases)&&ancien)return ancien==="rangement"?"survetement":/^(solide|pate|liquide)$/.test(ancien)?"consommable":/^(eclairage|couchage)$/.test(ancien)?"autre":ancien;
+    if(o.acc==="sousvet"||ancien==="sousvetement")return "sousvetement";
+    if(ancien==="rangement"||o.acc==="cape"||(o.vet==="tete"&&o.nom==="Scavenger Scarf"))return "survetement";
+    if(o.vet==="tete"&&o.nom==="Scholar Circlet")return "accessoire";
     if(/^(eclairage|couchage)$/.test(ancien))return "autre";
     // Les trois anciens types deviennent un même type de formulaire sans
     // réécrire la catégorie physique `contenu` des objets déjà stockés.
@@ -11,7 +15,7 @@
     if(o.arme)return "arme";
     if(o.vet)return "vetement";
     if(o.acc)return "accessoire";
-    if(o.sac||o.ceint)return "rangement";
+    if(o.sac||o.ceint)return "survetement";
     if(o.contenant)return "contenant";
     if(/^(fleche|carreau|balle|pierre)/.test(o.contenu||""))return "munition";
     if(o.nourri||["solide","pate","liquide"].indexOf(o.contenu)>=0)return "consommable";
@@ -35,7 +39,7 @@
   }
   function invEstIngerable(it){return /^(solide|pate|liquide)_ingerable$/.test(it.sousType||"");}
   function invSousTypes(type) {
-    if(type==="rangement")return [["sac","Sac à dos"],["ceint","Ceinture"]];
+    if(type==="survetement")return [["autre","Survêtement"],["sac","Sac à dos"],["ceint","Ceinture"]];
     if(type==="consommable")return [
       ["solide_ingerable","Solide ingérable"],["solide_autre","Solide autre"],
       ["pate_ingerable","Pâte ingérable"],["pate_autre","Pâte autre"],
@@ -103,7 +107,7 @@
     // Leurs quantités, prix, poids, image et description restent ceux du joueur.
     if(!o.versionObjet && /^boutique:/.test(o.id||"") && modele){
       o=Object.assign({},modele,o);
-      ["typeObjet","sousType","taille","tailleInterieure","tailleAccroche","effets","stats","restaurations","unitesRestauration","ps","ph","places","emplacements","prerequis","tenueDeuxMains","tempsConsommation","conditionsEffets","proprietes"].forEach(function(k){if(modele[k]!==undefined)o[k]=JSON.parse(JSON.stringify(modele[k]));});
+      ["typeObjet","sousType","equipCases","equipMode","taille","tailleInterieure","tailleAccroche","effets","stats","restaurations","unitesRestauration","ps","ph","places","emplacements","prerequis","tenueDeuxMains","tempsConsommation","conditionsEffets","proprietes"].forEach(function(k){if(modele[k]!==undefined)o[k]=JSON.parse(JSON.stringify(modele[k]));});
       ["arme","vet","sac","ceint","acc","contenant","contenu","cap","ep","froid","chaud","poches","prot_physique","res_physique"].forEach(function(k){if(modele[k]!==undefined)n[k]=JSON.parse(JSON.stringify(modele[k]));});
       combatTypes().forEach(function(t){["prot_","res_"].forEach(function(p){if(modele[p+t]!==undefined){n[p+t]=modele[p+t];o[p+t]=modele[p+t];}});});
       if(n.arme)o.arme=n.arme;
@@ -126,6 +130,8 @@
     n.doses=pnum(o.doses===undefined?modele&&modele.doses:o.doses);
     n.prixStatut=o.prixStatut || (modele && modele.prixStatut) || "";
     n.versionObjet=1;
+    window.OwdInventoryData.migrateEquipment(o);
+    n.equipCases=window.OwdInventoryData.equipmentCases(o).slice();n.equipMode=window.OwdInventoryData.equipmentMode(o);
     n.typeObjet=invType(o);if(!INV_TYPES_OBJETS[n.typeObjet])n.typeObjet="autre";
     n.sousType=n.typeObjet==="consommable"?invSousTypeConsommable(o):
       String(o.sousType || (o.sac?"sac":o.ceint?"ceint":o.vet?o.vet:o.acc?o.acc:o.arme?o.arme.type:n.typeObjet==="munition"?o.contenu:"autre"));

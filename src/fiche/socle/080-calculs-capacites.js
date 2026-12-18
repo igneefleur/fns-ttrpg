@@ -387,7 +387,8 @@
     var explicite = !!ou;
     ou = ou || o.ou;
     if (!explicite && (o.dans || pnum(o.qte)!==1)) return [];
-    if (o.vet === "hautbas" && (ou === "haut" || ou === "bas")) return ["haut", "bas"];
+    var data=window.OwdInventoryData, zones=data.equipmentCases(o);
+    if(zones.indexOf(ou)>=0 && data.equipmentMode(o)==="tous")return zones.slice();
     if ((ou === "mainG" || ou === "mainD") &&
         (o.mains === "2 obligatoires" || (forceDeux === undefined ? o.tenueDeuxMains === true : forceDeux === true)))
       return ["mainG", "mainD"];
@@ -399,16 +400,14 @@
   function casePermise(o, ou) {
     if(pnum(o.qte)<1)return false;
     if (ou === "mainG" || ou === "mainD") return true;
-    if (ou === "ceinture") return !!o.ceint;
-    if (ou === "dos") return !!o.sac;
-    if (INV_ACCESSOIRES.indexOf(ou) >= 0) return !!o.acc && (INV_ACC_TYPES[o.acc] || []).indexOf(ou) >= 0;
-    return o.vet === ou || (o.vet === "hautbas" && (ou === "haut" || ou === "bas"));
+    return window.OwdInventoryData.equipmentCases(o).indexOf(ou)>=0;
   }
   // LES EMPLACEMENTS (ep) : la ceinture portée et le sac porté en offrent
   // chacun un nombre, avec l'encombrance au plus qu'un emplacement accepte.
   // Un emplacement tient UN exemplaire, et ne compte dans aucune capacité.
   function porteurEp(lieu, objets) {
     var out = null, cas = lieu === "ceint" ? "ceinture" : "dos";
+    if(String(lieu).indexOf("attache:")===0)return (objets||state.inv.objets).filter(function(o){return o.ref===lieu.slice(8)&&!o.dans&&pnum(o.qte)===1&&o.typeObjet==="survetement"&&o.ou!=="mainG"&&o.ou!=="mainD"&&window.OwdInventoryData.equipmentCases(o).indexOf(o.ou)>=0;})[0]||null;
     (objets || state.inv.objets).forEach(function (o) {
       if (!out && !o.dans && pnum(o.qte)===1 && o.ou === cas && (lieu === "ceint" ? o.ceint : o.sac)) out = o;
     });
@@ -436,7 +435,7 @@
     objets.forEach(function (o) {
       if (o.dans && o.ou !== "sacep") { o.emp = -1; return; }
       if(o.dans && o.ou === "sacep" && (!porteurEp("sacep",objets)||porteurEp("sacep",objets).ref!==o.dans))return;
-      if (INV_EP.indexOf(o.ou) < 0) { o.emp = -1; return; }
+      if (!invEstEp(o.ou)) { o.emp = -1; return; }
       var cle = o.ou + o.emp;
       if (o.emp < 0 || o.emp + invCoutAcc(o,o.ou) > nbEp(o.ou, objets) || pris[cle] || (invCoutAcc(o,o.ou)>1 && pris[o.ou+(o.emp+1)]) ||
           pnum(o.qte) > 1 || !epPermis(o, o.ou, objets)) {
@@ -451,7 +450,7 @@
   // la case d'ancrage d'un objet posé en `ou`
   function ancrage(o, ou, forceDeux) {
     var c = casesDe(o, ou, forceDeux);
-    return c.length > 1 ? (o.vet === "hautbas" ? "haut" : "mainD") : ou;
+    return c.length>1 ? ((ou==="mainG"||ou==="mainD")?"mainD":c[0]) : ou;
   }
   function objetEn(cas) {
     var out = null;
@@ -461,18 +460,11 @@
   // un vêtement ou un accessoire PORTÉ : dans la case de son type (la robe,
   // en haut). Poches et protection viennent des deux.
   function vetementsPortes() {
-    return state.inv.objets.filter(function (o) {
-      return !o.dans && pnum(o.qte)===1 && ((o.vet && (o.ou === o.vet || (o.vet === "hautbas" && o.ou === "haut"))) ||
-             (o.acc && INV_ACCESSOIRES.indexOf(o.ou) >= 0 && casePermise(o, o.ou)));
+    return state.inv.objets.filter(function(o){
+      return !o.dans && pnum(o.qte)===1 && o.ou!=="mainG" && o.ou!=="mainD" && window.OwdInventoryData.equipmentCases(o).indexOf(o.ou)>=0;
     });
   }
-  // Objets dont les propriétés passives s'appliquent lorsqu'ils sont portés.
-  function equipementsPortes() {
-    var clothes=vetementsPortes();
-    return (state.inv.objets || []).filter(function(o) {
-      return !o.dans && pnum(o.qte)===1 && ((o.sac && o.ou==="dos") || (o.ceint && o.ou==="ceinture") || clothes.indexOf(o)>=0);
-    });
-  }
+  function equipementsPortes() {return vetementsPortes();}
   function equipementsBonus() {
     var out=equipementsPortes();
     (state.inv.objets||[]).forEach(function(o){

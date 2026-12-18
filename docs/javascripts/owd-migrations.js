@@ -1528,6 +1528,43 @@
     }
   });
 
+  OwdMigr.ajouter({schema:21,
+    titre:"55 zones d'équipement",
+    notes:"Les sous-vêtements, vêtements, survêtements et accessoires occupent leurs zones anatomiques, sans dupliquer les objets.",
+    monter:function(s,ctx){
+      var data=global.OwdInventoryData || (typeof require==="function" ? require("./owd-inventaire-data.js") : null);
+      var retour=ctx.reprendre("equipement-schema21")||{};
+      (s.inv&&s.inv.objets||[]).forEach(function(o){
+        if(!o)return;
+        var saved=retour[o.ref];
+        if(saved&&saved.repli===o.ou){Object.keys(saved.champs).forEach(function(k){o[k]=saved.champs[k];});}
+        if(data)data.migrateEquipment(o);
+      });
+      return s;
+    },
+    descendre:function(s,ctx){
+      var data=global.OwdInventoryData || (typeof require==="function" ? require("./owd-inventaire-data.js") : null);
+      var backup={};
+      var reverse={};if(data)Object.keys(data.legacySlots).forEach(function(k){reverse[data.legacySlots[k]]=k;});
+      var fields=["ou","typeObjet","sousType","equipCases","equipMode","vet","acc"];
+      (s.inv&&s.inv.objets||[]).forEach(function(o){
+        if(!o||!Array.isArray(o.equipCases)||!o.equipCases.length)return;
+        var champs={};fields.forEach(function(k){if(Object.prototype.hasOwnProperty.call(o,k))champs[k]=o[k];});
+        var old=o.ou;
+        if(reverse[old])o.ou=reverse[old];
+        else if(data&&data.equipSlots.indexOf(old)>=0&&["mainG","mainD","dos","ceinture"].indexOf(old)<0)o.ou="terre";
+        if(o.typeObjet==="sousvetement"){o.typeObjet="accessoire";o.acc="sousvet";}
+        if(o.typeObjet==="survetement"){o.typeObjet=o.sac||o.ceint?"rangement":o.acc?"accessoire":"autre";}
+        if(o.typeObjet==="vetement"&&!o.vet)o.vet=reverse[old]||"haut";
+        if(o.typeObjet==="accessoire"&&!o.acc&&reverse[old])o.acc=reverse[old].replace(/[GD]$/,"");
+        backup[o.ref]={champs:champs,repli:o.ou};
+        delete o.equipCases;delete o.equipMode;
+      });
+      if(Object.keys(backup).length&&!ctx.grenier("equipement-schema21",backup))ctx.perte("Zones d'équipement","Les emplacements sans équivalent retournent au sol.");
+      return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));

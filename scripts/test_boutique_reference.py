@@ -27,7 +27,7 @@ class BoutiqueReference(unittest.TestCase):
         raw = reference(ROOT / 'docs')
         catalog = catalogue(ROOT / 'docs')
         self.assertGreaterEqual(len(raw['equipements']), 1600)
-        self.assertEqual(sum(o['typeObjet']=='vetement' for o in raw['equipements']), 430)
+        self.assertEqual(sum(o['typeObjet']=='vetement' for o in raw['equipements']), 428)
         self.assertEqual(len(catalog['objets']), len(raw['equipements']))
         byname = {o['nom']:o for o in raw['equipements']}
         types={t['cle'] for t in raw['typesArmes']}

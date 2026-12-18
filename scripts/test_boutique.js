@@ -28,7 +28,7 @@ function boot(fetcher){
 const tick=()=>new Promise(r=>setImmediate(r));
 (async()=>{
  const {doc,sent,top,message,form}=boot();await tick();const $=id=>doc.ids[id];
- assert.ok(catalogue.objets.length>=1600);assert.equal(catalogue.objets.filter(i=>i.objet.typeObjet==='vetement').length,430);assert.equal(new Set(catalogue.objets.map(i=>i.id)).size,catalogue.objets.length);
+ assert.ok(catalogue.objets.length>=1600);assert.equal(catalogue.objets.filter(i=>i.objet.typeObjet==='vetement').length,428);assert.equal(new Set(catalogue.objets.map(i=>i.id)).size,catalogue.objets.length);
  assert.equal(catalogue.categories.length,12);
  for(const it of catalogue.objets){assert.ok(catalogue.categories.some(c=>c.nom===it.categorie&&c.sousCategories.includes(it.sousCategorie)),it.nom);assert.equal(it.objet.sousCategorieBoutique,it.sousCategorie);}
  const pages=Math.ceil(catalogue.objets.length/12),categories=catalogue.categories.length;
