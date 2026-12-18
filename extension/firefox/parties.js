@@ -20,6 +20,6 @@
  * du cas où le fichier n'a pas été chargé (typeof).
  */
 var PARTIES = {
-  "stable": "5.0.1",
-  "beta": "5.0.1b"
+  "stable": "5.1.2",
+  "beta": "5.1.2b"
 };

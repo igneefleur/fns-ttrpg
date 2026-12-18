@@ -53,8 +53,10 @@ class BoutiqueReference(unittest.TestCase):
         self.assertEqual(byname['Trader Warbelt']['ep'],20)
         self.assertEqual(byname['Nomad Baldric']['ep'],4)
         self.assertEqual(byname['Primitive Belt']['ep'],2)
-        belts=[o for o in byname.values() if o.get('ceint')]
-        self.assertGreaterEqual(len(belts),14)
+        belts=[o for o in byname.values() if o.get('typeRangement') in ('belt','warbelt','baldric')]
+        self.assertEqual(len(belts),14)
+        self.assertEqual(sum(bool(o.get('ceint')) for o in belts),10)
+        self.assertTrue(all(o['equipCases']==['surTorse'] for o in belts if o.get('typeRangement')=='baldric'))
         for o in belts:
             self.assertFalse(o['effets']);self.assertFalse(o['stats']);self.assertEqual(o['taille'],'Minuscule')
         self.assertNotIn('Gourde en cuir',byname)

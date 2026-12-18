@@ -1,8 +1,9 @@
   // Propriétés communes ajoutées sans réinterpréter les anciennes clés de stockage.
   var INV_TAILLES = ["Minuscule","Très petite","Petite","Moyenne","Grande","Très grande","Gigantesque"];
-  var INV_TYPES_OBJETS = {arme:"Arme",sousvetement:"Sous-vêtement",vetement:"Vêtement",survetement:"Survêtement",accessoire:"Accessoire",contenant:"Contenant",consommable:"Consommable",munition:"Munition",autre:"Objet divers"};
+  var INV_TYPES_OBJETS = {arme:"Arme",sousvetement:"Sous-vêtement",vetement:"Vêtement",survetement:"Survêtement",sac:"Sac à dos",accessoire:"Accessoire",contenant:"Contenant",consommable:"Consommable",munition:"Munition",autre:"Objet divers"};
   function invType(o) {
     var ancien=String(o.typeObjet||"");
+    if(o.sac||ancien==="sac")return "sac";
     if(Array.isArray(o.equipCases)&&ancien)return ancien==="rangement"?"survetement":/^(solide|pate|liquide)$/.test(ancien)?"consommable":/^(eclairage|couchage)$/.test(ancien)?"autre":ancien;
     if(o.acc==="sousvet"||ancien==="sousvetement")return "sousvetement";
     if(ancien==="rangement"||o.acc==="cape"||(o.vet==="tete"&&o.nom==="Scavenger Scarf"))return "survetement";
@@ -15,7 +16,7 @@
     if(o.arme)return "arme";
     if(o.vet)return "vetement";
     if(o.acc)return "accessoire";
-    if(o.sac||o.ceint)return "survetement";
+    if(o.ceint)return "survetement";
     if(o.contenant)return "contenant";
     if(/^(fleche|carreau|balle|pierre)/.test(o.contenu||""))return "munition";
     if(o.nourri||["solide","pate","liquide"].indexOf(o.contenu)>=0)return "consommable";
@@ -39,8 +40,9 @@
   }
   function invEstIngerable(it){return /^(solide|pate|liquide)_ingerable$/.test(it.sousType||"");}
   function invSousTypes(type) {
-    if(type==="vetement"){var types=window.OwdInventoryData.clothingTypes;return Object.keys(types).map(function(k){return [k,types[k].label];}).concat([["personnalise","Personnalisé"]]);}
-    if(type==="survetement")return [["autre","Survêtement"],["sac","Sac à dos"],["ceint","Ceinture"]];
+    var types=window.OwdInventoryData.equipmentTypes(type);
+    if(types){return Object.keys(types).map(function(k){return [k,types[k].label];}).concat([["personnalise","Personnalisé"]]);}
+
     if(type==="consommable")return [
       ["solide_ingerable","Solide ingérable"],["solide_autre","Solide autre"],
       ["pate_ingerable","Pâte ingérable"],["pate_autre","Pâte autre"],

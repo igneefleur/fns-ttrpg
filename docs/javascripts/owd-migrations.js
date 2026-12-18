@@ -1596,6 +1596,36 @@
     }
   });
 
+  OwdMigr.ajouter({schema:23,
+    titre:"Couches vestimentaires et objets portés indépendants",
+    notes:"Les sous-vêtements partagent les 23 types des vêtements. Les survêtements disposent de neuf zones. Les mains et le sac restent indépendants.",
+    monter:function(s,ctx){
+      var data=global.OwdInventoryData||(typeof require==="function"?require("./owd-inventaire-data.js"):null), items=s.inv&&s.inv.objets||[];
+      var retour=ctx.reprendre("equipement-schema23")||{};
+      items.forEach(function(o){
+        if(!o)return;var saved=retour[o.ref];
+        if(saved&&saved.repli===o.ou){Object.keys(saved.champs).forEach(function(k){o[k]=saved.champs[k];});}
+      });
+      if(data)data.upgradeInventory(items);
+      return s;
+    },
+    descendre:function(s,ctx){
+      var backup={};
+      (s.inv&&s.inv.objets||[]).forEach(function(o){
+        if(!o||["sac","survetement","sousvetement"].indexOf(o.typeObjet)<0)return;
+        var champs={};["ou","typeObjet","sousType","equipCases","equipMode","ceint","sac"].forEach(function(k){if(Object.prototype.hasOwnProperty.call(o,k))champs[k]=o[k];});
+        if(o.typeObjet==="sac"){o.typeObjet="survetement";o.sousType="sac";}
+        else if(o.typeObjet==="sousvetement"){
+          o.equipCases=(o.equipCases||[]).filter(function(k){return k!=="svVisage";});
+          if(o.ou==="svVisage")o.ou=o.equipCases[0]||"terre";
+        }else o.sousType=o.ceint?"ceint":"autre";
+        backup[o.ref]={champs:champs,repli:o.ou};
+      });
+      if(Object.keys(backup).length&&!ctx.grenier("equipement-schema23",backup))ctx.perte("Zones d'équipement","Le visage des sous-vêtements n'existe pas dans l'ancienne version.");
+      return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));

@@ -619,6 +619,6 @@ Après construction du site, `CHROMIUM_EXECUTABLE=/chemin/vers/chromium node scr
 `node scripts/test_upgrade_waits.js` vérifie la publication de la version confirmée indépendamment des autres opérations en attente, l’absence de publication anticipée, les délais de 36 secondes, les erreurs de sauvegarde tardives et les liens vers les pages Extension beta/stable. Ce test fait partie des contrôles de publication et de CI. Le bandeau d’enregistrement apparaît après 12 secondes ; les erreurs connues restent immédiates. Le test `scripts/test_versions_reserves_browser.js` vérifie aussi une mise à jour dont le catalogue arrive après onze secondes. Les tests navigateur utilisent un serveur Roll20 simulé.
 
 
-## Synchronisation unifiée — 5.1.2b
+## Synchronisation unifiée — 5.1.3b
 
 Le contrat `OwdSync.Transport` dans `docs/javascripts/owd-sync.js` (copie identique `extension/firefox/sync-engine.js`) fixe toutes les cadences : personnages 2 s, Monde et présence 12 s, sauvegarde 400 ms. Toute nouvelle vue/lecture réutilise `Transport.Client`, `Transport.Revisions`, `Transport.sameAttrs` et `Transport.decorate` ; aucune nouvelle empreinte ou horloge spécifique. Une lecture inchangée confirme la révision sans décoder, recalculer ou reconstruire. Les demandes explicites et les vérifications d’écriture utilisent une lecture fraîche ; la veille ne doit pas retarder une transaction. Ne pas incrémenter le schéma : les données persistées ne changent pas. Une nouvelle signature de l’extension met en service la cadence réseau et le partage des lectures côté pont.

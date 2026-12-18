@@ -15,10 +15,12 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  reset();const state=C.read(attrs).state;state.inv.objets=[
  {ref:'top',nom:'Tunique de test',vet:'haut',typeObjet:'vetement',ou:'vTorse',equipCases:['vTorse','vBrasD','vBrasG'],equipMode:'tous',qte:1,poches:5},
  {ref:'under',nom:'Tenue intérieure',typeObjet:'sousvetement',ou:'svTorse',equipCases:['svTorse','svBrasD','svBrasG','svTaille','svJambeD','svJambeG'],equipMode:'tous',qte:1,poches:4},
- {ref:'bag',nom:'Sac test',sac:true,typeObjet:'survetement',ou:'dos',equipCases:['dos'],equipMode:'tous',qte:1,cap:50,ep:2},
+ {ref:'bag',nom:'Sac test',sac:true,typeObjet:'sac',sousType:'sac',ou:'dos',equipCases:['dos'],equipMode:'tous',qte:1,cap:50,ep:2},
  {ref:'robe',nom:'Robe test',typeObjet:'vetement',ou:'terre',equipCases:['vTorse','vTaille','vBrasD','vBrasG','vJambeD','vJambeG'],equipMode:'tous',qte:1,taille:'Petite'},
  {ref:'hat',nom:'Chapeau test',typeObjet:'vetement',sousType:'couvre_chef',ou:'vTete',equipCases:['vTete'],equipMode:'tous',qte:1,taille:'Petite'},
  {ref:'mask',nom:'Masque test',typeObjet:'vetement',sousType:'masque',ou:'vVisage',equipCases:['vVisage'],equipMode:'tous',qte:1,taille:'Petite'},
+ {ref:'outerCape',nom:'Cape de test',typeObjet:'survetement',sousType:'cape',ou:'surHautDos',equipCases:['surHautDos'],equipMode:'tous',qte:1,ep:2,tailleAccroche:'Petite'},
+ {ref:'belt',nom:'Ceinture de test',typeObjet:'survetement',sousType:'ceint',ceint:true,ou:'ceinture',equipCases:['ceinture'],equipMode:'tous',qte:1,ep:2,tailleAccroche:'Petite'},
  {ref:'ring',nom:'Bague test',typeObjet:'accessoire',ou:'terre',equipCases:['aMainD1','aMainD2','aMainG1','aMainG2'],equipMode:'un',qte:1,taille:'Minuscule'}];
  attrs=C.encode(state);const meta=JSON.parse(attrs.owd_storage.current);meta.phase='ready';attrs.owd_storage.current=JSON.stringify(meta);attrs.owd_version={current:String(state.v),max:state.rel};
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -35,9 +37,10 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  const geometry=await stage.locator('.pc-equip-figure svg').evaluate(svg=>{const v=svg.viewBox.baseVal,r=svg.querySelector('rect').getBoundingClientRect(),b=svg.getBoundingClientRect();return {x:v.x,y:v.y,w:v.width,right:b.right-r.right,left:r.left-b.left,stage:svg.closest('.pc-equip-stage').getBoundingClientRect().width,svg:b.width};});assert.ok(geometry.x>80&&geometry.w<370&&geometry.left>0&&geometry.right>0&&geometry.svg<=geometry.stage+1,JSON.stringify(geometry));
  if(process.env.OWD_EQUIP_SCREENSHOT)await stage.screenshot({path:process.env.OWD_EQUIP_SCREENSHOT});
  const detail=await panel.boundingBox();assert.ok(detail.x>card.x&&detail.width>0,'panneau à droite');
- await tab('Sous-vêtement',12);assert.equal(await refs('under').count(),6);assert.equal(await panel.locator('.nm').inputValue(),'Tunique de test','sélection conservée à travers les onglets');
+ const clothesLayout=await stage.locator('.pc-inv-case[data-ou]').evaluateAll(ns=>ns.map(n=>[n.dataset.ou.slice(1),n.style.gridColumn,n.style.gridRow]));
+ await tab('Sous-vêtement',13);assert.deepEqual(await stage.locator('.pc-inv-case[data-ou]').evaluateAll(ns=>ns.map(n=>[n.dataset.ou.slice(2),n.style.gridColumn,n.style.gridRow])),clothesLayout);assert.equal(await refs('under').count(),6);assert.equal(await panel.locator('.nm').inputValue(),'Tunique de test','sélection conservée à travers les onglets');
  await equip('robe');await wait(async()=>await refs('robe').count()===6);console.log('OK remplacement de la tunique par la robe sur six zones');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='robe').ou==='vTorse');assert.equal(await refs('top').count(),0);assert.notEqual(C.read(attrs).state.inv.objets.find(o=>o.ref==='top').ou,'vTorse');assert.equal(C.read(attrs).state.inv.objets.find(o=>o.ref==='under').ou,'svTorse');
- await tab('Survêtement',15);assert.equal(await refs('bag').count(),1);assert.equal(await stage.locator('.pc-inv-twohand-target').count(),1);
+ await tab('Survêtement',9);assert.equal(await refs('bag').count(),0);assert.equal(await inv.locator('.pc-equip-independent [data-ou="dos"] [data-object-ref="bag"]').count(),1);assert.equal(await inv.locator('.pc-equip-independent .pc-inv-twohand-target').count(),1);assert.equal(await inv.locator('.pc-equip-independent [data-ou]').count(),3);
  await tab('Accessoire',20);assert.equal(await refs('ring').count(),0);
  await equip('ring');await wait(async()=>await refs('ring').count()===1);await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='ring').ou==='aMainD1');
  await refs('ring').first().dragTo(stage.locator('[data-ou="aMainG2"]'),{timeout:5000});await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='ring').ou==='aMainG2');assert.equal(await stage.locator('[data-ou="aMainG2"] [data-object-ref="ring"]').count(),1);
@@ -50,6 +53,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  const side=panel.locator('.pc-obj-subtype-card select:has(option[value="DG"])');await side.selectOption('G');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='robe').equipCases.length===2);
  assert.deepEqual(C.read(attrs).state.inv.objets.find(o=>o.ref==='robe').equipCases,['vMainG','vBrasG']);assert.equal(await refs('robe').count(),2);
  await p.reload();await inv.waitFor();await tab('Vêtement',13);assert.equal(await refs('robe').count(),2);assert.equal(await refs('hat').count(),1);assert.equal(await refs('mask').count(),1);
- assert.deepEqual(errors,[]);console.log('OK navigateur sur le site compilé : quatre onglets, 60 zones, échos des objets multi-zones, panneau à droite, équipement, glisser-déposer, édition, sauvegarde et rechargement.');await context.close();
+ await tab('Sous-vêtement',13);await refs('under').first().click();await panel.locator('.pc-item-gear').click();
+ const underType=panel.locator('.pc-obj-subtype-row select');assert.equal(await underType.locator('option').count(),24);assert.equal(await underType.inputValue(),'robe');
+ await underType.selectOption('masque');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='under').ou==='svVisage');
+ assert.equal(await stage.locator('[data-ou="svVisage"] [data-object-ref="under"]').count(),1);
+ await tab('Survêtement',9);assert.equal(await refs('outerCape').count(),1);assert.equal(await refs('belt').count(),1);
+ await refs('outerCape').first().click();await panel.locator('.pc-item-gear').click();
+ const outerType=panel.locator('.pc-obj-subtype-row select');assert.equal(await outerType.locator('option').count(),12);assert.equal(await outerType.inputValue(),'cape');
+ await outerType.selectOption('pelerine');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='outerCape').sousType==='pelerine');
+ assert.deepEqual(C.read(attrs).state.inv.objets.find(o=>o.ref==='outerCape').equipCases,['surCou','surHautDos']);assert.equal(await refs('outerCape').count(),2);assert.equal(await refs('belt').count(),1);
+ assert.equal(await inv.locator('.pc-equip-independent [data-object-ref="bag"]').count(),1);
+ if(process.env.OWD_EQUIP_SCREENSHOT)await stage.screenshot({path:process.env.OWD_EQUIP_SCREENSHOT});
+ await p.reload();await inv.waitFor();await tab('Survêtement',9);assert.equal(await refs('outerCape').count(),2);assert.equal(await inv.locator('.pc-equip-independent [data-object-ref="bag"]').count(),1);
+ assert.deepEqual(errors,[]);console.log('OK navigateur sur le site compilé : quatre onglets, 55 zones anatomiques et trois indépendantes, échos des objets multi-zones, panneau à droite, équipement, glisser-déposer, édition, sauvegarde et rechargement.');await context.close();
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});
