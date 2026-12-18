@@ -66,7 +66,27 @@
     });
     return { spent:spent, stats:stats, bySlot:bySlot };
   }
-  var api = { parseTables:parseTables, cost:cost, slotsFor:slotsFor, totals:totals, tableHeads:tableHeads };
+  // Diagrammes : les quatre zones latérales deviennent huit emplacements
+  // indépendants, dans l'ordre anatomique. Aucune seconde matrice de poids.
+  var chartSlots = Object.keys(zones).reduce(function (a,k) {
+    return a.concat(["Bras","Main","Jambe","Pied"].includes(k)?[k+"G",k+"D"]:[k]);
+  },[]);
+  function chartRows(prop) {
+    return chartSlots.map(function(slot) {
+      var fifths=factor(prop,slot);
+      return {slot:slot,label:labels[slot],fifths:fifths,
+        coefficient:tierNames[fifths-4],percent:fifths/8*100};
+    });
+  }
+  function chartFamilies(data) {
+    return groups.filter(function(g){return g!=="Autres";}).map(function(group) {
+      return {label:group,props:Object.keys(data.props).filter(function(n){return data.props[n].group===group;})};
+    }).concat(Object.keys(data.props).filter(function(n){return data.props[n].group==="Autres";}).map(function(n){
+      return {label:n,props:[n]};
+    })).filter(function(f){return f.props.length;});
+  }
+  var api = { parseTables:parseTables, cost:cost, slotsFor:slotsFor, totals:totals, tableHeads:tableHeads,
+    chartRows:chartRows, chartFamilies:chartFamilies };
   if (typeof module === "object" && module.exports) module.exports=api;
   if (typeof document === "undefined") return;
   var scriptUrl=document.currentScript && document.currentScript.src;
@@ -250,17 +270,118 @@
     price.addEventListener("change",function(){price.value=state.price;});
     configureSide();renderSlots();update();
   }
+  function readTables(page) {
+    return Array.from(page.querySelectorAll("table")).map(function(t){
+      return Array.from(t.rows).map(function(r){return Array.from(r.cells).map(function(c){return c.textContent.trim();});});
+    });
+  }
+  function mountBareme(node,data) {
+    var families=chartFamilies(data), selectedByFamily=Object.create(null);
+    node.replaceChildren(); node.classList.add("oa-bareme");
+    var mainTabs=add(node,"div","oa-chart-tabs"); mainTabs.setAttribute("role","tablist");
+    mainTabs.setAttribute("aria-label","Familles de propriétés");
+    var familyPanel=add(node,"section","oa-chart-panel"); familyPanel.id="oa-family-panel";familyPanel.setAttribute("role","tabpanel");
+    var subTabs=add(familyPanel,"div","oa-chart-subtabs");subTabs.setAttribute("role","tablist");
+    subTabs.setAttribute("aria-label","Propriétés de la famille");
+    var panel=add(familyPanel,"section","oa-chart-content"); panel.id="oa-property-panel";
+    var tabButtons=[], subButtons=[];
+    function tab(parent,text,id,control,fn) {
+      var b=button(parent,text,fn,"oa-chart-tab");
+      b.id=id;b.setAttribute("role","tab");b.setAttribute("aria-controls",control);
+      return b;
+    }
+    function active(list,selected) {
+      list.forEach(function (b,i){b.setAttribute("aria-selected",String(i===selected));b.tabIndex=i===selected?0:-1;});
+    }
+    function keys(container,list) {
+      container.addEventListener("keydown",function(e){
+        var tabs=list(),index=tabs.indexOf(e.target),next=index;
+        if(index<0)return;
+        if(e.key==="ArrowRight")next=(index+1)%tabs.length;
+        else if(e.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;
+        else if(e.key==="Home")next=0;
+        else if(e.key==="End")next=tabs.length-1;
+        else return;
+        e.preventDefault();tabs[next].click();tabs[next].focus();
+      });
+    }
+    keys(mainTabs,function(){return tabButtons;});
+    keys(subTabs,function(){return subButtons;});
+    function showProperty(familyIndex,propIndex) {
+      var family=families[familyIndex], name=family.props[propIndex],prop=data.props[name];
+      selectedByFamily[familyIndex]=propIndex;
+      active(subButtons,propIndex);
+      if(subButtons.length){panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",subButtons[propIndex].id);}
+      else {panel.removeAttribute("role");panel.removeAttribute("aria-labelledby");}
+      panel.replaceChildren();
+      var top=add(panel,"div","oa-chart-top");
+      add(top,"h2","oa-chart-title",name);
+      var metrics=add(top,"div","oa-chart-metrics");
+      var base=add(metrics,"div","oa-chart-metric");add(base,"span","","Coût initial");add(base,"strong","",fmt(prop.base)+" pts / "+prop.unit);
+      var step=add(metrics,"div","oa-chart-metric");add(step,"span","","Augmentation du coût");add(step,"strong","",prop.step===1?"Chaque unité":"Toutes les "+prop.step+" unités");
+      var chart=add(panel,"div","oa-rect-chart");chart.setAttribute("role","group");
+      chart.setAttribute("aria-label","Coefficients par emplacement : "+name);
+      var axis=add(chart,"div","oa-chart-axis oa-chart-grid");
+      add(axis,"span","oa-chart-axis-label","Emplacement");
+      var ticks=add(axis,"div","oa-chart-ticks");
+      ["0","0,4","0,8","1,2","1,6"].forEach(function(v,i){
+        var tick=add(ticks,"span","",v);tick.style.left=(i*25)+"%";
+      });
+      add(axis,"span","oa-chart-axis-value","Coeff.");
+      chartRows(prop).forEach(function(row){
+        var line=add(chart,"div","oa-chart-row oa-chart-grid");
+        line.dataset.slot=row.slot;line.dataset.coefficient=row.coefficient;
+        add(line,"span","oa-chart-label",row.label);
+        var track=add(line,"div","oa-chart-track");track.setAttribute("aria-hidden","true");
+        var rect=add(track,"div","oa-chart-rect");rect.style.width=row.percent+"%";
+        add(track,"div","oa-chart-neutral");
+        add(line,"strong","oa-chart-value","×"+row.coefficient);
+      });
+      var legend=add(panel,"div","oa-chart-legend");
+      add(legend,"span","oa-chart-legend-note","Plus la barre est courte, moins la propriété coûte cher.");
+      var ref=add(legend,"span","oa-chart-ref");add(ref,"i");add(ref,"span","","Référence ×1,0");
+    }
+    function showFamily(index) {
+      active(tabButtons,index);familyPanel.setAttribute("aria-labelledby",tabButtons[index].id);
+      var family=families[index];
+      subTabs.replaceChildren();subButtons=[];
+      subTabs.hidden=family.props.length<=1;
+      if(family.props.length>1)family.props.forEach(function(name,i){
+        var suffix=name.slice(family.label.length).trim()||name;
+        var caption=suffix.charAt(0).toUpperCase()+suffix.slice(1);
+        subButtons.push(tab(subTabs,caption,"oa-subtab-"+i,"oa-property-panel",function(){showProperty(index,i);}));
+      });
+      showProperty(index,selectedByFamily[index]||0);
+    }
+    families.forEach(function(f,i){
+      tabButtons.push(tab(mainTabs,f.label,"oa-family-tab-"+i,"oa-family-panel",function(){showFamily(i);}));
+    });
+    showFamily(0);
+    // Garder le tableau d'origine disponible pour l'audit et la lecture sans
+    // JavaScript ; le générateur continue à lire ses cellules, même repliées.
+    var matrix=Array.from(document.querySelectorAll("table")).find(function(t){
+      return t.rows[0]&&Array.from(t.rows[0].cells).map(function(c){return c.textContent.trim();}).join("|")===tableHeads.join("|");
+    });
+    if(matrix && !matrix.closest(".oa-reference-table")){
+      var target=matrix.closest(".md-typeset__scrollwrap")||matrix.closest(".md-typeset__table")||matrix;
+      var details=el("details","oa-reference-table");add(details,"summary","","Afficher le tableau complet des 47 propriétés");
+      target.parentNode.insertBefore(details,target);details.appendChild(target);
+    }
+  }
   async function init() {
+    var bar=document.getElementById("owd-bareme");
+    if(bar&&!bar.dataset.oaMounted){
+      bar.dataset.oaMounted="1";
+      try { mountBareme(bar,parseTables(readTables(document))); }
+      catch(error){bar.replaceChildren();add(bar,"p","oa-over","Diagrammes indisponibles : "+error.message);}
+    }
     var node=document.getElementById("owd-atelier");
     if(!node||node.dataset.oaMounted)return;node.dataset.oaMounted="1";
     try {
       if(!root.OwdInventoryData)throw Error("Types de vêtements indisponibles.");
       var res=await fetch(docUrl,{cache:"no-cache"});if(!res.ok)throw Error("Barème inaccessible ("+res.status+").");
       var page=new DOMParser().parseFromString(await res.text(),"text/html");
-      var tables=Array.from(page.querySelectorAll("table")).map(function(t){
-        return Array.from(t.rows).map(function(r){return Array.from(r.cells).map(function(c){return c.textContent.trim();});});
-      });
-      var data=parseTables(tables);
+      var data=parseTables(readTables(page));
       if(node.isConnected)mount(node,data,root.OwdInventoryData);
     }catch(error){if(node.isConnected){node.replaceChildren();add(node,"p","oa-over","Impossible de charger l'Atelier : "+error.message);var link=add(node,"a","","Consulter le barème");link.href=docUrl;}}
   }

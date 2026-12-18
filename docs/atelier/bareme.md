@@ -2,6 +2,11 @@
 
 Le barème de l'Atelier est provisoire. Il ne concerne que les vêtements, pas les sous-vêtements, les survêtements ou les accessoires.
 
+<div id="owd-bareme">
+  <noscript>Les diagrammes interactifs requièrent JavaScript. Le tableau complet reste disponible ci-dessous.</noscript>
+  <p>Chargement des diagrammes…</p>
+</div>
+
 ## Budget et calcul
 
 | Conversion | Points |
@@ -17,7 +22,7 @@ Le barème de l'Atelier est provisoire. Il ne concerne que les vêtements, pas l
 
 Les tarifs des propriétés sans équivalent direct dans Outward (notamment les gains, certaines pertes et les poches) sont des estimations de travail. Les coefficients anatomiques sont également provisoires, sauf la résistance établie en discussion et les pieds à ×0,8 pour la vitesse. Pour une propriété rare, le coût de base fait déjà office de frein : il n'est pas nécessaire de rendre tous ses coefficients mauvais.
 
-## Propriétés
+## Tableau de référence
 
 Les colonnes bras, main, jambe et pied représentent chacune les deux emplacements gauche et droit.
 

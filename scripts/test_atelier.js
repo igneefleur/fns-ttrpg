@@ -33,6 +33,23 @@ const t=atelier.totals(d,["Torse","BrasG","BrasD"],{
 });
 assert.equal(t.stats["Résistance physique"],13);
 assert.equal(atelier.totals(d,["PiedG","PiedD"],{PiedG:{"Vitesse":1},PiedD:{"Vitesse":1}}).spent,800);
+// Les diagrammes lisent exactement les mêmes coefficients que le calculateur.
+const families=atelier.chartFamilies(d);
+assert.equal(families.length,10);
+assert.equal(families.flatMap(f=>f.props).length,47);
+assert.equal(new Set(families.flatMap(f=>f.props)).size,47);
+for(const prop of Object.values(p)){
+  const rows=atelier.chartRows(prop);
+  assert.equal(rows.length,13);
+  assert.equal(new Set(rows.map(r=>r.slot)).size,13);
+  for(const row of rows){
+    assert.equal(row.percent,row.fifths/8*100);
+    assert.equal(atelier.cost(prop,row.slot,1),prop.base*row.fifths/5);
+  }
+}
+assert.equal(atelier.chartRows(p["Vitesse"]).find(r=>r.slot==="PiedG").coefficient,"0,8");
+assert.equal(atelier.chartRows(p["Vitesse"]).find(r=>r.slot==="PiedD").percent,50);
+assert.equal(atelier.chartRows(p["Résistance physique"]).find(r=>r.slot==="Cou").percent,100);
 for(const name of Object.keys(inv.clothingTypes)){
   for(const side of ["D","G","DG"]){
     const slots=atelier.slotsFor(inv,name,side);
