@@ -1565,6 +1565,37 @@
     }
   });
 
+  OwdMigr.ajouter({schema:22,
+    titre:"60 zones et types de vêtements",
+    notes:"Le crâne, le visage, le cou et la taille disposent de zones distinctes. Les objets et leurs effets restent uniques.",
+    monter:function(s,ctx){
+      var data=global.OwdInventoryData||(typeof require==="function"?require("./owd-inventaire-data.js"):null);
+      var retour=ctx.reprendre("equipement-schema22")||{};
+      (s.inv&&s.inv.objets||[]).forEach(function(o){
+        if(!o)return;
+        var saved=retour[o.ref];
+        if(saved&&saved.repli===o.ou){Object.keys(saved.champs).forEach(function(k){o[k]=saved.champs[k];});}
+        else if(data)data.upgradeClothing(o);
+      });
+      return s;
+    },
+    descendre:function(s,ctx){
+      var backup={},newSlots=["vVisage","vCou","vTaille","svCou","svTaille"];
+      (s.inv&&s.inv.objets||[]).forEach(function(o){
+        if(!o||["vetement","sousvetement"].indexOf(o.typeObjet)<0)return;
+        var champs={};["ou","sousType","equipCases","equipMode","vet"].forEach(function(k){if(Object.prototype.hasOwnProperty.call(o,k))champs[k]=o[k];});
+        var old=o.equipCases||[],list=old.filter(function(k){return newSlots.indexOf(k)<0;});
+        if(old.indexOf("vVisage")>=0&&list.indexOf("vTete")<0)list.unshift("vTete");
+        o.equipCases=list;
+        if(newSlots.indexOf(o.ou)>=0)o.ou=list[0]||"terre";
+        if(o.typeObjet==="vetement")o.sousType=o.vet||"autre";
+        backup[o.ref]={champs:champs,repli:o.ou};
+      });
+      if(Object.keys(backup).length&&!ctx.grenier("equipement-schema22",backup))ctx.perte("Zones d'équipement","Les zones nouvelles ne sont pas représentables dans l'ancienne version.");
+      return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));

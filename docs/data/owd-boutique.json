@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "source": "OWD Boutique",
   "effets": [
     {
@@ -65612,7 +65612,7 @@
       "volume": 2,
       "img": "assets/equipements/t-te-adventurer-s-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 3,
       "achat": 75,
@@ -65683,7 +65683,7 @@
       "volume": 3,
       "img": "assets/equipements/t-te-ammolite-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 3,
       "achat": 60,
@@ -65739,7 +65739,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -65754,7 +65755,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-antique-plate-sallet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 3,
       "achat": 100,
@@ -65810,7 +65811,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -65825,7 +65827,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-arcane-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 1,
       "achat": 50,
@@ -65881,7 +65883,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -65896,7 +65899,7 @@
       "volume": 2,
       "img": "assets/equipements/t-te-ash-filter-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 50,
@@ -65952,7 +65955,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -65967,7 +65970,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-barrier-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 125,
@@ -66038,7 +66041,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-black-fur-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 3,
       "achat": 125,
@@ -66094,7 +66097,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -66109,7 +66113,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-black-plate-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 9,
       "achat": 140,
@@ -66165,7 +66169,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -66180,7 +66185,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-blue-sand-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 5,
       "achat": 140,
@@ -66236,7 +66241,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -66251,7 +66257,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-brigand-s-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 5,
       "achat": 31,
@@ -66307,7 +66313,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -66322,7 +66329,7 @@
       "volume": 15,
       "img": "assets/equipements/t-te-caged-armor-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 8,
       "achat": 262,
@@ -66380,7 +66387,8 @@
       "descriptionEmpreinte": "8ac8c56c838633d997bbb7a1c93608f56faac7146ae8682025a6a4381c6cef38",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -66395,7 +66403,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-caldera-mail-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 3,
       "achat": 150,
@@ -66456,7 +66464,8 @@
         "Protection contre Pain et Confusion : 30 %"
       ],
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -66471,7 +66480,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-candle-plate-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 8,
       "achat": 262,
@@ -66542,7 +66551,7 @@
       "volume": 12,
       "img": "assets/equipements/t-te-chalcedony-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 10,
       "achat": 175,
@@ -66613,7 +66622,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-copal-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 3,
       "achat": 75,
@@ -66684,7 +66693,7 @@
       "volume": 8,
       "img": "assets/equipements/t-te-crimson-plate-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 10,
       "achat": 262,
@@ -66740,7 +66749,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -66755,7 +66765,7 @@
       "volume": 0.3,
       "img": "assets/equipements/t-te-dancer-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 0.5,
       "achat": 50,
@@ -66811,7 +66821,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -66826,7 +66836,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-desert-veil.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "cache_face",
       "vet": "tete",
       "poids": 2,
       "achat": 25,
@@ -66882,7 +66892,9 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -66897,7 +66909,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-elite-desert-veil.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "cache_face",
       "vet": "tete",
       "poids": 2,
       "achat": 125,
@@ -66953,7 +66965,9 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -66968,7 +66982,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-elite-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 3,
       "achat": 150,
@@ -67024,7 +67038,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -67039,7 +67054,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-elite-plate-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 10,
       "achat": 175,
@@ -67095,7 +67110,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67110,7 +67126,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-entomber-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 2,
       "achat": 100,
@@ -67181,7 +67197,7 @@
       "volume": 0.8,
       "img": "assets/equipements/t-te-purple-festive-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 10,
@@ -67237,7 +67253,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67252,7 +67269,7 @@
       "volume": 0.8,
       "img": "assets/equipements/t-te-red-festive-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 10,
@@ -67308,7 +67325,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67323,7 +67341,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-fur-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 3,
       "achat": 50,
@@ -67379,7 +67397,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67394,7 +67413,7 @@
       "volume": 6,
       "img": "assets/equipements/t-te-gold-lich-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 225,
@@ -67450,7 +67469,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67465,7 +67484,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-green-copal-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 3,
       "achat": 150,
@@ -67536,7 +67555,7 @@
       "volume": 6,
       "img": "assets/equipements/t-te-halfplate-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 5,
       "achat": 37,
@@ -67607,7 +67626,7 @@
       "volume": 13,
       "img": "assets/equipements/t-te-horror-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 8,
       "achat": 262,
@@ -67663,7 +67682,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67678,7 +67698,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-jade-acolyte-cowl.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 1,
       "achat": 50,
@@ -67734,7 +67754,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -67749,7 +67770,7 @@
       "volume": 6,
       "img": "assets/equipements/t-te-jade-lich-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 225,
@@ -67805,7 +67826,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67820,7 +67841,7 @@
       "volume": 7,
       "img": "assets/equipements/t-te-kazite-light-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 75,
@@ -67876,7 +67897,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67891,7 +67912,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-kazite-cat-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 75,
@@ -67947,7 +67968,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -67962,7 +67983,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-kazite-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 75,
@@ -68018,7 +68039,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68033,7 +68054,7 @@
       "volume": 2,
       "img": "assets/equipements/t-te-kazite-oni-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 75,
@@ -68089,7 +68110,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68104,7 +68125,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-kintsugi-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 10,
       "achat": 175,
@@ -68160,7 +68181,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68175,7 +68197,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-krypteia-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 187,
@@ -68236,7 +68258,7 @@
         "Protection contre Plague : 100 %"
       ],
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68251,7 +68273,7 @@
       "volume": 1,
       "img": "assets/equipements/t-te-light-clothes-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 0.3,
       "achat": 3,
@@ -68307,7 +68329,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -68322,7 +68345,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-looter-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 1,
       "achat": 5,
@@ -68378,7 +68401,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68393,7 +68416,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-makeshift-leather-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 3,
       "achat": 5,
@@ -68464,7 +68487,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-manawall-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 150,
@@ -68522,7 +68545,8 @@
       "descriptionEmpreinte": "9f11191d88c04f03f0cd884da083a547b63aa60f6217f3aff05e36e091087d91",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68537,7 +68561,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-master-desert-veil.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "cache_face",
       "vet": "tete",
       "poids": 2,
       "achat": 150,
@@ -68593,7 +68617,9 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -68608,7 +68634,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-master-kazite-cat-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 150,
@@ -68664,7 +68690,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68679,7 +68705,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-master-kazite-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 150,
@@ -68735,7 +68761,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68750,7 +68776,7 @@
       "volume": 2,
       "img": "assets/equipements/t-te-master-kazite-oni-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 150,
@@ -68806,7 +68832,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -68821,7 +68847,7 @@
       "volume": 2.5,
       "img": "assets/equipements/t-te-master-trader-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 120,
@@ -68892,7 +68918,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-militia-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 5,
       "achat": 150,
@@ -68968,7 +68994,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-miner-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 5,
@@ -69044,7 +69070,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-noble-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 125,
@@ -69100,7 +69126,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -69115,7 +69142,7 @@
       "volume": 2.5,
       "img": "assets/equipements/t-te-bright-nobleman-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 25,
@@ -69171,7 +69198,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -69186,7 +69214,7 @@
       "volume": 2.5,
       "img": "assets/equipements/t-te-dark-nobleman-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 25,
@@ -69242,7 +69270,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -69257,7 +69286,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-novice-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 25,
@@ -69328,7 +69357,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-orichalcum-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 9,
       "achat": 175,
@@ -69384,7 +69413,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -69399,7 +69429,7 @@
       "volume": 2.5,
       "img": "assets/equipements/t-te-padded-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 3,
       "achat": 12,
@@ -69455,7 +69485,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -69470,7 +69501,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-palladium-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 11,
       "achat": 175,
@@ -69526,7 +69557,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -69541,7 +69573,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-pathfinder-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 5,
       "achat": 125,
@@ -69597,7 +69629,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -69612,7 +69644,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-petrified-wood-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 3,
       "achat": 120,
@@ -69683,7 +69715,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-pilgrim-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 8,
       "achat": 262,
@@ -69754,7 +69786,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-plate-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 8,
       "achat": 87,
@@ -69810,7 +69842,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -69825,7 +69858,7 @@
       "volume": 2.5,
       "img": "assets/equipements/t-te-bright-rich-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 25,
@@ -69896,7 +69929,7 @@
       "volume": 2.5,
       "img": "assets/equipements/t-te-dark-rich-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 25,
@@ -69967,7 +70000,7 @@
       "volume": 2.5,
       "img": "assets/equipements/t-te-runic-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 8,
       "achat": 175,
@@ -70023,7 +70056,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -70038,7 +70072,7 @@
       "volume": 12,
       "img": "assets/equipements/t-te-rust-lich-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 5,
       "achat": 225,
@@ -70094,7 +70128,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -70109,7 +70144,7 @@
       "volume": 2.5,
       "img": "assets/equipements/t-te-scaled-leather-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 4,
       "achat": 50,
@@ -70180,7 +70215,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-scarlet-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 250,
@@ -70236,7 +70271,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -70251,7 +70287,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-scavenger-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 3,
       "achat": 12,
@@ -70307,7 +70343,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -70322,7 +70359,7 @@
       "volume": 1,
       "img": "assets/equipements/t-te-scavenger-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 12,
@@ -70378,7 +70415,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -70535,7 +70572,7 @@
       "volume": 7,
       "img": "assets/equipements/t-te-shadow-kazite-light-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 150,
@@ -70593,7 +70630,7 @@
       "descriptionEmpreinte": "114807fbbcae6f094bbc71e512dcd39f584226fec944cd81252b17768faa1c4a",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -70608,7 +70645,7 @@
       "volume": 11,
       "img": "assets/equipements/t-te-shock-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 6,
       "achat": 225,
@@ -70680,7 +70717,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-silver-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 5,
       "achat": 120,
@@ -70736,7 +70773,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -70751,7 +70789,7 @@
       "volume": 11,
       "img": "assets/equipements/t-te-slayer-s-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 3,
       "achat": 125,
@@ -70807,7 +70845,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -70822,7 +70860,7 @@
       "volume": 0.1,
       "img": "assets/equipements/t-te-squire-headband.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 3,
       "achat": 187,
@@ -70893,7 +70931,7 @@
       "volume": 1,
       "img": "assets/equipements/t-te-tattered-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 1,
       "achat": 3,
@@ -70949,7 +70987,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -70964,7 +71003,7 @@
       "volume": 12,
       "img": "assets/equipements/t-te-tenebrous-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "cache_face",
       "vet": "tete",
       "poids": 2,
       "achat": 125,
@@ -71020,7 +71059,9 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -71035,7 +71076,7 @@
       "volume": 6,
       "img": "assets/equipements/t-te-straw-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 10,
@@ -71106,7 +71147,7 @@
       "volume": 13,
       "img": "assets/equipements/t-te-tsar-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 13,
       "achat": 262,
@@ -71162,7 +71203,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -71177,7 +71219,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-vigilante-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 5,
       "achat": 225,
@@ -71251,7 +71293,7 @@
       "volume": 8,
       "img": "assets/equipements/t-te-virgin-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 5,
       "achat": 150,
@@ -71307,7 +71349,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -71322,7 +71364,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-white-arcane-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 1,
       "achat": 100,
@@ -71378,7 +71420,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -71393,7 +71436,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-white-kintsugi-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 10,
       "achat": 175,
@@ -71449,7 +71492,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -71464,7 +71508,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-white-priest-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 1,
       "achat": 100,
@@ -71520,7 +71564,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -71535,7 +71580,7 @@
       "volume": 7,
       "img": "assets/equipements/t-te-white-priest-mitre.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 2,
       "achat": 150,
@@ -71591,7 +71636,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -71606,7 +71652,7 @@
       "volume": 15,
       "img": "assets/equipements/t-te-wolf-mage-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 100,
@@ -71662,7 +71708,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -71677,7 +71724,7 @@
       "volume": 10,
       "img": "assets/equipements/t-te-wolf-medic-helmet.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 5,
       "achat": 150,
@@ -71733,7 +71780,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -71748,7 +71795,7 @@
       "volume": 11,
       "img": "assets/equipements/t-te-wolf-plate-full-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 6,
       "achat": 175,
@@ -71804,7 +71851,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -71819,7 +71867,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-wolf-plate-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 6,
       "achat": 175,
@@ -71890,7 +71938,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-dark-worker-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 1,
       "achat": 3,
@@ -71946,7 +71994,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -71961,7 +72010,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-pale-worker-s-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 1,
       "achat": 3,
@@ -72017,7 +72066,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -72032,7 +72082,7 @@
       "volume": 1.5,
       "img": "assets/equipements/t-te-patterned-worker-hood.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "passe_montagne",
       "vet": "tete",
       "poids": 1,
       "achat": 3,
@@ -72088,7 +72138,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vCou"
       ],
       "equipMode": "tous"
     },
@@ -72103,7 +72154,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-black-pearlbird-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 2,
       "achat": 26,
@@ -72159,7 +72210,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -72174,7 +72226,7 @@
       "volume": 9,
       "img": "assets/equipements/t-te-cauldron-helm.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 3,
       "achat": 10,
@@ -72230,7 +72282,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -72245,7 +72298,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-coralhorn-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 4,
       "achat": 63,
@@ -72301,7 +72354,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -72316,7 +72369,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-hound-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 4,
       "achat": 63,
@@ -72374,7 +72427,7 @@
       "descriptionEmpreinte": "a2c2dc024ce3a0f1941dccc27176f56d90a5bd6ef11bc11e3477fb02604d124d",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -72389,7 +72442,7 @@
       "volume": 7,
       "img": "assets/equipements/t-te-jewel-bird-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 3,
       "achat": 50,
@@ -72445,7 +72498,8 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -72460,7 +72514,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-pearlbird-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "casque",
       "vet": "tete",
       "poids": 1,
       "achat": 10,
@@ -72518,7 +72572,8 @@
       "descriptionEmpreinte": "bacbfc3ea31608e7140110cb70e3f3c2d78fbe0cc2dd00c4d9559f5a906ef818",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vTete",
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -72533,7 +72588,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-red-wide-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 150,
@@ -72604,7 +72659,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-scarab-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 4,
       "achat": 63,
@@ -72662,7 +72717,7 @@
       "descriptionEmpreinte": "66a5f400f6fed9cd8d997b711dc3459f68079be47ab14c91b71626054ed072f5",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -72677,7 +72732,7 @@
       "volume": 5,
       "img": "assets/equipements/t-te-tuanosaur-mask.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "masque",
       "vet": "tete",
       "poids": 4,
       "achat": 63,
@@ -72735,7 +72790,7 @@
       "descriptionEmpreinte": "72c715e96f91c038af4a42171ef0a0969d936bb6c524948cb2d5291e6b60d48f",
       "sousCategorieBoutique": "Tête",
       "equipCases": [
-        "vTete"
+        "vVisage"
       ],
       "equipMode": "tous"
     },
@@ -72750,7 +72805,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-white-wide-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 150,
@@ -72821,7 +72876,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-wide-black-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 100,
@@ -72892,7 +72947,7 @@
       "volume": 4,
       "img": "assets/equipements/t-te-wide-blue-hat.png",
       "typeObjet": "vetement",
-      "sousType": "tete",
+      "sousType": "couvre_chef",
       "vet": "tete",
       "poids": 1,
       "achat": 100,
@@ -79060,7 +79115,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-adventurer-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 75,
@@ -79132,7 +79187,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-ammolite-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 60,
@@ -79204,7 +79259,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-antique-plate-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 100,
@@ -79276,7 +79331,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-arcane-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 21,
@@ -79348,7 +79403,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-ash-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 50,
@@ -79420,7 +79475,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-barrier-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 125,
@@ -79492,7 +79547,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-black-fur-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 125,
@@ -79564,7 +79619,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-black-plate-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 140,
@@ -79636,7 +79691,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-blue-sand-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1.5,
       "achat": 140,
@@ -79708,7 +79763,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-brigand-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 12,
@@ -79780,7 +79835,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-caged-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 262,
@@ -79852,7 +79907,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-caldera-mail-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 150,
@@ -79927,7 +79982,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-candle-plate-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 262,
@@ -79999,7 +80054,7 @@
       "volume": 4,
       "img": "assets/equipements/mains-chalcedony-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 175,
@@ -80071,7 +80126,7 @@
       "volume": 3,
       "img": "assets/equipements/mains-copal-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.9,
       "achat": 75,
@@ -80143,7 +80198,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-crimson-plate-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 262,
@@ -80215,7 +80270,7 @@
       "volume": 0.5,
       "img": "assets/equipements/mains-dancer-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.1,
       "achat": 10,
@@ -80287,7 +80342,7 @@
       "volume": 0.5,
       "img": "assets/equipements/mains-desert-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 50,
@@ -80359,7 +80414,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-elite-desert-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 57,
@@ -80431,7 +80486,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-elite-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 175,
@@ -80503,7 +80558,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-entomber-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.7,
       "achat": 100,
@@ -80575,7 +80630,7 @@
       "volume": 0.5,
       "img": "assets/equipements/mains-festive-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 3,
@@ -80647,7 +80702,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-fur-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 50,
@@ -80719,7 +80774,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-gold-lich-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 100,
@@ -80791,7 +80846,7 @@
       "volume": 3,
       "img": "assets/equipements/mains-green-copal-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.9,
       "achat": 150,
@@ -80863,7 +80918,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-halfplate-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 37,
@@ -80935,7 +80990,7 @@
       "volume": 4,
       "img": "assets/equipements/mains-horror-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 262,
@@ -81007,7 +81062,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-jade-acolyte-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 50,
@@ -81079,7 +81134,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-jade-lich-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 100,
@@ -81151,7 +81206,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-kazite-light-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.6,
       "achat": 75,
@@ -81223,7 +81278,7 @@
       "volume": 2,
       "img": "assets/equipements/mains-kazite-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 75,
@@ -81295,7 +81350,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-kintsugi-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 175,
@@ -81367,7 +81422,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-krypteia-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 187,
@@ -81442,7 +81497,7 @@
       "volume": 0.5,
       "img": "assets/equipements/mains-light-clothes-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.3,
       "achat": 10,
@@ -81514,7 +81569,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-looter-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 1,
@@ -81586,7 +81641,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-makeshift-leather-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.6,
       "achat": 5,
@@ -81658,7 +81713,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-manawall-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 150,
@@ -81730,7 +81785,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-master-desert-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 150,
@@ -81802,7 +81857,7 @@
       "volume": 2,
       "img": "assets/equipements/mains-master-kazite-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 150,
@@ -81874,7 +81929,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-master-trader-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.3,
       "achat": 120,
@@ -81946,7 +82001,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-militia-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 150,
@@ -82018,7 +82073,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-miner-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 5,
@@ -82090,7 +82145,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-noble-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 125,
@@ -82162,7 +82217,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-nobleman-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 25,
@@ -82234,7 +82289,7 @@
       "volume": 0.5,
       "img": "assets/equipements/mains-novice-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 9,
@@ -82306,7 +82361,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-orichalcum-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 175,
@@ -82378,7 +82433,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-padded-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 13,
@@ -82450,7 +82505,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-palladium-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 175,
@@ -82522,7 +82577,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-pathfinder-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 125,
@@ -82594,7 +82649,7 @@
       "volume": 3,
       "img": "assets/equipements/mains-petrified-wood-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 120,
@@ -82666,7 +82721,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-pilgrim-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 262,
@@ -82738,7 +82793,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-plate-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 88,
@@ -82810,7 +82865,7 @@
       "volume": 0.5,
       "img": "assets/equipements/mains-rich-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 9,
@@ -82882,7 +82937,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-runic-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 175,
@@ -82954,7 +83009,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-rust-lich-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 225,
@@ -83026,7 +83081,7 @@
       "volume": 1,
       "img": "assets/equipements/mains-scaled-leather-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.9,
       "achat": 50,
@@ -83098,7 +83153,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-scarlet-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 262,
@@ -83170,7 +83225,7 @@
       "volume": 0.8,
       "img": "assets/equipements/mains-scavenger-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 13,
@@ -83242,7 +83297,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-scholar-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 25,
@@ -83314,7 +83369,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-shadow-kazite-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.6,
       "achat": 150,
@@ -83386,7 +83441,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-shock-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 225,
@@ -83459,7 +83514,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-silver-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 120,
@@ -83531,7 +83586,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-slayer-s-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 125,
@@ -83603,7 +83658,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-squire-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.8,
       "achat": 187,
@@ -83675,7 +83730,7 @@
       "volume": 0.5,
       "img": "assets/equipements/mains-tattered-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.3,
       "achat": 3,
@@ -83747,7 +83802,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-tenebrous-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.7,
       "achat": 125,
@@ -83819,7 +83874,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-trader-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 10,
@@ -83891,7 +83946,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-tsar-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2.5,
       "achat": 262,
@@ -83963,7 +84018,7 @@
       "volume": 1.5,
       "img": "assets/equipements/mains-vigilante-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 225,
@@ -84035,7 +84090,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-virgin-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 150,
@@ -84107,7 +84162,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-white-arcane-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 39,
@@ -84179,7 +84234,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-white-kintsugi-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 2,
       "achat": 175,
@@ -84251,7 +84306,7 @@
       "volume": 0.5,
       "img": "assets/equipements/mains-white-priest-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 125,
@@ -84323,7 +84378,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-wolf-mage-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.4,
       "achat": 100,
@@ -84395,7 +84450,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-wolf-medic-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1,
       "achat": 150,
@@ -84467,7 +84522,7 @@
       "volume": 2.5,
       "img": "assets/equipements/mains-wolf-plate-gauntlets.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 1.5,
       "achat": 175,
@@ -84539,7 +84594,7 @@
       "volume": 0.6,
       "img": "assets/equipements/mains-worker-gloves.png",
       "typeObjet": "vetement",
-      "sousType": "mains",
+      "sousType": "gant",
       "vet": "mains",
       "poids": 0.3,
       "achat": 3,
@@ -84667,6 +84722,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -84739,6 +84795,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -84811,6 +84868,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -84883,6 +84941,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -84955,6 +85014,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85027,6 +85087,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85099,6 +85160,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85171,6 +85233,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85243,6 +85306,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85315,6 +85379,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85390,6 +85455,7 @@
         "Protection contre Pain et Confusion : 25 %"
       ],
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85462,6 +85528,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85534,6 +85601,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85606,6 +85674,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85678,6 +85747,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85752,6 +85822,7 @@
       "descriptionEmpreinte": "875cb9576d0da885e21311e536885e847aaa6895dccb17da711846e4469d0c5b",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85824,6 +85895,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85896,6 +85968,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -85968,6 +86041,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86040,6 +86114,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86112,6 +86187,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86184,6 +86260,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86256,6 +86333,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86328,6 +86406,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86400,6 +86479,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86472,6 +86552,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86544,6 +86625,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86619,6 +86701,7 @@
         "Protection contre Mild Petrification et Holy Blaze : 50 %"
       ],
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86691,6 +86774,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86763,6 +86847,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86835,6 +86920,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86907,6 +86993,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -86979,6 +87066,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87051,6 +87139,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87126,6 +87215,7 @@
         "Protection contre Burning : 50 %"
       ],
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87201,6 +87291,7 @@
         "Protection contre Burning : 50 %"
       ],
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87273,6 +87364,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87345,6 +87437,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87417,6 +87510,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87489,6 +87583,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87561,6 +87656,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87633,6 +87729,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87705,6 +87802,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87777,6 +87875,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87849,6 +87948,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87921,6 +88021,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -87993,6 +88094,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88065,6 +88167,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88137,6 +88240,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88209,6 +88313,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88281,6 +88386,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88354,6 +88460,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88426,6 +88533,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88498,6 +88606,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88570,6 +88679,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88642,6 +88752,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88714,6 +88825,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88786,6 +88898,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88861,6 +88974,7 @@
         "Protection contre Burning : 50 %"
       ],
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -88933,6 +89047,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -89005,6 +89120,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -89077,6 +89193,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -89149,6 +89266,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -89221,6 +89339,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -89293,6 +89412,7 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Jambes",
       "equipCases": [
+        "vTaille",
         "vJambeD",
         "vJambeG"
       ],
@@ -89309,7 +89429,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-adventurer-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 6,
       "achat": 75,
@@ -89381,7 +89501,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-ammolite-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 6,
       "achat": 60,
@@ -89453,7 +89573,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-antique-plate-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 100,
@@ -89525,7 +89645,7 @@
       "volume": 2.5,
       "img": "assets/equipements/pieds-arcane-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 0.8,
       "achat": 21,
@@ -89597,7 +89717,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-ash-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 50,
@@ -89669,7 +89789,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-barrier-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 125,
@@ -89741,7 +89861,7 @@
       "volume": 5,
       "img": "assets/equipements/pieds-black-fur-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 125,
@@ -89813,7 +89933,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-black-plate-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 13,
       "achat": 140,
@@ -89885,7 +90005,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-blue-sand-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 9,
       "achat": 140,
@@ -89957,7 +90077,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-brigand-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 12,
@@ -90029,7 +90149,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-caged-armor-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 12,
       "achat": 262,
@@ -90103,7 +90223,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-caldera-mail-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 5,
       "achat": 150,
@@ -90180,7 +90300,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-candle-plate-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 12,
       "achat": 262,
@@ -90252,7 +90372,7 @@
       "volume": 12,
       "img": "assets/equipements/pieds-chalcedony-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 12,
       "achat": 175,
@@ -90324,7 +90444,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-copal-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 6,
       "achat": 75,
@@ -90396,7 +90516,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-crimson-plate-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 14,
       "achat": 262,
@@ -90468,7 +90588,7 @@
       "volume": 1,
       "img": "assets/equipements/pieds-dancer-shoes.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 1,
       "achat": 10,
@@ -90540,7 +90660,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-desert-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 50,
@@ -90612,7 +90732,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-elite-desert-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 1.5,
       "achat": 57,
@@ -90684,7 +90804,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-elite-plate-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 14,
       "achat": 175,
@@ -90756,7 +90876,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-entomber-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 3,
       "achat": 100,
@@ -90828,7 +90948,7 @@
       "volume": 2.5,
       "img": "assets/equipements/pieds-festive-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 0.8,
       "achat": 3,
@@ -90900,7 +91020,7 @@
       "volume": 5,
       "img": "assets/equipements/pieds-fur-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 50,
@@ -90972,7 +91092,7 @@
       "volume": 2.5,
       "img": "assets/equipements/pieds-gold-lich-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 100,
@@ -91044,7 +91164,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-green-copal-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 6,
       "achat": 150,
@@ -91116,7 +91236,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-halfplate-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 37,
@@ -91188,7 +91308,7 @@
       "volume": 12,
       "img": "assets/equipements/pieds-horror-greaves.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 12,
       "achat": 262,
@@ -91260,7 +91380,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-jade-acolyte-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 50,
@@ -91332,7 +91452,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-jade-lich-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 100,
@@ -91404,7 +91524,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-kazite-light-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 75,
@@ -91476,7 +91596,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-kazite-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 6,
       "achat": 75,
@@ -91548,7 +91668,7 @@
       "volume": 13,
       "img": "assets/equipements/pieds-kintsugi-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 14,
       "achat": 175,
@@ -91620,7 +91740,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-krypteia-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 187,
@@ -91695,7 +91815,7 @@
       "volume": 1,
       "img": "assets/equipements/pieds-sandals.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 1,
       "achat": 10,
@@ -91767,7 +91887,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-looter-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 0.8,
       "achat": 1,
@@ -91839,7 +91959,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-makeshift-leather-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 5,
@@ -91911,7 +92031,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-manawall-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 150,
@@ -91985,7 +92105,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-master-desert-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 5,
       "achat": 150,
@@ -92057,7 +92177,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-master-kazite-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 3,
       "achat": 150,
@@ -92129,7 +92249,7 @@
       "volume": 4,
       "img": "assets/equipements/pieds-master-trader-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 1,
       "achat": 120,
@@ -92201,7 +92321,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-militia-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 150,
@@ -92276,7 +92396,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-miner-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 5,
@@ -92353,7 +92473,7 @@
       "volume": 1.5,
       "img": "assets/equipements/pieds-noble-shoes.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 125,
@@ -92425,7 +92545,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-bright-nobleman-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 25,
@@ -92497,7 +92617,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-dark-nobleman-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 25,
@@ -92569,7 +92689,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-novice-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 0.8,
       "achat": 9,
@@ -92641,7 +92761,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-orichalcum-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 13,
       "achat": 175,
@@ -92713,7 +92833,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-padded-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 12,
@@ -92785,7 +92905,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-palladium-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 15,
       "achat": 175,
@@ -92857,7 +92977,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-pathfinder-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 125,
@@ -92929,7 +93049,7 @@
       "volume": 12,
       "img": "assets/equipements/pieds-petrified-wood-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 6,
       "achat": 120,
@@ -93001,7 +93121,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-pilgrim-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 262,
@@ -93073,7 +93193,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-plate-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 12,
       "achat": 87,
@@ -93145,7 +93265,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-rich-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 0.8,
       "achat": 9,
@@ -93217,7 +93337,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-runic-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 12,
       "achat": 175,
@@ -93289,7 +93409,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-rust-lich-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 225,
@@ -93361,7 +93481,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-scaled-leather-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 5,
       "achat": 50,
@@ -93433,7 +93553,7 @@
       "volume": 2.5,
       "img": "assets/equipements/pieds-scarlet-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 262,
@@ -93505,7 +93625,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-scavenger-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 12,
@@ -93577,7 +93697,7 @@
       "volume": 2.5,
       "img": "assets/equipements/pieds-scholar-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 25,
@@ -93649,7 +93769,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-shadow-kazite-light-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 150,
@@ -93723,7 +93843,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-shock-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 6,
       "achat": 225,
@@ -93796,7 +93916,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-silver-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 120,
@@ -93868,7 +93988,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-slayer-s-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 4,
       "achat": 125,
@@ -93940,7 +94060,7 @@
       "volume": 2,
       "img": "assets/equipements/pieds-squire-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 5,
       "achat": 187,
@@ -94012,7 +94132,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-tattered-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 3,
@@ -94084,7 +94204,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-tenebrous-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 3,
       "achat": 125,
@@ -94156,7 +94276,7 @@
       "volume": 4,
       "img": "assets/equipements/pieds-trader-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 10,
@@ -94228,7 +94348,7 @@
       "volume": 13,
       "img": "assets/equipements/pieds-tsar-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 17,
       "achat": 262,
@@ -94300,7 +94420,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-vigilante-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 225,
@@ -94375,7 +94495,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-virgin-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 150,
@@ -94449,7 +94569,7 @@
       "volume": 2.5,
       "img": "assets/equipements/pieds-white-arcane-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 0.8,
       "achat": 39,
@@ -94521,7 +94641,7 @@
       "volume": 13,
       "img": "assets/equipements/pieds-white-kintsugi-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 14,
       "achat": 175,
@@ -94593,7 +94713,7 @@
       "volume": 2.5,
       "img": "assets/equipements/pieds-white-priest-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 125,
@@ -94665,7 +94785,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-wolf-mage-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 2,
       "achat": 100,
@@ -94737,7 +94857,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-wolf-medic-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 8,
       "achat": 150,
@@ -94809,7 +94929,7 @@
       "volume": 8,
       "img": "assets/equipements/pieds-wolf-plate-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 10,
       "achat": 175,
@@ -94881,7 +95001,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-black-worker-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 1,
       "achat": 3,
@@ -94953,7 +95073,7 @@
       "volume": 3,
       "img": "assets/equipements/pieds-worker-boots.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 1,
       "achat": 3,
@@ -95025,7 +95145,7 @@
       "volume": 2,
       "img": "assets/equipements/pieds-simple-shoes.png",
       "typeObjet": "vetement",
-      "sousType": "pieds",
+      "sousType": "chaussure",
       "vet": "pieds",
       "poids": 1,
       "achat": 3,
@@ -95097,7 +95217,7 @@
       "volume": 7.5,
       "img": "assets/equipements/haut-arcane-robe.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 2.5,
       "achat": 250,
@@ -95154,6 +95274,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95172,7 +95293,7 @@
       "volume": 6.5,
       "img": "assets/equipements/haut-jade-acolyte-robes.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 225,
@@ -95229,6 +95350,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95247,7 +95369,7 @@
       "volume": 6.5,
       "img": "assets/equipements/haut-jade-lich-robes.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 575,
@@ -95304,6 +95426,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95322,7 +95445,7 @@
       "volume": 6.5,
       "img": "assets/equipements/haut-novice-robe.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 2.5,
       "achat": 113,
@@ -95379,6 +95502,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95397,7 +95521,7 @@
       "volume": 5.5,
       "img": "assets/equipements/haut-scarlet-robes.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 1301,
@@ -95454,6 +95578,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95472,7 +95597,7 @@
       "volume": 7.5,
       "img": "assets/equipements/haut-white-arcane-robe.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 2.5,
       "achat": 450,
@@ -95529,6 +95654,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95547,7 +95673,7 @@
       "volume": 7.5,
       "img": "assets/equipements/haut-white-priest-robes.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 575,
@@ -95604,6 +95730,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95622,7 +95749,7 @@
       "volume": 8,
       "img": "assets/equipements/haut-clansage-robe.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 175,
@@ -95679,6 +95806,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95697,7 +95825,7 @@
       "volume": 8,
       "img": "assets/equipements/haut-red-clansage-robe.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 350,
@@ -95754,6 +95882,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95772,7 +95901,7 @@
       "volume": 6.5,
       "img": "assets/equipements/haut-desert-tunic.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 137,
@@ -95829,6 +95958,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95847,7 +95977,7 @@
       "volume": 6.5,
       "img": "assets/equipements/haut-elite-desert-tunic.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 5.5,
       "achat": 675,
@@ -95904,6 +96034,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95922,7 +96053,7 @@
       "volume": 7,
       "img": "assets/equipements/haut-master-desert-tunic.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 7.5,
       "achat": 700,
@@ -95979,6 +96110,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -95997,7 +96129,7 @@
       "volume": 25,
       "img": "assets/equipements/haut-chitin-desert-tunic.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 7.5,
       "achat": 113,
@@ -96054,6 +96186,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96072,7 +96205,7 @@
       "volume": 7.5,
       "img": "assets/equipements/haut-rust-lich-armor.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 11,
       "achat": 1050,
@@ -96129,6 +96262,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96147,7 +96281,7 @@
       "volume": 26,
       "img": "assets/equipements/haut-tenebrous-armor.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 6,
       "achat": 575,
@@ -96204,6 +96338,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96222,7 +96357,7 @@
       "volume": 6.5,
       "img": "assets/objets/wiki/1967943f1460001c.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 112,
@@ -96280,6 +96415,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96298,7 +96434,7 @@
       "volume": 6.5,
       "img": "assets/objets/wiki/d77cf7f304bb4557.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 112,
@@ -96356,6 +96492,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96374,7 +96511,7 @@
       "volume": 6.5,
       "img": "assets/objets/wiki/899a3981d4347257.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 3.5,
       "achat": 112,
@@ -96432,6 +96569,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96450,7 +96588,7 @@
       "volume": 6.5,
       "img": "assets/objets/wiki/a489ab81f3c0fe19.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 2.5,
       "achat": 113,
@@ -96508,6 +96646,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96526,7 +96665,7 @@
       "volume": 6.5,
       "img": "assets/objets/wiki/b74a48d89e2c17a5.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 2.5,
       "achat": 113,
@@ -96584,6 +96723,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96602,7 +96742,7 @@
       "volume": 3,
       "img": "assets/objets/wiki/2b4586d435cb4d49.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 2.5,
       "achat": 46,
@@ -96660,6 +96800,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -96678,7 +96819,7 @@
       "volume": 3,
       "img": "assets/objets/wiki/06e347b6ae3e5747.png",
       "typeObjet": "vetement",
-      "sousType": "hautbas",
+      "sousType": "robe",
       "vet": "hautbas",
       "poids": 2.5,
       "achat": 46,
@@ -96736,6 +96877,7 @@
       "sousCategorieBoutique": "Robes et tenues complètes",
       "equipCases": [
         "vTorse",
+        "vTaille",
         "vBrasD",
         "vBrasG",
         "vJambeD",
@@ -116908,6 +117050,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -116959,6 +117102,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117010,6 +117154,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117061,6 +117206,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117112,6 +117258,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117163,6 +117310,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117214,6 +117362,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117265,6 +117414,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117316,6 +117466,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117367,6 +117518,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117418,6 +117570,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117469,6 +117622,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117520,6 +117674,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117571,6 +117726,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117622,6 +117778,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117673,6 +117830,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117724,6 +117882,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117775,6 +117934,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117826,6 +117986,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117877,6 +118038,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117928,6 +118090,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -117979,6 +118142,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118030,6 +118194,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118081,6 +118246,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118132,6 +118298,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118183,6 +118350,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118234,6 +118402,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118285,6 +118454,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118336,6 +118506,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118387,6 +118558,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118438,6 +118610,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118489,6 +118662,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118540,6 +118714,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118591,6 +118766,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118642,6 +118818,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118693,6 +118870,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118744,6 +118922,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118795,6 +118974,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118846,6 +119026,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118897,6 +119078,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118948,6 +119130,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -118999,6 +119182,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119050,6 +119234,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119101,6 +119286,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119152,6 +119338,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119203,6 +119390,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119254,6 +119442,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119305,6 +119494,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119356,6 +119546,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119407,6 +119598,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119458,6 +119650,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119509,6 +119702,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119560,6 +119754,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119611,6 +119806,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119662,6 +119858,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119713,6 +119910,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119764,6 +119962,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119815,6 +120014,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119866,6 +120066,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119917,6 +120118,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -119968,6 +120170,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -120019,6 +120222,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -120070,6 +120274,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -120121,6 +120326,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -120172,6 +120378,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -120223,6 +120430,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -120274,6 +120482,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -120325,6 +120534,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],
@@ -120376,6 +120586,7 @@
         "svTorse",
         "svBrasD",
         "svBrasG",
+        "svTaille",
         "svJambeD",
         "svJambeG"
       ],

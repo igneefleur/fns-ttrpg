@@ -2904,7 +2904,7 @@ html.night .pc-stadebar.pc-tech-acquired-bar .seg.on {
 .pc-equip-stage{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;position:relative;isolation:isolate;margin-bottom:.3rem}
 .pc-equip-stage>.pc-inv-case{width:100%;position:relative;z-index:1;align-self:start}
 .pc-equip-figure{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--ink);z-index:0}
-.pc-equip-figure svg{width:118%;height:auto;max-height:100%;max-width:none;flex:none}
+.pc-equip-figure svg{width:100%;height:auto;max-height:100%;max-width:100%;flex:none;overflow:hidden}
 .pc-equip-figure circle,.pc-equip-figure rect{opacity:.55}
 .pc-equip-figure path{opacity:.94}
 .pc-equip-leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible;color:var(--accent)}

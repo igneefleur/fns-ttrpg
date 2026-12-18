@@ -39,6 +39,7 @@
   }
   function invEstIngerable(it){return /^(solide|pate|liquide)_ingerable$/.test(it.sousType||"");}
   function invSousTypes(type) {
+    if(type==="vetement"){var types=window.OwdInventoryData.clothingTypes;return Object.keys(types).map(function(k){return [k,types[k].label];}).concat([["personnalise","Personnalisé"]]);}
     if(type==="survetement")return [["autre","Survêtement"],["sac","Sac à dos"],["ceint","Ceinture"]];
     if(type==="consommable")return [
       ["solide_ingerable","Solide ingérable"],["solide_autre","Solide autre"],
