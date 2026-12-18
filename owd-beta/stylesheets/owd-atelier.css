@@ -54,9 +54,49 @@
 .oa-stat-list {display:grid;gap:.2rem;max-height:45vh;overflow:auto;}
 .oa-stat {display:flex;justify-content:space-between;gap:.45rem;padding:.22rem .3rem;background:var(--row-a);}
 .oa-stat strong {white-space:nowrap;}
+/* Fabrication : choisir un emplacement puis une couche ; pas de répétition
+   de toutes les cartes et de toutes les options sur un même écran. */
+.oa-workspace {min-width:0;}
+.oa-stage-nav {display:grid;grid-template-columns:1fr 1fr;gap:.22rem;margin-bottom:.5rem;background:var(--row-a);padding:.25rem;border:1px solid var(--trait);}
+.oa-stage-nav .oa-btn {font-weight:750;}
+.oa-stage-nav .oa-btn[aria-pressed="true"],.oa-choice[aria-pressed="true"],.oa-slot-choice[aria-pressed="true"],.oa-layer-tab[aria-pressed="true"] {border-color:var(--or-titre);color:var(--or-titre);box-shadow:inset 0 -2px var(--or-titre);background:var(--paper);}
+.oa-craft {display:grid;gap:.55rem;}
+.oa-slots[hidden],.oa-craft[hidden],.oa-assembly[hidden] {display:none!important;}
+.oa-craft-body {display:grid;gap:.6rem;padding:.65rem;}
+.oa-slot-choices {display:flex;flex-wrap:wrap;gap:.25rem;}
+.oa-slot-choice,.oa-layer-tab {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:.1rem;white-space:normal;}
+.oa-slot-choice {flex:1 1 5.5rem;}
+.oa-slot-choice strong,.oa-layer-tab strong {font-size:.71rem;}
+.oa-slot-choice small,.oa-layer-tab small {font-size:.57rem;color:var(--ink-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.oa-layer-bar {display:flex;gap:.25rem;flex-wrap:wrap;padding-top:.45rem;border-top:1px solid var(--trait);}
+.oa-layer-tab {flex:1 1 4.5rem;min-width:0;}
+.oa-layer-more {flex:0 1 auto;min-width:3.75rem;}
+.oa-layer-editor {border:1px solid var(--trait);background:var(--row-a);padding:.55rem;display:grid;gap:.32rem;}
+.oa-layer-title {display:flex;align-items:center;justify-content:space-between;gap:.35rem;margin-bottom:.15rem;}
+.oa-layer-title strong {font-size:.75rem;line-height:1.2;}
+.oa .oa-craft-label {font-size:.68rem;color:var(--ink-2);margin:.1rem 0 0;font-weight:700;}
+.oa-icon-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(3.1rem,1fr));gap:.22rem;}
+.oa-icon-grid .oa-choice {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.8rem;gap:.12rem;padding:.25rem .1rem;white-space:normal;overflow-wrap:anywhere;line-height:1.2;font-size:.62rem;}
+.oa-icon {display:inline-block;width:1.7rem;height:1.7rem;background:currentColor;mask-repeat:no-repeat;mask-size:contain;mask-position:center;flex:none;}
+.oa-choice-row {display:flex;gap:.25rem;flex-wrap:wrap;}
+.oa-choice-row .oa-choice {flex:1 1 3.5rem;}
+.oa-craft-fields {display:flex;flex-wrap:wrap;gap:.3rem;align-items:end;}
+.oa-craft-fields .oa-field {flex:1 1 5rem;}
+.oa-craft-fields .oa-field:first-child {flex:2 1 7rem;}
+.oa-craft-fields input {width:100%;}
+.oa-assembly-row {display:grid;gap:.35rem;padding:.4rem;border:1px solid var(--trait);background:var(--row-a);}
+.oa-assembly-label {display:flex;align-items:center;gap:.3rem;}
+.oa-assembly-label .oa-icon {width:1.25rem;height:1.25rem;}
+.oa-readonly {min-height:1.75rem;display:flex;align-items:center;padding:.3rem .4rem;border:1px solid var(--trait);background:var(--paper);font-size:.69rem;}
+.oa-craft-summary {display:grid;gap:.2rem;}
+.oa-craft-summary-row,.oa-stock-row {display:flex;align-items:center;justify-content:space-between;gap:.35rem;padding:.2rem .3rem;background:var(--row-a);font-size:.65rem;}
+.oa-craft-summary-row strong,.oa-stock-row strong {text-align:right;white-space:nowrap;}
+.oa-stock-row span {overflow-wrap:anywhere;}
+.oa-stock-list {display:grid;gap:.15rem;max-height:9rem;overflow:auto;border-bottom:1px solid var(--trait);padding-bottom:.35rem;}
+.oa-summary {max-height:calc(100vh - 3.5rem);overflow:auto;}
 @media(max-width:850px) {
   .oa-layout {grid-template-columns:1fr;}
-  .oa-summary {position:static;grid-row:1;}
+  .oa-summary {position:static;grid-row:1;max-height:none;overflow:visible;}
   .oa-stat-list {max-height:12rem;}
 }
 @media(max-width:550px) {
@@ -65,6 +105,10 @@
   .oa-prop-name {grid-column:1/-1;}
   .oa-cost {text-align:left;}
   .oa-add select {width:0;}
+  .oa-icon-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .oa-craft-body {padding:.4rem;}
+  .oa-layer-editor {padding:.35rem;}
+  .oa-slot-choice {flex:1 1 4.7rem;}
 }
 
 /* Barème : onglets et diagrammes rectangulaires. L'échelle est fixe

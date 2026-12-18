@@ -36,7 +36,112 @@
         group:groups.find(function (g) { return name.indexOf(g+" ") === 0; }) || "Autres" };
     });
     if (Object.keys(props).length !== 47) throw Error("47 propriétés attendues dans le barème.");
-    return { rate:rate, props:props };
+    return { rate:rate, props:props, craft:parseCraftTables(tables) };
+  }
+  // La documentation garde les quantités, compatibilités et masses de
+  // référence. Les valeurs non calibrées restent null (jamais zéro).
+  var rigidityNames=["Souple","Ferme","Rigide"];
+  function slug(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
+  function optionalNumber(n) {
+    if(n===null||n===undefined||String(n).trim()==="")return null;
+    var v=Number(String(n).replace(",","."));
+    return Number.isFinite(v)&&v>=0&&v<=1e7?v:null;
+  }
+  function parseCraftTables(tables) {
+    function find(head) {
+      var t=tables.find(function(t){return t[0]&&t[0].join("|")===head;});
+      if(!t)throw Error("Table de fabrication manquante : "+head);
+      return t.slice(1);
+    }
+    var quantities={},families={},techniques={};
+    find("Emplacement|Unités par couche").forEach(function(r){
+      var key=Object.keys(zones).find(function(k){return zones[k]===r[0];});
+      var n=Number(r[1]);if(!key||!Number.isSafeInteger(n)||n<=0)throw Error("Quantité de structure invalide.");
+      quantities[key]=n;
+    });
+    find("Technique|Composant|Règle de quantité").forEach(function(r){
+      var id=slug(r[0]);techniques[id]={id:id,label:r[0],component:r[1],rule:r[2]};
+    });
+    find("Famille|Rigidités|Techniques compatibles|Masse de référence (kg)").forEach(function(r){
+      var id=slug(r[0]),rigidities=r[1].split(",").map(function(s){return s.trim();});
+      var compatible=r[2].split(",").map(function(s){return slug(s.trim());});
+      if(rigidities.some(function(s){return !rigidityNames.includes(s);})||
+        compatible.length!==5||new Set(compatible).size!==5||
+        compatible.some(function(k){return !techniques[k];}))throw Error("Famille invalide : "+r[0]);
+      families[id]={id:id,label:r[0],rigidities:rigidities,techniques:compatible,weight:optionalNumber(r[3])};
+    });
+    if(Object.keys(quantities).length!==9||Object.keys(families).length!==7||Object.keys(techniques).length!==7)
+      throw Error("Barème de fabrication incomplet.");
+    return {quantities:quantities,families:families,techniques:techniques,maxLayers:3};
+  }
+  function textValue(s,fallback) { return typeof s==="string"?s.slice(0,120):fallback; }
+  function makeComponent(technique,old) {
+    old=old||{};var q=optionalNumber(old.quantity);
+    return {name:textValue(old.name,technique.component),quantity:q===null?null:Math.floor(q),weight:optionalNumber(old.weight)};
+  }
+  function makeLayer(craft,id) {
+    var f=craft.families[id]||craft.families.textile;
+    return {family:f.id,material:f.label,technique:f.techniques[0],rigidity:f.rigidities[0],weight:f.weight,
+      component:makeComponent(craft.techniques[f.techniques[0]])};
+  }
+  function normalizeCraft(craft,slots,source) {
+    source=source||{};var out={layers:{},soles:{},components:{}};
+    slots.forEach(function(slot){
+      var layers=source.layers&&source.layers[slot];
+      out.layers[slot]=(Array.isArray(layers)&&layers.length?layers.slice(0,craft.maxLayers):[makeLayer(craft,"textile")]).map(function(old){
+        old=old||{};var layer=makeLayer(craft,old.family),f=craft.families[layer.family];
+        layer.material=textValue(old.material,layer.material);
+        if(f.techniques.includes(old.technique))layer.technique=old.technique;
+        if(f.rigidities.includes(old.rigidity))layer.rigidity=old.rigidity;
+        if(Object.hasOwn(old,"weight"))layer.weight=optionalNumber(old.weight);
+        layer.component=makeComponent(craft.techniques[layer.technique],old.component);
+        return layer;
+      });
+      if(zoneOf(slot)==="Pied"){
+        var old=source.soles&&source.soles[slot]||{};
+        out.soles[slot]={material:textValue(old.material,"Semelle"),rigidity:old.rigidity==="Rigide"?"Rigide":"Ferme",weight:optionalNumber(old.weight)};
+      }
+    });
+    out.components.couture=makeComponent(craft.techniques.couture,source.components&&source.components.couture);
+    return out;
+  }
+  function craftTotals(craft,slots,state) {
+    var items=[],byId=new Map(),used={},rigidity=0,structure=0,layerCount=0,knownWeight=0,complete=true;
+    function item(id,name,quantity,weight,kind) {
+      if(quantity===0)return;
+      if(byId.has(id)&&quantity!==null){byId.get(id).quantity+=quantity;return;}
+      var row={name:name,quantity:quantity,weight:weight,kind:kind};
+      items.push(row);byId.set(id,row);
+    }
+    slots.forEach(function(slot){
+      var n=craft.quantities[zoneOf(slot)],taken=new Set();
+      state.layers[slot].forEach(function(l){
+        structure+=n;layerCount++;taken.add(l.technique);
+        rigidity=Math.max(rigidity,rigidityNames.indexOf(l.rigidity));
+        item(JSON.stringify([l.family,l.material,l.weight]),l.material||craft.families[l.family].label,n,l.weight,"structure");
+        var t=craft.techniques[l.technique],a=l.component;
+        if(t.rule==="À définir"){
+          // Une technique peut employer des composants différents sur chaque
+          // couche. Les quantités inconnues ne sont jamais additionnées à zéro.
+          item(JSON.stringify(["component",l.technique,a.name,a.weight,a.quantity===null?slot+":"+layerCount:""]),
+            a.name||t.component,a.quantity,a.weight,"assemblage");
+        }
+      });
+      taken.forEach(function(t){used[t]=(used[t]||0)+1;});
+      var s=state.soles[slot];
+      if(s){rigidity=Math.max(rigidity,rigidityNames.indexOf(s.rigidity));item(JSON.stringify(["sole",s.material,s.weight,s.rigidity]),s.material||"Semelle",1,s.weight,"semelle");}
+    });
+    if(used.couture){
+      var c=state.components.couture;
+      item("component:couture",c.name||craft.techniques.couture.component,used.couture,c.weight,"assemblage");
+    }
+    items.forEach(function(r){
+      if(r.quantity===null||r.weight===null)complete=false;
+      else knownWeight+=r.quantity*r.weight;
+    });
+    knownWeight=Math.round(knownWeight*1e6)/1e6;
+    return {items:items,used:used,structure:structure,layerCount:layerCount,rigidity:rigidityNames[rigidity],
+      knownWeight:knownWeight,weight:complete?knownWeight:null,complete:complete};
   }
   function zoneOf(slot) { return slot.replace(/[GD]$/, ""); }
   function factor(prop, slot) {
@@ -86,11 +191,13 @@
     })).filter(function(f){return f.props.length;});
   }
   var api = { parseTables:parseTables, cost:cost, slotsFor:slotsFor, totals:totals, tableHeads:tableHeads,
-    chartRows:chartRows, chartFamilies:chartFamilies };
+    chartRows:chartRows, chartFamilies:chartFamilies, parseCraftTables:parseCraftTables,
+    makeLayer:makeLayer, normalizeCraft:normalizeCraft, craftTotals:craftTotals };
   if (typeof module === "object" && module.exports) module.exports=api;
   if (typeof document === "undefined") return;
   var scriptUrl=document.currentScript && document.currentScript.src;
   var docUrl=new URL("../atelier/bareme/",scriptUrl || location.href).href;
+  var iconUrl=new URL("../assets/atelier/",scriptUrl || location.href).href;
   var storeKey="owd-atelier-v1";
   var stored = null;
   function el(tag, cls, value) {
@@ -110,10 +217,132 @@
   }
   function option(s,key,name) { var o=add(s,"option","",name); o.value=key; return o; }
   function fmt(n) { return Number(n).toLocaleString("fr-FR"); }
+  function mass(n) { return n===null?"À définir":Number(n).toLocaleString("fr-FR",{maximumFractionDigits:6})+" kg"; }
+  function mountCraft(panel,craft,state,getSlots,onChange) {
+    var selectedSlot=null,selectedLayer=0;
+    function choose(parent,items,current,fn,icons) {
+      var row=add(parent,"div",icons?"oa-icon-grid":"oa-choice-row");
+      items.forEach(function(it){
+        var b=button(row,"",function(){fn(it.id);},"oa-btn oa-choice");
+        b.setAttribute("aria-pressed",String(it.id===current));
+        if(icons){
+          var icon=add(b,"span","oa-icon");icon.setAttribute("aria-hidden","true");
+          icon.style.maskImage="url("+new URL(it.id+".svg",iconUrl).href+")";
+        }
+        add(b,"span","",it.label);
+      });
+      return row;
+    }
+    function heading(parent,title) {return add(parent,"h3","oa-craft-label",title);}
+    function number(parent,title,val,fn,integer) {
+      var e=input(parent,"number",title,val===null?"":val);
+      e.min="0";e.max="10000000";e.step=integer?"1":"0.001";
+      e.placeholder="À définir";
+      e.addEventListener("input",function(){
+        var v=optionalNumber(e.value);fn(v===null?null:integer?Math.floor(v):v);onChange();
+      });
+      return e;
+    }
+    function nameField(parent,title,val,fn) {
+      var e=input(parent,"text",title,val);e.maxLength=120;
+      e.addEventListener("input",function(){fn(e.value);onChange();});return e;
+    }
+    function render() {
+      var slots=getSlots();if(!slots.includes(selectedSlot)){selectedSlot=slots[0];selectedLayer=0;}
+      var ls=state.craft.layers[selectedSlot];
+      selectedLayer=Math.max(0,Math.min(selectedLayer,ls.length-1));
+      panel.replaceChildren();
+      var card=add(panel,"section","oa-card");
+      var head=add(card,"header","oa-card-head");add(head,"h2","","Structure");
+      add(head,"strong","",slots.length+" emplacement"+(slots.length>1?"s":""));
+      var body=add(card,"div","oa-craft-body");
+      var slotRow=add(body,"div","oa-slot-choices");
+      slots.forEach(function(s){
+        var b=button(slotRow,"",function(){selectedSlot=s;selectedLayer=0;render();},"oa-btn oa-slot-choice");
+        b.setAttribute("aria-pressed",String(s===selectedSlot));
+        add(b,"strong","",labels[s]||s);
+        add(b,"small","",state.craft.layers[s].length+" couche"+(state.craft.layers[s].length>1?"s":"")+" · "+craft.quantities[zoneOf(s)]+" u./couche");
+      });
+      var layerBar=add(body,"div","oa-layer-bar");
+      ls.forEach(function(l,i){
+        var b=button(layerBar,"",function(){selectedLayer=i;render();},"oa-btn oa-layer-tab");
+        b.setAttribute("aria-pressed",String(i===selectedLayer));
+        add(b,"strong","","Couche "+(i+1));
+        add(b,"small","",l.material||craft.families[l.family].label);
+      });
+      var more=button(layerBar,"+ Couche",function(){
+        if(ls.length>=craft.maxLayers)return;
+        ls.push(makeLayer(craft,"textile"));selectedLayer=ls.length-1;render();onChange();
+      },"oa-btn oa-layer-more");more.disabled=ls.length>=craft.maxLayers;
+      var layer=ls[selectedLayer],f=craft.families[layer.family];
+      var editor=add(body,"div","oa-layer-editor");
+      var title=add(editor,"div","oa-layer-title");
+      var count=craft.quantities[zoneOf(selectedSlot)];
+      add(title,"strong","",labels[selectedSlot]+" · couche "+(selectedLayer+1)+" · "+count+" unité"+(count>1?"s":""));
+      var remove=button(title,"Retirer",function(){
+        if(ls.length<=1)return;ls.splice(selectedLayer,1);render();onChange();
+      });remove.disabled=ls.length<=1;
+      heading(editor,"Famille de matériau");
+      choose(editor,Object.values(craft.families),layer.family,function(id){
+        if(id===layer.family)return;ls[selectedLayer]=makeLayer(craft,id);render();onChange();
+      },true);
+      var fields=add(editor,"div","oa-craft-fields");
+      nameField(fields,"Matériau individuel",layer.material,function(v){
+        layer.material=v;layerBar.querySelectorAll(".oa-layer-tab small")[selectedLayer].textContent=v||f.label;
+      });
+      number(fields,"Masse d'une unité (kg)",layer.weight,function(v){layer.weight=v;},false);
+      heading(editor,"Rigidité");
+      choose(editor,f.rigidities.map(function(x){return {id:x,label:x};}),layer.rigidity,function(v){layer.rigidity=v;render();onChange();},false);
+      heading(editor,"Technique");
+      choose(editor,f.techniques.map(function(k){return craft.techniques[k];}),layer.technique,function(v){
+        if(v===layer.technique)return;layer.technique=v;layer.component=makeComponent(craft.techniques[v]);render();onChange();
+      },true);
+      var technique=craft.techniques[layer.technique];
+      if(technique.rule==="À définir"){
+        heading(editor,"Composant d'assemblage de cette couche");
+        var cf=add(editor,"div","oa-craft-fields"),ac=layer.component;
+        nameField(cf,"Composant",ac.name,function(v){ac.name=v;});
+        number(cf,"Quantité (provisoire)",ac.quantity,function(v){ac.quantity=v;},true);
+        number(cf,"Masse unitaire (kg)",ac.weight,function(v){ac.weight=v;},false);
+      }
+      var paste=button(body,"Copier ces couches aux autres emplacements",function(){
+        if(!root.confirm("Remplacer les couches des autres emplacements par celles de "+labels[selectedSlot]+" ?"))return;
+        slots.forEach(function(s){if(s!==selectedSlot)state.craft.layers[s]=ls.map(function(l){return Object.assign({},l,{component:Object.assign({},l.component)});});});
+        render();onChange();
+      });paste.disabled=slots.length<2;
+      var sole=state.craft.soles[selectedSlot];
+      if(sole){
+        var soleBox=add(body,"div","oa-layer-editor oa-sole-editor");heading(soleBox,"Semelle obligatoire · 1 unité");
+        choose(soleBox,["Ferme","Rigide"].map(function(x){return {id:x,label:x};}),sole.rigidity,function(v){sole.rigidity=v;render();onChange();},false);
+        var sf=add(soleBox,"div","oa-craft-fields");
+        nameField(sf,"Matériau de semelle",sole.material,function(v){sole.material=v;});
+        number(sf,"Masse de la semelle (kg)",sole.weight,function(v){sole.weight=v;},false);
+      }
+      var totals=craftTotals(craft,slots,state.craft);
+      var need=Object.keys(totals.used).filter(function(k){return craft.techniques[k].rule==="Emplacements cousus";});
+      var assembly=add(panel,"section","oa-card oa-assembly");
+      var ah=add(assembly,"header","oa-card-head");add(ah,"h2","","Couture");
+      var ab=add(assembly,"div","oa-craft-body");
+      if(!need.length)assembly.hidden=true;
+      need.forEach(function(k){
+        var t=craft.techniques[k],c=state.craft.components[k],auto=t.rule==="Emplacements cousus";
+        var row=add(ab,"div","oa-assembly-row");
+        var tl=add(row,"div","oa-assembly-label");var ti=add(tl,"span","oa-icon");
+        ti.setAttribute("aria-hidden","true");ti.style.maskImage="url("+new URL(k+".svg",iconUrl).href+")";
+        add(tl,"strong","",t.label);
+        var af=add(row,"div","oa-craft-fields");
+        nameField(af,"Composant",c.name,function(v){c.name=v;});
+        if(auto){var qty=add(af,"div","oa-field");add(qty,"span","","Quantité automatique");add(qty,"strong","oa-readonly",String(totals.used[k])+" fil(s)");}
+        else number(af,"Quantité (provisoire)",c.quantity,function(v){c.quantity=v;},true);
+        number(af,"Masse unitaire (kg)",c.weight,function(v){c.weight=v;},false);
+      });
+    }
+    return {render:render};
+  }
   function mount(node,data,inv) {
     var state={name:"", type:"haut", side:"D", price:100, allocations:{}};
     try { stored=JSON.parse(localStorage.getItem(storeKey)); } catch (_) {}
-    if (stored && stored.schema===1 && inv.clothingTypes[stored.type]) {
+    if (stored && (stored.schema===1||stored.schema===2) && inv.clothingTypes[stored.type]) {
       state.name=typeof stored.name==="string" ? stored.name.slice(0,200) : "";
       state.type=stored.type;
       state.side=["D","G","DG"].includes(stored.side)?stored.side:"D";
@@ -129,8 +358,9 @@
       });
     }
     if (inv.clothingTypes[state.type].single && state.side==="DG") state.side="D";
-    function save() { try { localStorage.setItem(storeKey,JSON.stringify(Object.assign({schema:1},state))); } catch (_) {} }
     function slots() { return slotsFor(inv,state.type,state.side); }
+    state.craft=normalizeCraft(data.craft,slots(),stored&&stored.schema===2?stored.craft:null);
+    function save() { try { localStorage.setItem(storeKey,JSON.stringify(Object.assign({schema:2},state))); } catch (_) {} }
     node.replaceChildren(); node.classList.add("oa");
     var toolbar=add(node,"div","oa-toolbar");
     var name=input(toolbar,"text","Nom du vêtement",state.name); name.maxLength=200;
@@ -143,12 +373,21 @@
     price.min="0"; price.max="10000000"; price.step="1";
     var doc=add(toolbar,"a","oa-btn oa-link","Barème"); doc.href=docUrl;
     var reset=button(toolbar,"Réinitialiser",function(){
-      if(Object.values(state.allocations).some(function(r){return Object.values(r).some(Boolean);}) &&
-          !root.confirm("Effacer les propriétés de ce vêtement ?"))return;
-      state.allocations={}; renderSlots(); update();
+      if(!root.confirm("Réinitialiser la fabrication et les propriétés de ce vêtement ?"))return;
+      state.allocations={};state.craft=normalizeCraft(data.craft,slots(),null);renderSlots();craftUI.render();update();
     });
     var layout=add(node,"div","oa-layout");
-    var cards=add(layout,"div","oa-slots");
+    var workspace=add(layout,"div","oa-workspace");
+    var stageNav=add(workspace,"div","oa-stage-nav");
+    var fabrication=add(workspace,"div","oa-craft");
+    var cards=add(workspace,"div","oa-slots");
+    var craftBtn=button(stageNav,"Fabrication",function(){stage("craft");},"oa-btn");
+    var propsBtn=button(stageNav,"Propriétés",function(){stage("props");},"oa-btn");
+    function stage(which){
+      var crafting=which==="craft";fabrication.hidden=!crafting;cards.hidden=crafting;
+      craftBtn.setAttribute("aria-pressed",String(crafting));propsBtn.setAttribute("aria-pressed",String(!crafting));
+    }
+    stage("craft");
     var summary=add(layout,"aside","oa-summary");
     add(summary,"h2","","Budget");
     var figures=add(summary,"div","oa-figures");
@@ -157,12 +396,17 @@
     var meter=add(summary,"div","oa-meter"); meter.setAttribute("role","progressbar");meter.setAttribute("aria-label","Budget utilisé");
     var fill=add(meter,"div");
     var status=add(summary,"p","oa-status");status.setAttribute("aria-live","polite");
+    add(summary,"h2","","Fabrication");
+    var craftFigures=add(summary,"div","oa-craft-summary");
+    var stockList=add(summary,"div","oa-stock-list");
     add(summary,"h2","","Propriétés finales");
     var statList=add(summary,"div","oa-stat-list");
     var copy=button(summary,"Copier le récapitulatif",function(){
-      var t=totals(data,slots(),state.allocations);
+      var t=totals(data,slots(),state.allocations),ct=craftTotals(data.craft,slots(),state.craft);
       var text=[state.name||inv.clothingTypes[state.type].label,inv.clothingTypes[state.type].label,
         "Prix : "+state.price+" argent","Coût : "+t.spent+" / "+state.price*data.rate+" points"];
+      text.push("Rigidité : "+ct.rigidity,"Poids : "+(ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus (incomplet)"));
+      ct.items.forEach(function(r){text.push((r.quantity===null?"?":r.quantity)+" × "+r.name);});
       Object.keys(t.stats).forEach(function(n){text.push(n+" : "+t.stats[n]+" "+data.props[n].unit);});
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text.join("\n")).then(function(){copy.textContent="Copié";},function(){root.prompt("Copier le récapitulatif",text.join("\n"));});
       else root.prompt("Copier le récapitulatif",text.join("\n"));
@@ -170,15 +414,27 @@
     var exportBtn=button(summary,"Exporter le vêtement (JSON)",function(){
       var t=totals(data,slots(),state.allocations);
       if (t.spent>state.price*data.rate) return;
-      var payload={format:"owd-atelier-v1",nom:state.name,type:state.type,cote:state.side,
+      var ct=craftTotals(data.craft,slots(),state.craft);
+      var payload={format:"owd-atelier-v2",nom:state.name,type:state.type,cote:state.side,
         prix:state.price,budget:state.price*data.rate,cout:t.spent,
-        emplacements:slots(),attributions:state.allocations,proprietes:t.stats};
+        emplacements:slots(),attributions:state.allocations,proprietes:t.stats,
+        fabrication:state.craft, materiaux:ct.items, rigidite:ct.rigidity, poids:ct.weight, poidsConnu:ct.knownWeight};
       var u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       var a=el("a");a.href=u;a.download="vetement-owd.json";a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);
     });
     var rowViews=[];
     function update() {
       var t=totals(data,slots(),state.allocations), budget=state.price*data.rate, remaining=budget-t.spent;
+      var ct=craftTotals(data.craft,slots(),state.craft);
+      craftFigures.replaceChildren();
+      [["Rigidité",ct.rigidity],["Structure",fmt(ct.structure)+" unités"],["Poids",ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus"]].forEach(function(v){
+        var r=add(craftFigures,"div","oa-craft-summary-row");add(r,"span","",v[0]);add(r,"strong","",v[1]);
+      });
+      if(!ct.complete)add(craftFigures,"small","oa-muted","Poids incomplet : masses ou quantités à renseigner.");
+      stockList.replaceChildren();
+      ct.items.forEach(function(r){
+        var line=add(stockList,"div","oa-stock-row");add(line,"span","",r.name);add(line,"strong","",r.quantity===null?"?":"×"+fmt(r.quantity));
+      });
       budgetOut.textContent=fmt(budget); spentOut.textContent=fmt(t.spent); leftOut.textContent=fmt(remaining);
       leftOut.classList.toggle("oa-over",remaining<0);
       fill.style.width=(budget?Math.min(100,t.spent/budget*100):t.spent?100:0)+"%";
@@ -264,11 +520,13 @@
         renderList();populate();
       });
     }
-    type.addEventListener("change",function(){state.type=type.value;configureSide();renderSlots();update();});
-    side.addEventListener("change",function(){state.side=side.value;renderSlots();update();});
+    var craftUI=mountCraft(fabrication,data.craft,state,slots,update);
+    function refreshType(){state.craft=normalizeCraft(data.craft,slots(),state.craft);renderSlots();craftUI.render();update();}
+    type.addEventListener("change",function(){state.type=type.value;configureSide();refreshType();});
+    side.addEventListener("change",function(){state.side=side.value;refreshType();});
     price.addEventListener("input",function(){var n=Number(price.value);if(!Number.isFinite(n))return;state.price=Math.max(0,Math.min(10000000,Math.floor(n)));update();});
     price.addEventListener("change",function(){price.value=state.price;});
-    configureSide();renderSlots();update();
+    configureSide();renderSlots();craftUI.render();update();
   }
   function readTables(page) {
     return Array.from(page.querySelectorAll("table")).map(function(t){
