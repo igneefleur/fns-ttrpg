@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const C=require('../docs/javascripts/owd-sync.js'),M=require('../docs/javascripts/owd-attr-map.js');
-function fixture(){const state=M.blank();state.comps=[{id:'a',nom:'Alpha',groupe:'Nature',rang:1},{id:'b',nom:'Beta',groupe:'Nature',rang:0},{id:'c',nom:'Gamma',groupe:'Combat',rang:2}];let uid=0;const ctx={state,uid:()=> 'div'+(++uid),save(){}};vm.createContext(ctx);for(const p of ['socle/060-etat-normalise','fiche/comps'])vm.runInContext(fs.readFileSync('src/fiche/'+p+'.js','utf8'),ctx);ctx.rangeDispositionComps(state);return {state,ctx};}
+function fixture(){const state=M.blank();state.comps=[{id:'a',nom:'Alpha',groupe:'Nature',rang:1},{id:'b',nom:'Beta',groupe:'Nature',rang:0},{id:'c',nom:'Gamma',groupe:'Combat',rang:2}];let uid=0;const ctx={state,window:{OwdInventoryData:require("../docs/javascripts/owd-inventaire-data.js")},uid:()=> 'div'+(++uid),save(){}};vm.createContext(ctx);for(const p of ['socle/060-etat-normalise','fiche/comps'])vm.runInContext(fs.readFileSync('src/fiche/'+p+'.js','utf8'),ctx);ctx.rangeDispositionComps(state);return {state,ctx};}
 const ids=s=>Array.from(s.compsDisposition,x=>x.id),ranks=s=>Array.from(s.comps,c=>[c.id,c.rang]);
 {
  const {state:s,ctx}=fixture();assert.deepEqual(ids(s),['div1','a','b','div2','c']);assert.deepEqual(ranks(s),[['a',1],['b',0],['c',2]]);
