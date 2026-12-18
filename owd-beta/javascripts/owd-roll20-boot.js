@@ -55,6 +55,7 @@
   "use strict";
   var M = window.OwdAttrMap;
   var C = window.OwdSync && window.OwdSync.Compact;
+  var Transport=window.OwdSync.Transport,cadence=Transport.cadence;
   var storageCapable=false, storageSession="";
   var edition=false, extensionReady=false, extensionChecking=false, extensionInfo=null, lastHydration=null;
   var OPERATION_TIMEOUT=36000;
@@ -190,9 +191,9 @@
   var takeOpenedAt = Date.now(), takeEnabled = !window.__owdVueInventaire;
   var defendOpenedAt = Date.now(), defendEnabled = !window.__owdVueInventaire;
   var defendEligible = !window.__owdVueAttaques && !window.__owdVueNotes;
-  var wireRevision=null,wireAttrs=null;
+  var wireClient=new Transport.Client();
   function post(msg) {
-    if(msg.type==='load'){msg.lightRead=1;msg.readRevision=(!gele&&wireAttrs)?wireRevision:null;}
+    if(msg.type==='load')wireClient.request(msg,gele);
     msg.ns = "owd"; msg.charId = CHAR_ID; msg.viewId = VIEW_ID;
     if (window.__owdVueInventaire) msg.inventory = true;
     if (!window.__owdVueAttaques && !window.__owdVueDefenses && !window.__owdVueNotes) { msg.takeOpenedAt = takeOpenedAt; msg.takeEnabled = takeEnabled&&edition; }
@@ -396,13 +397,13 @@
     if(typeof updateSaveContours==='function')updateSaveContours();
     var count=collaboration?Object.keys(collaboration.pending).length:0;
     if(!count&&typeof saveContours!=='undefined'&&saveContours)count=Object.keys(saveContours.records).filter(function(id){return saveContours.records[id].phase==='pending';}).length;
-    if(count){if(!firstPendingAt)firstPendingAt=Date.now();statutEnregistrement('Enregistrement en cours…');if(saveFailure)afficheErreurEnregistrement(true);else if(Date.now()-firstPendingAt>=12000)afficheErreurEnregistrement(false);}
+    if(count){if(!firstPendingAt)firstPendingAt=Date.now();statutEnregistrement('Enregistrement en cours…');if(saveFailure)afficheErreurEnregistrement(true);else if(Date.now()-firstPendingAt>=cadence.retry)afficheErreurEnregistrement(false);}
     else if(!preparationFailed&&(firstPendingAt||saveFailure)){firstPendingAt=0;saveFailure='';var n=document.getElementById('owd-bandeau');if(n&&n.dataset.owdRaison==='recording')fermerBandeau();statutEnregistrement('Enregistré');}
   }
   function scheduleSave() {
     if (gele) return;           // rien ne sort d'une fiche qu'on n'a pas su lire en entier
     if (saveTimer) clearTimeout(saveTimer);
-    saveTimer = setTimeout(doSave, 400);
+    saveTimer = setTimeout(doSave, cadence.save);
   }
   var lastSavePerson=null,lastSaveCards=null,lastSaveAttrs=null,lastCapturedPerson=null,miroirsEnAttente=false;
   var saveContours=window.OwdSaveProgress?new window.OwdSaveProgress.Tracker():null;
@@ -450,7 +451,7 @@
       if(!collaboration.hasBase){
         // Le pont écrit les blocs un à un. Renvoyer toute la base chaque seconde
         // réinsérait les premiers blocs devant le manifeste, qui n'arrivait jamais.
-        if(Date.now()-storageInitialSentAt>=10000){var missing=diff(lastAttrs,lot);if(Object.keys(missing).length){post({type:'save',attrs:missing});storageInitialSentAt=Date.now();}}return;
+        if(Date.now()-storageInitialSentAt>=cadence.retry){var missing=diff(lastAttrs,lot);if(Object.keys(missing).length){post({type:'save',attrs:missing});storageInitialSentAt=Date.now();}}return;
       }
       if(Object.keys(lot).length)post({type:'storage-ops',epoch:collaboration.epoch,ops:Object.keys(lot).map(function(k){return lot[k];}),payloads:collaboration.payloads});
       // Réserves dérivées et version lisible ; les blocs restent la source de vérité.
@@ -1068,12 +1069,12 @@
   function sendPresence(action){if(ready&&openingDone&&journalPlayer)post({type:'presence',action:action||'heartbeat',mode:edition?'edition':'consultation'});}
   function renderPresence(){
     var bar=document.getElementById('owd-mode-bar');if(!bar)return;
-    var byPlayer={};(presenceRows||[]).forEach(function(r){if(r.left||Date.now()-r.at>=30000)return;var id=r.player,name=r.name||id;if(!byPlayer[id])byPlayer[id]={name:name,edition:false};if(r.mode==='edition')byPlayer[id].edition=true;});
+    var byPlayer={};(presenceRows||[]).forEach(function(r){if(r.left||Date.now()-r.at>=cadence.presenceExpiry)return;var id=r.player,name=r.name||id;if(!byPlayer[id])byPlayer[id]={name:name,edition:false};if(r.mode==='edition')byPlayer[id].edition=true;});
     if(journalPlayer){var me=byPlayer[journalPlayer.id]||(byPlayer[journalPlayer.id]={name:journalPlayer.name,edition:false});if(edition)me.edition=true;}
     var edit=[],read=[];Object.keys(byPlayer).sort().forEach(function(id){(byPlayer[id].edition?edit:read).push(byPlayer[id].name);});
     var e=bar.querySelector('.owd-presence-edition'),c=bar.querySelector('.owd-presence-consultation'),et='En édition : '+(edit.join(', ')||'—'),ct='En consultation : '+(read.join(', ')||'—');if(e.textContent!==et)e.textContent=et;if(c.textContent!==ct)c.textContent=ct;
   }
-  setInterval(sendPresence,10000);
+  setInterval(sendPresence,cadence.presence);
   function guardConsultation(ev){
     if(!ready||window.__owdCanEdit()||!ev.target||!ev.target.closest||!ev.target.closest('#perso-fiche'))return;
     // Les permissions de lecture concernent le clic, jamais le déplacement ni le dépôt.
@@ -1406,7 +1407,7 @@
     var restored=reconstitueCreation(attrs);if(restored){attrs=restored;post({type:'save',attrs:{owd_storage:attrs.owd_storage,owd_version:attrs.owd_version}});}
     if (window.__owdVueInventaire && !attrs.owd_version && !attrs.owd_state && !attrs.owd_sync_base && !(C&&attrs[C.BASE])) {
       hydrated = false; note("Ce personnage n’a pas encore de fiche Outward. Ouvrez sa fiche pour la créer.");
-      askTimer = setTimeout(function () { post({type: "load", resync: true}); }, 2000); return;
+      askTimer = setTimeout(function () { post({type: "load", resync: true}); }, cadence.character); return;
     }
     var state = M.attrsToState(attrs);
     // attrsToState DIT dans quel état il a trouvé la fiche (propriétés non
@@ -1488,8 +1489,7 @@
     // on n'accepte que l'hydratation de NOTRE personnage (plusieurs fiches peuvent être ouvertes)
     if (d.type === "hydrate" && (!d.charId || d.charId === CHAR_ID)) {
       if(miseANiveauDemandee&&migrationEnvoyee)return;
-      if(d.unchanged){if(!wireAttrs||d.revision!==wireRevision){wireRevision=null;post({type:'load',resync:true});return;}d.attrs=wireAttrs;}
-      else if(d.attrs&&d.fresh===true&&typeof d.revision==='string'){wireAttrs=d.attrs;wireRevision=d.revision;}
+      if(d.unchanged||d.attrs&&d.fresh===true){var reading=wireClient.receive(d);if(!reading){wireClient.reset();post({type:'load',resync:true});return;}d.attrs=reading.attrs;}
 
       if(d.player && typeof d.player.id === "string" && typeof d.player.name === "string") journalPlayer={id:d.player.id,name:d.player.name};
       if(collaboration)collaboration.actor=journalPlayer;
@@ -1635,12 +1635,7 @@
 
   // ---------- édition collaborative ----------
   var lastCollaborationAttrs=null;
-  function memeLecturePersonnage(a,b){
-    if(!a||!b)return false;
-    var keys=Object.keys(a).filter(function(k){return k!=='owd_presence';});
-    if(keys.length!==Object.keys(b).filter(function(k){return k!=='owd_presence';}).length)return false;
-    return keys.every(function(k){return b[k]&&String(a[k].current)===String(b[k].current)&&String(a[k].max)===String(b[k].max);});
-  }
+  function memeLecturePersonnage(a,b){return Transport.sameAttrs(a,b);}
   function recoitCollaboration(attrs) {
     try {
       if(versionBloquee)return;
@@ -1701,7 +1696,7 @@
       actualiseStatutEnregistrement(false);
       renderPresence();
     }
-  }, 1200);
+  }, cadence.character);
 
   // La décision de version attend DEUX entrées : les attributs (hydrate) et le
   // manifeste. Cette seconde attente démarre ici, en parallèle de la première.
