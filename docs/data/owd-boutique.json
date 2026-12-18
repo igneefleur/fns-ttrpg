@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "source": "OWD Boutique",
   "effets": [
     {
@@ -5797,8 +5797,8 @@
       "taille": "Très petite",
       "volume": 2.0,
       "img": "assets/equipements/backpacks-primitive-satchel.png",
-      "typeObjet": "sac",
-      "sousType": "sac",
+      "typeObjet": "besace",
+      "sousType": "besace",
       "sac": true,
       "poids": 1.0,
       "cap": 20.0,
@@ -5825,11 +5825,12 @@
       "descriptionSource": "https://outward.fandom.com/wiki/Primitive_Satchel",
       "descriptionStatut": "wiki",
       "descriptionEmpreinte": "a3433bf81be97fa97aeb425cb96b23196b76b7e4b29c607d00d14ba26e07cefc",
-      "sousCategorieBoutique": "Sacs à dos",
+      "sousCategorieBoutique": "Besaces",
       "equipCases": [
-        "dos"
+        "flancD",
+        "flancG"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -5874,9 +5875,10 @@
       "descriptionEmpreinte": "52b23298d21cd21d22d8e8db83179f7f30fc85cb9d155c396f9f58d9e611f3d7",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -5919,9 +5921,10 @@
       "descriptionEmpreinte": "2435cea2dfe0408f5ca89874ca5e96ec541c53b60743c4779b194727d37b5814",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -5966,9 +5969,10 @@
       "descriptionEmpreinte": "6a84f54365eecb737b5a1db52a76e8f4e2637e8022fcb88637129b2bfc6b4eb7",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -5981,8 +5985,8 @@
       "taille": "Très petite",
       "volume": 4.0,
       "img": "assets/equipements/backpacks-scaled-satchel.png",
-      "typeObjet": "sac",
-      "sousType": "sac",
+      "typeObjet": "besace",
+      "sousType": "besace",
       "sac": true,
       "poids": 2.0,
       "cap": 60.0,
@@ -6011,11 +6015,12 @@
       "descriptionSource": "https://outward.fandom.com/wiki/Scaled_Satchel",
       "descriptionStatut": "wiki",
       "descriptionEmpreinte": "5b1c24f38aefd4002af502a7c084595d3f69a6e64c4f64902fe49555e3361f46",
-      "sousCategorieBoutique": "Sacs à dos",
+      "sousCategorieBoutique": "Besaces",
       "equipCases": [
-        "dos"
+        "flancD",
+        "flancG"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6059,9 +6064,10 @@
       "descriptionEmpreinte": "4df8096161c2aa89942d9c8609365f0624745cfba09976586f399c5d5d88fd89",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6110,9 +6116,10 @@
       "descriptionEmpreinte": "57f84348384e91d3f14d9128c819738c0a44b463bd562a381346000a4897e6a9",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6159,9 +6166,10 @@
       "descriptionEmpreinte": "c0cd60009d2a080f170954b8a441be1af652f7228d5785ed01380a99a76abc8f",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6205,9 +6213,10 @@
       "descriptionEmpreinte": "fdbd17610408f35e41f9aa8ba552684eae009d6b9534c5bcde1bdc49f1160e46",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6252,9 +6261,10 @@
       "descriptionEmpreinte": "072f37771d5b999b4f5932bae9c1e02d6934ac393c7801dc49fa3cc451f40241",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6304,9 +6314,10 @@
       "descriptionEmpreinte": "c8b4076c9646f21ead299ad24ffefdbd5cbf0da6e8b22a21c037ab3ad923a28b",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6351,9 +6362,10 @@
       "descriptionEmpreinte": "a93675fe810d5d96e99ca8e03ae985a488119e2909eeb3bbac446f01136a7cda",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6394,9 +6406,10 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6440,9 +6453,10 @@
       "descriptionEmpreinte": "755f8fb31e9e0aa73fb520468db96735e0b478bd02429c7a4feef1bad1878bb3",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6490,9 +6504,10 @@
       "descriptionEmpreinte": "98105d2b3bba4ab52be9e158a4b790819a501e6d84cdba419025c90e0e219ef0",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6535,9 +6550,10 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6586,9 +6602,10 @@
       "descriptionEmpreinte": "afb9ad4308715f12c3d5c14df24c4c81b3b07611d5b4b10f5c28190a24e2da5b",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -6629,9 +6646,10 @@
       "descriptionStatut": "absente",
       "sousCategorieBoutique": "Sacs à dos",
       "equipCases": [
-        "dos"
+        "dos",
+        "ventre"
       ],
-      "equipMode": "tous",
+      "equipMode": "un",
       "ceint": false
     },
     {
@@ -117032,7 +117050,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -117084,7 +117102,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1.5,
@@ -117136,7 +117154,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1.5,
@@ -117188,7 +117206,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -117240,7 +117258,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1.5,
@@ -117292,7 +117310,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 2,
@@ -117344,7 +117362,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1.5,
@@ -117396,7 +117414,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.8,
       "volume": 1,
@@ -117448,7 +117466,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 0.7,
@@ -117500,7 +117518,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -117552,7 +117570,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1,
@@ -117604,7 +117622,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -117656,7 +117674,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1.5,
@@ -117708,7 +117726,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.1,
       "volume": 0.7,
@@ -117760,7 +117778,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -117812,7 +117830,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -117864,7 +117882,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -117916,7 +117934,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -117968,7 +117986,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118020,7 +118038,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 2,
@@ -118072,7 +118090,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 0.7,
@@ -118124,7 +118142,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118176,7 +118194,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118228,7 +118246,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 1.5,
@@ -118280,7 +118298,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -118332,7 +118350,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -118384,7 +118402,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1,
@@ -118436,7 +118454,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118488,7 +118506,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 0.7,
@@ -118540,7 +118558,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 1.5,
@@ -118592,7 +118610,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 1.5,
@@ -118644,7 +118662,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -118696,7 +118714,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -118748,7 +118766,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 1.5,
@@ -118800,7 +118818,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -118852,7 +118870,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118904,7 +118922,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -118956,7 +118974,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119008,7 +119026,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119060,7 +119078,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1.5,
@@ -119112,7 +119130,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1.5,
@@ -119164,7 +119182,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -119216,7 +119234,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1.5,
@@ -119268,7 +119286,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1.5,
@@ -119320,7 +119338,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -119372,7 +119390,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119424,7 +119442,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -119476,7 +119494,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -119528,7 +119546,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119580,7 +119598,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -119632,7 +119650,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -119684,7 +119702,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 1.5,
@@ -119736,7 +119754,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.3,
       "volume": 0.7,
@@ -119788,7 +119806,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -119840,7 +119858,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -119892,7 +119910,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1,
@@ -119944,7 +119962,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 0.7,
@@ -119996,7 +120014,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.5,
@@ -120048,7 +120066,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.4,
       "volume": 1.5,
@@ -120100,7 +120118,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -120152,7 +120170,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -120204,7 +120222,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1,
@@ -120256,7 +120274,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -120308,7 +120326,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 1,
       "volume": 1,
@@ -120360,7 +120378,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -120412,7 +120430,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 1.5,
@@ -120464,7 +120482,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.5,
       "volume": 1.5,
@@ -120516,7 +120534,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.8,
       "volume": 1,
@@ -120568,7 +120586,7 @@
       "emp": -1,
       "dans": "",
       "typeObjet": "sousvetement",
-      "sousType": "robe",
+      "sousType": "combinaison",
       "acc": "sousvet",
       "poids": 0.2,
       "volume": 0.7,
@@ -122644,6 +122662,7 @@
       "nom": "Rangements",
       "sousCategories": [
         "Baudriers",
+        "Besaces",
         "Ceintures",
         "Ceinturons",
         "Sacs à dos"

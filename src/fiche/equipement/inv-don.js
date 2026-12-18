@@ -151,7 +151,7 @@
       // Un objet reçu arrive au sol par défaut ; le joueur choisit ensuite
       // s'il le ramasse. Les poches ne sont proposées que si sa taille est connue.
       var lieuxReception = [["terre", "Par terre"]];
-      if (window.OwdInventoryData.backpack(items)) lieuxReception.push(["sac", "Sac à dos"]);
+      window.OwdInventoryData.bags(items).forEach(function(bag){if(!recu.item||window.OwdInventoryData.bagFits(recu.item,bag))lieuxReception.push(["sac:"+bag.ref,(bag.nom||"Contenant")+" ("+INV_NOMS[bag.ou]+")"]);});
       if (recu.item && window.OwdInventoryData.pocketFits(recu.item)) lieuxReception.push(["poches", "Poches"]);
       lieuxReception.forEach(function (g) {
         var o = el("option", null, g[1]);
@@ -166,9 +166,9 @@
       if(!(q>0)){flash("Indiquez une quantité positive.");return false;}
       var incoming=null;
       if(recu.bundle){var refs={};recu.bundle.forEach(function(x){refs[x.ref]=uid("o");});
-        var bag=window.OwdInventoryData.backpack(items);
+        var bag=gSel&&/^sac:/.test(gSel.value)?window.OwdInventoryData.bagFor(items,gSel.value):null;
         recu.bundle.forEach(function(x,i){var c=JSON.parse(JSON.stringify(x));c.ref=refs[x.ref];c.dans=refs[x.dans]||"";
-          if(i===0){incoming=c;c.qte=q;c.ou=gSel?gSel.value:"terre";c.emp=-1;if(c.ou==="sac"&&bag)c.dans=bag.ref;}
+          if(i===0){incoming=c;c.qte=q;c.ou=gSel?gSel.value:"terre";c.emp=-1;if(bag){c.ou="sac";c.dans=bag.ref;}}
           items.push(c);});
       } else if(recu.item){
         var copie=JSON.parse(JSON.stringify(recu.item));copie.ref=uid("o");copie.qte=q;copie.ou=gSel?gSel.value:"terre";copie.dans="";copie.emp=-1;items.push(copie);incoming=copie;

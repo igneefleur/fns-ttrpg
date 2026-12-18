@@ -36,7 +36,7 @@
     poignet: "Poignet", bague: "Bague", cheville: "Cheville",
     ceint: "Ceinture", sacep: "Sac à dos", poches: "Poches", sac: "Sac à dos", terre: "Par terre"
   };
-  Object.assign(INV_NOMS,{"ceinture":"Taille","dos":"Sac à dos","svTete":"Crâne","svVisage":"Visage","svCou":"Cou","svTaille":"Taille","svTorse":"Torse","svBrasD":"Bras droit","svBrasG":"Bras gauche","svMainD":"Main droite","svMainG":"Main gauche","svJambeD":"Jambe droite","svJambeG":"Jambe gauche","svPiedD":"Pied droit","svPiedG":"Pied gauche","vTete":"Crâne","vVisage":"Visage","vCou":"Cou","vTaille":"Taille","vTorse":"Torse","vBrasD":"Bras droit","vBrasG":"Bras gauche","vMainD":"Main droite","vMainG":"Main gauche","vJambeD":"Jambe droite","vJambeG":"Jambe gauche","vPiedD":"Pied droit","vPiedG":"Pied gauche","surCou":"Cou","surEpauleD":"Épaule droite","surEpauleG":"Épaule gauche","surCorps":"Corps","surTorse":"Torse","surHautDos":"Dos","surVentre":"Ventre","surBrasD":"Bras droit","surBrasG":"Bras gauche","surJambeD":"Jambe droite","surJambeG":"Jambe gauche","aCheveux":"Cheveux","aFront":"Front","aOeilD":"Œil droit","aOeilG":"Œil gauche","aOreilleD":"Oreille droite","aOreilleG":"Oreille gauche","aCou":"Cou","aPoitrine":"Poitrine","aBrasD":"Bras droit","aBrasG":"Bras gauche","aPoignetD":"Poignet droit","aPoignetG":"Poignet gauche","aMainD1":"Main droite I","aMainD2":"Main droite II","aMainG1":"Main gauche I","aMainG2":"Main gauche II","aJambeD":"Jambe droite","aJambeG":"Jambe gauche","aChevilleD":"Cheville droite","aChevilleG":"Cheville gauche"});
+  Object.assign(INV_NOMS,{"ceinture":"Taille","dos":"Dos","ventre":"Ventre","flancD":"Flanc droit","flancG":"Flanc gauche","svTete":"Crâne","svVisage":"Visage","svCou":"Cou","svTaille":"Taille","svTorse":"Torse","svBrasD":"Bras droit","svBrasG":"Bras gauche","svMainD":"Main droite","svMainG":"Main gauche","svJambeD":"Jambe droite","svJambeG":"Jambe gauche","svPiedD":"Pied droit","svPiedG":"Pied gauche","vTete":"Crâne","vVisage":"Visage","vCou":"Cou","vTaille":"Taille","vTorse":"Torse","vBrasD":"Bras droit","vBrasG":"Bras gauche","vMainD":"Main droite","vMainG":"Main gauche","vJambeD":"Jambe droite","vJambeG":"Jambe gauche","vPiedD":"Pied droit","vPiedG":"Pied gauche","surCou":"Cou","surEpauleD":"Épaule droite","surEpauleG":"Épaule gauche","surCorps":"Corps","surTorse":"Torse","surHautDos":"Dos","surVentre":"Ventre","surBrasD":"Bras droit","surBrasG":"Bras gauche","surJambeD":"Jambe droite","surJambeG":"Jambe gauche","aCheveux":"Cheveux","aFront":"Front","aOeilD":"Œil droit","aOeilG":"Œil gauche","aOreilleD":"Oreille droite","aOreilleG":"Oreille gauche","aCou":"Cou","aPoitrine":"Poitrine","aBrasD":"Bras droit","aBrasG":"Bras gauche","aPoignetD":"Poignet droit","aPoignetG":"Poignet gauche","aMainD1":"Main droite I","aMainD2":"Main droite II","aMainG1":"Main gauche I","aMainG2":"Main gauche II","aJambeD":"Jambe droite","aJambeG":"Jambe gauche","aChevilleD":"Cheville droite","aChevilleG":"Cheville gauche"});
   var invEquipTab="vetement";
   var INV_EQUIP_POINTS={"mainD":[103,198],"mainG":[426,198],"dos":[290,220],"ceinture":[265,271],"svTete":[265,141],"svVisage":[265,161],"svCou":[265,181],"svTaille":[265,271],"svTorse":[265,220],"svBrasD":[193,195],"svBrasG":[335,195],"svMainD":[103,198],"svMainG":[426,198],"svJambeD":[225,350],"svJambeG":[304,350],"svPiedD":[240,450],"svPiedG":[290,450],"vTete":[265,141],"vVisage":[265,161],"vCou":[265,181],"vTaille":[265,271],"vTorse":[265,220],"vBrasD":[193,195],"vBrasG":[335,195],"vMainD":[103,198],"vMainG":[426,198],"vJambeD":[225,350],"vJambeG":[304,350],"vPiedD":[240,450],"vPiedG":[290,450],"surCou":[265,181],"surEpauleD":[227,190],"surEpauleG":[302,190],"surCorps":[265,254],"surTorse":[265,220],"surHautDos":[265,195],"surVentre":[265,252],"surBrasD":[193,195],"surBrasG":[335,195],"surJambeD":[225,350],"surJambeG":[304,350],"aCheveux":[265,140],"aFront":[265,150],"aOeilD":[258,154],"aOeilG":[272,154],"aOreilleD":[251,161],"aOreilleG":[279,161],"aCou":[265,181],"aPoitrine":[265,218],"aBrasD":[193,195],"aBrasG":[335,195],"aPoignetD":[124,199],"aPoignetG":[405,199],"aMainD1":[103,198],"aMainD2":[103,198],"aMainG1":[426,198],"aMainG2":[426,198],"aJambeD":[225,350],"aJambeG":[304,350],"aChevilleD":[239,450],"aChevilleG":[290,450]};
   var INV_EQUIP_LAYOUT={"sousvetement":[[2,0],[1,0],[3,0],[2,1],[0,1],[4,1],[0,2],[4,2],[2,2],[1,3],[3,3],[1,4],[3,4]],"vetement":[[2,0],[1,0],[3,0],[2,1],[0,1],[4,1],[0,2],[4,2],[2,2],[1,3],[3,3],[1,4],[3,4]],"survetement":[[2,0],[1,2],[2,1],[3,2],[2,2],[0,1],[4,1],[1,3],[3,3]],"accessoire":[[1,0],[3,0],[0,1],[4,1],[0,0],[4,0],[2,1],[2,2],[1,1],[3,1],[0,2],[4,2],[0,3],[1,3],[4,3],[3,3],[1,4],[3,4],[1,5],[3,5]]};
@@ -49,7 +49,7 @@
   };
   // Les poches n'acceptent que Minuscule / Très petite. Le sol n'a aucune limite.
   function lieuPermis(o, ou) {
-    if (ou === "terre" || ou === "sac") return true;
+    if (ou === "terre" || ou === "sac" || /^sac:/.test(ou)) return true;
     if (ou === "poches") return window.OwdInventoryData.pocketFits(o);
     return casePermise(o, ou);
   }
@@ -256,11 +256,12 @@
         flash(ou === "poches" ? "Les poches acceptent uniquement les objets de taille Très petite ou Minuscule (renseignez la taille de l'objet)." : "« " + INV_NOMS[ou] + " » ne prend pas cet objet.");
         return false;
       }
-      var bagCible=window.OwdInventoryData.backpack(items);
-      if(ou === "sac" && bagCible && o!==bagCible && !invTailleAccepte(o.taille,invTailleMaxSac(bagCible))){flash("Cet objet dépasse la taille intérieure maximale du sac.");return false;}
+      var data=window.OwdInventoryData,stock=ou==="sac"||/^sac:/.test(ou), bagCible=stock?data.bagFor(items,ou):null;
+      if(stock&&(/^sac:/.test(ou)&&!bagCible||bagCible&&!data.bagAccepts(items,o,bagCible))){flash("Ce contenant ne peut pas recevoir cet objet.");return false;}
+      if(stock)ou="sac";
       window.OwdInventoryData.isolateAncestors(items,o);
       if(INV_CASES.indexOf(ou)>=0)window.OwdInventoryData.isolate(items,o);
-      var dest = ancrage(o, ou, deuxMains), cases = casesDe(o, dest, deuxMains), vient = o.ou;
+      var dest = ancrage(o, ou, deuxMains), cases = casesDe(o, dest, deuxMains), vient = o.ou, sourceBag=o.ou==="sac"&&o.dans?data.bagFor(items,"sac:"+o.dans):null;
       // Tirer un Contenu hors de son petit slot le redevient un objet libre.
       window.OwdInventoryData.bind(items);
       o.dans = "";
@@ -277,6 +278,7 @@
         var retour = chasses.length === 1 && lieuPermis(occ, vient) &&
                      casesDe(occ, vient).every(function (c) { return casesDe(o).indexOf(c) < 0; });
         occ.ou = retour ? ancrage(occ, vient, false) : "sac";
+        occ.dans=retour&&sourceBag&&data.bagAccepts(items,occ,sourceBag)?sourceBag.ref:"";
         occ.tenueDeuxMains = occ.mains === "2 obligatoires" && (occ.ou === "mainD" || occ.ou === "mainG");
       });
       if (cible !== undefined) {
@@ -285,8 +287,7 @@
         if (at < 0) items.push(o);
         else items.splice(at, 0, o);
       }
-      var bag = window.OwdInventoryData.backpack(items);
-      if(dest === "sac" && bag && bag!==o) o.dans=bag.ref;
+      if(dest === "sac" && bagCible && bagCible!==o) o.dans=bagCible.ref;
       window.OwdInventoryData.bind(items);
       rangeEmplacements(items);   // une ceinture ôtée rend ses emplacements
       return true;
@@ -304,19 +305,20 @@
           : "Cet objet dépasse la taille maximale des accroches (" + ebMaxEp(lieu) + ").");
         return null;
       }
-      var vient = o.ou, vientK = o.emp;
+      var vient = o.ou, vientK = o.emp, vientDans=o.dans, vientLieu=window.OwdInventoryData.storageLieu(o);
       var pose = o;
       window.OwdInventoryData.isolateAncestors(items,o);
       if (pnum(o.qte)>1) { pose=window.OwdInventoryData.split(items,o,1,uid("o")); vient=null; }
       var occ = objetEp(lieu, k);
       for(var slot=1;slot<invCoutAcc(pose,lieu);slot++){var autre=objetEp(lieu,k+slot);if(autre && autre!==pose && autre!==occ){autre.ou="sac";autre.emp=-1;autre.dans="";}}
-      pose.dans = "";
-      pose.ou = lieu;
+      var bagSlot=/^sacep(?::|$)/.test(lieu)?porteurEp(lieu):null;
+      pose.dans = bagSlot?bagSlot.ref:"";
+      pose.ou = bagSlot?"sacep":lieu;
       pose.emp = k;
       if (occ && occ !== pose) {
-        if (vient && (INV_EP.indexOf(vient) >= 0 || String(vient).indexOf("attache:")===0) && epPermis(occ, vient)) { occ.ou = vient; occ.emp = vientK; }
-        else if (vient === "terre" || vient === "sac" || (vient === "poches" && lieuPermis(occ, "poches"))) { occ.ou = vient; occ.emp = -1; }
-        else { occ.ou = "sac"; occ.emp = -1; }
+        if (vient && (INV_EP.indexOf(vient) >= 0 || String(vient).indexOf("attache:")===0) && epPermis(occ, vientLieu)) { occ.ou = vient; occ.emp = vientK;occ.dans=vientDans||""; }
+        else if (vient === "terre" || vient === "sac" || (vient === "poches" && lieuPermis(occ, "poches"))) { occ.ou = vient; occ.emp = -1;occ.dans=vient==="sac"&&vientDans? vientDans:""; }
+        else { occ.ou = "sac"; occ.emp = -1;occ.dans=""; }
       }
       window.OwdInventoryData.bind(items);
       rangeEmplacements(items);
@@ -385,8 +387,8 @@
       return window.OwdInventoryData.equipmentCases(it).slice();
     }
     function rangeRemplace(it) {
-      var bag = window.OwdInventoryData.backpack(items);
-      deplace(it, bag && bag !== it ? "sac" : "terre");
+      var data=window.OwdInventoryData,bag=data.bags(items).find(function(b){return b!==it&&data.bagAccepts(items,it,b);});
+      deplace(it,bag?"sac:"+bag.ref:"terre");
     }
     function equipeObjet(it) {
       var lieux = emplacementsEquipement(it).filter(function (ou) { return casePermise(it, ou); });
@@ -432,10 +434,12 @@
         sel = o; render(); var contenu = panel.querySelector(".pc-obj-tiles");
         if (contenu) contenu.scrollIntoView({ block: "nearest" });
       })]);
-      var deplacements = [], bag = window.OwdInventoryData.backpack(items);
-      if (bag && bag !== it && !(it.ou === "sac" && it.dans === bag.ref)) deplacements.push(entree("Déplacer dans le sac à dos", function (o) {
-        if (deplace(o, "sac")) { sel = o; render(); refresh(); }
-      }));
+      var deplacements = [], bags=window.OwdInventoryData.bags(items);
+      bags.forEach(function(bag){
+        if(bag!==it&&!(it.ou==="sac"&&it.dans===bag.ref)&&window.OwdInventoryData.bagAccepts(items,it,bag))deplacements.push(entree(bags.length===1&&bag.ou==="dos"?"Déplacer dans le sac à dos":"Déplacer dans : "+nomPortage(bag),function(o){
+          if(deplace(o,"sac:"+bag.ref)){sel=o;render();refresh();}
+        }));
+      });
       if (lieuPermis(it, "poches") && (it.ou !== "poches" || it.dans)) deplacements.push(entree("Déplacer dans les poches", function (o) {
         if (deplace(o, "poches")) { sel = o; render(); refresh(); }
       }));
@@ -445,8 +449,8 @@
       if (deplacements.length) groupes.push(deplacements);
       var equipements = [], lieux = emplacementsEquipement(it);
       if (lieux.length && (!casesDe(it).length || lieux.indexOf(it.ou) < 0)) equipements.push(entree("Équiper", equipeObjet));
-      [["ceint", "Accrocher à la ceinture"], ["sacep", "Accrocher au sac à dos"]].concat(accrochesSupplementaires().map(function(p){return ["attache:"+p.ref,"Accrocher : "+p.nom];})).forEach(function (opt) {
-        if (nbEp(opt[0]) > 0 && epPermis(it, opt[0]) && it.ou !== opt[0]) equipements.push(entree(opt[1], function (o) { accrocheObjet(o, opt[0]); }));
+      [["ceint", "Accrocher à la ceinture"]].concat(bags.map(function(bag){return ["sacep:"+bag.ref,bags.length===1&&bag.ou==="dos"?"Accrocher au sac à dos":"Accrocher : "+nomPortage(bag)];}),accrochesSupplementaires().map(function(p){return ["attache:"+p.ref,"Accrocher : "+p.nom];})).forEach(function (opt) {
+        if (nbEp(opt[0]) > 0 && epPermis(it, opt[0]) && window.OwdInventoryData.storageLieu(it) !== opt[0]) equipements.push(entree(opt[1], function (o) { accrocheObjet(o, opt[0]); }));
       });
       if (equipements.length) groupes.push(equipements);
       groupes.forEach(function (g, i) {
@@ -552,11 +556,11 @@
           var o = drag; drag = null;
           var cible = it;
           if (!avant) {
-            var suivants = items.filter(function (x) { return !x.dans && x.ou === it.ou && x !== o; });
+            var suivants = items.filter(function (x) { return (x.dans||"")===(it.dans||"") && x.ou === it.ou && x !== o; });
             var k = suivants.indexOf(it);
             cible = k >= 0 && k + 1 < suivants.length ? suivants[k + 1] : null;
           }
-          if (deplace(o, it.ou, cible)) { sel = o; refresh(); }
+          if (deplace(o, window.OwdInventoryData.storageLieu(it), cible)) { sel = o; refresh(); }
           render();
         });
       }
@@ -682,18 +686,25 @@
     }
 
     function groupeIndependant(){
-      var g=el("div","pc-obj-group");g.appendChild(bandeau("Objets portés"));
+      var g=el("div","pc-obj-group");g.appendChild(bandeau("Mains"));
       var row=el("div","pc-inv-cases pc-equip-independent");
       row.appendChild(caseSurSoi("mainD"));row.appendChild(caseDeuxMains());row.appendChild(caseSurSoi("mainG"));
-      row.appendChild(el("div","pc-inv-case pc-inv-rien"));row.appendChild(caseSurSoi("dos"));
+      for(var i=0;i<2;i++)row.appendChild(el("div","pc-inv-case pc-inv-rien"));
       g.appendChild(row);return g;
     }
+    function groupePortage(){
+      var g=el("div","pc-obj-group");g.appendChild(bandeau("Portage"));
+      var row=el("div","pc-inv-cases pc-equip-portage");
+      ["dos","ventre","flancD","flancG"].forEach(function(k){row.appendChild(caseSurSoi(k));});
+      row.appendChild(el("div","pc-inv-case pc-inv-rien"));g.appendChild(row);return g;
+    }
+    function nomPortage(bag){return (bag.nom||INV_TYPES_OBJETS[invType(bag)])+" ("+INV_NOMS[bag.ou]+")";}
     // le compte des emplacements tenus, pour un bandeau
     function compteEp(lieu) {
       var pds = el("span", "pds");
       pds.title = "Emplacements tenus contre emplacements";
       function maj() {
-        var n = nbEp(lieu), pris = items.filter(function (o) { return o.ou === lieu; }).reduce(function(t,o){return t+invCoutAcc(o,lieu);},0);
+        var n = nbEp(lieu), pris = items.filter(function (o) { return window.OwdInventoryData.storageLieu(o) === lieu; }).reduce(function(t,o){return t+invCoutAcc(o,lieu);},0);
         pds.textContent = pris + " / " + n + " acc";
       }
       maj();
@@ -718,10 +729,10 @@
 
     // POCHES et SAC À DOS : capacité affichée. PAR TERRE : illimité et hors charge.
     // Le sac montre D'ABORD ses emplacements, sur leurs propres lignes.
-    function groupeLibre(ou, titre, poids, cap) {
-      var bag=window.OwdInventoryData.backpack(items);
-      function visible(it){return it.ou===ou && (ou==="sac" ? bag&&it.dans===bag.ref : !it.dans);}
-      var g = el("div", "pc-obj-group");
+    function groupeLibre(ou, titre, poids, cap, bag) {
+      var lieuEp=bag?"sacep:"+bag.ref:"";
+      function visible(it){return bag?it.ou==="sac"&&it.dans===bag.ref:it.ou===ou&&!it.dans;}
+      var g = el("div", "pc-obj-group");if(bag)g.dataset.bagRef=bag.ref;
       var pds = el("span", "pds");
       pds.title = ou === "terre" ? "Sans limite : hors du poids porté" : "Volume contre capacité";
       function maj() {
@@ -737,9 +748,9 @@
       maj();
       majGroupes.push(maj);
       var head = bandeau(titre, pds);
-      if (ou === "sac" && nbEp("sacep")) head.insertBefore(compteEp("sacep"), pds);
+      if (bag && nbEp(lieuEp)) head.insertBefore(compteEp(lieuEp), pds);
       g.appendChild(head);
-      if (ou === "sac" && nbEp("sacep")) g.appendChild(lignesEp("sacep"));
+      if (bag && nbEp(lieuEp)) g.appendChild(lignesEp(lieuEp));
       var tiles = el("div", "pc-obj-tiles");
       tiles.style.setProperty("--obj-cols", 5);
       items.forEach(function (it) { if (visible(it)) tiles.appendChild(tile(it)); });
@@ -751,7 +762,7 @@
         var o = { id: "", ref: uid("o"), nom: "", img: "", qte: 1, poids: 0, encombre: 0, places: 0, nourri: false, achat: 0, vente: null,
                   desc: "", ou: ou, emp: -1, rapide: false, vet: "", acc: "", poches: 0, froid: 0, chaud: 0,
                   sac: false, cap: 0, ceint: false, ep: 0, ebMax: 0, contenant: "", contenu: "", dans: "", arme: null };
-        if(ou === "sac" && bag) o.dans=bag.ref;
+        if(bag) o.dans=bag.ref;
         items.push(o);
         invEditionObjetLocale=o.ref;
         sel = o;
@@ -906,13 +917,13 @@
       nat.addEventListener("change", function () {
         var type=nat.value, v={arme:"arme",vetement:"vet",accessoire:"acc",contenant:"contenant"}[type] || "";
         var sub=invSousTypes(type);it.typeObjet=type;it.sousType=sub.length?sub[0][0]:"";
-        if(type==="sac")v="sac";
+        if(type==="sac"||type==="besace")v="sac";
         if(it.contenant && v!=="contenant" || it.sac && v!=="sac")libereContenu(it,true);
         it.nourri=invEstIngerable(it);it.sac=v==="sac";it.ceint=v==="ceint";
         it.vet="";it.acc="";
         var zones=window.OwdInventoryData.equipmentGroup(type);it.equipCases=zones?[zones[0]]:[];it.equipMode="tous";
         if(window.OwdInventoryData.equipmentTypes(type))window.OwdInventoryData.applyClothingType(it,it.sousType);
-        if(type==="sac")it.sousType="sac";
+        if(type==="sac"||type==="besace"){it.sousType=type;it.equipCases=zones;it.equipMode="un";}
         it.contenant=v==="contenant"?(it.contenant||"liquide"):"";
         if(type==="contenant")it.sousType=it.contenant;
         it.contenu=type==="munition"?it.sousType:type==="consommable"?"":"";
@@ -1328,10 +1339,11 @@
       leftBox.innerHTML = "";
       leftBox.appendChild(groupeSurSoi());
       leftBox.appendChild(groupeIndependant());
+      leftBox.appendChild(groupePortage());
       leftBox.appendChild(groupeCeinture());
       accrochesSupplementaires().forEach(function(p){leftBox.appendChild(groupeAccroches(p));});
       leftBox.appendChild(groupeLibre("poches", "Poches", ebPoches, capPoches));
-      if(window.OwdInventoryData.backpack(items)) leftBox.appendChild(groupeLibre("sac", "Sac à dos", ebSac, capSac));
+      window.OwdInventoryData.bags(items).forEach(function(bag){leftBox.appendChild(groupeLibre("sac:"+bag.ref,nomPortage(bag),function(){return ebSac(bag.ref);},function(){return capSac(bag.ref);},bag));});
       leftBox.appendChild(groupeLibre("terre", "PAR TERRE"));
       renderPanel();
       updateTotal();

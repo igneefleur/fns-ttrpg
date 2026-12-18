@@ -16,7 +16,7 @@
   };
   var INV_CASES = window.OwdInventoryData.equipSlots.slice();
   var INV_EP = ["ceint", "sacep"];
-  function invEstEp(ou){return INV_EP.indexOf(ou)>=0||String(ou||"").indexOf("attache:")===0;}
+  function invEstEp(ou){return INV_EP.indexOf(ou)>=0||/^(attache|sacep):/.test(String(ou||""));}
   var INV_LIEUX = INV_CASES.concat(INV_EP, ["poches", "sac", "terre"]);
   function accType(v) {
     if (aClef(INV_ACC_TYPES, v)) return v;

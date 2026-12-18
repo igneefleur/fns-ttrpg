@@ -1626,6 +1626,37 @@
     }
   });
 
+  OwdMigr.ajouter({schema:24,
+    titre:"Types vestimentaires distincts et portage à quatre emplacements",
+    notes:"25 vêtements, 23 sous-vêtements et 11 survêtements. Sacs dorsaux/ventraux, besaces latérales et mains indépendantes.",
+    monter:function(s,ctx){
+      var data=global.OwdInventoryData||(typeof require==="function"?require("./owd-inventaire-data.js"):null), items=s.inv&&s.inv.objets||[];
+      var retour=ctx.reprendre("equipement-schema24")||{},restored=[];
+      items.forEach(function(o){
+        if(!o)return;var saved=retour[o.ref];
+        if(saved&&saved.repli===o.ou){Object.keys(saved.champs).forEach(function(k){o[k]=saved.champs[k];});restored.push(o);}
+      });
+      if(data)data.upgradeStyles(items,restored);
+      return s;
+    },
+    descendre:function(s,ctx){
+      var backup={},items=s.inv&&s.inv.objets||[],taken=items.some(function(o){return o&&o.sac&&o.ou==="dos"&&!o.dans;});
+      var under={sous_bonnet:"couvre_chef",sous_masque:"masque",cache_cou:"col",cache_tete:"passe_montagne",cache_tete_integral:"cache_face",camisole:"haut_sans_manches",chemise:"haut",camisole_montante:"haut_montant_sans_manches",chemise_montante:"haut_montant",manchon_bras:"manche",sous_gant:"gant",sous_gant_montant:"gant_montant",culotte:"culotte",braies:"bas",manchon_jambe:"jambiere",chaussette:"chaussure",chausse:"cuissarde",body_sans_manches:"body_sans_manches",body_manches:"body_manches",combinaison_sans_manches:"robe_sans_manches",combinaison:"robe"};
+      items.forEach(function(o){
+        if(!o||["sac","besace","vetement","sousvetement"].indexOf(o.typeObjet)<0)return;
+        var champs={};["ou","typeObjet","sousType","equipCases","equipMode","ceint","sac"].forEach(function(k){if(Object.prototype.hasOwnProperty.call(o,k))champs[k]=o[k];});
+        if(o.sac){
+          if(["ventre","flancD","flancG"].indexOf(o.ou)>=0&&!o.dans){o.ou=taken?"terre":"dos";if(o.ou==="dos")taken=true;}
+          o.typeObjet="sac";o.sousType="sac";o.equipCases=["dos"];o.equipMode="tous";
+        }else if(o.typeObjet==="sousvetement")o.sousType=under[o.sousType]||"personnalise";
+        else if(["masque_col","bas_integral"].indexOf(o.sousType)>=0)o.sousType="personnalise";
+        backup[o.ref]={champs:champs,repli:o.ou};
+      });
+      if(Object.keys(backup).length&&!ctx.grenier("equipement-schema24",backup))ctx.perte("Portage et types","Les sacs supplémentaires sont déposés au sol dans l'ancienne version, avec leur contenu.");
+      return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));

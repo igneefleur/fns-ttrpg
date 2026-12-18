@@ -323,8 +323,7 @@
         dire("Charge dépassée : " + fmtP(poidsPorte()) + " pour " + fmtP(charge()) + ".");
       if (ebPoches() > capPoches())
         dire("Poches trop pleines : " + fmtP(ebPoches()) + " eb pour " + fmtP(capPoches()) + ".");
-      if (ebSac() > capSac())
-        dire("Sac à dos trop plein : " + fmtP(ebSac()) + " eb pour " + fmtP(capSac()) + ".");
+      window.OwdInventoryData.bags(state.inv.objets).forEach(function(bag){if(ebSac(bag.ref)>capSac(bag.ref))dire((bag.nom||"Contenant")+" trop plein : "+fmtP(ebSac(bag.ref))+" eb pour "+fmtP(capSac(bag.ref))+".");});
       if (accesPris() > accesRapides())
         dire("Accès rapides dépassés : " + accesPris() + " pour " + accesRapides() + ".");
       if (contenancePrise() > contenance())

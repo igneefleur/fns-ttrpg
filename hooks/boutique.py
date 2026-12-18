@@ -8,7 +8,7 @@ from pathlib import Path
 from mkdocs.structure.files import File
 
 TAILLES = ('Minuscule', 'Très petite', 'Petite', 'Moyenne', 'Grande', 'Très grande', 'Gigantesque')
-TYPES = ('arme', 'vetement', 'sousvetement', 'survetement', 'sac', 'accessoire', 'rangement', 'contenant', 'consommable', 'munition', 'autre')
+TYPES = ('arme', 'vetement', 'sousvetement', 'survetement', 'sac', 'besace', 'accessoire', 'rangement', 'contenant', 'consommable', 'munition', 'autre')
 DAMAGE = {'physique':'Physique', 'feu':'Feu', 'froid':'Froid', 'eclair':'Éclair', 'decomposition':'Décomposition', 'ethere':'Éthéré', 'brut':'Brut'}
 
 

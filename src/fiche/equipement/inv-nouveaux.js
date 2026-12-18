@@ -1,8 +1,9 @@
   // Propriétés communes ajoutées sans réinterpréter les anciennes clés de stockage.
   var INV_TAILLES = ["Minuscule","Très petite","Petite","Moyenne","Grande","Très grande","Gigantesque"];
-  var INV_TYPES_OBJETS = {arme:"Arme",sousvetement:"Sous-vêtement",vetement:"Vêtement",survetement:"Survêtement",sac:"Sac à dos",accessoire:"Accessoire",contenant:"Contenant",consommable:"Consommable",munition:"Munition",autre:"Objet divers"};
+  var INV_TYPES_OBJETS = {arme:"Arme",sousvetement:"Sous-vêtement",vetement:"Vêtement",survetement:"Survêtement",sac:"Sac",besace:"Besace",accessoire:"Accessoire",contenant:"Contenant",consommable:"Consommable",munition:"Munition",autre:"Objet divers"};
   function invType(o) {
     var ancien=String(o.typeObjet||"");
+    if(ancien==="besace")return "besace";
     if(o.sac||ancien==="sac")return "sac";
     if(Array.isArray(o.equipCases)&&ancien)return ancien==="rangement"?"survetement":/^(solide|pate|liquide)$/.test(ancien)?"consommable":/^(eclairage|couchage)$/.test(ancien)?"autre":ancien;
     if(o.acc==="sousvet"||ancien==="sousvetement")return "sousvetement";

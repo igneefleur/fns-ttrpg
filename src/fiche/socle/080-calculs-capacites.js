@@ -377,8 +377,8 @@
     return Math.round(t * 1000) / 1000;
   }
   function ebPoches() { return ebOu("poches"); }
-  function ebSac() { var bag=window.OwdInventoryData.backpack(state.inv.objets), n=0;
-    state.inv.objets.forEach(function(o){if(bag&&o.dans===bag.ref&&o.ou==="sac")n+=pnum(o.qte)*pnum(o.encombre);});return n; }
+  function ebSac(ref) { var bags=window.OwdInventoryData.bags(state.inv.objets), ids=bags.filter(function(o){return !ref||o.ref===ref;}).map(function(o){return o.ref;}), n=0;
+    state.inv.objets.forEach(function(o){if(ids.indexOf(o.dans)>=0&&o.ou==="sac")n+=pnum(o.qte)*pnum(o.encombre);});return n; }
   // LES CASES QU'OCCUPE UN OBJET. D'ordinaire une seule, celle de son
   // emplacement ; mais un vêtement « Haut + Bas » (une robe) tient le haut ET
   // le bas, et une arme à deux mains les deux mains. Son emplacement « ou »
@@ -406,25 +406,32 @@
   // chacun un nombre, avec l'encombrance au plus qu'un emplacement accepte.
   // Un emplacement tient UN exemplaire, et ne compte dans aucune capacité.
   function porteurEp(lieu, objets) {
-    var out = null, cas = lieu === "ceint" ? "ceinture" : "dos";
+    var out = null, cas = "ceinture";
+    if(lieu==="sacep"||String(lieu).indexOf("sacep:")===0)return window.OwdInventoryData.bagFor(objets||state.inv.objets,lieu);
     if(String(lieu).indexOf("attache:")===0)return (objets||state.inv.objets).filter(function(o){return o.ref===lieu.slice(8)&&!o.dans&&pnum(o.qte)===1&&o.typeObjet==="survetement"&&o.ou!=="mainG"&&o.ou!=="mainD"&&window.OwdInventoryData.equipmentCases(o).indexOf(o.ou)>=0;})[0]||null;
     (objets || state.inv.objets).forEach(function (o) {
-      if (!out && !o.dans && pnum(o.qte)===1 && o.ou === cas && (lieu === "ceint" ? o.ceint : o.sac)) out = o;
+      if (!out && !o.dans && pnum(o.qte)===1 && o.ou === cas && o.ceint) out = o;
     });
     return out;
   }
   function nbEp(lieu, objets) { var p = porteurEp(lieu, objets); return p ? p.ep : 0; }
   function ebMaxEp(lieu, objets) { var p = porteurEp(lieu, objets); return p ? (p.tailleAccroche || (p.sac ? "Moyenne" : "")) : ""; }
   function objetEp(lieu, k) {
-    var out = null;
+    var out = null, bagSlot=lieu==="sacep"||String(lieu).indexOf("sacep:")===0, bag=bagSlot?porteurEp(lieu):null;
     state.inv.objets.forEach(function (o) {
-      if (!out && (!o.dans || (lieu === "sacep" && porteurEp(lieu) && o.dans === porteurEp(lieu).ref)) && o.ou === lieu && o.emp <= k && k < o.emp + invCoutAcc(o,lieu)) out = o;
+      var here=bagSlot?!!bag&&o.ou==="sacep"&&o.dans===bag.ref:!o.dans&&o.ou===lieu;
+      if (!out && here && o.emp <= k && k < o.emp + invCoutAcc(o,lieu)) out = o;
     });
     return out;
   }
   function epPermis(o, lieu, objets) {
     if(pnum(o.qte)<1 || !porteurEp(lieu,objets))return false;
-    return invTailleAccepte(o.taille,ebMaxEp(lieu,objets)) && o !== porteurEp(lieu,objets);
+    var p=porteurEp(lieu,objets);
+    if(!invTailleAccepte(o.taille,ebMaxEp(lieu,objets))||o===p)return false;
+    if(p.sac&&o.ref&&p.ref&&typeof window!=="undefined"&&window.OwdInventoryData){
+      try{if(window.OwdInventoryData.group({objets:objets||state.inv.objets},o.ref).some(function(a){return a.ref===p.ref;}))return false;}catch(e){}
+    }
+    return true;
   }
   // Ce qui n'a plus d'emplacement valable (ceinture ôtée, rang au-delà du
   // nombre, trop encombrant, deux au même rang, une pile) retourne au sac.
@@ -434,16 +441,18 @@
     var pris = {}, rendus = [];
     objets.forEach(function (o) {
       if (o.dans && o.ou !== "sacep") { o.emp = -1; return; }
-      if(o.dans && o.ou === "sacep" && (!porteurEp("sacep",objets)||porteurEp("sacep",objets).ref!==o.dans))return;
+      // Les accroches d'un sac non porté restent avec lui, comme son contenu.
+      var lieu=o.ou==="sacep"&&o.dans?"sacep:"+o.dans:o.ou;
+      if(o.dans&&o.ou==="sacep"&&!porteurEp(lieu,objets))return;
       if (!invEstEp(o.ou)) { o.emp = -1; return; }
-      var cle = o.ou + o.emp;
-      if (o.emp < 0 || o.emp + invCoutAcc(o,o.ou) > nbEp(o.ou, objets) || pris[cle] || (invCoutAcc(o,o.ou)>1 && pris[o.ou+(o.emp+1)]) ||
-          pnum(o.qte) > 1 || !epPermis(o, o.ou, objets)) {
+      var cle = lieu+":"+o.emp;
+      if (o.emp < 0 || o.emp + invCoutAcc(o,lieu) > nbEp(lieu, objets) || pris[cle] || (invCoutAcc(o,lieu)>1 && pris[lieu+":"+(o.emp+1)]) ||
+          pnum(o.qte) > 1 || !epPermis(o, lieu, objets)) {
         o.ou = "sac"; o.emp = -1;
         rendus.push(o);
         return;
       }
-      for(var j=0;j<invCoutAcc(o,o.ou);j++)pris[o.ou+(o.emp+j)]=1;
+      for(var j=0;j<invCoutAcc(o,lieu);j++)pris[lieu+":"+(o.emp+j)]=1;
     });
 
   }
@@ -477,9 +486,8 @@
     vetementsPortes().forEach(function (o) { t += pnum(o.poches); });
     return Math.round(t * 1000) / 1000;
   }
-  function capSac() {
-    var s = objetEn("dos");
-    return s && s.sac ? pnum(s.cap) : 0;
+  function capSac(ref) {
+    return window.OwdInventoryData.bags(state.inv.objets).filter(function(o){return !ref||o.ref===ref;}).reduce(function(n,o){return n+pnum(o.cap);},0);
   }
   // Le poids porté se calcule ICI et nulle part ailleurs : le module
   // d'inventaire lit les mêmes fonctions.
