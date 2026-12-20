@@ -27,7 +27,9 @@
    "abbr": "INT",
    "famille": "maitrise",
    "ouvre": "les sorts du savoir, ceux des runes et des lignes telluriques",
-   "donne": []
+   "donne": [
+    "memoire"
+   ]
   },
   {
    "cle": "Ferveur",
@@ -79,7 +81,7 @@
    ]
   }
  ],
- "moyenneHumaine": 20,
+ "moyenneHumaine": 50,
  "creation": {
   "points": 150,
   "min": 0,
@@ -113,6 +115,7 @@
  },
  "maximumCarac": {
   "parPrestige": 100,
+  "totalParPrestige": 600,
   "decalage": 1,
   "illimite": 10
  },
@@ -195,64 +198,64 @@
    "cle": "pv",
    "libelle": "Points de vie",
    "abbr": "PV",
-   "base": 80,
+   "base": 50,
    "carac": "Vigueur",
    "facteur": 1,
-   "formule": "Points de vie = 80 + Vigueur"
+   "formule": "Points de vie = 50 + Vigueur"
   },
   {
    "cle": "pe",
    "libelle": "Points d'endurance",
    "abbr": "PE",
-   "base": 80,
+   "base": 50,
    "carac": "Endurance",
    "facteur": 1,
-   "formule": "Points d'endurance = 80 + Endurance"
+   "formule": "Points d'endurance = 50 + Endurance"
   },
   {
    "cle": "pi",
    "libelle": "Points d'innocence",
    "abbr": "PI",
-   "base": 80,
+   "base": 50,
    "carac": "Ferveur",
    "facteur": 1,
-   "formule": "Points d'innocence = 80 + Ferveur"
+   "formule": "Points d'innocence = 50 + Ferveur"
   },
   {
    "cle": "pr",
    "libelle": "Points de repos",
    "abbr": "PR",
-   "base": 600,
+   "base": 300,
    "carac": "Vigueur",
    "facteur": 10,
-   "formule": "Points de repos = 600 + Vigueur × 10"
+   "formule": "Points de repos = 300 + Vigueur × 10"
   },
   {
    "cle": "ps",
    "libelle": "Points de satiété",
    "abbr": "PS",
-   "base": 900,
+   "base": 450,
    "carac": "Endurance",
    "facteur": 15,
-   "formule": "Points de satiété = 900 + Endurance × 15"
+   "formule": "Points de satiété = 450 + Endurance × 15"
   },
   {
    "cle": "ph",
    "libelle": "Points d'hydratation",
    "abbr": "PH",
-   "base": 300,
+   "base": 150,
    "carac": "Endurance",
    "facteur": 5,
-   "formule": "Points d'hydratation = 300 + Endurance × 5"
+   "formule": "Points d'hydratation = 150 + Endurance × 5"
   },
   {
    "cle": "charge",
    "libelle": "Charge",
    "abbr": "CHG",
-   "base": 30,
+   "base": 0,
    "carac": "Force",
    "facteur": 1,
-   "formule": "Charge = 30 + Force"
+   "formule": "Charge = Force"
   },
   {
    "cle": "acces",
@@ -261,6 +264,16 @@
    "base": 0,
    "carac": "Dexterite",
    "formule": "Accès rapides = Dextérité ÷ 5, arrondi à l'inférieur",
+   "diviseur": 5,
+   "arrondi": "bas"
+  },
+  {
+   "cle": "memoire",
+   "libelle": "Mémoire",
+   "abbr": "MEM",
+   "base": 0,
+   "carac": "Intelligence",
+   "formule": "Mémoire = Intelligence ÷ 5, arrondi à l'inférieur",
    "diviseur": 5,
    "arrondi": "bas"
   },
@@ -287,10 +300,10 @@
    "cle": "expo",
    "libelle": "Exposition",
    "abbr": "EXP",
-   "base": 100,
+   "base": 50,
    "carac": "Resistance",
    "facteur": 1,
-   "formule": "Exposition = de −(100 + Résistance) à +(100 + Résistance)",
+   "formule": "Exposition = de −(50 + Résistance) à +(50 + Résistance)",
    "signe": true
   },
   {

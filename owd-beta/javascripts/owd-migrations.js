@@ -1657,6 +1657,28 @@
     }
   });
 
+  // Les rangs sont déjà identifiés individuellement depuis le schéma 19.
+  function parcoursMemoire(s,fn){
+    (s.techniques||[]).forEach(function(a){(a&&a.techniques||[]).forEach(function(t){
+      (t&&t.rangs||[]).forEach(function(r){if(r&&typeof r==="object")fn(r);});
+    });});
+  }
+  OwdMigr.ajouter({schema:25,
+    titre:"Mémoire et nouvelle échelle des caractéristiques",
+    notes:"Les capacités sont recalculées selon les nouvelles règles. Les points déjà répartis et achetés sont conservés ; la création reste à 150 points, au maximum 50 par caractéristique. Les rangs acquis peuvent être mémorisés individuellement (initialement désactivés).",
+    monter:function(s,ctx){
+      var retour=ctx.reprendre("memoire-schema25")||[];
+      parcoursMemoire(s,function(r){r.memoire=r.memoire===true||retour.indexOf(r.id)>=0;});
+      return s;
+    },
+    descendre:function(s,ctx){
+      var memorises=[];
+      parcoursMemoire(s,function(r){if(r.memoire===true)memorises.push(r.id);delete r.memoire;});
+      if(memorises.length&&!ctx.grenier("memoire-schema25",memorises))ctx.perte("Mémoire","Les rangs mémorisés ne sont pas représentables dans l'ancienne version.");
+      return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));
