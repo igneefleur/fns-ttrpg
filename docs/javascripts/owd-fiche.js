@@ -82,8 +82,8 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.2.0b";
-  var SCHEMA = 25;
+  var RELEASE = "5.2.2b";
+  var SCHEMA = 26;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
   // caractéristiques est ouverte mais serrée (50 est la moyenne humaine), un
@@ -94,6 +94,8 @@
   // ajout : ×1000 sur un maximum de points de repos dépasserait le million, et
   // un nombre qu'on ne peut plus lire n'est plus un réglage.
   var MULT_BORNE = 999;
+
+  var SEXES_PERSONNAGE = ["Homme", "Femme", "Hermaphrodite", "Autre"];
 
   var TAILLES_PERSONNAGE = [
     ["microscopique", "Microscopique"], ["infime", "Infime"],
@@ -367,7 +369,7 @@
       v: SCHEMA, rel: RELEASE,
 
       // ---- identité ----
-      name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "", genre: "",
+      name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "Homme", genre: "",
       background: "", notes: { format: 1, messages: [] },
 
       // ---- expérience ----
@@ -728,6 +730,8 @@
     // ---- identité et textes ----
     ["name", "portrait", "espece", "taille", "age", "sexe", "genre", "background", "de"]
       .forEach(function (k) { s[k] = s[k] == null ? "" : String(s[k]); });
+    // Le sexe est un choix fermé depuis le schéma 26 ; pas de valeur libre.
+    if (SEXES_PERSONNAGE.indexOf(s.sexe) < 0) s.sexe = "Homme";
     s.notes = normaliseNotes(s.notes);
     if (!s.de) s.de = DE_DEFAUT;
     s.xpTotal = Math.max(0, num(s.xpTotal, 0));
@@ -1772,7 +1776,7 @@
   // conserver l'état et autoriser une diminution, ne jamais effacer les investissements.
   function caracTotalMaximum() {
     var r=D().maximumCarac;
-    return !r||!r.totalParPrestige||prestige()>=r.illimite?Infinity:r.totalParPrestige*(prestige()+r.decalage);
+    return !r||!r.totalParPrestige?Infinity:r.totalParPrestige*(prestige()+r.decalage);
   }
   function caracTotalInvesti() {
     return caracsOrdre().reduce(function(t,c){return t+caracVal(c);},0);
@@ -4110,8 +4114,13 @@
     idBox.appendChild(fld("Taille", taille, "c2"));
     idBox.appendChild(fld("Âge", textInput(function () { return state.age; },
       function (v) { state.age = v; }), "c2"));
-    idBox.appendChild(fld("Sexe", textInput(function () { return state.sexe; },
-      function (v) { state.sexe = v; }), "c2"));
+    var sexe = el("select", "pc-select pc-sexe"); sexe.setAttribute("aria-label", "Sexe");
+    SEXES_PERSONNAGE.forEach(function (v) {
+      var op = el("option", null, v); op.value = v; op.selected = state.sexe === v; sexe.appendChild(op);
+    });
+    sexe.addEventListener("change", function () { state.sexe = sexe.value; refresh(); });
+    hooks.push(function () { if (document.activeElement !== sexe) sexe.value = state.sexe; });
+    idBox.appendChild(fld("Sexe", sexe, "c2"));
     idBox.appendChild(fld("Genre", textInput(function () { return state.genre; },
       function (v) { state.genre = v; }), "c2"));
 
@@ -4120,12 +4129,13 @@
     function meter(label, getUsed, getTotal, titre, totalInput, unite) {
       var m = el("span", "pc-meter");
       m.appendChild(el("span", null, label));
-      var b = el("b", null, "");
-      m.appendChild(b);
-      if(totalInput){m.appendChild(el("span",null,"/"));m.appendChild(totalInput);}
-      var bar = el("span", "bar");
+      var bar = el("span", "bar pc-id-jauge");
       var fill = el("i");
       bar.appendChild(fill);
+      var contenu = el("span", "pc-id-jauge-valeur");
+      var b = el("b", null, ""); contenu.appendChild(b);
+      if(totalInput){contenu.appendChild(el("span",null,"/"));contenu.appendChild(totalInput);}
+      bar.appendChild(contenu);
       m.appendChild(bar);
       if (titre) m.title = titre;
       hooks.push(function () {
@@ -4134,7 +4144,7 @@
         var over = used > total;
         b.classList.toggle("over", over);
         fill.classList.toggle("over", over);
-        fill.style.width = clamp(total ? (used / total) * 100 : 0, 0, 100) + "%";
+        fill.style.width = clamp(total ? (used / total) * 100 : (over ? 100 : 0), 0, 100) + "%";
       });
       return m;
     }
@@ -4170,14 +4180,15 @@
       if (isFinite(v)) { state.xpTotal = Math.max(0, v); refresh(); }
     });
     hooks.push(function () { if (document.activeElement !== xpIn) xpIn.value = state.xpTotal; });
-    var ruptureColumn=el('div','pc-id-rupture-prestige');
-    ruptureColumn.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
-    var prestigeInput=el('input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
+    var prestigeInput=el('input','pc-id-prestige-input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
     prestigeInput.addEventListener('input',function(){var n=Number(prestigeInput.value);if(prestigeInput.value!==''&&Number.isSafeInteger(n)&&n>=0){state.prestige=n;refresh();}});
     prestigeInput.addEventListener('blur',function(){prestigeInput.value=prestige();});
     hooks.push(function(){if(document.activeElement!==prestigeInput)prestigeInput.value=prestige();});
-    ruptureColumn.appendChild(fld('Prestige',prestigeInput));mrow.appendChild(ruptureColumn);
-    mrow.appendChild(meter("XP dépensé",xpDepense,function(){return state.xpTotal;},"Expérience dépensée / totale",xpIn));
+    var prestigeMeter=el('label','pc-meter pc-id-prestige');
+    prestigeMeter.appendChild(el('span',null,'Prestige'));prestigeMeter.appendChild(prestigeInput);
+    mrow.appendChild(prestigeMeter);
+    mrow.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
+    mrow.appendChild(meter("XP dépensée",xpDepense,function(){return state.xpTotal;},"Expérience dépensée / totale",xpIn));
     var mrow2=el("div","pc-id-meters pc-id-portage");
     mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));
     mrow2.appendChild(meter("Accès rapides",accesPris,accesRapides,"Accès rapides utilisés / maximum"));

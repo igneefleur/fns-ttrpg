@@ -247,7 +247,7 @@ def _caracs(txt):
 
 
 def _creation(txt):
-    """« répartit 150 points entre les huit caractéristiques. Chacune reçoit de
+    """« répartit 200 points entre les huit caractéristiques. Chacune reçoit de
     0 à 50 points » : le budget de départ et les deux bornes d'une
     caractéristique à la création."""
     corps = _section(txt, "La création", "création")
@@ -265,10 +265,9 @@ def _maximum_caracs(txt):
     illimite = int(_un(r"À partir du prestige (\d+), ce maximum est sans limite", corps, "maximum : prestige sans limite").group(1))
     if int(regle.group(3)) != illimite - 1:
         raise ErreurRegles("maximum : les prestiges limités et illimités ne se suivent pas")
-    total = _un(r"plafond total des huit caractéristiques vaut (\d+) × \(prestige \+ (\d+)\) jusqu'au prestige (\d+)", corps, "maximum : plafond total")
-    total_illimite = int(_un(r"À partir du prestige (\d+), ce maximum total est sans limite", corps, "maximum total : prestige sans limite").group(1))
-    if int(total.group(2)) != int(regle.group(2)) or int(total.group(3)) != illimite - 1 or total_illimite != illimite:
-        raise ErreurRegles("maximum total : les prestiges ne correspondent pas au plafond individuel")
+    total = _un(r"plafond total des huit caractéristiques vaut (\d+) × \(prestige \+ (\d+)\) à tous les prestiges, sans exception", corps, "maximum : plafond total")
+    if int(total.group(2)) != int(regle.group(2)):
+        raise ErreurRegles("maximum total : le décalage ne correspond pas au plafond individuel")
     return {"parPrestige": int(regle.group(1)), "totalParPrestige": int(total.group(1)), "decalage": int(regle.group(2)), "illimite": illimite}
 
 

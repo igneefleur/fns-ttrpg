@@ -13,8 +13,8 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.2.0b";
-  var SCHEMA = 25;
+  var RELEASE = "5.2.2b";
+  var SCHEMA = 26;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
   // caractéristiques est ouverte mais serrée (50 est la moyenne humaine), un
@@ -25,6 +25,8 @@
   // ajout : ×1000 sur un maximum de points de repos dépasserait le million, et
   // un nombre qu'on ne peut plus lire n'est plus un réglage.
   var MULT_BORNE = 999;
+
+  var SEXES_PERSONNAGE = ["Homme", "Femme", "Hermaphrodite", "Autre"];
 
   var TAILLES_PERSONNAGE = [
     ["microscopique", "Microscopique"], ["infime", "Infime"],

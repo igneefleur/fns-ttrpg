@@ -42,7 +42,7 @@ La Chance donne une réserve que le personnage dépense pour infléchir un résu
 
 ### La création {#la-creation}
 
-À la création, le joueur répartit 150 points entre les huit caractéristiques. Chacune reçoit de 0 à 50 points. Sur une nouvelle fiche, les huit caractéristiques commencent à 0 avant la répartition.
+À la création, le joueur répartit 200 points entre les huit caractéristiques. Chacune reçoit de 0 à 50 points. Sur une nouvelle fiche, les huit caractéristiques commencent à 0 avant la répartition.
 
 </div>
 
@@ -89,7 +89,7 @@ Le maximum d'une caractéristique vaut 100 × (prestige + 1) jusqu'au prestige 9
 | 9 | 1 000 |
 | 10 et plus | Sans limite |
 
-Le plafond individuel porte sur la somme des points de création et de la valeur acquise. Le plafond total des huit caractéristiques vaut 600 × (prestige + 1) jusqu'au prestige 9. À partir du prestige 10, ce maximum total est sans limite. Les points de création et les points acquis par XP comptent dans le plafond total, sans les bonus d’avantage. Un investissement qui dépasserait l'un de ces plafonds est refusé.
+Le plafond individuel porte sur la somme des points de création et de la valeur acquise. Le plafond total des huit caractéristiques vaut 600 × (prestige + 1) à tous les prestiges, sans exception. À partir du prestige 10, seul le plafond individuel disparaît. Les points de création et les points acquis par XP comptent dans le plafond total, sans les bonus d’avantage. Un investissement qui dépasserait l'un de ces plafonds est refusé.
 
 ### Bonus d'avantage {#bonus-d-avantage}
 

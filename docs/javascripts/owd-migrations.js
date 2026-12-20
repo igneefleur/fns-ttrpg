@@ -1679,6 +1679,33 @@
     }
   });
 
+  OwdMigr.ajouter({schema:26,
+    titre:"Sélecteur de sexe",
+    notes:"Les anciennes fiches commencent avec Homme, quel que soit leur ancien texte. Le texte précédent reste archivé pour un éventuel retour de version. Les autres données d'identité ne changent pas.",
+    monter:function(s,ctx){
+      var retour=ctx.reprendre("sexe-schema26-retour");
+      // Une descente suivie d'une remontée ne réinitialise pas un choix déjà fait.
+      if(retour&&retour.ancien===s.sexe){
+        if(retour.origine)ctx.grenier("sexe-schema26-origine",retour.origine);
+        s.sexe=retour.choix;
+      }else{
+        ctx.grenier("sexe-schema26-origine",{present:Object.prototype.hasOwnProperty.call(s,"sexe"),valeur:s.sexe});
+        s.sexe="Homme";
+      }
+      return s;
+    },
+    descendre:function(s,ctx){
+      var origine=ctx.reprendre("sexe-schema26-origine"),choix=s.sexe;
+      // L'ancienne fiche accepte une chaîne libre. Si le choix est resté
+      // Homme, restaurer le texte d'origine ; sinon conserver le nouveau choix.
+      if(origine&&choix==="Homme"){
+        if(origine.present)s.sexe=origine.valeur;else delete s.sexe;
+      }
+      ctx.grenier("sexe-schema26-retour",{ancien:s.sexe,choix:choix,origine:origine});
+      return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));

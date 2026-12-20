@@ -18,7 +18,7 @@
       v: SCHEMA, rel: RELEASE,
 
       // ---- identité ----
-      name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "", genre: "",
+      name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "Homme", genre: "",
       background: "", notes: { format: 1, messages: [] },
 
       // ---- expérience ----

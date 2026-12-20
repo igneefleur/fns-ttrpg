@@ -93,7 +93,7 @@
   // conserver l'état et autoriser une diminution, ne jamais effacer les investissements.
   function caracTotalMaximum() {
     var r=D().maximumCarac;
-    return !r||!r.totalParPrestige||prestige()>=r.illimite?Infinity:r.totalParPrestige*(prestige()+r.decalage);
+    return !r||!r.totalParPrestige?Infinity:r.totalParPrestige*(prestige()+r.decalage);
   }
   function caracTotalInvesti() {
     return caracsOrdre().reduce(function(t,c){return t+caracVal(c);},0);

@@ -125,6 +125,8 @@
     // ---- identité et textes ----
     ["name", "portrait", "espece", "taille", "age", "sexe", "genre", "background", "de"]
       .forEach(function (k) { s[k] = s[k] == null ? "" : String(s[k]); });
+    // Le sexe est un choix fermé depuis le schéma 26 ; pas de valeur libre.
+    if (SEXES_PERSONNAGE.indexOf(s.sexe) < 0) s.sexe = "Homme";
     s.notes = normaliseNotes(s.notes);
     if (!s.de) s.de = DE_DEFAUT;
     s.xpTotal = Math.max(0, num(s.xpTotal, 0));

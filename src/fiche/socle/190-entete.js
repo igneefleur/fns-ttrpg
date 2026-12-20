@@ -210,8 +210,13 @@
     idBox.appendChild(fld("Taille", taille, "c2"));
     idBox.appendChild(fld("Âge", textInput(function () { return state.age; },
       function (v) { state.age = v; }), "c2"));
-    idBox.appendChild(fld("Sexe", textInput(function () { return state.sexe; },
-      function (v) { state.sexe = v; }), "c2"));
+    var sexe = el("select", "pc-select pc-sexe"); sexe.setAttribute("aria-label", "Sexe");
+    SEXES_PERSONNAGE.forEach(function (v) {
+      var op = el("option", null, v); op.value = v; op.selected = state.sexe === v; sexe.appendChild(op);
+    });
+    sexe.addEventListener("change", function () { state.sexe = sexe.value; refresh(); });
+    hooks.push(function () { if (document.activeElement !== sexe) sexe.value = state.sexe; });
+    idBox.appendChild(fld("Sexe", sexe, "c2"));
     idBox.appendChild(fld("Genre", textInput(function () { return state.genre; },
       function (v) { state.genre = v; }), "c2"));
 
@@ -220,12 +225,13 @@
     function meter(label, getUsed, getTotal, titre, totalInput, unite) {
       var m = el("span", "pc-meter");
       m.appendChild(el("span", null, label));
-      var b = el("b", null, "");
-      m.appendChild(b);
-      if(totalInput){m.appendChild(el("span",null,"/"));m.appendChild(totalInput);}
-      var bar = el("span", "bar");
+      var bar = el("span", "bar pc-id-jauge");
       var fill = el("i");
       bar.appendChild(fill);
+      var contenu = el("span", "pc-id-jauge-valeur");
+      var b = el("b", null, ""); contenu.appendChild(b);
+      if(totalInput){contenu.appendChild(el("span",null,"/"));contenu.appendChild(totalInput);}
+      bar.appendChild(contenu);
       m.appendChild(bar);
       if (titre) m.title = titre;
       hooks.push(function () {
@@ -234,7 +240,7 @@
         var over = used > total;
         b.classList.toggle("over", over);
         fill.classList.toggle("over", over);
-        fill.style.width = clamp(total ? (used / total) * 100 : 0, 0, 100) + "%";
+        fill.style.width = clamp(total ? (used / total) * 100 : (over ? 100 : 0), 0, 100) + "%";
       });
       return m;
     }
@@ -270,14 +276,15 @@
       if (isFinite(v)) { state.xpTotal = Math.max(0, v); refresh(); }
     });
     hooks.push(function () { if (document.activeElement !== xpIn) xpIn.value = state.xpTotal; });
-    var ruptureColumn=el('div','pc-id-rupture-prestige');
-    ruptureColumn.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
-    var prestigeInput=el('input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
+    var prestigeInput=el('input','pc-id-prestige-input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
     prestigeInput.addEventListener('input',function(){var n=Number(prestigeInput.value);if(prestigeInput.value!==''&&Number.isSafeInteger(n)&&n>=0){state.prestige=n;refresh();}});
     prestigeInput.addEventListener('blur',function(){prestigeInput.value=prestige();});
     hooks.push(function(){if(document.activeElement!==prestigeInput)prestigeInput.value=prestige();});
-    ruptureColumn.appendChild(fld('Prestige',prestigeInput));mrow.appendChild(ruptureColumn);
-    mrow.appendChild(meter("XP dépensé",xpDepense,function(){return state.xpTotal;},"Expérience dépensée / totale",xpIn));
+    var prestigeMeter=el('label','pc-meter pc-id-prestige');
+    prestigeMeter.appendChild(el('span',null,'Prestige'));prestigeMeter.appendChild(prestigeInput);
+    mrow.appendChild(prestigeMeter);
+    mrow.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
+    mrow.appendChild(meter("XP dépensée",xpDepense,function(){return state.xpTotal;},"Expérience dépensée / totale",xpIn));
     var mrow2=el("div","pc-id-meters pc-id-portage");
     mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));
     mrow2.appendChild(meter("Accès rapides",accesPris,accesRapides,"Accès rapides utilisés / maximum"));

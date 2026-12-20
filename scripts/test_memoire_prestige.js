@@ -9,7 +9,7 @@ from hooks.owd_creation import _caracs,_creation,_progression,_maximum_caracs,_c
 p=Path('docs/content/regles/base'); s=(p/'caracteristiques.md').read_text(encoding='utf8'); c=_caracs(s)
 print(json.dumps(dict(creation=_creation(s),progressionCarac=_progression(s),maximumCarac=_maximum_caracs(s),capacites=_capacites((p/'capacites-physiques.md').read_text(encoding='utf8'),c))))`],{encoding:'utf8'}));
 const state=M.blank(),ctx={state,window:{OwdInventoryData:require('../docs/javascripts/owd-inventaire-data.js')},D:()=>data,num:(n,d)=>n!==null&&n!==''&&Number.isFinite(Number(n))?Number(n):d,clamp:(n,a,b)=>Math.max(a,Math.min(b,n)),caracsOrdre:()=>Object.keys(state.caracs),pub:(_,v)=>v,aClef:(o,k)=>Object.hasOwn(o,k),capDef:k=>data.capacites.find(c=>c.cle===k)};ctx.MULT_BORNE=999;vm.createContext(ctx);vm.runInContext(fs.readFileSync('src/fiche/socle/080-calculs-capacites.js','utf8'),ctx);
-assert.equal(ctx.creationPoints(),150);assert.equal(data.creation.max,50);
+assert.equal(ctx.creationPoints(),200);assert.equal(data.creation.max,50);
 Object.keys(state.caracs).forEach(c=>state.caracsXp[c]=50);
 for(const [k,v] of Object.entries({pv:100,pe:100,pi:100,pr:800,ps:1200,ph:400,expo:100,charge:50,pc:10,acces:10,memoire:10,contenance:40,pm:0}))assert.equal(ctx.capAuto(k),v,k);
 state.caracsXp.Intelligence=14;assert.equal(ctx.memoireMax(),2);
@@ -22,5 +22,17 @@ const old=M.blank();old.v=24;old.caracs.Force=40;old.caracsXp.Force=20;old.techn
 // 100 de création + 500 points achetés : seuls les investissements comptent.
 Object.keys(state.caracs).forEach(c=>{state.caracs[c]=0;state.caracsXp[c]=0;});state.caracs.Force=50;state.caracs.Dexterite=50;state.caracsXp.Force=50;state.caracsXp.Dexterite=50;
 Object.keys(state.caracs).filter(c=>!['Force','Dexterite'].includes(c)).slice(0,4).forEach(c=>state.caracsXp[c]=100);
-state.caracsLeviers={avantage:{a1:{Force:100}}};assert.equal(ctx.caracTotal('Force'),200);assert.equal(ctx.caracTotalInvesti(),600);assert.equal(ctx.caracTotalMaximum(),600);assert.equal(ctx.verifieInvestissementCarac('Force',51),'individuel');assert.equal(ctx.verifieInvestissementCarac('Chance',1),'total');assert.equal(ctx.verifieInvestissementCarac('Force',49),null);state.prestige=1;assert.equal(ctx.caracTotalMaximum(),1200);assert.equal(ctx.verifieInvestissementCarac('Chance',1),null);state.prestige=10;assert.equal(ctx.caracTotalMaximum(),Infinity);
-console.log('OK Mémoire, réserves, sauvegarde compacte, migration réversible et plafond total de prestige.');
+state.caracsLeviers={avantage:{a1:{Force:100}}};assert.equal(ctx.caracTotal('Force'),200);assert.equal(ctx.caracTotalInvesti(),600);assert.equal(ctx.caracTotalMaximum(),600);assert.equal(ctx.verifieInvestissementCarac('Force',51),'individuel');assert.equal(ctx.verifieInvestissementCarac('Chance',1),'total');assert.equal(ctx.verifieInvestissementCarac('Force',49),null);state.prestige=1;assert.equal(ctx.caracTotalMaximum(),1200);assert.equal(ctx.verifieInvestissementCarac('Chance',1),null);state.prestige=10;assert.equal(ctx.caracMaximum('Force'),Infinity);assert.equal(ctx.caracTotalMaximum(),6600);
+// Le maximum individuel est ouvert au prestige 10, MAIS le total reste fini.
+state.caracsXp.Force+=6000;assert.equal(ctx.caracTotalInvesti(),6600);assert.equal(ctx.verifieInvestissementCarac('Force',state.caracsXp.Force+1),'total');assert.equal(ctx.verifieInvestissementCarac('Force',state.caracsXp.Force-1),null);
+state.prestige=11;assert.equal(ctx.caracTotalMaximum(),7200);assert.equal(ctx.verifieInvestissementCarac('Force',state.caracsXp.Force+1),null);state.prestige=100;assert.equal(ctx.caracTotalMaximum(),60600);
+// Le nouveau choix se réinitialise à Homme sur une ancienne fiche, mais pas
+// à chaque relecture ni lors d'une remontée après un changement de version.
+assert.equal(M.blank().sexe,'Homme');
+for(const texte of ['', 'Femme', 'Ancien texte libre']){
+ const o=M.blank();o.v=25;o.sexe=texte;o.genre='identité préservée';const m=Migr.appliquer(o,25,26);assert.ok(m.ok);assert.equal(m.state.sexe,'Homme');assert.equal(m.state.genre,o.genre);
+ const d=Migr.appliquer(m.state,26,25);assert.ok(d.ok);assert.equal(d.state.sexe,texte);
+ const r=Migr.appliquer(d.state,25,26);assert.ok(r.ok);assert.equal(r.state.sexe,'Homme');
+ m.state.sexe='Hermaphrodite';const chosen=Migr.appliquer(m.state,26,25);assert.ok(chosen.ok);const again=Migr.appliquer(chosen.state,25,26);assert.ok(again.ok);assert.equal(again.state.sexe,'Hermaphrodite');assert.equal(C.read(C.encode(again.state)).state.sexe,'Hermaphrodite');
+}
+console.log('OK Mémoire, réserves, sauvegarde compacte, migration du sexe et plafond cumulé à tous les prestiges.');
