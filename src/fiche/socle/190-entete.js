@@ -279,7 +279,10 @@
     var prestigeInput=el('input','pc-id-prestige-input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
     prestigeInput.addEventListener('input',function(){var n=Number(prestigeInput.value);if(prestigeInput.value!==''&&Number.isSafeInteger(n)&&n>=0){state.prestige=n;refresh();}});
     prestigeInput.addEventListener('blur',function(){prestigeInput.value=prestige();});
-    hooks.push(function(){if(document.activeElement!==prestigeInput)prestigeInput.value=prestige();});
+    hooks.push(function(){
+      if(document.activeElement!==prestigeInput)prestigeInput.value=prestige();
+      prestigeInput.style.width=Math.max(3.5,String(prestigeInput.value).length+1.4)+"ch";
+    });
     var prestigeMeter=el('label','pc-meter pc-id-prestige');
     prestigeMeter.appendChild(el('span',null,'Prestige'));prestigeMeter.appendChild(prestigeInput);
     mrow.appendChild(prestigeMeter);

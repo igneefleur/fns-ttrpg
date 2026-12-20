@@ -9,6 +9,10 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  const read=()=>p.evaluate(()=>JSON.parse(__owdLocalStorage.getItem('owd-perso')));
  async function change(code){await p.evaluate(code=>{const s=JSON.parse(__owdLocalStorage.getItem('owd-perso'));new Function('s',code)(s);Owd.__recoitEtat(s);},code);}
  const eff=p.locator('[data-module="effondrement"]'),active=eff.getByLabel('Effets d’effondrement appliqués');
+ const pv=p.locator('[data-module="pv"]'),tauxPv=pv.locator('.pc-vital-taux'),gearPv=pv.locator('.pc-gear');
+ assert.equal(await tauxPv.isVisible(),false);await gearPv.click();assert.equal(await tauxPv.isVisible(),true);assert.deepEqual(await tauxPv.locator('.pc-info').allInnerTexts(),['PERTE 100 %','GAIN 100 %']);
+ const gainPv=pv.locator('.pc-vital-sources:last-child input');await gainPv.fill('20');await gearPv.click();assert.equal(await tauxPv.isVisible(),true);assert.equal(await tauxPv.locator('.pc-info').last().innerText(),'GAIN 120 %');
+ await gearPv.click();await gainPv.fill('');await gearPv.click();assert.equal(await tauxPv.isVisible(),false);assert.equal(await eff.locator('.pc-vital-taux').isVisible(),true);
  assert.equal(await p.locator('[data-module="recuperation"] .pc-rec-row:not(.head)').count(),35);assert.equal(await active.isVisible(),false);
  await change("s.effParties={pr:{mod:3},ps:{mod:2},ph:{mod:1},charge:{mod:2},contenance:{mod:1},froid:{mod:4},chaud:{mod:5}};s.effAlcool=2");
  const disposition=await eff.evaluate(n=>{

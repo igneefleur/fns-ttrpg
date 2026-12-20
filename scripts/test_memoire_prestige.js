@@ -28,11 +28,15 @@ state.caracsXp.Force+=6000;assert.equal(ctx.caracTotalInvesti(),6600);assert.equ
 state.prestige=11;assert.equal(ctx.caracTotalMaximum(),7200);assert.equal(ctx.verifieInvestissementCarac('Force',state.caracsXp.Force+1),null);state.prestige=100;assert.equal(ctx.caracTotalMaximum(),60600);
 // Le nouveau choix se réinitialise à Homme sur une ancienne fiche, mais pas
 // à chaque relecture ni lors d'une remontée après un changement de version.
-assert.equal(M.blank().sexe,'Homme');
+assert.equal(M.blank().sexe,'Masculin');
 for(const texte of ['', 'Femme', 'Ancien texte libre']){
  const o=M.blank();o.v=25;o.sexe=texte;o.genre='identité préservée';const m=Migr.appliquer(o,25,26);assert.ok(m.ok);assert.equal(m.state.sexe,'Homme');assert.equal(m.state.genre,o.genre);
  const d=Migr.appliquer(m.state,26,25);assert.ok(d.ok);assert.equal(d.state.sexe,texte);
  const r=Migr.appliquer(d.state,25,26);assert.ok(r.ok);assert.equal(r.state.sexe,'Homme');
  m.state.sexe='Hermaphrodite';const chosen=Migr.appliquer(m.state,26,25);assert.ok(chosen.ok);const again=Migr.appliquer(chosen.state,25,26);assert.ok(again.ok);assert.equal(again.state.sexe,'Hermaphrodite');assert.equal(C.read(C.encode(again.state)).state.sexe,'Hermaphrodite');
 }
+for(const [ancien,nouveau] of [['Homme','Masculin'],['Femme','Féminin'],['Hermaphrodite','Hermaphrodite'],['Autre','Autre']]){
+  const old=M.blank();old.v=26;old.sexe=ancien;old.genre='test';const up=Migr.appliquer(old,26,27);assert.ok(up.ok);assert.equal(up.state.sexe,nouveau);assert.equal(up.state.genre,'test');const down=Migr.appliquer(up.state,27,26);assert.ok(down.ok);assert.equal(down.state.sexe,ancien);
+}
+const aucun=M.blank();aucun.sexe='Aucun';const retour26=Migr.appliquer(aucun,27,26);assert.ok(retour26.ok);assert.equal(retour26.state.sexe,'Autre');const reprise27=Migr.appliquer(retour26.state,26,27);assert.ok(reprise27.ok);assert.equal(reprise27.state.sexe,'Aucun');assert.equal(C.read(C.encode(reprise27.state)).state.sexe,'Aucun');
 console.log('OK Mémoire, réserves, sauvegarde compacte, migration du sexe et plafond cumulé à tous les prestiges.');

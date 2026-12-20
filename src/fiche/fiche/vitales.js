@@ -67,12 +67,13 @@
     return tete;
   }
 
-  function ajouteBandeauTaux(scope, nom, reglages, supplement) {
+  function ajouteBandeauTaux(scope, nom, reglages, supplement, masquerNeutres) {
     var taux = el("div", "pc-segs pc-vital-taux");
     var edition = el("div", "pc-vital-reglages pc-edit-only");
     var detail = el("div", "pc-vital-detail-taux");
     edition.appendChild(detail);
-    reglages.forEach(function (reglage) {
+    var totaux = [];
+    reglages.forEach(function (reglage, index) {
       var libelle = reglage[0], cle = reglage[1], lire = reglage[2];
       var total = el("span", "c pc-info");
       taux.appendChild(total);
@@ -93,10 +94,16 @@
 
       hooks.push(function () {
         var t = lire(), effet = Number(fmtP(t.eft));
+        totaux[index] = t.total;
         total.textContent = libelle + " " + fmtP(t.total) + " %";
         base.textContent = fmtP(t.base);
         effets.textContent = effet ? sign(effet) : "0";
       });
+    });
+    // Garder les noeuds et leurs valeurs : le rouage change juste la classe
+    // editing. On ne masque que le bandeau Perte/Gain, jamais Effondrement.
+    if (masquerNeutres) hooks.push(function () {
+      taux.classList.toggle("pc-taux-neutres", totaux.length === reglages.length && totaux.every(function(v){ return Math.abs(v - 100) < 1e-8; }));
     });
     scope.appendChild(taux);
     if (supplement) edition.appendChild(supplement);
@@ -112,7 +119,7 @@
         function (v) { return clamp(Math.floor(v), 0, sacrificeTelluriqueMax()); }));
     }
     ajouteBandeauTaux(scope, nom, [["Perte", cle, function () { return detail("perte"); }],
-      ["Gain", "gain_" + cle, function () { return detail("gain"); }]], sacrifice);
+      ["Gain", "gain_" + cle, function () { return detail("gain"); }]], sacrifice, true);
     function detail(sens) {
       var t = tauxReserve(cle, sens);
       return { base: 100 + t.art + t.eqp, eft: t.eft, total: t.total };
