@@ -1706,6 +1706,27 @@
     }
   });
 
+  OwdMigr.ajouter({schema:27,
+    titre:"Libellés du sexe et option Aucun",
+    notes:"Homme devient Masculin et Femme devient Féminin. Aucun est un nouveau choix. Les autres choix et le genre restent inchangés.",
+    monter:function(s,ctx){
+      var aucun=ctx.reprendre("sexe-schema27-aucun");
+      if(s.sexe==="Homme")s.sexe="Masculin";
+      else if(s.sexe==="Femme")s.sexe="Féminin";
+      else if(s.sexe==="Autre"&&aucun)s.sexe="Aucun";
+      return s;
+    },
+    descendre:function(s,ctx){
+      if(s.sexe==="Masculin")s.sexe="Homme";
+      else if(s.sexe==="Féminin")s.sexe="Femme";
+      else if(s.sexe==="Aucun"){
+        ctx.grenier("sexe-schema27-aucun",true);
+        s.sexe="Autre";
+      }
+      return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));

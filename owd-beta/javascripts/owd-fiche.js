@@ -82,8 +82,8 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.2.2b";
-  var SCHEMA = 26;
+  var RELEASE = "5.2.3b";
+  var SCHEMA = 27;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
   // caractéristiques est ouverte mais serrée (50 est la moyenne humaine), un
@@ -95,7 +95,7 @@
   // un nombre qu'on ne peut plus lire n'est plus un réglage.
   var MULT_BORNE = 999;
 
-  var SEXES_PERSONNAGE = ["Homme", "Femme", "Hermaphrodite", "Autre"];
+  var SEXES_PERSONNAGE = ["Masculin", "Féminin", "Hermaphrodite", "Aucun", "Autre"];
 
   var TAILLES_PERSONNAGE = [
     ["microscopique", "Microscopique"], ["infime", "Infime"],
@@ -369,7 +369,7 @@
       v: SCHEMA, rel: RELEASE,
 
       // ---- identité ----
-      name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "Homme", genre: "",
+      name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "Masculin", genre: "",
       background: "", notes: { format: 1, messages: [] },
 
       // ---- expérience ----
@@ -731,7 +731,9 @@
     ["name", "portrait", "espece", "taille", "age", "sexe", "genre", "background", "de"]
       .forEach(function (k) { s[k] = s[k] == null ? "" : String(s[k]); });
     // Le sexe est un choix fermé depuis le schéma 26 ; pas de valeur libre.
-    if (SEXES_PERSONNAGE.indexOf(s.sexe) < 0) s.sexe = "Homme";
+    if (s.sexe === "Homme") s.sexe = "Masculin";
+    if (s.sexe === "Femme") s.sexe = "Féminin";
+    if (SEXES_PERSONNAGE.indexOf(s.sexe) < 0) s.sexe = "Masculin";
     s.notes = normaliseNotes(s.notes);
     if (!s.de) s.de = DE_DEFAUT;
     s.xpTotal = Math.max(0, num(s.xpTotal, 0));
@@ -4183,7 +4185,10 @@
     var prestigeInput=el('input','pc-id-prestige-input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
     prestigeInput.addEventListener('input',function(){var n=Number(prestigeInput.value);if(prestigeInput.value!==''&&Number.isSafeInteger(n)&&n>=0){state.prestige=n;refresh();}});
     prestigeInput.addEventListener('blur',function(){prestigeInput.value=prestige();});
-    hooks.push(function(){if(document.activeElement!==prestigeInput)prestigeInput.value=prestige();});
+    hooks.push(function(){
+      if(document.activeElement!==prestigeInput)prestigeInput.value=prestige();
+      prestigeInput.style.width=Math.max(3.5,String(prestigeInput.value).length+1.4)+"ch";
+    });
     var prestigeMeter=el('label','pc-meter pc-id-prestige');
     prestigeMeter.appendChild(el('span',null,'Prestige'));prestigeMeter.appendChild(prestigeInput);
     mrow.appendChild(prestigeMeter);
@@ -6031,12 +6036,13 @@
     return tete;
   }
 
-  function ajouteBandeauTaux(scope, nom, reglages, supplement) {
+  function ajouteBandeauTaux(scope, nom, reglages, supplement, masquerNeutres) {
     var taux = el("div", "pc-segs pc-vital-taux");
     var edition = el("div", "pc-vital-reglages pc-edit-only");
     var detail = el("div", "pc-vital-detail-taux");
     edition.appendChild(detail);
-    reglages.forEach(function (reglage) {
+    var totaux = [];
+    reglages.forEach(function (reglage, index) {
       var libelle = reglage[0], cle = reglage[1], lire = reglage[2];
       var total = el("span", "c pc-info");
       taux.appendChild(total);
@@ -6057,10 +6063,16 @@
 
       hooks.push(function () {
         var t = lire(), effet = Number(fmtP(t.eft));
+        totaux[index] = t.total;
         total.textContent = libelle + " " + fmtP(t.total) + " %";
         base.textContent = fmtP(t.base);
         effets.textContent = effet ? sign(effet) : "0";
       });
+    });
+    // Garder les noeuds et leurs valeurs : le rouage change juste la classe
+    // editing. On ne masque que le bandeau Perte/Gain, jamais Effondrement.
+    if (masquerNeutres) hooks.push(function () {
+      taux.classList.toggle("pc-taux-neutres", totaux.length === reglages.length && totaux.every(function(v){ return Math.abs(v - 100) < 1e-8; }));
     });
     scope.appendChild(taux);
     if (supplement) edition.appendChild(supplement);
@@ -6076,7 +6088,7 @@
         function (v) { return clamp(Math.floor(v), 0, sacrificeTelluriqueMax()); }));
     }
     ajouteBandeauTaux(scope, nom, [["Perte", cle, function () { return detail("perte"); }],
-      ["Gain", "gain_" + cle, function () { return detail("gain"); }]], sacrifice);
+      ["Gain", "gain_" + cle, function () { return detail("gain"); }]], sacrifice, true);
     function detail(sens) {
       var t = tauxReserve(cle, sens);
       return { base: 100 + t.art + t.eqp, eft: t.eft, total: t.total };

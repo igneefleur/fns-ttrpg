@@ -230,27 +230,33 @@ body:has(#perso-fiche) .md-sidebar--primary { display: none !important; }
 
 /* 2e ligne de l'identité : compteurs XP dépensé / Rupture (barres étirées) +
    le champ XP total. Pleine largeur de la grille de 12. */
-.pc-id-meters { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: .4rem 1.1rem; margin-top: .15rem; }
-.pc-id-meters .pc-meter { min-width: 0; }
-.pc-id-meters .pc-meter > span:first-child, .pc-id-meters .pc-meter b { white-space: nowrap; }
-.pc-id-meters .pc-meter .bar { flex: 1; width: auto; min-width: 0; }
-/* La jauge de création sert de référence : un fond épais avec un remplissage
-   doré. Les chiffres et le champ XP restent au-dessus du remplissage. */
-.pc-id-meters .pc-meter .pc-id-jauge { position:relative; height:1.35rem; background:var(--line-2); border-radius:3px; display:flex; align-items:center; justify-content:center; }
-.pc-id-meters .pc-meter .pc-id-jauge > i { position:absolute; inset:0 auto 0 0; background:color-mix(in srgb,var(--or) 55%,var(--line-2)); border-radius:0; }
-.pc-id-meters .pc-meter .pc-id-jauge > i.over { background:color-mix(in srgb,var(--danger) 55%,var(--line-2)); }
-html.night .pc-id-meters .pc-meter .pc-id-jauge > i { background:color-mix(in srgb,var(--or) 33%,var(--line-2)); }
-html.night .pc-id-meters .pc-meter .pc-id-jauge > i.over { background:color-mix(in srgb,var(--danger) 45%,var(--line-2)); }
-.pc-id-jauge-valeur { position:relative; z-index:1; display:flex; flex:1; align-items:center; justify-content:center; gap:.16rem; padding:0 .22rem; min-width:0; color:var(--ink); letter-spacing:0; white-space:nowrap; }
+/* Les compteurs ont des largeurs propres a leur usage. Le premier groupe
+   garde le prestige et les points de rupture compacts ; l'XP absorbe le reste. */
+.pc-id-meters { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:.28rem .85rem; margin-top:.15rem; min-width:0; }
+.pc-id-meters .pc-meter { min-width:0; }
+.pc-id-meters .pc-meter > span:first-child, .pc-id-meters .pc-meter b { white-space:nowrap; }
+.pc-id-progression > .pc-id-prestige { flex:0 0 auto; max-width:100%; }
+.pc-id-progression > .pc-meter.pc-meter-pieces { flex:0 1 auto; max-width:min(43%,20rem); }
+.pc-id-progression > .pc-meter:not(.pc-id-prestige):not(.pc-meter-pieces) { flex:1 1 11rem; min-width:min(100%,10rem); }
+.pc-id-portage > .pc-meter { flex:1 1 7.2rem; min-width:min(100%,7.2rem); }
+.pc-id-portage > .pc-meter:first-child { flex:1.5 1 10rem; }
+.pc-id-portage > .pc-meter:nth-child(2) { flex:1.1 1 9rem; }
+.pc-id-meters .pc-meter .bar { flex:1; width:auto; min-width:3rem; }
+/* Palette commune : rail de carte, or plein du compteur, danger plein.
+   Le chiffre est pose sur le rail de la jauge et reste lisible meme a 100 %. */
+.pc-id-meters .pc-meter .pc-id-jauge { position:relative; height:1.35rem; box-sizing:border-box; background:var(--panel); border:1px solid var(--line); border-radius:3px; display:flex; align-items:center; justify-content:center; }
+.pc-id-meters .pc-meter .pc-id-jauge > i { position:absolute; inset:0 auto 0 0; background:var(--or); border-radius:0; }
+.pc-id-meters .pc-meter .pc-id-jauge > i.over { background:var(--danger); }
+.pc-id-jauge-valeur { position:relative; z-index:1; display:flex; flex:0 1 auto; align-items:center; justify-content:center; gap:.16rem; padding:.04rem .25rem; min-width:0; color:var(--ink); background:var(--panel); border-radius:2px; letter-spacing:0; white-space:nowrap; }
 .pc-id-jauge-valeur b { font-size:.66rem; }
-.pc-id-jauge-valeur b.over { color:var(--ink); }
-.pc-id-prestige-input { flex:1; min-width:0; width:100%; box-sizing:border-box; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; color:var(--ink); padding:.03rem .1rem .08rem; text-align:center; font:inherit; font-variant-numeric:tabular-nums; font-size:.72rem; font-weight:600; }
+.pc-id-jauge-valeur b.over { color:var(--danger); }
+.pc-id-prestige-input { flex:0 0 auto; min-width:3.5ch; width:3.5ch; max-width:19ch; box-sizing:border-box; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; color:var(--ink); padding:.03rem .1rem .08rem; text-align:center; font:inherit; font-variant-numeric:tabular-nums; font-size:.72rem; font-weight:600; }
 .pc-id-prestige-input:focus { outline:none; border-bottom:2px solid var(--accent); }
 .pc-id-prestige-input::-webkit-inner-spin-button,.pc-id-prestige-input::-webkit-outer-spin-button { appearance:none; margin:0; }
 .pc-id-prestige-input { appearance:textfield; }
-@media (max-width:760px) { .pc-id-meters { grid-template-columns:repeat(auto-fit,minmax(8.7rem,1fr)); gap:.4rem .55rem; } }
-@media (max-width:470px) { .pc-id-meters { grid-template-columns:minmax(0,1fr); } }
-.pc-id { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .35rem .6rem; align-content: start; }
+@media (max-width:760px) { .pc-id-meters { gap:.28rem .55rem; } .pc-id-progression > .pc-meter.pc-meter-pieces { max-width:100%; } }
+@media (max-width:470px) { .pc-id-portage > .pc-meter { flex-basis:100%; } }
+.pc-id { flex: 1; min-width:0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .35rem .6rem; align-content: start; }
 .pc-f { display: flex; flex-direction: column; gap: .08rem; min-width: 0; }
 .pc-f > label { font-size: .52rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
 /* Un champ n'a PAS de cadre : un filet bas, et rien d'autre. Au focus le filet
@@ -269,6 +275,7 @@ html.night .pc-id-meters .pc-meter .pc-id-jauge > i.over { background:color-mix(
 .pc-f > input[type="number"]::-webkit-inner-spin-button, .pc-f > input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .pc-f.c12 { grid-column: span 12; } .pc-f.c6 { grid-column: span 6; }
 .pc-f.c4 { grid-column: span 4; } .pc-f.c3 { grid-column: span 3; } .pc-f.c2 { grid-column: span 2; }
+@media (min-width:44.01em) { .pc-id > .pc-f:first-child { grid-column:span 3; } .pc-id > .pc-f:nth-child(4) { grid-column:span 1; } }
 
 /* ---- compteurs de budgets ---- */
 .pc-meter { display: flex; align-items: center; gap: .4rem; font-size: .58rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-3); }
@@ -608,6 +615,8 @@ html.night .pc-id-meters .pc-meter .pc-id-jauge > i.over { background:color-mix(
 .pc-vital-tete-reglable > .pc-vital-val { align-self: center; }
 .pc-segs.pc-vital-taux { margin: 0; border-width: 0 0 1px; border-radius: 0; }
 .pc-vital-taux > .c { font-variant-numeric: tabular-nums; white-space: normal; }
+/* A 100 / 100, aucune information hors edition ; le rouage conserve la ligne. */
+.pc-editable:not(.editing) > .pc-vital-taux.pc-taux-neutres { display:none; }
 /* Le nom est une étiquette : s'il faut céder, c'est lui qui cède, jamais la
    valeur — un nombre coupé se lit faux. */
 .pc-vital-nom {
