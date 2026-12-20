@@ -85,7 +85,7 @@ La qualité du couchage modifie les récupérations naturelles positives du pers
 
 Les points de repos mesurent l'éveil qui reste à un personnage avant que le sommeil ne le prenne. Ils découlent de la Vigueur.
 
-<p class="formula">Points de repos = 600 + Vigueur × 10</p>
+<p class="formula">Points de repos = 300 + Vigueur × 10</p>
 
 L'[effort](#leffort) du personnage donne le niveau de [récupération naturelle](#la-recuperation-naturelle) de ses points de repos. Le sommeil seul le rend positif : partout ailleurs, la réserve se vide.
 
@@ -107,7 +107,7 @@ La table ci-dessous donne le niveau de récupération des points de repos selon 
 
 <div class="memo" markdown>
 
-Exemple. Un personnage ordinaire, qui porte 20 en Vigueur, dispose de 800 points de repos. Si dans une journée il effectue huit heures d'effort intermédiaire avec huit d'effort léger, il devra dormir huit heures pour récupérer les points perdus. Aussi, il lui faut avoir dépensé au moins 80 points avant de trouver le sommeil : seize heures d'effort léger, huit d'effort intermédiaire, ou cinq heures vingt d'effort lourd (80 points perdus, contre 75 après cinq heures).
+Exemple. Un personnage ordinaire, qui porte 50 en Vigueur, dispose de 800 points de repos. Si dans une journée il effectue huit heures d'effort intermédiaire avec huit d'effort léger, il devra dormir huit heures pour récupérer les points perdus. Aussi, il lui faut avoir dépensé au moins 80 points avant de trouver le sommeil : seize heures d'effort léger, huit d'effort intermédiaire, ou cinq heures vingt d'effort lourd (80 points perdus, contre 75 après cinq heures).
 
 </div>
 
@@ -201,13 +201,13 @@ Les autres familles de récupération et d'amélioration ne cumulent pas plusieu
 
 Les points de vie mesurent ce que le corps encaisse avant de tomber. Ils découlent de la Vigueur.
 
-<p class="formula">Points de vie = 80 + Vigueur</p>
+<p class="formula">Points de vie = 50 + Vigueur</p>
 
 La récupération de base des points de vie est au niveau +5 pendant le sommeil, soit 5 points par heure. Les quatre activités éveillées sont au niveau 0.
 
 <div class="memo" markdown>
 
-Exemple. Un personnage ordinaire, qui porte 20 en Vigueur, dispose de 100 points de vie. Une nuit de huit heures lui en rend 40 ; blessé à mort, il lui faut deux nuits et demie pour se refaire.
+Exemple. Un personnage ordinaire, qui porte 50 en Vigueur, dispose de 100 points de vie. Une nuit de huit heures lui en rend 40 ; blessé à mort, il lui faut deux nuits et demie pour se refaire.
 
 </div>
 
@@ -215,7 +215,7 @@ Exemple. Un personnage ordinaire, qui porte 20 en Vigueur, dispose de 100 points
 
 Les points d'endurance mesurent le souffle dont un personnage dispose pour l'effort violent. Ils découlent de l'Endurance.
 
-<p class="formula">Points d'endurance = 80 + Endurance</p>
+<p class="formula">Points d'endurance = 50 + Endurance</p>
 
 Les points d'endurance reviennent selon l'activité : niveau +11 pendant le sommeil, +10 au repos, +9 en effort léger, +8 en effort intermédiaire et +7 en effort lourd. L'effort lourd ne bloque plus cette récupération.
 
@@ -241,7 +241,7 @@ Exemple. Avec cinq points d'effondrement de Repos, le personnage récupère natu
 
 Les points d'innocence mesurent ce que l'âme supporte avant que la souillure ne la gagne. Ils découlent de la Ferveur.
 
-<p class="formula">Points d'innocence = 80 + Ferveur</p>
+<p class="formula">Points d'innocence = 50 + Ferveur</p>
 
 Les cinq conditions d'activité de la récupération naturelle des points d'innocence sont au niveau 0 : le temps seul n'en rend aucun. Un personnage ne les regagne qu'en les payant.
 
@@ -361,7 +361,7 @@ Le personnage en dépense pour infléchir un résultat.
 
 <div class="memo" markdown>
 
-Exemple. Un personnage ordinaire, qui porte 20 en Chance, dispose de 4 points de chance. Il lui en faut 25 pour en avoir 5.
+Exemple. Un personnage ordinaire, qui porte 50 en Chance, dispose de 10 points de chance. Il lui en faut 55 pour en avoir 11.
 
 </div>
 
@@ -369,7 +369,7 @@ Exemple. Un personnage ordinaire, qui porte 20 en Chance, dispose de 4 points de
 
 La charge est le poids que le personnage porte sans en être gêné. Elle découle de la Force. Il peut dépasser ce maximum : il prend un niveau d’[effondrement](#leffondrement) dès le dépassement, puis un niveau supplémentaire par tranche complète de 5 % de dépassement. Ces niveaux diminuent dès qu’il se décharge.
 
-<p class="formula">Charge = 30 + Force</p>
+<p class="formula">Charge = Force</p>
 
 ### Les accès rapides
 
@@ -379,9 +379,15 @@ Les accès rapides sont les objets que le personnage garde sur lui et saisit san
 
 <div class="memo" markdown>
 
-Exemple. Un personnage ordinaire, qui porte 20 en Dextérité, garde 4 objets sous la main. Il lui en faut 25 pour en garder 5.
+Exemple. Un personnage ordinaire, qui porte 50 en Dextérité, garde 10 objets sous la main. Il lui en faut 55 pour en garder 11.
 
 </div>
+
+### La mémoire
+
+La mémoire mesure le nombre de rangs de techniques actives qu'un personnage peut mémoriser parmi ceux qu'il a acquis. Chaque rang mémorisé occupe un emplacement. Les techniques passives n'en occupent pas.
+
+<p class="formula">Mémoire = Intelligence ÷ 5, arrondi à l'inférieur</p>
 
 </div>
 
@@ -393,9 +399,9 @@ Exemple. Un personnage ordinaire, qui porte 20 en Dextérité, garde 4 objets so
 
 Les points de satiété et les points d'hydratation mesurent ce qu'un personnage tient sans manger et sans boire. Ils découlent de l'Endurance.
 
-<p class="formula">Points de satiété = 900 + Endurance × 15</p>
+<p class="formula">Points de satiété = 450 + Endurance × 15</p>
 
-<p class="formula">Points d'hydratation = 300 + Endurance × 5</p>
+<p class="formula">Points d'hydratation = 150 + Endurance × 5</p>
 
 L'[effort](#leffort) du personnage donne le niveau de [récupération naturelle](#la-recuperation-naturelle) de ces deux réserves, le même pour l'une et pour l'autre. Il est toujours négatif : elles ne se remplissent qu'en mangeant et en buvant.
 
@@ -417,7 +423,7 @@ Pour récupérer des points de satiété et des points d'hydratation, un personn
 
 <div class="memo" markdown>
 
-Exemple. Un personnage ordinaire, qui porte 20 en Endurance, dispose de 1 200 points de satiété et de 400 points d'hydratation. Une journée ordinaire, huit heures de sommeil, huit d'effort intermédiaire et huit d'effort léger, lui en coûte 135 de chaque. S'il ne s'hydrate pas et ne se nourrit pas, son hydratation est vide au bout d'un peu moins de trois jours, et sa satiété au bout d'un peu moins de neuf.
+Exemple. Un personnage ordinaire, qui porte 50 en Endurance, dispose de 1 200 points de satiété et de 400 points d'hydratation. Une journée ordinaire, huit heures de sommeil, huit d'effort intermédiaire et huit d'effort léger, lui en coûte 135 de chaque. S'il ne s'hydrate pas et ne se nourrit pas, son hydratation est vide au bout d'un peu moins de trois jours, et sa satiété au bout d'un peu moins de neuf.
 
 </div>
 
@@ -481,7 +487,7 @@ L'intensité ne dépasse jamais 10.
 
 L'exposition mesure ce que le froid ou le chaud a déjà fait au corps. Elle part de zéro, descend quand le personnage a froid, monte quand il a chaud, et ce qu'elle supporte de part et d'autre découle de sa Résistance.
 
-<p class="formula">Exposition = de −(100 + Résistance) à +(100 + Résistance)</p>
+<p class="formula">Exposition = de −(50 + Résistance) à +(50 + Résistance)</p>
 
 Toutes les dix minutes, elle bouge d'autant de points que l'[intensité](#le-climat) de froid ou de chaleur du personnage, sans dépasser le plafond de cette intensité. Chaque tranche complète de 10 % de son maximum atteinte lui donne un niveau d'[effondrement](#leffondrement).
 
@@ -516,11 +522,11 @@ La table ci-dessous donne le plafond de l'exposition selon l'intensité.
 
 <div class="memo" markdown>
 
-Exemple. Un personnage ordinaire, qui porte 20 en Résistance, a une exposition qui va de −120 à +120, et chaque niveau d'effondrement lui coûte 12 points.
+Exemple. Un personnage ordinaire, qui porte 50 en Résistance, a une exposition qui va de −100 à +100, et chaque niveau d'effondrement lui coûte 10 points.
 
-Nu et immobile à 5 °C, il est à 23 degrés sous sa borne, donc à une intensité de 6. Son exposition descend de 6 toutes les dix minutes jusqu'à son plafond, −72 : premier niveau au bout de vingt minutes, et six niveaux au bout de deux heures, où elle s'arrête.
+Nu et immobile à 5 °C, il est à 23 degrés sous sa borne, donc à une intensité de 6. Son exposition descend de 6 toutes les dix minutes jusqu'à son plafond, −60 : premier niveau au bout de vingt minutes, et six niveaux au bout d'une heure quarante, où elle s'arrête.
 
-Vêtu de quoi valoir 8 degrés contre le froid, il voit sa borne tomber à 20 °C, l'écart à 15 degrés et l'intensité à 4. Le même froid ne lui coûte plus que quatre niveaux, atteints au bout de deux heures.
+Vêtu de quoi valoir 8 degrés contre le froid, il voit sa borne tomber à 20 °C, l'écart à 15 degrés et l'intensité à 4. Le même froid ne lui coûte plus que quatre niveaux, atteints au bout d'une heure quarante.
 
 </div>
 

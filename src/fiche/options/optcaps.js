@@ -20,7 +20,7 @@
       ["pv", "Points de vie"], ["pe", "Points d'endurance"], ["pm", "Points de mana"],
       ["pi", "Points d'innocence"], ["pr", "Points de repos"], ["ps", "Points de satiété"],
       ["ph", "Points d'hydratation"], ["pc", "Points de chance"],
-      ["charge", "Charge"], ["acces", "Accès rapides"],
+      ["charge", "Charge"], ["acces", "Accès rapides"], ["memoire", "Mémoire"],
       ["contenance", "Contenance"], ["expo", "Exposition"], ["rupture", "Rupture"],
       ["desAction", "Dés d'action"], ["effondrement", "Effondrement"]
     ];

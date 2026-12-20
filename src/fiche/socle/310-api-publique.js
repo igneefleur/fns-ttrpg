@@ -147,12 +147,12 @@
     // risques. Ils existent parce qu'une sonde qui lirait les valeurs dans le
     // DOM mesurerait la MISE EN FORME autant que le calcul.
     __calculs: {
-      caracTotal: caracTotal, caracXp: caracXp, creationDepense: creationDepense,
+      caracTotal: caracTotal, caracXp: caracXp, creationDepense: creationDepense, caracTotalInvesti:caracTotalInvesti, caracTotalMaximum:caracTotalMaximum,
       caracBase:caracBase, caracValeur:caracValeur, caracMaximum:caracMaximum, caracAvantage:caracAvantage, prixPointCarac:prixPointCarac, creationPoints:creationPoints,
       compBonus: compBonus, compDes: compDes, compXp: compXp,
       pvMax: pvMax, peMax: peMax, pmMax: pmMax, piMax: piMax,
       prMax: prMax, psMax: psMax, phMax: phMax,
-      charge: charge, accesRapides: accesRapides, contenance: contenance,
+      charge: charge, accesRapides: accesRapides, memoireMax:memoireMax, memoirePrise:memoirePrise, contenance: contenance,
       expoMax: expoMax, effondrement: effondrement, effBasePartie: effBasePartie, effApresEffets: effApresEffets, effPartie: effPartie, effNiveauDe: effNiveauDe,
       poidsPorte: poidsPorte, accesPris: accesPris, contenancePrise: contenancePrise,
       desAction: desAction, ruptureMax: ruptureMax, ruptureDepense: ruptureDepense,

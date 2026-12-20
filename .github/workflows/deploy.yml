@@ -81,6 +81,8 @@ jobs:
           node scripts/test_performance_sync.js
           node scripts/test_temperature_monde_bridge.js
           node scripts/test_sync_transport.js
+          node scripts/test_caracteristiques.js
+          node scripts/test_memoire_prestige.js
           node scripts/test_monde.js
           node scripts/test_monde_climat.js
           node scripts/build_meteo.js --verifie

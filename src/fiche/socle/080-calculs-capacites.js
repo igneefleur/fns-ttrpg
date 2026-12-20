@@ -50,13 +50,13 @@
 
   // ---- caractéristiques ----
   function caracCreationAuto(c) { return num(state.caracs[c], 0); }
-  function caracBase(c) {
-    var v=chaine(lireCarac('creation',c),caracCreationAuto(c)),cr=creation();
+  function caracBase(c,creationBrute) {
+    var v=chaine(lireCarac('creation',c),creationBrute===undefined?caracCreationAuto(c):creationBrute),cr=creation();
     return cr?clamp(v,num(cr.min,0),num(cr.max,Infinity)):v;
   }
   function caracAchat(c) { return Math.max(0, Math.round(num((state.caracsXp || {})[c], 0))); }
   function caracValeur(c,achat) { return Math.max(0,chaine(lireCarac('valeur',c),achat===undefined?caracAchat(c):achat)); }
-  function caracVal(c,achat) { return caracBase(c)+caracValeur(c,achat); }
+  function caracVal(c,achat,creationBrute) { return caracBase(c,creationBrute)+caracValeur(c,achat); }
   function caracAuto(c) { return caracVal(c); }
   function prestige() { return Math.max(0,Math.floor(num(state.prestige,0))); }
   function caracMaxAuto() { var r=D().maximumCarac;if(!r||prestige()>=r.illimite)return Infinity;return r.parPrestige*(prestige()+r.decalage); }
@@ -86,6 +86,24 @@
     var t = 0;
     caracsOrdre().forEach(function (c) { t += caracBase(c); });
     return t;
+  }
+
+  // Plafond GLOBAL lu dans le livre ; les points d'avantage restent hors investissement.
+  // Les points sont comptés même si une baisse de prestige les place hors plafond :
+  // conserver l'état et autoriser une diminution, ne jamais effacer les investissements.
+  function caracTotalMaximum() {
+    var r=D().maximumCarac;
+    return !r||!r.totalParPrestige||prestige()>=r.illimite?Infinity:r.totalParPrestige*(prestige()+r.decalage);
+  }
+  function caracTotalInvesti() {
+    return caracsOrdre().reduce(function(t,c){return t+caracVal(c);},0);
+  }
+  function verifieInvestissementCarac(c,achat,creationBrute) {
+    var avant=caracVal(c),apres=caracVal(c,achat,creationBrute);
+    if(apres<=avant)return null;
+    if(apres>caracMaximum(c))return "individuel";
+    if(caracTotalInvesti()-avant+apres>caracTotalMaximum())return "total";
+    return null;
   }
 
   // ---- progression à l'expérience ----
@@ -315,6 +333,24 @@
   function charge() { return pub("charge", capMax("charge", chargeAuto), {}); }
   function accesAuto() { return capAuto("acces"); }
   function accesRapides() { return pub("accesRapides", capMax("acces", accesAuto), {}); }
+  function memoireAuto() { return capAuto("memoire"); }
+  function memoireMax() { return Math.max(0,Math.floor(pub("memoireMax",capMax("memoire",memoireAuto),{}))); }
+  // Le rang acquis est l'unité de mémoire, jamais la technique entière.
+  // Les diviseurs ne possèdent pas de rang ; une perte d'acquisition ne compte
+  // plus mais une sélection antérieure reste conservée.
+  function memoirePrise() {
+    var total=0;
+    (state.techniques||[]).forEach(function(a){(a&&a.techniques||[]).forEach(function(t){
+      (t&&t.rangs||[]).forEach(function(r,i){if(r&&i<t.rang&&r.memoire===true)total++;});
+    });});
+    return total;
+  }
+  function basculeMemoire(t,r) {
+    if(!t||!r||!Array.isArray(t.rangs)||t.rangs.indexOf(r)<0)return false;
+    if(r.memoire===true){r.memoire=false;return true;}
+    if(t.rangs.indexOf(r)>=t.rang||memoirePrise()>=memoireMax())return false;
+    r.memoire=true;return true;
+  }
   function contenanceAuto() { return capAuto("contenance"); }
   function contenance() { return pub("contenance", capMax("contenance", contenanceAuto), {}); }
   function expoMaxAuto() { return capAuto("expo"); }
@@ -330,14 +366,14 @@
   var MAX_DE = {
     pv: pvMax, pe: peMax, pm: pmMax, pi: piMax,
     pr: prMax, ps: psMax, ph: phMax, pc: pcMax,
-    charge: charge, acces: accesRapides, contenance: contenance,
+    charge: charge, acces: accesRapides, memoire: memoireMax, contenance: contenance,
     expo: expoMax, rupture: ruptureMax, desAction: desAction,
     effondrement: function () { return effPlafond(); }
   };
   var AUTO_DE = {
     pv: pvMaxAuto, pe: peMaxAuto, pm: pmMaxAuto, pi: piMaxAuto,
     pr: prMaxAuto, ps: psMaxAuto, ph: phMaxAuto, pc: pcMaxAuto,
-    charge: chargeAuto, acces: accesAuto, contenance: contenanceAuto,
+    charge: chargeAuto, acces: accesAuto, memoire: memoireAuto, contenance: contenanceAuto,
     expo: expoMaxAuto, rupture: ruptureMaxAuto, desAction: desActionAuto,
     effondrement: effondrementAuto
   };

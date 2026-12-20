@@ -20,6 +20,7 @@
         expo: state.etat.expo, expoMax: expoMax(),
         charge: charge(), chargePorte: poidsPorte(),
         acces: accesRapides(), accesPris: accesPris(),
+        memoire: memoireMax(), memoirePrise: memoirePrise(),
         contenance: contenance(), contenancePrise: contenancePrise(),
         rupture: state.etat.rupture === null ? ruptureRestante() : state.etat.rupture,
         ruptureMax: ruptureMax(),

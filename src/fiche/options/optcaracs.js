@@ -14,7 +14,7 @@
         grid(page,nom,mot,borne,auto,function(c){var v=valeur(c);return {texte:texte(v),zero:v===0,titre:chaineTexteDe(lireCarac(nom,c),'Base',texte(auto(c)))};});
       });
     }
-    onglet('Création','creation',['Création','Points de création effectifs'],50,caracCreationAuto,caracBase);
+    onglet('Création','creation',['Création','Points de création effectifs'],creation()?creation().max:50,caracCreationAuto,caracBase);
     onglet('Valeur','valeur',['Valeur','Valeur hors points de création'],Number.MAX_SAFE_INTEGER,caracAchat,caracValeur);
     onglet('XP','xp',['Coût','XP dépensé pour la valeur acquise'],Number.MAX_SAFE_INTEGER,caracXpDe,caracXp);
     onglet('Maximum','max',['Maximum','Maximum avant les avantages'],Number.MAX_SAFE_INTEGER,caracMaxAuto,caracMaximum);

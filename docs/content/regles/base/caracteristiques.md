@@ -10,7 +10,7 @@ Chaque famille d'armes et chaque forme de magie demande une caractéristique : u
 
 ### L'échelle
 
-Une caractéristique se note à partir de 0, et 20 est la moyenne humaine : un homme ordinaire, ni chétif ni remarquable, porte 20 partout. L'échelle est ouverte. Le prestige fixe le plafond de progression du personnage, avant les bonus d'avantage.
+Une caractéristique se note à partir de 0, et 50 est la moyenne humaine : un homme ordinaire, ni chétif ni remarquable, porte 50 partout. L'échelle est ouverte. Le prestige fixe le plafond de progression du personnage, avant les bonus d'avantage.
 
 </div>
 
@@ -22,7 +22,7 @@ La Force ouvre les armes de puissance et fixe leurs dégâts. Elle donne aussi l
 
 La Dextérité ouvre les armes de finesse et fixe leurs dégâts. Elle donne aussi les accès rapides.
 
-L'Intelligence ouvre les sorts du savoir, ceux des runes et des lignes telluriques, et fixe leurs dégâts.
+L'Intelligence ouvre les sorts du savoir, ceux des runes et des lignes telluriques, et fixe leurs dégâts. Elle donne aussi la mémoire.
 
 La Ferveur ouvre les rituels, ceux des bienfaits, des totems et des maléfices, et fixe leurs dégâts. Elle donne aussi les points d'innocence.
 
@@ -89,7 +89,7 @@ Le maximum d'une caractéristique vaut 100 × (prestige + 1) jusqu'au prestige 9
 | 9 | 1 000 |
 | 10 et plus | Sans limite |
 
-Le plafond porte sur la somme des points de création et de la valeur acquise. Un point qui dépasserait ce plafond ne peut pas être acheté.
+Le plafond individuel porte sur la somme des points de création et de la valeur acquise. Le plafond total des huit caractéristiques vaut 600 × (prestige + 1) jusqu'au prestige 9. À partir du prestige 10, ce maximum total est sans limite. Les points de création et les points acquis par XP comptent dans le plafond total, sans les bonus d’avantage. Un investissement qui dépasserait l'un de ces plafonds est refusé.
 
 ### Bonus d'avantage {#bonus-d-avantage}
 

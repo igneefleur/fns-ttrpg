@@ -94,7 +94,7 @@
       return gear;
     }
     function nouveauRang(nom) {
-      return { id: uid("tr"), nom: nom || "", xp: 0, rupture: 0, desc: "", mode: "plain" };
+      return { id: uid("tr"), nom: nom || "", xp: 0, rupture: 0, desc: "", mode: "plain", memoire: false };
     }
     function nouvelleTechnique() {
       return { id: uid("t"), nom: "", rang: 0, rangs: [nouveauRang("Rang 1")],
@@ -560,6 +560,17 @@
       var footer = el("div", "pc-tech-rank-footer");
       var formats = el("div", "pc-tech-rank-format-wrap pc-edit-only");
       changeMode(formats, rang, read); footer.appendChild(formats);
+      var memoireWrap=el("label","pc-tech-memoire");
+      memoireWrap.appendChild(el("span",null,"Mémoire"));
+      var memoireToggle=miniBtn("OFF","Placer ce rang acquis en mémoire",function(){
+        if(!ficheModifiable())return;
+        if(!basculeMemoire(t,rang)){flash(t.rangs.indexOf(rang)>=t.rang?"Ce rang doit être acquis.":"Mémoire pleine.");return;}
+        refresh();
+      },"pc-tech-memory-switch");
+      memoireToggle.setAttribute("role","switch");memoireToggle.setAttribute("aria-label","Mémoire — "+(rang.nom||("Rang "+(index+1))));
+      memoireWrap.appendChild(memoireToggle);footer.appendChild(memoireWrap);
+      function actualiseMemoire(){var on=rang.memoire===true,acquis=t.rangs.indexOf(rang)<t.rang;memoireToggle.textContent=on?"ON":"OFF";memoireToggle.setAttribute("aria-checked",String(on));memoireToggle.classList.toggle("on",on);memoireToggle.disabled=!ficheModifiable()||(!acquis&&!on);}
+      actualiseMemoire();techHooks.push(actualiseMemoire);
       footer.appendChild(miniBtn("Envoyer", "Envoyer ce rang dans le tchat Roll20", function () {
         sayChat("Technique — " + (t.nom || "sans nom"), [
           ["Art", a.nom || "Sans nom"], ["Technique", t.nom || "Sans nom"],

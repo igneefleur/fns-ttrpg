@@ -82,11 +82,11 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.1.4b";
-  var SCHEMA = 24;
+  var RELEASE = "5.2.0b";
+  var SCHEMA = 25;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
-  // caractéristiques est ouverte mais serrée (20 est la moyenne humaine), un
+  // caractéristiques est ouverte mais serrée (50 est la moyenne humaine), un
   // pas de 5 y serait un bond.
   var MOD_PAS = 1;
 
@@ -962,7 +962,8 @@
         xp: Math.max(0, num(r.xp, 0)),
         rupture: clamp(num(r.rupture, 0), 0, 999),
         desc: String(r.desc == null ? "" : r.desc),
-        mode: r.mode === "markdown" ? "markdown" : "plain"
+        mode: r.mode === "markdown" ? "markdown" : "plain",
+        memoire: r.memoire === true
       };
     }
     function normDiviseurTechnique(d) {
@@ -1728,13 +1729,13 @@
 
   // ---- caractéristiques ----
   function caracCreationAuto(c) { return num(state.caracs[c], 0); }
-  function caracBase(c) {
-    var v=chaine(lireCarac('creation',c),caracCreationAuto(c)),cr=creation();
+  function caracBase(c,creationBrute) {
+    var v=chaine(lireCarac('creation',c),creationBrute===undefined?caracCreationAuto(c):creationBrute),cr=creation();
     return cr?clamp(v,num(cr.min,0),num(cr.max,Infinity)):v;
   }
   function caracAchat(c) { return Math.max(0, Math.round(num((state.caracsXp || {})[c], 0))); }
   function caracValeur(c,achat) { return Math.max(0,chaine(lireCarac('valeur',c),achat===undefined?caracAchat(c):achat)); }
-  function caracVal(c,achat) { return caracBase(c)+caracValeur(c,achat); }
+  function caracVal(c,achat,creationBrute) { return caracBase(c,creationBrute)+caracValeur(c,achat); }
   function caracAuto(c) { return caracVal(c); }
   function prestige() { return Math.max(0,Math.floor(num(state.prestige,0))); }
   function caracMaxAuto() { var r=D().maximumCarac;if(!r||prestige()>=r.illimite)return Infinity;return r.parPrestige*(prestige()+r.decalage); }
@@ -1764,6 +1765,24 @@
     var t = 0;
     caracsOrdre().forEach(function (c) { t += caracBase(c); });
     return t;
+  }
+
+  // Plafond GLOBAL lu dans le livre ; les points d'avantage restent hors investissement.
+  // Les points sont comptés même si une baisse de prestige les place hors plafond :
+  // conserver l'état et autoriser une diminution, ne jamais effacer les investissements.
+  function caracTotalMaximum() {
+    var r=D().maximumCarac;
+    return !r||!r.totalParPrestige||prestige()>=r.illimite?Infinity:r.totalParPrestige*(prestige()+r.decalage);
+  }
+  function caracTotalInvesti() {
+    return caracsOrdre().reduce(function(t,c){return t+caracVal(c);},0);
+  }
+  function verifieInvestissementCarac(c,achat,creationBrute) {
+    var avant=caracVal(c),apres=caracVal(c,achat,creationBrute);
+    if(apres<=avant)return null;
+    if(apres>caracMaximum(c))return "individuel";
+    if(caracTotalInvesti()-avant+apres>caracTotalMaximum())return "total";
+    return null;
   }
 
   // ---- progression à l'expérience ----
@@ -1993,6 +2012,24 @@
   function charge() { return pub("charge", capMax("charge", chargeAuto), {}); }
   function accesAuto() { return capAuto("acces"); }
   function accesRapides() { return pub("accesRapides", capMax("acces", accesAuto), {}); }
+  function memoireAuto() { return capAuto("memoire"); }
+  function memoireMax() { return Math.max(0,Math.floor(pub("memoireMax",capMax("memoire",memoireAuto),{}))); }
+  // Le rang acquis est l'unité de mémoire, jamais la technique entière.
+  // Les diviseurs ne possèdent pas de rang ; une perte d'acquisition ne compte
+  // plus mais une sélection antérieure reste conservée.
+  function memoirePrise() {
+    var total=0;
+    (state.techniques||[]).forEach(function(a){(a&&a.techniques||[]).forEach(function(t){
+      (t&&t.rangs||[]).forEach(function(r,i){if(r&&i<t.rang&&r.memoire===true)total++;});
+    });});
+    return total;
+  }
+  function basculeMemoire(t,r) {
+    if(!t||!r||!Array.isArray(t.rangs)||t.rangs.indexOf(r)<0)return false;
+    if(r.memoire===true){r.memoire=false;return true;}
+    if(t.rangs.indexOf(r)>=t.rang||memoirePrise()>=memoireMax())return false;
+    r.memoire=true;return true;
+  }
   function contenanceAuto() { return capAuto("contenance"); }
   function contenance() { return pub("contenance", capMax("contenance", contenanceAuto), {}); }
   function expoMaxAuto() { return capAuto("expo"); }
@@ -2008,14 +2045,14 @@
   var MAX_DE = {
     pv: pvMax, pe: peMax, pm: pmMax, pi: piMax,
     pr: prMax, ps: psMax, ph: phMax, pc: pcMax,
-    charge: charge, acces: accesRapides, contenance: contenance,
+    charge: charge, acces: accesRapides, memoire: memoireMax, contenance: contenance,
     expo: expoMax, rupture: ruptureMax, desAction: desAction,
     effondrement: function () { return effPlafond(); }
   };
   var AUTO_DE = {
     pv: pvMaxAuto, pe: peMaxAuto, pm: pmMaxAuto, pi: piMaxAuto,
     pr: prMaxAuto, ps: psMaxAuto, ph: phMaxAuto, pc: pcMaxAuto,
-    charge: chargeAuto, acces: accesAuto, contenance: contenanceAuto,
+    charge: chargeAuto, acces: accesAuto, memoire: memoireAuto, contenance: contenanceAuto,
     expo: expoMaxAuto, rupture: ruptureMaxAuto, desAction: desActionAuto,
     effondrement: effondrementAuto
   };
@@ -2966,6 +3003,7 @@
         expo: state.etat.expo, expoMax: expoMax(),
         charge: charge(), chargePorte: poidsPorte(),
         acces: accesRapides(), accesPris: accesPris(),
+        memoire: memoireMax(), memoirePrise: memoirePrise(),
         contenance: contenance(), contenancePrise: contenancePrise(),
         rupture: state.etat.rupture === null ? ruptureRestante() : state.etat.rupture,
         ruptureMax: ruptureMax(),
@@ -4143,6 +4181,7 @@
     var mrow2=el("div","pc-id-meters pc-id-portage");
     mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));
     mrow2.appendChild(meter("Accès rapides",accesPris,accesRapides,"Accès rapides utilisés / maximum"));
+    mrow2.appendChild(meter("Mémoire",memoirePrise,memoireMax,"Rangs de techniques mémorisés / maximum"));
     idBox.appendChild(mrow);idBox.appendChild(mrow2);
 
     head.appendChild(idBox);
@@ -4173,6 +4212,8 @@
             return libCarac(c) + " " + fmtP(caracBase(c));
           }).join(", ") + ".");
       }
+      if(caracTotalInvesti()>caracTotalMaximum())dire("Investissement total de caractéristiques dépassé ("+fmtP(caracTotalInvesti())+" / "+fmtP(caracTotalMaximum())+").");
+      if(memoirePrise()>memoireMax())dire("Mémoire dépassée ("+memoirePrise()+" / "+memoireMax()+").");
       if (avantagePoints() !== null && avantageDepense() > avantagePoints())
         dire("Points d'avantage dépensés au-delà du compte (" + fmtP(avantageDepense()) +
              " / " + fmtP(avantagePoints()) + ").");
@@ -4700,8 +4741,10 @@
     var tete = el("div", "pc-crow-top pc-caracs-tete head");
     tete.appendChild(el("span", null, "Nom"));
     var libelles = el("div", "pc-carac-legendes");
-    libelles.appendChild(el("span", null, "VAL"));
-    libelles.appendChild(el("span", null, "MOD"));
+    var titreVal=el("span",null,"VAL"),titreMod=el("span",null,"MOD");
+    libelles.appendChild(titreVal);libelles.appendChild(titreMod);
+    function titres(){var edit=isEdit("caracs");titreVal.textContent=edit?"CRÉATION":"VAL";titreMod.textContent=edit?"XP":"MOD";}
+    hooks.push(titres);b.querySelector(".pc-gear").addEventListener("click",titres);
     tete.appendChild(libelles);
     b.appendChild(tete);
 
@@ -4716,15 +4759,17 @@
 
       var duo = el("div", "pc-segs pc-carac-segs");
 
-      // Le total reste visible, y compris pendant les réglages.
+      // Les mêmes deux cases passent de VAL/MOD à CRÉATION/XP, sans sous-ligne.
       var cVal = el("span", "c pc-info");
       var val = el("span", "pc-carac-val", "");
       val.title = "Valeur";
+      val.classList.add("pc-carac-lecture");
       var creationInput = el("input", "pc-edit-only pc-edit-field pc-carac-input");
       creationInput.type = "number";
       creationInput.step = "1";
       creationInput.title = "Création";
       creationInput.addEventListener("input", function () {
+        if(!isEdit("caracs"))return;
         var v = parseInt(creationInput.value, 10);
         if (!isFinite(v)) return;
         var avant = caracCreationAuto(name), cr = creation();
@@ -4733,27 +4778,34 @@
         if (cr) {
           v = clamp(v, num(cr.min, 0), num(cr.max, 9999));
           if (v > avant) {
-            var libre = creationPoints() - creationDepense() + avant;
-            if (v > libre) v = Math.max(avant, libre);
-            if (v <= avant) { creationInput.value=avant;flash("Points de création épuisés."); return; }
+            var baseAvant=caracBase(name),totalAvant=creationDepense();
+            // Si des leviers modifient la création effective, contrôler cette valeur,
+            // plutôt que le nombre brut saisi. Une réduction reste toujours possible.
+            if(caracBase(name,v)>baseAvant&&totalAvant-baseAvant+caracBase(name,v)>creationPoints()){
+              creationInput.value=avant;flash("Points de création épuisés.");return;
+            }
           }
         }
-        creationInput.value=v;state.caracs[name] = clamp(v, -9999, 9999);
+        var limite=verifieInvestissementCarac(name,undefined,v);
+        if(limite){creationInput.value=avant;flash(limite==="total"?"Maximum total de caractéristiques atteint ("+fmtP(caracTotalMaximum())+").":"Maximum de "+libCarac(name)+" atteint.");return;}
+        creationInput.value=v;state.caracs[name] = Math.max(0,v);
         refresh();
       });
-      cVal.appendChild(val);
+      cVal.appendChild(val);cVal.appendChild(creationInput);
       duo.appendChild(cVal);
 
       // Le modificateur utilise le total, avantages compris.
       var cMod = el("span", "c pc-info");
       var mod = el("span", "pc-carac-mod", "");
       mod.title = "Modificateur";
+      mod.classList.add("pc-carac-lecture");
       var xpInput = el("input", "pc-edit-only pc-edit-field pc-carac-input");
       xpInput.type = "number";
       xpInput.step = "1";
       xpInput.min = "0";
       xpInput.title = "XP";
       xpInput.addEventListener("input", function () {
+        if(!isEdit("caracs"))return;
         var apres = parseInt(xpInput.value, 10);
         if (!isFinite(apres)) return;
         var avant = caracAchat(name);
@@ -4761,7 +4813,8 @@
         if (apres === avant) return;
         if (apres > avant) {
           if(prixPointCarac(caracVal(name,apres))===null){xpInput.value=avant;return;}
-          if(caracVal(name,apres)>caracMaximum(name)){xpInput.value=avant;flash('Maximum de '+libCarac(name)+' atteint ('+fmtP(caracMaximum(name))+').');return;}
+          var limite=verifieInvestissementCarac(name,apres);
+          if(limite){xpInput.value=avant;flash(limite==="total"?"Maximum total de caractéristiques atteint ("+fmtP(caracTotalMaximum())+").":"Maximum de "+libCarac(name)+" atteint ("+fmtP(caracMaximum(name))+").");return;}
           var cout=caracXp(name,apres)-caracXp(name);
           if(xpRestant()<cout){xpInput.value=avant;flash('XP insuffisant.');return;}
         }
@@ -4770,15 +4823,11 @@
         else delete state.caracsXp[name];
         refresh();
       });
-      cMod.appendChild(mod);
+      cMod.appendChild(mod);cMod.appendChild(xpInput);
       duo.appendChild(cMod);
 
       top.appendChild(duo);
       row.appendChild(top);
-      var edition=el("div","pc-carac-edition pc-edit-only");
-      edition.appendChild(fld("Création",creationInput));
-      edition.appendChild(fld("XP",xpInput));
-      row.appendChild(edition);
 
       hooks.push(function () {
         var regle = ["creation","valeur","max","avantage"].some(function(k){return levierRegleDe(lireCarac(k,name));});
@@ -4805,6 +4854,16 @@
         plein.style.width=clamp(max?pris/max*100:0,0,100)+"%";plein.classList.toggle("over",pris>max);
       });
     }
+    var budgetTotal=el("div","pc-creation-budget pc-edit-only pc-carac-total-budget");
+    var totalLigne=el("div","pc-vital-tete");totalLigne.appendChild(el("span","pc-vital-nom","Total"));
+    var totalValeur=el("span","pc-vital-val");totalLigne.appendChild(totalValeur);budgetTotal.appendChild(totalLigne);
+    var totalJauge=el("span","pc-vital-jauge"),totalPlein=el("i");totalJauge.appendChild(totalPlein);budgetTotal.appendChild(totalJauge);b.appendChild(budgetTotal);
+    hooks.push(function(){
+      var pris=caracTotalInvesti(),max=caracTotalMaximum(),limite=isFinite(max);
+      totalValeur.textContent=fmtP(pris)+" / "+(limite?fmtP(max):"∞");
+      totalPlein.style.width=(limite?clamp(max?pris/max*100:0,0,100):0)+"%";
+      totalPlein.classList.toggle("over",pris>max);
+    });
     return b;
   }
   // ---- Récupération ----
@@ -8692,7 +8751,7 @@
       return gear;
     }
     function nouveauRang(nom) {
-      return { id: uid("tr"), nom: nom || "", xp: 0, rupture: 0, desc: "", mode: "plain" };
+      return { id: uid("tr"), nom: nom || "", xp: 0, rupture: 0, desc: "", mode: "plain", memoire: false };
     }
     function nouvelleTechnique() {
       return { id: uid("t"), nom: "", rang: 0, rangs: [nouveauRang("Rang 1")],
@@ -9158,6 +9217,17 @@
       var footer = el("div", "pc-tech-rank-footer");
       var formats = el("div", "pc-tech-rank-format-wrap pc-edit-only");
       changeMode(formats, rang, read); footer.appendChild(formats);
+      var memoireWrap=el("label","pc-tech-memoire");
+      memoireWrap.appendChild(el("span",null,"Mémoire"));
+      var memoireToggle=miniBtn("OFF","Placer ce rang acquis en mémoire",function(){
+        if(!ficheModifiable())return;
+        if(!basculeMemoire(t,rang)){flash(t.rangs.indexOf(rang)>=t.rang?"Ce rang doit être acquis.":"Mémoire pleine.");return;}
+        refresh();
+      },"pc-tech-memory-switch");
+      memoireToggle.setAttribute("role","switch");memoireToggle.setAttribute("aria-label","Mémoire — "+(rang.nom||("Rang "+(index+1))));
+      memoireWrap.appendChild(memoireToggle);footer.appendChild(memoireWrap);
+      function actualiseMemoire(){var on=rang.memoire===true,acquis=t.rangs.indexOf(rang)<t.rang;memoireToggle.textContent=on?"ON":"OFF";memoireToggle.setAttribute("aria-checked",String(on));memoireToggle.classList.toggle("on",on);memoireToggle.disabled=!ficheModifiable()||(!acquis&&!on);}
+      actualiseMemoire();techHooks.push(actualiseMemoire);
       footer.appendChild(miniBtn("Envoyer", "Envoyer ce rang dans le tchat Roll20", function () {
         sayChat("Technique — " + (t.nom || "sans nom"), [
           ["Art", a.nom || "Sans nom"], ["Technique", t.nom || "Sans nom"],
@@ -12860,7 +12930,7 @@
         grid(page,nom,mot,borne,auto,function(c){var v=valeur(c);return {texte:texte(v),zero:v===0,titre:chaineTexteDe(lireCarac(nom,c),'Base',texte(auto(c)))};});
       });
     }
-    onglet('Création','creation',['Création','Points de création effectifs'],50,caracCreationAuto,caracBase);
+    onglet('Création','creation',['Création','Points de création effectifs'],creation()?creation().max:50,caracCreationAuto,caracBase);
     onglet('Valeur','valeur',['Valeur','Valeur hors points de création'],Number.MAX_SAFE_INTEGER,caracAchat,caracValeur);
     onglet('XP','xp',['Coût','XP dépensé pour la valeur acquise'],Number.MAX_SAFE_INTEGER,caracXpDe,caracXp);
     onglet('Maximum','max',['Maximum','Maximum avant les avantages'],Number.MAX_SAFE_INTEGER,caracMaxAuto,caracMaximum);
@@ -12941,7 +13011,7 @@
       ["pv", "Points de vie"], ["pe", "Points d'endurance"], ["pm", "Points de mana"],
       ["pi", "Points d'innocence"], ["pr", "Points de repos"], ["ps", "Points de satiété"],
       ["ph", "Points d'hydratation"], ["pc", "Points de chance"],
-      ["charge", "Charge"], ["acces", "Accès rapides"],
+      ["charge", "Charge"], ["acces", "Accès rapides"], ["memoire", "Mémoire"],
       ["contenance", "Contenance"], ["expo", "Exposition"], ["rupture", "Rupture"],
       ["desAction", "Dés d'action"], ["effondrement", "Effondrement"]
     ];
@@ -14490,12 +14560,12 @@
     // risques. Ils existent parce qu'une sonde qui lirait les valeurs dans le
     // DOM mesurerait la MISE EN FORME autant que le calcul.
     __calculs: {
-      caracTotal: caracTotal, caracXp: caracXp, creationDepense: creationDepense,
+      caracTotal: caracTotal, caracXp: caracXp, creationDepense: creationDepense, caracTotalInvesti:caracTotalInvesti, caracTotalMaximum:caracTotalMaximum,
       caracBase:caracBase, caracValeur:caracValeur, caracMaximum:caracMaximum, caracAvantage:caracAvantage, prixPointCarac:prixPointCarac, creationPoints:creationPoints,
       compBonus: compBonus, compDes: compDes, compXp: compXp,
       pvMax: pvMax, peMax: peMax, pmMax: pmMax, piMax: piMax,
       prMax: prMax, psMax: psMax, phMax: phMax,
-      charge: charge, accesRapides: accesRapides, contenance: contenance,
+      charge: charge, accesRapides: accesRapides, memoireMax:memoireMax, memoirePrise:memoirePrise, contenance: contenance,
       expoMax: expoMax, effondrement: effondrement, effBasePartie: effBasePartie, effApresEffets: effApresEffets, effPartie: effPartie, effNiveauDe: effNiveauDe,
       poidsPorte: poidsPorte, accesPris: accesPris, contenancePrise: contenancePrise,
       desAction: desAction, ruptureMax: ruptureMax, ruptureDepense: ruptureDepense,

@@ -359,7 +359,8 @@
         xp: Math.max(0, num(r.xp, 0)),
         rupture: clamp(num(r.rupture, 0), 0, 999),
         desc: String(r.desc == null ? "" : r.desc),
-        mode: r.mode === "markdown" ? "markdown" : "plain"
+        mode: r.mode === "markdown" ? "markdown" : "plain",
+        memoire: r.memoire === true
       };
     }
     function normDiviseurTechnique(d) {

@@ -18,6 +18,10 @@ Une technique compte cinq rangs au plus, et rien ne l'oblige à les avoir tous. 
 
 Un personnage monte les rangs d'une technique dans l'ordre. Il ne peut pas en sauter un.
 
+### Mémoire
+
+Chaque rang acquis d’une technique active peut être placé en mémoire indépendamment des autres. Un rang actif doit être mémorisé pour être disponible en jeu. La mémoire est limitée par l’Intelligence ; les rangs passifs ne consomment pas d’emplacement. Un dépassement n’efface aucun rang mémorisé, mais empêche d’en ajouter tant que la limite n’est pas respectée.
+
 ### Les points de rupture
 
 Un rang de technique peut demander un point de rupture. La technique nomme celui de ses rangs qui le demande, et un rang qui n'en demande aucun s'obtient sans en dépenser. Le Rang Max d'une compétence en demande toujours un.

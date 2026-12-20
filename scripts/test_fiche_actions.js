@@ -118,7 +118,7 @@ test('Techniques : commandes d’édition, formats Notes, description et pied de
  assert.ok(rank.children.indexOf(read)<rank.children.indexOf(footer));
  const modes=w.find(footer,'pc-notes-modes');assert.ok(modes);
  assert.equal(modes.children[0].textContent,'Brut');assert.equal(modes.children[1].textContent,'Markdown');
- assert.equal(footer.children[1].textContent,'Envoyer');
+ assert.equal(footer.children[1].children[0].textContent,'Mémoire');assert.equal(footer.children[1].children[1].textContent,'OFF');assert.equal(footer.children[1].children[1].getAttribute('role'),'switch');assert.equal(footer.children[2].textContent,'Envoyer');
  const arts=w.find(ui,'pc-tech-arts'),techs=w.find(ui,'pc-tech-list-pane'),ranks=w.find(ui,'pc-tech-ranks-pane');
  assert.ok(w.findText(arts,'Arts'));assert.ok(w.findText(techs,'Techniques'));assert.equal(arts.children[0].children.length,2);assert.equal(techs.children[0].children.length,2);assert.equal(ranks.children[0].children.length,2);
  assert.ok(w.gear(arts));assert.ok(w.gear(techs));assert.ok(w.gear(ranks));
@@ -146,7 +146,7 @@ test('Techniques : sélecteur numérique et dégradé continu jusqu’à la tein
  assert.ok(css.includes('flex: 0 0 1.2rem; width: 1.2rem;'));assert.ok(css.includes('justify-content: flex-end;'));
  assert.ok(css.includes('margin-left: auto; overflow-x: auto;'));
  assert.ok(css.includes('--tech-rank-action-width: 1.1rem;'));
- assert.ok(css.includes('height: var(--tech-rank-control-height); min-height: var(--tech-rank-control-height);\n  padding: 0; line-height: 1;'));
+ assert.ok(css.includes('height: auto; min-height: calc(var(--tech-rank-control-height) + .18rem);\n  padding: 0; line-height: 1;'));
 });
 test('Techniques : au-delà de dix rangs, le sélecteur devient un champ numérique borné',()=>{
  const data=[{id:'a',nom:'Art',techniques:[{id:'t',nom:'T',rang:3,rangs:Array.from({length:12},(_,i)=>({id:'r'+i,nom:'Rang '+(i+1),xp:1,rupture:1,desc:'',mode:'plain'}))}]}];

@@ -127,6 +127,7 @@ CAPACITES = [
     ("Points d'hydratation", "ph", "PH"),
     ("Charge", "charge", "CHG"),
     ("Accès rapides", "acces", "ACC"),
+    ("Mémoire", "memoire", "MEM"),
     ("Points de chance", "pc", "PC"),
     ("Contenance", "contenance", "CTN"),
     ("Exposition", "expo", "EXP"),
@@ -264,7 +265,11 @@ def _maximum_caracs(txt):
     illimite = int(_un(r"À partir du prestige (\d+), ce maximum est sans limite", corps, "maximum : prestige sans limite").group(1))
     if int(regle.group(3)) != illimite - 1:
         raise ErreurRegles("maximum : les prestiges limités et illimités ne se suivent pas")
-    return {"parPrestige": int(regle.group(1)), "decalage": int(regle.group(2)), "illimite": illimite}
+    total = _un(r"plafond total des huit caractéristiques vaut (\d+) × \(prestige \+ (\d+)\) jusqu'au prestige (\d+)", corps, "maximum : plafond total")
+    total_illimite = int(_un(r"À partir du prestige (\d+), ce maximum total est sans limite", corps, "maximum total : prestige sans limite").group(1))
+    if int(total.group(2)) != int(regle.group(2)) or int(total.group(3)) != illimite - 1 or total_illimite != illimite:
+        raise ErreurRegles("maximum total : les prestiges ne correspondent pas au plafond individuel")
+    return {"parPrestige": int(regle.group(1)), "totalParPrestige": int(total.group(1)), "decalage": int(regle.group(2)), "illimite": illimite}
 
 
 # « | 51 à 100 | 6 XP | »
@@ -451,6 +456,10 @@ def _capacites(txt, caracs):
             cap["carac"] = _carac_de(g.group("c1"), caracs, quoi)
             cap["facteur"] = 1
             cap["signe"] = True
+        elif re.fullmatch(r"[^\s]+", droite):
+            # Une caractéristique seule (Charge = Force).
+            cap["carac"] = _carac_de(droite, caracs, quoi)
+            cap["facteur"] = 1
         else:
             raise ErreurRegles(
                 f"{quoi} : membre droit « {droite} » d'une forme que ce hook ne lit pas")

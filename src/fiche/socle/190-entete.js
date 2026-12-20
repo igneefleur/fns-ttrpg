@@ -281,6 +281,7 @@
     var mrow2=el("div","pc-id-meters pc-id-portage");
     mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));
     mrow2.appendChild(meter("Accès rapides",accesPris,accesRapides,"Accès rapides utilisés / maximum"));
+    mrow2.appendChild(meter("Mémoire",memoirePrise,memoireMax,"Rangs de techniques mémorisés / maximum"));
     idBox.appendChild(mrow);idBox.appendChild(mrow2);
 
     head.appendChild(idBox);
@@ -311,6 +312,8 @@
             return libCarac(c) + " " + fmtP(caracBase(c));
           }).join(", ") + ".");
       }
+      if(caracTotalInvesti()>caracTotalMaximum())dire("Investissement total de caractéristiques dépassé ("+fmtP(caracTotalInvesti())+" / "+fmtP(caracTotalMaximum())+").");
+      if(memoirePrise()>memoireMax())dire("Mémoire dépassée ("+memoirePrise()+" / "+memoireMax()+").");
       if (avantagePoints() !== null && avantageDepense() > avantagePoints())
         dire("Points d'avantage dépensés au-delà du compte (" + fmtP(avantageDepense()) +
              " / " + fmtP(avantagePoints()) + ").");
