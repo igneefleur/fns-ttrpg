@@ -1,5 +1,19 @@
 [
 {
+"short": "7e52fbe",
+"author": "Théo Cavaillès",
+"date": "2026-12-21T11:16:01+01:00",
+"message": "patch 5.2.5b",
+"url": "https://github.com/igneefleur/fns-ttrpg/commit/7e52fbee73124f5b199dffe746447c28a531c3d4",
+"files": [
+{
+"status": "modified",
+"filename": "content/regles/base/capacites-physiques.md",
+"url": "content/regles/base/capacites-physiques/"
+}
+]
+},
+{
 "short": "e9badb4",
 "author": "Théo Cavaillès",
 "date": "2026-12-20T22:13:11+01:00",

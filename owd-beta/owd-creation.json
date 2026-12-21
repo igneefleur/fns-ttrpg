@@ -881,6 +881,14 @@
     "categorie": "naturelle",
     "ancienId": "pi:eveille",
     "ancienNiveau": 0
+   },
+   {
+    "id": "pc:soleil",
+    "reserve": "pc",
+    "contexte": "Rayons du soleil",
+    "condition": "soleil",
+    "niveau": 1,
+    "categorie": "naturelle"
    }
   ],
   "recupBloques": [],
