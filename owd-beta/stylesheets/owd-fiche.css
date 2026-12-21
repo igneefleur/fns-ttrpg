@@ -2947,13 +2947,28 @@ button.pc-sync-commit[data-plan-status="missing"],button.pc-sync-commit[data-pla
 .pc-sync-add-actions.pc-segs{margin:0}
 .pc-sync-bilan-head>.pc-segs{width:auto;flex:none;margin:0}
 .pc-sync-bilan-head>.pc-segs>.c{min-width:3rem;padding-inline:.35rem}
-.pc-sync-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:start}
+.pc-sync-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"pv pe" "pm pc" "survie survie" "expo contenance" "pi contenance" "effondrement contenance";gap:.5rem;align-items:stretch}
 .pc-sync-reserve-card{min-width:0}
-.pc-sync-reserve-card[data-reserve-group="survie"]{grid-column:1/-1}
+.pc-sync-reserve-card[data-reserve-group="pv"]{grid-area:pv}
+.pc-sync-reserve-card[data-reserve-group="pe"]{grid-area:pe}
+.pc-sync-reserve-card[data-reserve-group="pm"]{grid-area:pm}
+.pc-sync-reserve-card[data-reserve-group="pc"]{grid-area:pc}
+.pc-sync-reserve-card[data-reserve-group="survie"]{grid-area:survie}
+.pc-sync-reserve-card[data-reserve-group="expo"]{grid-area:expo}
+.pc-sync-reserve-card[data-reserve-group="pi"]{grid-area:pi}
+.pc-sync-reserve-card[data-reserve-group="effondrement"]{grid-area:effondrement}
+.pc-sync-reserve-card[data-reserve-group="contenance"]{grid-area:contenance;display:flex;flex-direction:column}
+.pc-sync-bar[data-reserve="contenance"]{display:flex;flex-direction:column;flex:1;min-height:0}
+.pc-sync-estomac.pc-estomac{width:80%;max-width:9rem;margin:auto;flex:none;transition:none}
+.pc-sync-estomac-segment{fill:var(--contenance-couleur)}
+.pc-sync-estomac-segment.loss{fill:color-mix(in srgb,var(--contenance-couleur) 60%,#000)}
+.pc-sync-estomac-segment.gain{fill:color-mix(in srgb,var(--contenance-couleur) 65%,#fff)}
+.pc-sync-estomac-noir .pc-sync-estomac-segment.loss{fill:color-mix(in srgb,#000 70%,#991919)}
+.pc-sync-estomac-boundary{stroke:var(--line-2);stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
 .pc-sync-reserve-card.pc-block.pc-vital{padding:0 0 .24rem}
 .pc-sync-bar .pc-vital-tete{gap:.22rem}
 .pc-sync-bar .pc-vital-nom{white-space:normal;overflow-wrap:anywhere}
-@container(max-width:290px){.pc-sync-bars{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:290px){.pc-sync-bars{grid-template-columns:minmax(0,1fr);grid-template-areas:none}.pc-sync-bars>.pc-sync-reserve-card{grid-area:auto}.pc-sync-estomac.pc-estomac{margin:.25rem auto}}
 /* Bilan : mêmes jauges et mêmes segments de comparaison que dans la version précédente. */
 .pc-sync-bar .pc-vital-num{width:auto}.pc-sync-bar .pc-vital-titre{flex:1 1 auto}
 .pc-sync-delta{font-size:var(--fs-meta);font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -2962,7 +2977,6 @@ button.pc-sync-commit[data-plan-status="missing"],button.pc-sync-commit[data-pla
 .pc-sync-jauge>.pc-sync-segment.loss{background:color-mix(in srgb,var(--sync-teinte,var(--teinte,var(--or))) 60%,#000);box-shadow:inset 1px 0 0 var(--line-2)}
 .pc-sync-jauge>.pc-sync-segment.gain{background:color-mix(in srgb,var(--sync-teinte,var(--teinte,var(--or))) 65%,#fff);box-shadow:inset 1px 0 0 var(--line-2)}
 .pc-sync-segment.froid{--sync-teinte:var(--froid)}.pc-sync-segment.chaud{--sync-teinte:var(--chaud)}
-.pc-sync-jauge.pc-sync-contenance{--sync-teinte:var(--contenance-couleur)}
 .pc-sync-zero{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--ink-3);opacity:.6;pointer-events:none}
 .pc-sync-food-grid{--obj-ratio:21 / 32;--obj-cols:4;margin:.4rem 0}.pc-sync-food-grid>button.pc-obj-tile{padding:0;font:inherit;color:var(--ink)}
 .pc-sync-food-grid .pc-obj-foot{flex-wrap:wrap}.pc-sync-food-grid .pc-obj-foot .nm{flex:1 0 100%;white-space:normal}
