@@ -101,7 +101,7 @@ console.log('OK publications : instantanés horaires immuables, soleil/météo, 
  const s={...initial,temperatureAuto:false,temperature:0,horloge:{jours:1,heures:12,minutes:0,secondes:0}};
  for(const region of Object.keys(D.regions)){
   const base={...s,temperatureRegion:region};
-  for(const [lieu,jour,nuit] of [['exterieur',0,0],['ville',1,2],['interieur',9,9],['souterrain',12,12]]){
+  for(const [lieu,jour,nuit] of [['exterieur',0,0],['ville',1,2],['interieur',9,9],['souterrain',region==='abrassar'?24:12,region==='abrassar'?24:12]]){
    const local={...base,temperatureLieu:lieu},night={...local,horloge:{...local.horloge,heures:0}};
    assert.equal(D.temperatureMonde(local),jour);assert.equal(D.temperatureMonde(night),nuit);
    assert.equal(D.meteoMonde(local).temperature,jour);assert.equal(D.meteoMonde(night).temperature,nuit);
@@ -110,7 +110,7 @@ console.log('OK publications : instantanés horaires immuables, soleil/météo, 
   }
   assert.equal(D.temperatureMonde({...base,temperature:-20,temperatureLieu:'interieur'}),-1);
   assert.equal(D.temperatureMonde({...base,temperature:40,temperatureLieu:'interieur'}),29);
-  assert.equal(D.temperatureMonde({...base,temperature:null,temperatureLieu:'souterrain'}),12);
+  assert.equal(D.temperatureMonde({...base,temperature:null,temperatureLieu:'souterrain'}),region==='abrassar'?24:12);
   assert.equal(D.temperatureMonde({...base,temperature:null,temperatureLieu:'interieur'}),null);
   const auto={...base,temperatureAuto:true,meteoChoix:{sky:'covered',wind:'strong',rain:'heavy',snow:'none',hail:'none',fog:'present',thunder:'present'}},out=D.temperatureMonde(auto);
   assert.equal(D.temperatureMonde({...auto,temperatureLieu:'ville'}),out+1);
@@ -127,5 +127,5 @@ console.log('OK publications : instantanés horaires immuables, soleil/météo, 
  assert.ok(D.previsions({...s,temperatureLieu:'souterrain'},'day',0).every(r=>r.mean===12));
  assert.ok(D.previsions({...s,temperatureLieu:'interieur'},'day',0).every(r=>r.mean===9));
  assert.equal(D.lieuCommit(a.publications[0]).lieu,'Extérieur');
- console.log('OK lieux : 3 régions, jour/nuit, automatique et manuel, prévisions, champs optionnels, commits immuables.');
+ console.log('OK lieux : 4 régions, jour/nuit, automatique et manuel, prévisions, champs optionnels, commits immuables.');
 }

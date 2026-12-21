@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
     return {curveWidth:svg.getBoundingClientRect().width,datesWidth:track.querySelector('.om-forecast-cards').getBoundingClientRect().width,deltas:cards.map((card,i)=>{const p=svg.createSVGPoint(),point=line.points.getItem(i),r=card.querySelector('.om-forecast-label').getBoundingClientRect();p.x=point.x;p.y=point.y;return Math.abs(p.matrixTransform(matrix).x-(r.left+r.width/2));})};
    });assert.ok(Math.abs(geometry.curveWidth-geometry.datesWidth)<1);assert.ok(geometry.deltas.every(d=>d<1),'Chaque point est centré sur sa date');
   }
-  assert.equal(await module.locator('.om-region-tile').count(),6);assert.equal(await module.locator('.om-region-pending').count(),3);
+  assert.equal(await module.locator('.om-region-tile').count(),6);assert.equal(await module.locator('.om-region-pending').count(),2);
   assert.equal(await module.locator('.om-weather-editor').isVisible(),false);assert.equal(await module.locator('.om-weather-details').isVisible(),false);
   assert.equal(await module.locator('select:visible').count(),0);assert.doesNotMatch(await module.innerText(),/Base|Ressenti|Météo [-+]?\d/);
   for(const width of [280,360,620]){
@@ -58,6 +58,15 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
    assert.equal(await module.locator('.om-place-tile[data-lieu="exterieur"] img').getAttribute('src'),'assets/monde/regions/'+region+'.webp');
    assert.ok(await module.locator('.om-place-tile').evaluateAll((ns,r)=>ns.every(n=>n.dataset.region===r),region));
   }
+  // Désert et tempêtes de sable : choix réservés à Abrassar, force du vent et icône.
+  await module.locator('.om-region-tile[data-region="abrassar"]').click();
+  const sand=module.locator('[data-phenomenon="sandstorm"]');assert.equal(await sand.isVisible(),true);
+  assert.equal(await sand.locator('svg').count(),5);
+  await module.locator('[data-category="sky"][data-choice="partly"]').click();await sand.locator('[data-choice="violent"]').click();
+  assert.equal(await module.locator('.om-weather-temperature').textContent(),'29°C');assert.match(await module.locator('.om-weather-time').textContent(),/Visibilité/);
+  assert.equal(await module.locator('[data-category="wind"][data-choice="strong"]').getAttribute('aria-pressed'),'true');assert.equal(await module.locator('[data-category="wind"][data-choice="none"]').isDisabled(),true);
+  await sand.locator('[data-choice="auto"]').click();await module.locator('.om-region-tile[data-region="chersonese"]').click();assert.equal(await sand.isVisible(),false);
+  await module.locator('[data-category="sky"][data-choice="auto"]').click();
   assert.ok(await module.locator('.om-choice-label').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)),'Libellés des icônes dans leurs cases');
   for(const [category,id] of [['sky','covered'],['wind','strong'],['rain','heavy'],['snow','none'],['hail','none'],['fog','present'],['thunder','present']])await module.locator('[data-category="'+category+'"][data-choice="'+id+'"]').click();
   assert.equal(await module.locator('.om-weather-temperature').textContent(),'2°C');

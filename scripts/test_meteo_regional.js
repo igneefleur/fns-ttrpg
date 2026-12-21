@@ -30,14 +30,14 @@ for(const id of Object.keys(M.profiles)){
   // L'ordre des demandes et les minutes n'affectent jamais un créneau.
   for(let h=23;h>=0;h--)assert.deepEqual(engine.getHourly(base+d,h,row[h].temperature,D.soleil({...state,horloge:{...state.horloge,heures:h}})),row[h]);
  }
- assert.ok(dayWet>100&&dayDry>100);assert.ok(crossMidnight>0&&changingRain>0);
+ assert.ok(dayWet>(id==='abrassar'?0:100)&&dayDry>100);assert.ok(crossMidnight>0&&changingRain>0);
  const before=engine.getHourly(base,12,16);
  for(const d of [-1e6,0,1e6,2e6,3e6,4e6])engine.getHourly(d,12,16);
  assert.deepEqual(engine.getHourly(base,12,16),before);
  const cache=engine.cacheInfo();for(const k of ['blocks','packets','hours'])assert.ok(cache[k]<=cache['max'+k[0].toUpperCase()+k.slice(1)]);
  // Une même averse change de nature à partir de la température Monde.
  let wetDay,wetHour;
- outer:for(let d=base;d<base+100;d++)for(let h=0;h<24;h++)if(engine.getHourly(d,h,10).precipitation.active){wetDay=d;wetHour=h;break outer;}
+ outer:for(let d=base;d<base+(id==='abrassar'?336:100);d++)for(let h=0;h<24;h++)if(engine.getHourly(d,h,10).precipitation.active){wetDay=d;wetHour=h;break outer;}
  assert.ok(wetDay!==undefined);
  assert.equal(engine.getHourly(wetDay,wetHour,-1).precipitation.type,'snow');
  assert.equal(engine.getHourly(wetDay,wetHour,1).precipitation.type,'sleet');
@@ -83,7 +83,7 @@ for(const id of Object.keys(M.profiles)){
  observed[id]=stats.map(s=>({wind:s.wind/s.n,humidity:s.humidity/s.n,cloud:s.cloud/s.n,mmDay:s.mm*24/s.n}));
  const a=observed[id];assert.ok(a[1].humidity<a[0].humidity&&a[1].humidity<a[2].humidity,'Été moins humide');
  assert.ok(a[1].cloud<a[3].cloud,'Été plus dégagé que l’hiver');
- assert.ok(a.every(s=>s.mmDay>.3),'Précipitations dans toutes les saisons');
+ if(id==='abrassar'){assert.ok(a.every(s=>s.mmDay<.35),'Désert aride en toute saison');assert.ok(a.reduce((n,s)=>n+s.mmDay*84,0)<100,'Total annuel désertique');}else assert.ok(a.every(s=>s.mmDay>.3),'Précipitations dans toutes les saisons');
 }
 for(let i=0;i<4;i++){
  assert.ok(observed['plateau-antique'][i].wind>observed.chersonese[i].wind,'Plateau plus exposé que la côte');

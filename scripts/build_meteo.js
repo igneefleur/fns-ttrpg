@@ -17,7 +17,7 @@ function resolve(from,relative){
   return target;
 }
 function transpile(file){
-  const id=file.replace(/\.(ts|js)$/,''),raw=fs.readFileSync(path.join(base,file),'utf8');
+  const id=file.replace(/\.(ts|js)$/,''),raw=fs.readFileSync(path.join(base,file),'utf8').replace(/\r\n/g,'\n');
   if(file.startsWith('vendor/')){
     const expected=source.files[file.slice('vendor/wadjet/'.length)];
     if(crypto.createHash('sha256').update(raw).digest('hex')!==expected)throw new Error('Source Wadjet modifiée : '+file);
@@ -40,7 +40,7 @@ function transpile(file){
   if(/^\s*(import|export)\s/m.test(js))throw new Error('Syntaxe de module non gérée : '+file);
   return JSON.stringify(id)+':function(module,exports,__require){\n'+js+'\n'+names.map(n=>'exports.'+n+'='+n+';').join('\n')+'\n}';
 }
-const license=fs.readFileSync(path.join(vendor,'LICENSE'),'utf8');
+const license=fs.readFileSync(path.join(vendor,'LICENSE'),'utf8').replace(/\r\n/g,'\n');
 const output='/*! U+13080 Weather / Wadjet — '+source.commit+'\n'+license+'*/\n'+
   '/* Produit par scripts/build_meteo.js ; sources : src/meteo/. */\n'+
   '(function(root){"use strict";\nconst modules={\n'+entries.map(transpile).join(',\n')+'\n},cache={};\n'+
@@ -49,6 +49,6 @@ const output='/*! U+13080 Weather / Wadjet — '+source.commit+'\n'+license+'*/\
   '})(typeof window!=="undefined"?window:globalThis);\n';
 const target=path.join(root,'docs/javascripts/owd-meteo.js');
 if(process.argv.includes('--verifie')){
-  if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==output)throw new Error('owd-meteo.js ne correspond pas aux sources');
+  if(!fs.existsSync(target)||fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n')!==output)throw new Error('owd-meteo.js ne correspond pas aux sources');
   console.log('OK assemblage météo : sources MIT intactes et fichier servi conforme.');
 }else{fs.writeFileSync(target,output);console.log('Moteur météo assemblé : '+Buffer.byteLength(output)+' octets.');}

@@ -69,6 +69,6 @@ const remote=window.OwdMeteo.createEngine(options()).getReport(start,16);
 assert.equal(JSON.stringify(remote),JSON.stringify(first));
 const manifest=JSON.parse(fs.readFileSync('docs/owd-manifeste.json','utf8'));
 for(const panel of ['monde','camp'])assert.ok(manifest[panel].js.some(p=>p.startsWith('javascripts/owd-meteo.js?')));
-const lic=fs.readFileSync('src/meteo/vendor/wadjet/LICENSE','utf8');
-assert.ok(fs.readFileSync('docs/javascripts/owd-meteo.js','utf8').includes(lic));
+const lic=fs.readFileSync('src/meteo/vendor/wadjet/LICENSE','utf8').replace(/\r\n/g,'\n');
+assert.ok(fs.readFileSync('docs/javascripts/owd-meteo.js','utf8').replace(/\r\n/g,'\n').includes(lic));
 console.log('OK météo : résultats amont, calendrier 336 jours, reproductibilité, régions, dates lointaines, cache borné et températures Monde inchangées.');

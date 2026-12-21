@@ -496,5 +496,200 @@ module.exports={
         ]
       }
     ]
+  },
+  "abrassar": {
+    "id": "abrassar",
+    "name": "Abrassar",
+    "version": 2,
+    "source": {
+      "project": "U+13080 Weather",
+      "commit": "5a7bead4a10f4d624f5ee59c4df7adc767c9d20b",
+      "preset": "owd-desert",
+      "license": "MIT",
+      "usage": "Réglages propres à OWD, selon les mêmes paramètres que les autres régions."
+    },
+    "adaptation": {
+      "terrain": "Désert aride",
+      "rationale": "Pluie rare, sécheresse persistante, amplitudes thermiques importantes et épisodes de vent fort.",
+      "references": [
+        "https://outward.wiki.gg/wiki/Abrassar"
+      ],
+      "calibration": "Valeurs de fond validées aux centres des saisons. Les épisodes de rafales permettent les tempêtes violentes sans changer les moyennes de référence.",
+      "prevailingWindAssumption": "Ouest/Sud-Ouest, convention OWD.",
+      "temperaturePolicy": "Courbes spécifiques à Abrassar dans Monde ; modificateurs météo communs."
+    },
+    "seasons": [
+      {
+        "season": "Printemps",
+        "at": 0.125,
+        "values": {
+          "precipitation.pww": 0.16,
+          "precipitation.pwd": 0.025979381443298966,
+          "precipitation.shape": 0.75,
+          "precipitation.scale": 5.333333333333333,
+          "humidity.dry": 0.18,
+          "humidity.wet": 0.55,
+          "cloud.dry": 0.1,
+          "cloud.wet": 0.8,
+          "wind.speed": 24,
+          "wind.speedSd": 10,
+          "wind.direction": 250,
+          "wind.directionSpread": 75,
+          "wind.calmFraction": 0.08
+        },
+        "reference": {
+          "wetDayFractionNormalRegime": 0.03,
+          "precipitationMeanMmPerWetDay": 4
+        }
+      },
+      {
+        "season": "Été",
+        "at": 0.375,
+        "values": {
+          "precipitation.pww": 0.09,
+          "precipitation.pwd": 0.009191919191919192,
+          "precipitation.shape": 0.65,
+          "precipitation.scale": 10.769230769230768,
+          "humidity.dry": 0.12,
+          "humidity.wet": 0.48,
+          "cloud.dry": 0.05,
+          "cloud.wet": 0.75,
+          "wind.speed": 20,
+          "wind.speedSd": 9,
+          "wind.direction": 250,
+          "wind.directionSpread": 75,
+          "wind.calmFraction": 0.1
+        },
+        "reference": {
+          "wetDayFractionNormalRegime": 0.01,
+          "precipitationMeanMmPerWetDay": 7
+        }
+      },
+      {
+        "season": "Automne",
+        "at": 0.625,
+        "values": {
+          "precipitation.pww": 0.2,
+          "precipitation.pwd": 0.03333333333333333,
+          "precipitation.shape": 0.75,
+          "precipitation.scale": 6.666666666666667,
+          "humidity.dry": 0.2,
+          "humidity.wet": 0.6,
+          "cloud.dry": 0.12,
+          "cloud.wet": 0.82,
+          "wind.speed": 18,
+          "wind.speedSd": 8,
+          "wind.direction": 250,
+          "wind.directionSpread": 75,
+          "wind.calmFraction": 0.12
+        },
+        "reference": {
+          "wetDayFractionNormalRegime": 0.04,
+          "precipitationMeanMmPerWetDay": 5
+        }
+      },
+      {
+        "season": "Hiver",
+        "at": 0.875,
+        "values": {
+          "precipitation.pww": 0.25,
+          "precipitation.pwd": 0.05645161290322582,
+          "precipitation.shape": 0.85,
+          "precipitation.scale": 3.5294117647058822,
+          "humidity.dry": 0.27,
+          "humidity.wet": 0.68,
+          "cloud.dry": 0.15,
+          "cloud.wet": 0.83,
+          "wind.speed": 15,
+          "wind.speedSd": 7,
+          "wind.direction": 250,
+          "wind.directionSpread": 75,
+          "wind.calmFraction": 0.14
+        },
+        "reference": {
+          "wetDayFractionNormalRegime": 0.07,
+          "precipitationMeanMmPerWetDay": 3
+        }
+      }
+    ],
+    "humiditySd": 0.045,
+    "cloudSd": 0.07,
+    "windWetScale": 1.15,
+    "hourly": {
+      "humidityCycle": 0.045,
+      "humidityNoise": 0.025,
+      "cloudNoise": 0.045,
+      "windNoise": 0.35,
+      "windDayIncrease": 0.16,
+      "directionNoiseDeg": 18
+    },
+    "regimes": [
+      {
+        "id": "normal",
+        "weight": 0.73,
+        "meanDurationDays": 10
+      },
+      {
+        "id": "wet-spell",
+        "weight": 0.08,
+        "meanDurationDays": 3,
+        "apply": [
+          {
+            "param": "precipitation.pwd",
+            "op": "scale",
+            "value": 1.8
+          },
+          {
+            "param": "precipitation.pww",
+            "op": "scale",
+            "value": 1.2
+          }
+        ]
+      },
+      {
+        "id": "dry-spell",
+        "weight": 0.15,
+        "meanDurationDays": 12,
+        "apply": [
+          {
+            "param": "precipitation.pwd",
+            "op": "scale",
+            "value": 0.35
+          }
+        ]
+      },
+      {
+        "id": "dry-gale",
+        "weight": 0.04,
+        "meanDurationDays": 3,
+        "apply": [
+          {
+            "param": "wind.speed",
+            "op": "scale",
+            "value": 2.8
+          },
+          {
+            "param": "wind.speedSd",
+            "op": "scale",
+            "value": 1.5
+          },
+          {
+            "param": "wind.calmFraction",
+            "op": "set",
+            "value": 0
+          },
+          {
+            "param": "humidity.dry",
+            "op": "scale",
+            "value": 0.75
+          },
+          {
+            "param": "precipitation.pwd",
+            "op": "scale",
+            "value": 0.25
+          }
+        ]
+      }
+    ]
   }
 };

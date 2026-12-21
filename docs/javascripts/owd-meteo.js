@@ -2404,6 +2404,201 @@ module.exports={
         ]
       }
     ]
+  },
+  "abrassar": {
+    "id": "abrassar",
+    "name": "Abrassar",
+    "version": 2,
+    "source": {
+      "project": "U+13080 Weather",
+      "commit": "5a7bead4a10f4d624f5ee59c4df7adc767c9d20b",
+      "preset": "owd-desert",
+      "license": "MIT",
+      "usage": "Réglages propres à OWD, selon les mêmes paramètres que les autres régions."
+    },
+    "adaptation": {
+      "terrain": "Désert aride",
+      "rationale": "Pluie rare, sécheresse persistante, amplitudes thermiques importantes et épisodes de vent fort.",
+      "references": [
+        "https://outward.wiki.gg/wiki/Abrassar"
+      ],
+      "calibration": "Valeurs de fond validées aux centres des saisons. Les épisodes de rafales permettent les tempêtes violentes sans changer les moyennes de référence.",
+      "prevailingWindAssumption": "Ouest/Sud-Ouest, convention OWD.",
+      "temperaturePolicy": "Courbes spécifiques à Abrassar dans Monde ; modificateurs météo communs."
+    },
+    "seasons": [
+      {
+        "season": "Printemps",
+        "at": 0.125,
+        "values": {
+          "precipitation.pww": 0.16,
+          "precipitation.pwd": 0.025979381443298966,
+          "precipitation.shape": 0.75,
+          "precipitation.scale": 5.333333333333333,
+          "humidity.dry": 0.18,
+          "humidity.wet": 0.55,
+          "cloud.dry": 0.1,
+          "cloud.wet": 0.8,
+          "wind.speed": 24,
+          "wind.speedSd": 10,
+          "wind.direction": 250,
+          "wind.directionSpread": 75,
+          "wind.calmFraction": 0.08
+        },
+        "reference": {
+          "wetDayFractionNormalRegime": 0.03,
+          "precipitationMeanMmPerWetDay": 4
+        }
+      },
+      {
+        "season": "Été",
+        "at": 0.375,
+        "values": {
+          "precipitation.pww": 0.09,
+          "precipitation.pwd": 0.009191919191919192,
+          "precipitation.shape": 0.65,
+          "precipitation.scale": 10.769230769230768,
+          "humidity.dry": 0.12,
+          "humidity.wet": 0.48,
+          "cloud.dry": 0.05,
+          "cloud.wet": 0.75,
+          "wind.speed": 20,
+          "wind.speedSd": 9,
+          "wind.direction": 250,
+          "wind.directionSpread": 75,
+          "wind.calmFraction": 0.1
+        },
+        "reference": {
+          "wetDayFractionNormalRegime": 0.01,
+          "precipitationMeanMmPerWetDay": 7
+        }
+      },
+      {
+        "season": "Automne",
+        "at": 0.625,
+        "values": {
+          "precipitation.pww": 0.2,
+          "precipitation.pwd": 0.03333333333333333,
+          "precipitation.shape": 0.75,
+          "precipitation.scale": 6.666666666666667,
+          "humidity.dry": 0.2,
+          "humidity.wet": 0.6,
+          "cloud.dry": 0.12,
+          "cloud.wet": 0.82,
+          "wind.speed": 18,
+          "wind.speedSd": 8,
+          "wind.direction": 250,
+          "wind.directionSpread": 75,
+          "wind.calmFraction": 0.12
+        },
+        "reference": {
+          "wetDayFractionNormalRegime": 0.04,
+          "precipitationMeanMmPerWetDay": 5
+        }
+      },
+      {
+        "season": "Hiver",
+        "at": 0.875,
+        "values": {
+          "precipitation.pww": 0.25,
+          "precipitation.pwd": 0.05645161290322582,
+          "precipitation.shape": 0.85,
+          "precipitation.scale": 3.5294117647058822,
+          "humidity.dry": 0.27,
+          "humidity.wet": 0.68,
+          "cloud.dry": 0.15,
+          "cloud.wet": 0.83,
+          "wind.speed": 15,
+          "wind.speedSd": 7,
+          "wind.direction": 250,
+          "wind.directionSpread": 75,
+          "wind.calmFraction": 0.14
+        },
+        "reference": {
+          "wetDayFractionNormalRegime": 0.07,
+          "precipitationMeanMmPerWetDay": 3
+        }
+      }
+    ],
+    "humiditySd": 0.045,
+    "cloudSd": 0.07,
+    "windWetScale": 1.15,
+    "hourly": {
+      "humidityCycle": 0.045,
+      "humidityNoise": 0.025,
+      "cloudNoise": 0.045,
+      "windNoise": 0.35,
+      "windDayIncrease": 0.16,
+      "directionNoiseDeg": 18
+    },
+    "regimes": [
+      {
+        "id": "normal",
+        "weight": 0.73,
+        "meanDurationDays": 10
+      },
+      {
+        "id": "wet-spell",
+        "weight": 0.08,
+        "meanDurationDays": 3,
+        "apply": [
+          {
+            "param": "precipitation.pwd",
+            "op": "scale",
+            "value": 1.8
+          },
+          {
+            "param": "precipitation.pww",
+            "op": "scale",
+            "value": 1.2
+          }
+        ]
+      },
+      {
+        "id": "dry-spell",
+        "weight": 0.15,
+        "meanDurationDays": 12,
+        "apply": [
+          {
+            "param": "precipitation.pwd",
+            "op": "scale",
+            "value": 0.35
+          }
+        ]
+      },
+      {
+        "id": "dry-gale",
+        "weight": 0.04,
+        "meanDurationDays": 3,
+        "apply": [
+          {
+            "param": "wind.speed",
+            "op": "scale",
+            "value": 2.8
+          },
+          {
+            "param": "wind.speedSd",
+            "op": "scale",
+            "value": 1.5
+          },
+          {
+            "param": "wind.calmFraction",
+            "op": "set",
+            "value": 0
+          },
+          {
+            "param": "humidity.dry",
+            "op": "scale",
+            "value": 0.75
+          },
+          {
+            "param": "precipitation.pwd",
+            "op": "scale",
+            "value": 0.25
+          }
+        ]
+      }
+    ]
   }
 };
 
@@ -2546,7 +2741,9 @@ module.exports={
   "snowflake-cold": "<svg fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\"\n\t viewBox=\"0 0 30 30\" style=\"enable-background:new 0 0 30 30;\" xml:space=\"preserve\">\n<path d=\"M7.46,14.41c0-0.19,0.07-0.36,0.2-0.5c0.13-0.14,0.29-0.21,0.48-0.21c0.19,0,0.36,0.07,0.49,0.21c0.13,0.14,0.2,0.3,0.2,0.5\n\tc0,0.19-0.07,0.35-0.2,0.48c-0.13,0.13-0.3,0.2-0.48,0.2s-0.35-0.07-0.48-0.2C7.52,14.75,7.46,14.59,7.46,14.41z M9.44,14.41\n\tc0-0.19,0.07-0.36,0.2-0.5c0.13-0.14,0.29-0.21,0.48-0.21h3.23l-2.28-2.28c-0.14-0.12-0.21-0.28-0.21-0.47\n\tc0-0.19,0.07-0.35,0.21-0.49c0.14-0.14,0.3-0.21,0.49-0.21s0.35,0.07,0.49,0.21l2.27,2.27V9.52c0-0.19,0.07-0.36,0.21-0.5\n\ts0.3-0.21,0.5-0.21c0.19,0,0.35,0.07,0.48,0.21c0.13,0.14,0.2,0.3,0.2,0.5v3.23l2.29-2.3c0.14-0.14,0.3-0.21,0.48-0.21\n\tc0.18,0,0.35,0.07,0.49,0.21c0.12,0.14,0.18,0.3,0.18,0.49c0,0.19-0.06,0.35-0.18,0.47l-2.28,2.28h3.23c0.18,0,0.34,0.07,0.47,0.21\n\tc0.13,0.14,0.2,0.3,0.2,0.5c0,0.18-0.07,0.34-0.2,0.47c-0.13,0.13-0.29,0.2-0.47,0.2h-3.23l2.29,2.29c0.12,0.12,0.18,0.28,0.18,0.47\n\ts-0.06,0.35-0.18,0.49c-0.14,0.14-0.31,0.21-0.49,0.21c-0.18,0-0.35-0.07-0.48-0.21l-2.29-2.3v3.24c0,0.19-0.07,0.36-0.2,0.49\n\tc-0.13,0.13-0.29,0.2-0.48,0.2c-0.19,0-0.36-0.07-0.5-0.2c-0.14-0.13-0.21-0.3-0.21-0.49v-3.22l-2.27,2.27\n\tc-0.14,0.14-0.3,0.21-0.49,0.21s-0.35-0.07-0.49-0.21s-0.21-0.3-0.21-0.49s0.07-0.34,0.21-0.47l2.3-2.29h-3.24\n\tc-0.19,0-0.35-0.07-0.48-0.2C9.5,14.75,9.44,14.59,9.44,14.41z M9.45,19.25c0-0.18,0.07-0.35,0.21-0.48\n\tc0.12-0.14,0.28-0.21,0.47-0.21c0.19,0,0.35,0.07,0.49,0.21c0.14,0.14,0.21,0.3,0.21,0.48c0,0.18-0.07,0.35-0.21,0.48\n\tc-0.14,0.14-0.3,0.21-0.49,0.21c-0.19,0-0.35-0.07-0.47-0.21C9.52,19.6,9.45,19.44,9.45,19.25z M9.45,9.54\n\tc0-0.18,0.07-0.35,0.21-0.48c0.12-0.14,0.28-0.21,0.47-0.21c0.19,0,0.35,0.07,0.49,0.21c0.14,0.14,0.21,0.3,0.21,0.48\n\ts-0.07,0.35-0.21,0.49c-0.14,0.14-0.3,0.21-0.49,0.21c-0.19,0-0.35-0.07-0.47-0.21C9.52,9.89,9.45,9.72,9.45,9.54z M14.3,21.25\n\tc0-0.18,0.07-0.34,0.21-0.47c0.14-0.13,0.3-0.2,0.5-0.2c0.19,0,0.35,0.07,0.48,0.2c0.13,0.13,0.2,0.29,0.2,0.47\n\tc0,0.19-0.07,0.36-0.2,0.49c-0.13,0.13-0.29,0.2-0.48,0.2c-0.19,0-0.36-0.07-0.5-0.2C14.37,21.61,14.3,21.45,14.3,21.25z M14.3,7.54\n\tc0-0.19,0.07-0.36,0.21-0.49s0.3-0.2,0.5-0.2c0.19,0,0.35,0.07,0.48,0.2c0.13,0.13,0.2,0.3,0.2,0.49c0,0.18-0.07,0.34-0.2,0.47\n\tc-0.13,0.13-0.29,0.2-0.48,0.2c-0.19,0-0.36-0.07-0.5-0.2C14.37,7.88,14.3,7.72,14.3,7.54z M19.17,19.25c0-0.18,0.07-0.35,0.21-0.48\n\tc0.12-0.14,0.28-0.21,0.47-0.21c0.19,0,0.35,0.07,0.49,0.21c0.14,0.14,0.21,0.3,0.21,0.48c0,0.18-0.07,0.35-0.21,0.48\n\tc-0.14,0.14-0.3,0.21-0.49,0.21c-0.19,0-0.35-0.07-0.47-0.21C19.24,19.6,19.17,19.44,19.17,19.25z M19.17,9.54\n\tc0-0.18,0.07-0.35,0.21-0.48c0.12-0.14,0.28-0.21,0.47-0.21c0.19,0,0.35,0.07,0.49,0.21c0.14,0.14,0.21,0.3,0.21,0.48\n\ts-0.07,0.35-0.21,0.49c-0.14,0.14-0.3,0.21-0.49,0.21c-0.19,0-0.35-0.07-0.47-0.21C19.24,9.89,19.17,9.72,19.17,9.54z M21.17,14.41\n\tc0-0.19,0.07-0.36,0.2-0.5c0.13-0.14,0.3-0.21,0.49-0.21c0.18,0,0.34,0.07,0.47,0.21c0.13,0.14,0.2,0.3,0.2,0.5\n\tc0,0.18-0.07,0.34-0.2,0.47c-0.13,0.13-0.29,0.2-0.47,0.2c-0.19,0-0.36-0.07-0.49-0.2C21.24,14.75,21.17,14.59,21.17,14.41z\"/>\n</svg>",
   "fog": "<svg fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\"\n\t viewBox=\"0 0 30 30\" style=\"enable-background:new 0 0 30 30;\" xml:space=\"preserve\">\n<path d=\"M2.62,21.05c0-0.24,0.08-0.45,0.25-0.61c0.17-0.16,0.38-0.24,0.63-0.24h18.67c0.25,0,0.45,0.08,0.61,0.24\n\tc0.16,0.16,0.24,0.36,0.24,0.61c0,0.23-0.08,0.43-0.25,0.58c-0.17,0.16-0.37,0.23-0.6,0.23H3.5c-0.25,0-0.46-0.08-0.63-0.23\n\tC2.7,21.47,2.62,21.28,2.62,21.05z M5.24,17.91c0-0.24,0.09-0.44,0.26-0.6c0.15-0.15,0.35-0.23,0.59-0.23h18.67\n\tc0.23,0,0.42,0.08,0.58,0.24c0.16,0.16,0.23,0.35,0.23,0.59c0,0.24-0.08,0.44-0.23,0.6c-0.16,0.17-0.35,0.25-0.58,0.25H6.09\n\tc-0.24,0-0.44-0.08-0.6-0.25C5.32,18.34,5.24,18.14,5.24,17.91z M5.37,15.52c0,0.09,0.05,0.13,0.15,0.13h1.43\n\tc0.06,0,0.13-0.05,0.2-0.16c0.24-0.52,0.59-0.94,1.06-1.27c0.47-0.33,0.99-0.52,1.55-0.56l0.55-0.07c0.11,0,0.17-0.06,0.17-0.18\n\tl0.07-0.5c0.11-1.08,0.56-1.98,1.37-2.7c0.81-0.72,1.76-1.08,2.85-1.08c1.08,0,2.02,0.36,2.83,1.07c0.8,0.71,1.26,1.61,1.37,2.68\n\tl0.08,0.57c0,0.11,0.07,0.17,0.2,0.17h1.59c0.64,0,1.23,0.17,1.76,0.52s0.92,0.8,1.18,1.37c0.07,0.11,0.14,0.16,0.21,0.16h1.43\n\tc0.12,0,0.17-0.07,0.14-0.23c-0.29-1.02-0.88-1.86-1.74-2.51c-0.87-0.65-1.86-0.97-2.97-0.97h-0.32c-0.33-1.33-1.03-2.42-2.1-3.27\n\ts-2.28-1.27-3.65-1.27c-1.4,0-2.64,0.44-3.73,1.32s-1.78,2-2.09,3.36c-0.85,0.2-1.6,0.6-2.24,1.21c-0.64,0.61-1.09,1.33-1.34,2.18\n\tv-0.04C5.37,15.45,5.37,15.48,5.37,15.52z M6.98,24.11c0-0.24,0.09-0.43,0.26-0.59c0.15-0.15,0.35-0.23,0.6-0.23h18.68\n\tc0.24,0,0.44,0.08,0.6,0.23c0.17,0.16,0.25,0.35,0.25,0.58c0,0.24-0.08,0.44-0.25,0.61c-0.17,0.17-0.37,0.25-0.6,0.25H7.84\n\tc-0.23,0-0.43-0.09-0.6-0.26C7.07,24.55,6.98,24.34,6.98,24.11z\"/>\n</svg>",
   "hail": "<svg fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\"\n\t viewBox=\"0 0 30 30\" style=\"enable-background:new 0 0 30 30;\" xml:space=\"preserve\">\n<path d=\"M4.64,16.9c0,1.33,0.46,2.47,1.39,3.43c0.93,0.96,2.06,1.47,3.4,1.53c0.11,0,0.17-0.06,0.17-0.17v-1.34\n\tc0-0.11-0.06-0.17-0.17-0.17c-0.86-0.04-1.58-0.38-2.18-1.02c-0.6-0.64-0.9-1.39-0.9-2.26c0-0.83,0.28-1.54,0.84-2.16\n\tc0.56-0.61,1.26-0.97,2.09-1.07l0.53-0.03c0.13,0,0.2-0.06,0.2-0.19l0.06-0.53c0.11-1.08,0.56-1.99,1.37-2.71\n\tc0.81-0.73,1.76-1.09,2.85-1.09c1.09,0,2.04,0.36,2.85,1.09c0.81,0.73,1.27,1.63,1.39,2.71l0.08,0.58c0,0.11,0.06,0.17,0.18,0.17\n\th1.61c0.89,0,1.66,0.32,2.31,0.96c0.65,0.64,0.98,1.39,0.98,2.27c0,0.87-0.3,1.62-0.9,2.26c-0.6,0.64-1.33,0.98-2.18,1.02\n\tc-0.13,0-0.2,0.06-0.2,0.17v1.34c0,0.11,0.07,0.17,0.2,0.17c0.87-0.02,1.67-0.26,2.4-0.71c0.73-0.45,1.31-1.05,1.73-1.8\n\tc0.42-0.75,0.63-1.57,0.63-2.44c0-0.89-0.22-1.72-0.67-2.47c-0.44-0.75-1.05-1.35-1.81-1.78S21.29,12,20.4,12h-0.32\n\tc-0.32-1.34-1.03-2.43-2.1-3.28s-2.3-1.28-3.68-1.28c-1.41,0-2.66,0.44-3.75,1.31c-1.09,0.87-1.79,1.99-2.1,3.35\n\tc-1.11,0.26-2.02,0.83-2.73,1.73S4.64,15.75,4.64,16.9z M10.09,24.1c0.09,0.21,0.25,0.37,0.46,0.46c0.2,0.1,0.41,0.11,0.62,0.02\n\tc0.22-0.09,0.36-0.24,0.45-0.45c0.1-0.22,0.11-0.43,0.02-0.64c-0.08-0.21-0.24-0.35-0.45-0.44c-0.2-0.11-0.4-0.12-0.61-0.03\n\tc-0.21,0.09-0.36,0.24-0.46,0.47C10.01,23.66,10.01,23.86,10.09,24.1z M10.72,21.28c0,0.16,0.05,0.31,0.15,0.45\n\tc0.1,0.15,0.26,0.25,0.46,0.32c0.19,0.11,0.4,0.12,0.62,0.01c0.22-0.1,0.37-0.3,0.44-0.6l0.9-3.38c0.06-0.25,0.04-0.47-0.08-0.67\n\tc-0.12-0.2-0.29-0.32-0.53-0.36c-0.08-0.02-0.16-0.03-0.24-0.03c-0.16,0-0.32,0.05-0.47,0.15c-0.15,0.1-0.26,0.25-0.32,0.44\n\tl-0.88,3.39C10.73,21.16,10.72,21.25,10.72,21.28z M12.58,26.87c0,0.12,0.02,0.22,0.06,0.29c0.09,0.22,0.24,0.37,0.45,0.45\n\tc0.09,0.05,0.2,0.08,0.33,0.08c0.06,0,0.16-0.02,0.3-0.06c0.22-0.08,0.38-0.23,0.47-0.45c0.1-0.22,0.1-0.44,0-0.66\n\tc-0.1-0.22-0.25-0.37-0.45-0.46c-0.2-0.09-0.4-0.09-0.62,0c-0.19,0.08-0.32,0.2-0.41,0.36C12.62,26.58,12.58,26.73,12.58,26.87z\n\t M13.31,24.26c0,0.37,0.21,0.61,0.63,0.73c0.11,0.03,0.19,0.04,0.24,0.04c0.15,0,0.28-0.03,0.38-0.08c0.21-0.08,0.35-0.27,0.42-0.57\n\tl1.67-6.29c0.06-0.24,0.04-0.45-0.06-0.65c-0.1-0.19-0.27-0.32-0.49-0.38c-0.08-0.02-0.17-0.03-0.27-0.03\n\tc-0.16,0-0.32,0.05-0.48,0.15c-0.16,0.1-0.26,0.25-0.3,0.44l-1.71,6.34C13.32,24.1,13.31,24.2,13.31,24.26z M16.74,23.8\n\tc0,0.12,0.02,0.23,0.08,0.32c0.08,0.19,0.23,0.34,0.44,0.44c0.11,0.04,0.23,0.07,0.35,0.07c0.06,0,0.16-0.02,0.3-0.06\n\tc0.21-0.08,0.37-0.23,0.46-0.44c0.07-0.22,0.07-0.43-0.01-0.63c-0.08-0.2-0.22-0.35-0.42-0.45c-0.23-0.11-0.44-0.12-0.65-0.03\n\tc-0.21,0.09-0.36,0.24-0.46,0.47C16.77,23.59,16.74,23.69,16.74,23.8z M17.47,21.23c0,0.14,0.05,0.29,0.16,0.45\n\tc0.11,0.16,0.26,0.27,0.45,0.33c0.16,0.03,0.25,0.05,0.27,0.05c0.09,0,0.22-0.03,0.37-0.1c0.2-0.09,0.33-0.27,0.4-0.52l0.9-3.34\n\tc0.02-0.17,0.03-0.26,0.03-0.26c0-0.16-0.05-0.31-0.15-0.46c-0.1-0.15-0.25-0.25-0.45-0.31c-0.09-0.02-0.18-0.03-0.26-0.03\n\tc-0.16,0-0.32,0.05-0.47,0.15s-0.25,0.25-0.31,0.45l-0.9,3.36L17.47,21.23z\"/>\n</svg>",
-  "lightning": "<svg fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\"\n\t viewBox=\"0 0 30 30\" style=\"enable-background:new 0 0 30 30;\" xml:space=\"preserve\">\n<path d=\"M7.96,24.51h0.39l6.88-10.18c0.09-0.18,0.04-0.27-0.15-0.27h-2.84l2.99-5.45c0.09-0.18,0.02-0.27-0.2-0.27h-3.81\n\tc-0.11,0-0.2,0.06-0.29,0.18l-2.78,7.4c-0.02,0.18,0.04,0.27,0.19,0.27h2.75L7.96,24.51z M16.46,18.18h0.27l5.22-7.67\n\tc0.05-0.08,0.06-0.15,0.04-0.2s-0.08-0.07-0.17-0.07h-2.1l2.18-4.03c0.12-0.2,0.06-0.3-0.18-0.3h-2.74c-0.13,0-0.23,0.06-0.3,0.19\n\tl-2.08,5.48c-0.03,0.09-0.03,0.16,0.01,0.21c0.04,0.05,0.1,0.07,0.19,0.07h2.04L16.46,18.18z\"/>\n</svg>"
+  "lightning": "<svg fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\"\n\t viewBox=\"0 0 30 30\" style=\"enable-background:new 0 0 30 30;\" xml:space=\"preserve\">\n<path d=\"M7.96,24.51h0.39l6.88-10.18c0.09-0.18,0.04-0.27-0.15-0.27h-2.84l2.99-5.45c0.09-0.18,0.02-0.27-0.2-0.27h-3.81\n\tc-0.11,0-0.2,0.06-0.29,0.18l-2.78,7.4c-0.02,0.18,0.04,0.27,0.19,0.27h2.75L7.96,24.51z M16.46,18.18h0.27l5.22-7.67\n\tc0.05-0.08,0.06-0.15,0.04-0.2s-0.08-0.07-0.17-0.07h-2.1l2.18-4.03c0.12-0.2,0.06-0.3-0.18-0.3h-2.74c-0.13,0-0.23,0.06-0.3,0.19\n\tl-2.08,5.48c-0.03,0.09-0.03,0.16,0.01,0.21c0.04,0.05,0.1,0.07,0.19,0.07h2.04L16.46,18.18z\"/>\n</svg>",
+  // wi:sandstorm (Weather Icons, Erik Flowers, OFL-1.1), géométrie Iconify.
+  "sandstorm": "<svg xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 30 30\"><path fill=\"currentColor\" d=\"M3.1 16.97c0 .24.09.45.28.62c.16.19.37.28.63.28H18.7c.29 0 .53.1.73.3s.3.45.3.74q0 .435-.3.72c-.2.19-.44.29-.74.29c-.29 0-.54-.1-.73-.29a.76.76 0 0 0-.6-.26c-.25 0-.46.09-.64.26s-.27.38-.27.61c0 .25.09.46.28.63c.56.55 1.22.83 1.96.83q1.17 0 2.01-.81c.56-.54.83-1.19.83-1.97s-.28-1.44-.84-2s-1.23-.84-2-.84H4.01a.9.9 0 0 0-.64.26q-.27.255-.27.63m0-3.28c0 .23.09.43.28.61c.17.18.38.26.63.26h20.04c.78 0 1.45-.27 2.01-.82c.56-.54.84-1.2.84-1.97s-.28-1.44-.84-1.99s-1.23-.83-2.01-.83c-.77 0-1.42.27-1.95.8c-.18.16-.27.38-.27.67c0 .26.09.47.26.63q.255.24.63.24q.36 0 .63-.24c.19-.21.42-.31.7-.31c.29 0 .53.1.73.3s.3.44.3.73q0 .435-.3.72c-.2.19-.44.29-.73.29H4.01a.91.91 0 0 0-.91.91m1.57 6.92c0 .24.08.43.24.58c.16.16.36.24.58.24c.24 0 .45-.08.62-.23s.25-.35.25-.59c0-.23-.09-.43-.26-.6a.84.84 0 0 0-.61-.25c-.22 0-.42.08-.58.25q-.24.255-.24.6m.95-9.93c0 .24.08.43.24.58c.16.16.36.24.58.24c.24 0 .45-.08.61-.23c.17-.16.25-.35.25-.59c0-.23-.09-.43-.25-.6a.84.84 0 0 0-.61-.25c-.22 0-.42.08-.58.25q-.24.255-.24.6m3.03-2.31c0 .24.08.43.24.58c.16.17.36.25.58.25c.24 0 .45-.08.62-.23c.17-.16.25-.35.25-.59c0-.23-.09-.43-.26-.6a.8.8 0 0 0-.61-.25c-.22 0-.42.08-.58.25c-.16.16-.24.36-.24.59m.09 11.6c0 .23.08.43.25.58q.24.24.57.24c.24 0 .45-.08.62-.23c.17-.16.25-.35.25-.59c0-.23-.09-.43-.26-.6a.84.84 0 0 0-.61-.25c-.22 0-.42.08-.58.25q-.24.255-.24.6m4.18-9.83c0 .24.08.43.24.58c.16.16.36.24.58.24c.24 0 .45-.08.62-.23s.25-.35.25-.59c0-.23-.09-.43-.26-.6a.84.84 0 0 0-.61-.25c-.22 0-.42.08-.58.25q-.24.255-.24.6m.32 10.99c0 .23.08.42.25.58q.24.24.57.24c.24 0 .45-.08.62-.23c.17-.16.25-.35.25-.59c0-.23-.09-.43-.26-.6a.84.84 0 0 0-.61-.25c-.22 0-.42.08-.58.25s-.24.37-.24.6m4.48-11.15q0 .345.24.57c.17.17.36.25.58.25c.24 0 .45-.08.62-.23c.17-.16.25-.35.25-.59c0-.23-.09-.43-.26-.6a.84.84 0 0 0-.61-.25c-.22 0-.42.08-.58.25c-.15.17-.24.37-.24.6m5.09 7.06c0 .24.08.43.24.58c.16.16.36.24.58.24c.24 0 .45-.08.62-.23c.17-.16.25-.35.25-.59c0-.23-.09-.43-.26-.6a.82.82 0 0 0-.61-.25c-.23 0-.42.08-.58.25c-.15.17-.24.37-.24.6\"/></svg>"
 };
 
 
@@ -2567,10 +2764,11 @@ const CHOICES={
   snow:{none:'Sans neige',light:'Neige légère',heavy:'Neige forte'},
   hail:{none:'Sans grêle',light:'Grêle légère',heavy:'Grêle forte'},
   fog:{none:'Sans brouillard',present:'Brouillard'},
-  thunder:{none:'Sans orage',present:'Orage'}
+  thunder:{none:'Sans orage',present:'Orage'},
+  sandstorm:{none:'Sans tempête',light:'Tempête légère',strong:'Tempête forte',violent:'Tempête violente'}
 };
 const RULES={sky:{clear:[2,-2],partly:[0,0],covered:[-2,2]},wind:{none:0,light:-2,strong:-5},
-  rain:{none:0,light:-1,heavy:-3},snow:{none:0,light:-1,heavy:-3},hail:{none:0,light:-1,heavy:-3},fog:{none:0,present:-4},thunder:{none:0,present:0}};
+  rain:{none:0,light:-1,heavy:-3},snow:{none:0,light:-1,heavy:-3},hail:{none:0,light:-1,heavy:-3},fog:{none:0,present:-4},thunder:{none:0,present:0},sandstorm:{none:0,light:0,strong:0,violent:0}};
 // Seuils et fréquences de conception, distincts des coefficients thermiques.
 const THRESHOLDS={clearCloud:.25,coveredCloud:.75,lightWindKph:6,strongWindKph:30,heavyPrecipMmH:2.5};
 function validateChoices(choices){
@@ -2589,6 +2787,16 @@ function events(m){
   const hail=p.type==='hail'||(thunder&&roll('hail')<.15);
   return {thunder,hail};
 }
+// Un tirage déterministe par tranche de six heures, avec conditions horaires.
+const SANDSTORM_CHANCE=[.25,.20,.10,.05];
+const SANDSTORM_WIND={light:[30,49.999],strong:[50,69.999],violent:[70,Infinity]};
+const SANDSTORM_VISIBILITY={light:1,strong:.3,violent:.05};
+function sandstorm(m,selection){
+  if(m.regionId!=='abrassar'||m.humidity>=.30||m.precipitation.active||m.wind.speedKph<30||selection.wind!=='strong'||['rain','snow','hail','fog','thunder'].some(k=>selection[k]!=='none'))return 'none';
+  const season=Math.floor(((m.dayOrdinal%336+336)%336)/84),roll=uniform(drawKey(m.provenance.seed,m.regionId,Math.floor((m.dayOrdinal*24+m.hour)/6),'owd-events/1/sandstorm'));
+  if(roll>=SANDSTORM_CHANCE[season])return 'none';
+  return m.wind.speedKph>=70?'violent':m.wind.speedKph>=50?'strong':'light';
+}
 function classify(m,choices={}){
   validateChoices(choices);
   const e=events(m),p=m.precipitation;
@@ -2599,7 +2807,12 @@ function classify(m,choices={}){
     snow:p.active&&['snow','sleet'].includes(p.type)?(p.type==='sleet'?'light':force):'none',
     hail:e.hail?force:'none',
     fog:m.conditions.includes('fog')?'present':'none',thunder:e.thunder?'present':'none'};
-  return {...automatic,...choices};
+  const selection={...automatic,...choices};
+  selection.sandstorm=m.regionId==='abrassar'?(choices.sandstorm||sandstorm(m,selection)):'none';
+  // Un forçage explicite reste possible pour le MJ. Le sable ne se cumule
+  // pas avec une pluie ou un orage forcé, et utilise une seule perte de vent.
+  if(selection.sandstorm!=='none'){selection.wind='strong';for(const k of ['rain','snow','hail','fog','thunder'])selection[k]='none';}
+  return selection;
 }
 function evaluate(selection,isDay){
   validateChoices(selection);
@@ -2615,13 +2828,14 @@ function iconName(category,id,isDay){
   if(category==='wind')return id==='light'?'windy':'strong-wind';
   if(category==='fog')return prefix+'fog';
   if(category==='thunder')return prefix+'lightning';
+  if(category==='sandstorm')return 'sandstorm';
   return prefix+(category==='rain'?(id==='light'?'sprinkle':'rain'):category==='snow'?'snow':'hail');
 }
 function describe(m,isDay,choices){
   const selection=classify(m,choices),components=evaluate(selection,isDay).map(c=>({...c,icon:iconName(c.category,c.id,isDay)}));
   return {selection,components,modifier:components.reduce((n,c)=>n+c.modifier,0)};
 }
-module.exports={choices:CHOICES,rules:RULES,thresholds:THRESHOLDS,validateChoices,classify,evaluate,describe,iconName,icons:ICONS};
+module.exports={choices:CHOICES,rules:RULES,thresholds:THRESHOLDS,sandstormChance:SANDSTORM_CHANCE,sandstormWind:SANDSTORM_WIND,sandstormVisibility:SANDSTORM_VISIBILITY,validateChoices,classify,evaluate,describe,iconName,icons:ICONS};
 
 
 },

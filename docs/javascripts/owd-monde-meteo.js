@@ -9,7 +9,7 @@
     {id:'enmerkar',name:'Enmerkar',file:'Enmerkar_Forest_thumb.png',hash:'ebab3d',position:'50% 50%'},
     {id:'plateau-antique',name:'Plateau antique',file:'Antique_Plateau_Thumb.png',hash:'804e66',position:'50% 50%'},
     {id:'marais-sanctifies',name:'Marais sanctifiés',file:'Hallowed_Marsh_thumb.png',hash:'c7159b',position:'30% 50%',pending:true},
-    {id:'abrassar',name:'Abrassar',file:'Abrassar_Thumb.png',hash:'79e425',position:'65% 50%',pending:true},
+    {id:'abrassar',name:'Abrassar',file:'Abrassar_Thumb.png',hash:'79e425',position:'65% 50%'},
     {id:'caldera',name:'Caldera',file:'Caldera_Thumb.png',hash:'b96aa7',position:'100% 50%',pending:true}
   ];
   // Références géographiques du wiki, une par combinaison. Les captures déjà
@@ -18,7 +18,8 @@
   var SOURCES_LIEUX={
     chersonese:{ville:'Cierzo',interieur:'Cierzo player house',souterrain:'Blister Burrow'},
     enmerkar:{ville:'Berg',interieur:'Berg player house',souterrain:'Forest Hives'},
-    'plateau-antique':{ville:'Harmattan',interieur:'Harmattan player house',souterrain:'Troglodyte Warren'}
+    'plateau-antique':{ville:'Harmattan',interieur:'Harmattan player house',souterrain:'Troglodyte Warren'},
+    abrassar:{ville:'Levant',interieur:'Levant player house',souterrain:'Sand Rose Cave'}
   };
   var wiki='https://outward.wiki.gg',photos=new Map();
   function wikiPhoto(region,key){
@@ -54,7 +55,7 @@
     var title=el('div','pc-block-title','Météo actuelle'),gear=el('button','pc-gear','⚙︎');gear.type='button';gear.title='Modifier ce module';gear.setAttribute('aria-label','Modifier Météo');gear.setAttribute('aria-expanded','false');
     title.appendChild(gear);module.appendChild(title);
     function svg(name){var n=el('span','om-weather-icon');n.innerHTML=P.icons[name]||P.icons.na;n.setAttribute('aria-hidden','true');return n;}
-    function mainIcon(m){var s=m.phenomena.selection;return s.thunder==='present'?P.iconName('thunder','present',D.soleil(state).jour):s.hail!=='none'?P.iconName('hail',s.hail,D.soleil(state).jour):s.snow!=='none'?P.iconName('snow',s.snow,D.soleil(state).jour):s.rain!=='none'?P.iconName('rain',s.rain,D.soleil(state).jour):s.fog==='present'?P.iconName('fog','present',D.soleil(state).jour):P.iconName('sky',s.sky,D.soleil(state).jour);}
+    function mainIcon(m){var s=m.phenomena.selection;return s.sandstorm&&s.sandstorm!=='none'?P.iconName('sandstorm',s.sandstorm,D.soleil(state).jour):s.thunder==='present'?P.iconName('thunder','present',D.soleil(state).jour):s.hail!=='none'?P.iconName('hail',s.hail,D.soleil(state).jour):s.snow!=='none'?P.iconName('snow',s.snow,D.soleil(state).jour):s.rain!=='none'?P.iconName('rain',s.rain,D.soleil(state).jour):s.fog==='present'?P.iconName('fog','present',D.soleil(state).jour):P.iconName('sky',s.sky,D.soleil(state).jour);}
     function btn(label,icon,fn){var b=el('button','c pc-toggle');b.type='button';b.setAttribute('aria-label',label);b.title=label;b.appendChild(svg(icon));b.appendChild(el('span','om-choice-label',label));b.addEventListener('click',fn);return b;}
     function degree(v){return v===null?'—':(Math.round(v*10)/10).toLocaleString('fr-FR').replace('-','−')+'°';}
     var regions=el('div','om-region-grid');regions.setAttribute('role','group');regions.setAttribute('aria-label','Région');
@@ -94,13 +95,13 @@
       });
     }
     var groups=[];
-    Object.entries({sky:'Ciel',wind:'Vent',rain:'Pluie',snow:'Neige',hail:'Grêle',fog:'Brouillard',thunder:'Orage'}).forEach(function(pair){
+    Object.entries({sky:'Ciel',wind:'Vent',rain:'Pluie',snow:'Neige',hail:'Grêle',fog:'Brouillard',thunder:'Orage',sandstorm:'Tempête de sable'}).forEach(function(pair){
       var category=pair[0],fieldset=el('fieldset','om-phenomenon-field'),legend=el('legend','pc-block-title',pair[1]),row=el('div','pc-segs om-icon-choices');
-      fieldset.appendChild(legend);fieldset.appendChild(row);var buttons=[];
+      fieldset.dataset.phenomenon=category;if(category==='sandstorm')fieldset.hidden=true;fieldset.appendChild(legend);fieldset.appendChild(row);var buttons=[];
       [['auto','Automatique']].concat(Object.entries(P.choices[category])).forEach(function(choice){
-        var id=choice[0],name=choice[1],icon=id==='auto'?'refresh':id==='none'?({wind:'wind-beaufort-0',rain:'raindrop',snow:'snowflake-cold',hail:'hail',fog:'fog',thunder:'lightning'}[category]||'na'):P.iconName(category,id,true);
-        var b=btn(name,icon,function(){ctx.edit(function(){var s=ctx.getState(),next=Object.assign({},s.meteoChoix||{});if(id==='auto')delete next[category];else next[category]=id;s.meteoChoix=next;});});
-        if(id==='none'&&category!=='wind')b.classList.add('om-choice-none');b.dataset.category=category;b.dataset.choice=id;b.setAttribute('aria-pressed','false');row.appendChild(b);buttons.push({button:b,id:id,category:category});
+        var id=choice[0],name=choice[1],icon=id==='auto'?'refresh':id==='none'?({wind:'wind-beaufort-0',rain:'raindrop',snow:'snowflake-cold',hail:'hail',fog:'fog',thunder:'lightning',sandstorm:'sandstorm'}[category]||'na'):P.iconName(category,id,true);
+        var shortName=category==='sandstorm'?({light:'Légère',strong:'Forte',violent:'Violente'}[id]||name):name;var b=btn(shortName,icon,function(){ctx.edit(function(){var s=ctx.getState(),next=Object.assign({},s.meteoChoix||{});if(id==='auto')delete next[category];else next[category]=id;s.meteoChoix=next;});});
+        if(category==='sandstorm'){b.setAttribute('aria-label',name);b.title=name;}if(id==='none'&&category!=='wind')b.classList.add('om-choice-none');b.dataset.category=category;b.dataset.choice=id;b.setAttribute('aria-pressed','false');row.appendChild(b);buttons.push({button:b,id:id,category:category});
       });groups.push(buttons);editor.appendChild(fieldset);
     });
     var seedBox=el('fieldset','om-phenomenon-field'),seedLegend=el('legend','pc-block-title','Graine météo'),seedRow=el('div','pc-segs om-seed-options');seedBox.appendChild(seedLegend);seedBox.appendChild(seedRow);
@@ -121,7 +122,7 @@
       var low=Math.min.apply(null,values),high=Math.max.apply(null,values),range=Math.max(2,high-low),ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 640 116');s.setAttribute('preserveAspectRatio','none');s.setAttribute('role','img');s.setAttribute('aria-label',view==='day'?'Température heure par heure':'Évolution de la température moyenne');
       var points=items.map(function(item,i){return item.mean===null?null:((i+.5)/items.length*640)+','+(94-(item.mean-low)/range*76);}).filter(Boolean).join(' '),line=document.createElementNS(ns,'polyline');line.setAttribute('points',points);line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');line.setAttribute('vector-effect','non-scaling-stroke');line.setAttribute('class','om-forecast-mean');s.appendChild(line);chart.appendChild(s);
     }
-    function forecastIcon(item){var components=item.report.phenomena.components;return components.find(function(c){return c.category==='thunder'&&c.id==='present';})||components.find(function(c){return ['hail','snow','rain'].includes(c.category)&&c.id!=='none';})||components.find(function(c){return c.category==='fog'&&c.id==='present';})||components[0];}
+    function forecastIcon(item){var components=item.report.phenomena.components;return components.find(function(c){return c.category==='sandstorm'&&c.id!=='none';})||components.find(function(c){return c.category==='thunder'&&c.id==='present';})||components.find(function(c){return ['hail','snow','rain'].includes(c.category)&&c.id!=='none';})||components.find(function(c){return c.category==='fog'&&c.id==='present';})||components[0];}
     function renderForecast(){
       if(!forecast.open||!state)return;
       viewButtons.forEach(function(b){var on=b.id===view;b.button.classList.toggle('on',on);b.button.setAttribute('aria-pressed',String(on));});
@@ -151,7 +152,9 @@
       if(!editable){editing=false;module.classList.remove('editing');gear.setAttribute('aria-expanded','false');}
       regionButtons.forEach(function(b){var chosen=(state&&state.temperatureRegion||'chersonese')===b.region.id;b.button.disabled=!editable||!!b.region.pending;b.button.classList.toggle('sel',chosen);b.button.setAttribute('aria-pressed',String(chosen));});
       updatePlaces();
-      groups.flat().forEach(function(b){b.button.disabled=!editable||!editing;var on=((state&&state.meteoChoix)||{})[b.category]||'auto';b.button.classList.toggle('on',on===b.id);b.button.setAttribute('aria-pressed',String(on===b.id));if(b.id!=='auto'&&b.id!=='none'&&state){var i=P.iconName(b.category,b.id,D.soleil(state).jour);b.button.querySelector('.om-weather-icon').innerHTML=P.icons[i]||P.icons.na;}});
+      var desert=!!state&&state.temperatureRegion==='abrassar',stormSettings=editor.querySelector('[data-phenomenon="sandstorm"]');stormSettings.hidden=!desert;
+      var forcedStorm=desert&&state.meteoChoix&&state.meteoChoix.sandstorm&&state.meteoChoix.sandstorm!=='none';
+      groups.flat().forEach(function(b){var blocked=forcedStorm&&['wind','rain','snow','hail','fog','thunder'].includes(b.category);b.button.disabled=!editable||!editing||(b.category==='sandstorm'&&!desert)||!!blocked;var on=blocked?(b.category==='wind'?'strong':'none'):((state&&state.meteoChoix)||{})[b.category]||'auto';b.button.classList.toggle('on',on===b.id);b.button.setAttribute('aria-pressed',String(on===b.id));if(b.id!=='auto'&&b.id!=='none'&&state){var i=P.iconName(b.category,b.id,D.soleil(state).jour);b.button.querySelector('.om-weather-icon').innerHTML=P.icons[i]||P.icons.na;}});
       [defaultButton,customButton].forEach(function(b,i){b.disabled=!editable||!editing;var on=seedMode===(i?'custom':'default');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});seed.hidden=seedMode!=='custom';seedField.hidden=seed.hidden;seed.disabled=!editable||!editing||seedMode!=='custom';
     }
     function render(s,m){
@@ -159,11 +162,11 @@
       temperature.textContent=m.temperature===null?'—':degree(m.temperature)+'C';heroIcon.replaceChildren(svg(mainIcon(m)));
       module.dataset.lieu=D.lieu(s);credit.href=wiki+'/wiki/'+encodeURIComponent((SOURCES_LIEUX[s.temperatureRegion||'chersonese']||{})[D.lieu(s)]||'Locations');
       var list=m.phenomena.components.filter(function(c){return c.category!=='wind'&&(c.category==='sky'||c.id!=='none');});conditions.textContent=(D.soleilPossible(s)?'':'Météo extérieure : ')+list.slice(0,3).map(function(c){return c.label;}).join(' · ');
-      phase.textContent=(D.soleil(s).jour?'Jour':'Nuit')+' · '+String(s.horloge.heures).padStart(2,'0')+' h '+String(s.horloge.minutes).padStart(2,'0');active.replaceChildren();
+      var storm=m.phenomena.selection.sandstorm,stormActive=storm&&storm!=='none';phase.textContent=(D.soleil(s).jour?'Jour':'Nuit')+' · '+String(s.horloge.heures).padStart(2,'0')+' h '+String(s.horloge.minutes).padStart(2,'0')+(stormActive?' · Visibilité '+(m.visibilityKm<1?Math.round(m.visibilityKm*1000)+' m':m.visibilityKm.toLocaleString('fr-FR',{maximumFractionDigits:2})+' km'):'');active.replaceChildren();
       list.filter(function(c){return c.category!=='sky';}).forEach(function(c){var tag=el('span','om-weather-active-item');tag.appendChild(svg(c.icon));tag.appendChild(el('span','',c.label));active.appendChild(tag);});
       details.replaceChildren();var forced=s.meteoChoix||{},selection=m.phenomena.selection,forcedRain=['rain','snow','hail'].some(function(k){return !!forced[k];});
-      var precipitationText=forcedRain?['rain','snow','hail'].filter(function(k){return selection[k]!=='none';}).map(function(k){return P.choices[k][selection[k]];}).join(' + ')||'Aucune':m.precipitation.amountMm.toFixed(1).replace('.',',')+' mm';
-      var stats=[['Précipitations',precipitationText],['Humidité',forced.fog||forcedRain?'—':Math.round(m.humidity*100)+' %'],['Nuages',forced.sky?P.choices.sky[selection.sky]:Math.round(m.cloudCover*100)+' %'],['Vent',forced.wind?P.choices.wind[selection.wind]:Math.round(m.wind.speedKph)+' km / hr']];
+      var precipitationText=stormActive?'Aucune':forcedRain?['rain','snow','hail'].filter(function(k){return selection[k]!=='none';}).map(function(k){return P.choices[k][selection[k]];}).join(' + ')||'Aucune':m.precipitation.amountMm.toFixed(1).replace('.',',')+' mm';
+      var stats=[['Précipitations',precipitationText],['Humidité',forced.fog||forcedRain?'—':Math.round(m.humidity*100)+' %'],['Nuages',forced.sky?P.choices.sky[selection.sky]:Math.round(m.cloudCover*100)+' %'],['Vent',stormActive?Math.floor(m.wind.speedKph)+' km / hr':forced.wind?P.choices.wind[selection.wind]:Math.round(m.wind.speedKph)+' km / hr']];
       stats.forEach(function(pair){var d=el('span');d.appendChild(el('span','',pair[0]+' '));d.appendChild(el('strong','',pair[1]));details.appendChild(d);});
       updateControls();renderForecast();
     }

@@ -80,7 +80,7 @@
     var base=secondesCampagne(s.horloge),rows=[];
     for(var t=from;t<to;t=Math.min(to,(Math.floor(t/3600)+1)*3600)){
       var n=contexteTemps(s);n.horloge=advance(s.horloge,t-base);var m=meteoMonde(n),sun=soleil(n);
-      rows.push({t:t,date:dateMonde(n.horloge,n.dateDepart),lunes:lunes(n),temperature:m.temperature,soleil:sun,meteo:{humidite:m.humidity,nuages:m.cloudCover,vent:m.wind,precipitations:m.precipitation,phenomenes:m.phenomena.selection}});
+      rows.push({t:t,date:dateMonde(n.horloge,n.dateDepart),lunes:lunes(n),temperature:m.temperature,soleil:sun,meteo:{humidite:m.humidity,nuages:m.cloudCover,vent:m.wind,precipitations:m.precipitation,visibilite:m.visibilityKm,phenomenes:m.phenomena.selection}});
     }
     var chunks=[];for(var i=0;i<rows.length;i+=12)chunks.push({id:'c'+i,donnees:JSON.stringify(rows.slice(i,i+12))});return chunks;
   }
@@ -182,13 +182,13 @@
     if(Object.keys(h).some(function(k){return h[k]!==s.horloge[k];}))throw new Error('Horloge distante non normalisée');
     return s;
   }
-  var REGIONS={chersonese:'Chersonèse',enmerkar:'Enmerkar','plateau-antique':'Plateau antique'};
+  var REGIONS={chersonese:'Chersonèse',enmerkar:'Enmerkar','plateau-antique':'Plateau antique',abrassar:'Abrassar'};
   // Le milieu s'applique à la température extérieure finale ; les anciens états restent à l'extérieur.
   var LIEUX={exterieur:'Extérieur',ville:'Ville',interieur:'Intérieur',souterrain:'Souterrain'};
   function lieu(s){return s.temperatureLieu||'exterieur';}
   function soleilPossible(s){return lieu(s)==='exterieur'||lieu(s)==='ville';}
   function temperatureLieu(s,exterieur,sun){
-    if(lieu(s)==='souterrain')return 12;
+    if(lieu(s)==='souterrain')return s.temperatureRegion==='abrassar'?24:12;
     if(exterieur===null)return null;
     var t=lieu(s)==='interieur'?arrondi((exterieur+18)/2):lieu(s)==='ville'?exterieur+(sun.jour?1:2):exterieur;
     return Math.max(-999,Math.min(999,t));
@@ -200,19 +200,22 @@
     'Automne':{lever:8,pic:14,coucher:20,jour:16,nuit:8},
     'Hiver':{lever:9,pic:14,coucher:19,jour:0,nuit:-6}
   };
+  // Références Abrassar validées ; même calendrier et évolution du jour que les autres régions.
+  var SAISONS_ABRASSAR=createSaisonsAbrassar();
+  function createSaisonsAbrassar(){var o={},temps=[[34,12],[42,18],[36,14],[26,10]];Object.keys(SAISONS).forEach(function(k,i){o[k]=Object.assign({},SAISONS[k],{jour:temps[i][0],nuit:temps[i][1]});});return o;}
   var NOMS_SAISONS=['Printemps','Été','Automne','Hiver'],TRANSITIONS=[14,7,14,7];
   function arrondi(n){return Math.sign(n)*Math.floor(Math.abs(n)+0.5+1e-10)||0;}
   function jourAnnee(s){var d=dateMonde(s.horloge,s.dateDepart);return (d.mois-1)*28+d.jour-1;}
   function climatJour(s,jour){
     jour=((jour%336)+336)%336;
     var saison=Math.floor(jour/84),j=jour%84+1,x=j-0.5;
-    var base=SAISONS[NOMS_SAISONS[saison]],out={lever:base.lever,pic:14,coucher:base.coucher,jour:base.jour,nuit:base.nuit,jourSaison:j};
+    var refs=s.temperatureRegion==='abrassar'?SAISONS_ABRASSAR:SAISONS,base=refs[NOMS_SAISONS[saison]],out={lever:base.lever,pic:14,coucher:base.coucher,jour:base.jour,nuit:base.nuit,jourSaison:j};
     if(s.temperatureSaisonMode!=='progressif')return out;
     var avant=(saison+3)%4,apres=(saison+1)%4,r=TRANSITIONS[saison];
     // Une transition commune de 21 jours, échantillonnée au milieu du jour.
     ['jour','nuit'].forEach(function(k){
-      if(x<r){var a=SAISONS[NOMS_SAISONS[avant]][k];out[k]=a+(base[k]-a)*(TRANSITIONS[avant]+x)/(TRANSITIONS[avant]+r);}
-      else if(x>84-r){var b=SAISONS[NOMS_SAISONS[apres]][k];out[k]=base[k]+(b-base[k])*(x-(84-r))/(r+TRANSITIONS[apres]);}
+      if(x<r){var a=refs[NOMS_SAISONS[avant]][k];out[k]=a+(base[k]-a)*(TRANSITIONS[avant]+x)/(TRANSITIONS[avant]+r);}
+      else if(x>84-r){var b=refs[NOMS_SAISONS[apres]][k];out[k]=base[k]+(b-base[k])*(x-(84-r))/(r+TRANSITIONS[apres]);}
     });
     // 6 jours d'approche, 2 jours de pic (42–43), 6 jours de retour.
     var p=j>=36&&j<=41?4*(j-35)/7:j===42||j===43?4:j>=44&&j<=49?4*(50-j)/7:0;
@@ -274,7 +277,14 @@
     var m=M.getRegionEngine(s.temperatureRegion||'chersonese',s.meteoSeedMode==='default'?'0':s.meteoSeed||'0').getHourly(day,s.horloge.heures,base,sun);
     var thermal=M.phenomena.describe(m,sun.jour,s.meteoChoix);
     var exterior=base===null?null:arrondi(base+(s.temperatureAuto===true?thermal.modifier:0));
-    return Object.assign({},m,{phenomena:thermal,temperatureBase:base,temperatureExterieure:exterior,
+    // Une tempête forcée doit conserver une vitesse compatible avec son intensité.
+    var storm=thermal.selection.sandstorm,visibility=m.visibilityKm,wind=m.wind,precipitation=m.precipitation;
+    if(storm&&storm!=='none'){
+      var range=M.phenomena.sandstormWind[storm];
+      if(s.meteoChoix&&s.meteoChoix.sandstorm){wind=Object.assign({},wind,{speedKph:Math.max(range[0],Math.min(range[1],wind.speedKph))});precipitation={type:'none',active:false,amountMm:0,rateMmH:0,intensity:0};}
+      visibility=Math.min(visibility,M.phenomena.sandstormVisibility[storm]);
+    }
+    return Object.assign({},m,{wind:wind,precipitation:precipitation,visibilityKm:visibility,phenomena:thermal,temperatureBase:base,temperatureExterieure:exterior,
       temperature:temperatureLieu(s,exterior,sun)});
   }
   function temperatureMonde(s){

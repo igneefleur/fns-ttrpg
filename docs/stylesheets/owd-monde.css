@@ -85,3 +85,8 @@ html{font-size:18px}body{margin:0}*{box-sizing:border-box}[hidden]{display:none!
 @media(max-width:300px){.om-place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .om-place-tile:has(>img[hidden]){align-items:center}.om-place-tile:has(>img[hidden])>.pc-obj-foot{background:transparent}
+
+/* Cinq choix sable : deux lignes si le panneau est très étroit. */
+.om-phenomenon-field[data-phenomenon="sandstorm"][hidden]{display:none}
+.om-phenomenon-field[data-phenomenon="sandstorm"] .om-icon-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:360px){.om-phenomenon-field[data-phenomenon="sandstorm"] .om-icon-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}

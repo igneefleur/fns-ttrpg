@@ -4,13 +4,13 @@ const D=require('../docs/javascripts/owd-monde-data.js'),C=D.sync;
 const state=(day,h=0,m=0,sec=0)=>({v:1,temperature:17.5,temperatureAuto:true,temperatureMode:'progressif',temperatureSaisonMode:'progressif',temperatureRegion:'chersonese',dateDepart:{annee:412,mois:1,jour:1},horloge:{jours:day+1,heures:h,minutes:m,secondes:sec}});
 const at=(s,h,m=0,sec=0)=>({...s,horloge:{...s.horloge,heures:h,minutes:m,secondes:sec}});
 const proche=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
-const refs=[[16,8],[32,18],[16,8],[0,-6]],sun=[[8,20],[7,21],[8,20],[9,19]];
+const refs=[[16,8],[32,18],[16,8],[0,-6]],desertRefs=[[34,12],[42,18],[36,14],[26,10]],sun=[[8,20],[7,21],[8,20],[9,19]];
 let checked=0;
 for(const annuel of ['brut','progressif'])for(const region of Object.keys(D.regions))for(let day=0;day<336;day++){
  const s={...state(day),temperatureSaisonMode:annuel,temperatureRegion:region},c=D.climat(s),f=c.lever-1,values=[];
  assert.equal(c.pic,14);assert.equal(c.lever+c.coucher,28);
  assert.equal(c.jourSaison,day%84+1);
- if(annuel==='brut'){assert.equal(c.jour,refs[Math.floor(day/84)][0]);assert.equal(c.nuit,refs[Math.floor(day/84)][1]);assert.equal(c.lever,sun[Math.floor(day/84)][0]);assert.equal(c.coucher,sun[Math.floor(day/84)][1]);}
+ if(annuel==='brut'){const regional=region==='abrassar'?desertRefs:refs;assert.equal(c.jour,regional[Math.floor(day/84)][0]);assert.equal(c.nuit,regional[Math.floor(day/84)][1]);assert.equal(c.lever,sun[Math.floor(day/84)][0]);assert.equal(c.coucher,sun[Math.floor(day/84)][1]);}
  for(let h=0;h<24;h++){
   const v=D.temperatureBase(at(s,h));assert.ok(Number.isInteger(v));assert.equal(D.temperatureBase(at(s,h,59,59)),v);values.push(v);checked++;
   const brut={...at(s,h),temperatureMode:'brut'};assert.equal(D.temperatureBase(brut),D.arrondi(h>=c.lever&&h<c.coucher?c.jour:c.nuit));
@@ -83,4 +83,4 @@ const bridge=fs.readFileSync('extension/firefox/beta/roll20-page.js','utf8');
 assert.ok(bridge.includes('donneesMondeDepuisAttrs'));
 assert.ok(!bridge.includes('OwdMondeData'));
 assert.ok(!fs.readFileSync('extension/firefox/monde-data.js','utf8').includes('function'));
-console.log(`OK climat : ${checked} créneaux, 336 jours, 3 régions, 4 combinaisons Brut/Progressif, pics horaires et saisonniers uniques, sorties entières et calculs côté site.`);
+console.log(`OK climat : ${checked} créneaux, 336 jours, 4 régions, 4 combinaisons Brut/Progressif, pics horaires et saisonniers uniques, sorties entières et calculs côté site.`);

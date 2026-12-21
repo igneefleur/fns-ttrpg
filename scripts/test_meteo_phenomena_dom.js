@@ -28,11 +28,11 @@ async function waitFor(fn){for(let i=0;i<400;i++){if(fn())return;await new Promi
   assert.equal(module.querySelectorAll('.om-choice select').length,3); // Gestion/journée/saisons, tous masqués derrière leurs boutons iconiques.
   assert.ok([...module.querySelectorAll('.om-choice select')].every(n=>n.closest('[hidden]')));
   assert.equal(module.querySelectorAll('.om-region-tile').length,6);
-  assert.equal(module.querySelectorAll('.om-region-pending').length,3);
+  assert.equal(module.querySelectorAll('.om-region-pending').length,2);
   assert.ok([...module.querySelectorAll('.om-region-tile img')].every(i=>i.src.includes('/assets/monde/regions/')));
   assert.equal(module.querySelector('.om-thermal-summary,.om-weather-stat'),null);
   assert.doesNotMatch(module.textContent,/Base avant météo|Base \d|Météo [-+]?\d/);
-  const before=JSON.stringify(attrs);module.querySelector('[data-region="abrassar"]').click();assert.equal(JSON.stringify(attrs),before);
+  const before=JSON.stringify(attrs);module.querySelector('[data-region="caldera"]').click();assert.equal(JSON.stringify(attrs),before);
   gear.click();assert.equal(gear.getAttribute('aria-expanded'),'true');
   for(const [category,id] of [['sky','covered'],['wind','strong'],['rain','heavy'],['snow','none'],['hail','none'],['fog','present'],['thunder','present']])choose(category,id);
   assert.equal(temp(),'2°C');
