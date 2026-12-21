@@ -34,11 +34,24 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  async function ready(){await modal.locator('.pc-sync-status').filter({hasText:'Prêt à valider.'}).waitFor();await validate().locator(':scope:enabled').waitFor();}
  async function choose(index,value='repos'){await modal.getByLabel('Effort de l’activité '+index,{exact:true}).selectOption(value);}
  await modal.getByText('Choisissez un effort pour chaque activité.',{exact:true}).waitFor();assert.equal(await validate().isDisabled(),true);assert.equal(JSON.stringify(await read()),baseline);
+  assert.equal(await modal.locator('.pc-sync-action[data-effort="missing"]').count(),1);
+ assert.equal(await modal.locator('.pc-sync-commit[data-plan-status="missing"]').count(),1);
+ assert.equal(await modal.locator('.pc-sync-effort-field select[aria-invalid="true"]').count(),1);
+ assert.equal(await modal.locator('.pc-sync-status').getAttribute('data-kind'),'plan');
+ assert.doesNotMatch(await modal.innerText(),/Préparez vos activités|Voir les barres/);
+ assert.equal(await modal.locator('.pc-sync-period-row>.c').count(),3);
+ await modal.locator('.pc-sync-weather-summary').click();
+ await modal.locator('.pc-sync-weather-table tbody tr').first().waitFor();
+ assert.equal(await modal.locator('.pc-sync-weather-table thead th').count(),4);
  await choose(1);await ready();
+ assert.equal(await modal.locator('.pc-sync-action[data-effort="set"]').count(),1);
+ assert.equal(await modal.locator('.pc-sync-commit[data-plan-status="ready"]').count(),1);
+ assert.deepEqual(await modal.locator('.pc-sync-reserve-card').evaluateAll(ns=>ns.map(n=>[n.dataset.reserveGroup,n.querySelectorAll('.pc-sync-bar').length])),[['pv',1],['pe',1],['pm',1],['pc',1],['survie',3],['pi',1],['expo',1],['contenance',1],['effondrement',1]]);
+ assert.equal(await modal.getByRole('button',{name:'Voir les barres',exact:true}).textContent(),'');
  const geometry=await modal.locator('.pc-sync-columns').evaluate(n=>{const a=n.firstChild.getBoundingClientRect(),b=n.lastChild.getBoundingClientRect();return {left:a.left,right:b.left,y1:a.top,y2:b.top};});assert.ok(geometry.right>geometry.left);assert.ok(Math.abs(geometry.y1-geometry.y2)<1);
  assert.deepEqual(await modal.locator('.pc-sync-bar').evaluateAll(ns=>ns.map(n=>n.dataset.reserve)),['pv','pe','pm','pc','pr','ps','ph','pi','expo','contenance','effondrement']);
- assert.equal(await modal.locator('.pc-sync-summary>.pc-block-title').textContent(),'Bilan');assert.equal(await modal.locator('.pc-sync-jauge').count(),11);assert.equal(await modal.locator('.pc-sync-bar-head').count(),0);
- for(const width of [520,760,1100]){await page.locator('#character').evaluate((n,w)=>n.style.width=w+'px',width);const fit=await f.locator('.pc-time-modal').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=window.innerWidth&&n.scrollWidth<=n.clientWidth+1;});assert.ok(fit,'Le popup reste lisible sans débordement à '+width+' px');}
+ assert.equal(await modal.locator('.pc-sync-bilan-title').textContent(),'Bilan');assert.equal(await modal.locator('.pc-sync-jauge').count(),11);assert.equal(await modal.locator('.pc-sync-bar-head').count(),0);
+ for(const width of [520,760,1100]){await page.locator('#character').evaluate((n,w)=>n.style.width=w+'px',width);const fit=await f.locator('.pc-time-modal').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=window.innerWidth&&n.scrollWidth<=n.clientWidth+1;});assert.ok(fit,'Le popup reste lisible sans débordement à '+width+' px');if(width<=640){assert.ok(await modal.locator('.pc-sync-columns').evaluate(n=>n.lastElementChild.getBoundingClientRect().top>=n.firstElementChild.getBoundingClientRect().bottom),'Le bilan ne recouvre pas les activités');}}
  const footer=await f.locator('.pc-sync-footer').evaluate(n=>{const ignore=n.querySelector('[aria-pressed]').getBoundingClientRect(),validate=n.querySelector('.pc-action').getBoundingClientRect();return {ignore:ignore.left,validate:validate.left,y1:ignore.bottom,y2:validate.bottom};});assert.ok(footer.ignore<footer.validate);assert.ok(Math.abs(footer.y1-footer.y2)<1);
  const color=await modal.locator('.pc-sync-bar[data-reserve="pv"] .pc-sync-segment.base').evaluate(n=>getComputedStyle(n).backgroundColor);assert.equal(color,'rgb(136, 17, 18)');
  await modal.getByRole('button',{name:'Diviser l’activité 1',exact:true}).click();await ready();assert.equal(await modal.locator('.pc-sync-action').count(),2);
@@ -56,7 +69,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  if(process.env.OWD_SYNC_INVENTORY_SCREENSHOT)await f.locator('.pc-time-modal').screenshot({path:process.env.OWD_SYNC_INVENTORY_SCREENSHOT});
  await modal.getByRole('button',{name:'Ajouter la consommation',exact:true}).click();await ready();
  assert.equal(await modal.locator('.pc-sync-action').count(),3);assert.equal(JSON.stringify(await read()),baseline);
- await modal.getByRole('button',{name:'Voir les barres',exact:true}).first().click();assert.equal(await modal.locator('.pc-sync-summary>.pc-block-title').textContent(),'Bilan');assert.match(await modal.locator('.pc-sync-bilan-scope').textContent(),/Étape 1/);await modal.getByRole('button',{name:'Bilan',exact:true}).click();
+ await modal.getByRole('button',{name:'Voir les barres',exact:true}).first().click();assert.equal(await modal.locator('.pc-sync-bilan-title').textContent(),'Bilan');assert.match(await modal.locator('.pc-sync-bilan-scope').textContent(),/Étape 1/);await modal.getByRole('button',{name:'Bilan',exact:true}).click();
  assert.equal(await modal.locator('.pc-sync-bar[data-reserve="pv"] .pc-sync-delta').textContent(),'+5');
  assert.ok(await modal.locator('.pc-sync-bar[data-reserve="pv"] .pc-sync-segment.gain').count()>0);assert.ok(await modal.locator('.pc-sync-segment.loss').count()>0);
  assert.equal(await modal.locator('.pc-sync-max-change,.pc-sync-value-arrow,.pc-sync-mark').count(),0);assert.equal(await modal.locator('.pc-sync-bar[data-reserve="pv"] .pc-vital-max').textContent(),'/ 90');

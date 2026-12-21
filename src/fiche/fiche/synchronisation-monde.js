@@ -122,6 +122,7 @@
   }
   function tempsStatBarres(container,before,after){
     container.replaceChildren();
+    var modules={};
     function number(n){return Number.isFinite(n)?reserveFmt(n):'—';}
     tempsBarresOrdre.forEach(function(info){var k=info[0],a=before[k],b=after&&after[k];if(!a)return;
       var chart=tempsComparaisonJauge(k,a,b),current=b||a,row=el('div','pc-sync-bar pc-vital-res t-'+k);row.dataset.reserve=k;
@@ -137,7 +138,11 @@
       if(k==='contenance'){meter.classList.add('pc-sync-contenance');meter.style.setProperty('--owd-contenance-taux',String(current.max>0?Math.abs(current.valeur)/current.max:0));}
       chart.segments.forEach(function(s){var part=el('i','pc-sync-segment '+s.kind+(k==='expo'?' '+s.side:''));part.style.left=s.left+'%';part.style.width=s.width+'%';part.dataset.kind=s.kind;part.title=s.kind==='base'?(b?'Part conservée':'Valeur avant'):s.kind==='gain'?'Gain':'Perte';part.setAttribute('aria-hidden','true');meter.appendChild(part);});
       if(chart.signed){var zero=el('span','pc-sync-zero');zero.style.left=chart.zero+'%';zero.setAttribute('aria-hidden','true');meter.appendChild(zero);}
-      row.appendChild(meter);container.appendChild(row);
+      row.appendChild(meter);
+      // Même découpage que la fiche : une carte par réserve, sauf Survie.
+      var groupe=/^(pr|ps|ph)$/.test(k)?"survie":k;
+      if(!modules[groupe]){modules[groupe]=el("div","pc-block pc-vital pc-sync-reserve-card");modules[groupe].dataset.reserveGroup=groupe;container.appendChild(modules[groupe]);}
+      modules[groupe].appendChild(row);
     });
   }
   function ouvreSynchronisationMonde(fresh){
@@ -147,11 +152,13 @@
     var Dm=window.OwdMondeData,baseline=JSON.stringify(state),initial=tempsCopie(state),world=tempsCopie(tempsWorld),plans={},ignore=false,index=0,result=null,generation=0,busy=false,closed=false,historyInvalid=false,stepView=null,beforeStats=null,previewTimer=null,foodDraft=null;
     var engine;try{engine=tempsMoteurIsole();}catch(e){flash(e.message);return;}
     tempsSyncDraftOpen=true;
-    var body=el('div','pc-modal-body pc-time-sync'),intro=el('p','pc-block-note','Préparez vos activités et consommations. La fiche ne changera qu’après la validation finale.'),status=el('div','pc-segs pc-sync-clocks'),columns=el('div','pc-sync-columns'),left=el('div','pc-sync-plan'),right=el('section','pc-block pc-vital pc-sync-summary');
-    var listBox=el('section','pc-block pc-sync-commits'),editor=el('section','pc-block pc-sync-editor'),inventory=el('section','pc-block pc-sync-inventory'),summaryTitle=el('div','pc-block-title pc-sync-bilan-title','Bilan'),bars=el('div','pc-sync-bars'),error=el('p','pc-block-note pc-sync-status');
-    error.setAttribute('role','status');inventory.hidden=true;right.appendChild(summaryTitle);var summaryScope=el('p','pc-block-note pc-sync-bilan-scope');summaryScope.hidden=true;right.appendChild(summaryScope);
-    var backToTotal=button('Bilan',function(){stepView=null;drawBars();},'pc-toggle'),backGroup=group(backToTotal);backGroup.hidden=true;right.appendChild(backGroup);right.appendChild(bars);
-    left.appendChild(listBox);left.appendChild(editor);left.appendChild(inventory);columns.appendChild(left);columns.appendChild(right);body.appendChild(intro);body.appendChild(status);body.appendChild(columns);body.appendChild(error);
+    var body=el('div','pc-modal-body pc-time-sync'),status=el('div','pc-stat pc-sync-clocks'),columns=el('div','pc-sync-columns'),left=el('div','pc-sync-plan'),right=el('section','pc-sync-summary');
+    var listBox=el('section','pc-block pc-sync-commits'),editor=el('section','pc-sync-editor'),inventory=el('section','pc-block pc-sync-inventory'),summaryHead=el('div','pc-sync-bilan-head'),summaryTitle=el('h3','pc-block-title pc-sync-bilan-title','Bilan'),bars=el('div','pc-sync-bars'),error=el('p','pc-sync-status');
+    error.setAttribute('role','status');error.setAttribute('aria-live','polite');inventory.hidden=true;
+    var summaryScope=el('span','pc-sync-bilan-scope');summaryScope.hidden=true;
+    var backToTotal=button('Total',function(){stepView=null;drawBars();},'pc-toggle');backToTotal.setAttribute('aria-label','Bilan');var backGroup=group(backToTotal);backGroup.hidden=true;
+    summaryHead.appendChild(summaryTitle);summaryHead.appendChild(summaryScope);summaryHead.appendChild(backGroup);right.appendChild(summaryHead);right.appendChild(bars);
+    left.appendChild(listBox);left.appendChild(editor);left.appendChild(inventory);columns.appendChild(left);columns.appendChild(right);body.appendChild(status);body.appendChild(columns);body.appendChild(error);
     function pending(){return (world.publications||[]).filter(function(p){return p.fin>tempsSecs(initial.horloge);});}
     function button(text,fn,kind){var b=el('button','c '+(kind||'pc-action'),text);b.type='button';b.addEventListener('click',function(){if(!busy&&!closed&&ficheModifiable())fn();});return b;}
     function group(){var g=el('div','pc-segs');Array.prototype.forEach.call(arguments,function(b){g.appendChild(b);});return g;}
@@ -160,12 +167,21 @@
     function required(p){return p.fin-Math.max(p.debut,tempsSecs(initial.horloge));}
     function canValidate(){return !busy&&!closed&&!historyInvalid&&!!result&&result.complet&&!foodDraft&&ficheModifiable();}
     function controls(){if(!popup)return;body.querySelectorAll('input,select').forEach(function(n){n.disabled=busy||!ficheModifiable();});popup.valider.disabled=!canValidate();ignoreButton.disabled=busy||historyInvalid||!ficheModifiable();ignoreButton.classList.toggle('on',ignore);ignoreButton.setAttribute('aria-pressed',String(ignore));right.setAttribute('aria-busy',String(!result));}
-    function commitSummary(p){var actions=plans[p.id]||[],missing=Math.max(0,required(p)-used(actions));return Dm.dureeTexte(required(p))+(actions.some(function(a){return a.type==='temps'&&!a.effort;})?(ignore?' · Temps ignoré':' · Effort à définir'):missing?' · '+durationText(missing)+' à répartir':' · Réparti');}
+    function planStatus(p){
+      var actions=plans[p.id]||[],n=used(actions),unset=actions.some(function(a){return a.type==='temps'&&!a.effort;});
+      if(!Number.isSafeInteger(n)||n>required(p)||actions.some(function(a){return a.type==='temps'&&(!Number.isSafeInteger(a.secondes)||a.secondes<=0);}))return 'error';
+      return unset||n<required(p)?(ignore?'ignored':'missing'):'ready';
+    }
+    function updateCommit(b,p){
+      var plan=planStatus(p);b.dataset.planStatus=plan;b.title=plan==='missing'?'Activités incomplètes':plan==='error'?'Durée invalide':plan==='ignored'?'Temps manquant ignoré':'Durée répartie';b.querySelector('.pc-sync-commit-duration').textContent=durationText(required(p));
+    }
+    function setStatus(message,kind){error.textContent=message||'';error.dataset.kind=kind||'error';}
     function updatePlanSummary(){
-      var list=pending(),p=list[index];listBox.querySelectorAll('[data-publication]').forEach(function(b){var pub=list.find(function(v){return v.id===b.dataset.publication;});if(pub)b.querySelector('span').textContent=commitSummary(pub);});
+      var list=pending(),p=list[index];listBox.querySelectorAll('[data-publication]').forEach(function(b){var pub=list.find(function(v){return v.id===b.dataset.publication;});if(pub)updateCommit(b,pub);});
       if(!p)return;var actions=plans[p.id]||[],remaining=required(p)-used(actions),progress=editor.querySelector('[data-sync-progress]');
-      if(progress)progress.textContent=remaining<0?'Durée dépassée de '+durationText(-remaining):remaining?'À répartir · '+durationText(remaining):actions.some(function(a){return a.type==='temps'&&!a.effort;})?(ignore?'Le temps sans effort sera ignoré':'Choisissez l’effort de chaque activité'):'Toute la durée est répartie';
+      if(progress){progress.textContent=durationText(used(actions))+' / '+durationText(required(p));progress.dataset.planStatus=planStatus(p);progress.title='Durée répartie / durée à synchroniser';}
       var add=editor.querySelector('[data-sync-add]');if(add)add.disabled=remaining<=0;
+      editor.querySelectorAll('[data-action]').forEach(function(row){var a=actions[Number(row.dataset.action)];if(!a||a.type!=='temps')return;row.dataset.effort=a.effort?'set':ignore?'ignored':'missing';var input=row.querySelector('.pc-sync-effort-field select');if(input)input.setAttribute('aria-invalid',String(!a.effort&&!ignore));});
     }
     function changed(rebuild){
       result=null;if(rebuild!==false){stepView=null;foodDraft=null;render();}else updatePlanSummary();
@@ -173,7 +189,7 @@
       if(previewTimer)clearTimeout(previewTimer);previewTimer=setTimeout(function(){previewTimer=null;calculate();},70);
     }
     function calculate(){
-      var gen=++generation;error.textContent='Calcul de l’aperçu…';controls();
+      var gen=++generation;setStatus('Calcul de l’aperçu.','pending');controls();
       engine.ready.then(function(api){return new Promise(function(resolve){setTimeout(function(){resolve(api);},0);});}).then(function(api){
         if(closed||gen!==generation||historyInvalid)return;
         var simPlans=plans,draftValid=foodDraft&&Number.isFinite(foodDraft.quantite)&&foodDraft.quantite>0&&foodDraft.quantite<=foodDraft.available;
@@ -182,47 +198,66 @@
           if(e.owdTempsPreview){r=e.owdTempsPreview;problem=e.message;}else{if(!beforeStats)beforeStats=api.__simuleTemps(initial,D(),world,{},true).avant;tempsStatBarres(bars,beforeStats,null);throw e;}
         }
         if(closed||gen!==generation)return;beforeStats=r.avant;result=r;drawBars();
-        error.textContent=foodDraft?(!draftValid?'Quantité indisponible.':'Aperçu de la consommation : ajoutez-la au plan ou fermez l’inventaire.'):(problem|| (r.complet?(ignore?'Prêt à valider. Le temps non réparti sera ignoré.':'Prêt à valider.'):'Répartissez le temps restant, ou activez « Ignorer Temps Manquant ».'));controls();
-      }).catch(function(e){if(!closed&&gen===generation){result=null;error.textContent=e.message;controls();}});
+        if(foodDraft)setStatus(draftValid?'Aperçu de la consommation.':'Quantité indisponible.',draftValid?'draft':'error');
+        else if(problem)setStatus(problem,problem==='Choisissez un effort pour chaque activité.'?'plan':'error');
+        else setStatus(r.complet?(ignore?'Prêt à valider. Le temps non réparti sera ignoré.':'Prêt à valider.'):'Répartissez le temps restant, ou activez « Ignorer Temps Manquant ».',r.complet?'ready':'plan');
+        controls();
+      }).catch(function(e){if(!closed&&gen===generation){result=null;setStatus(e.message,'error');controls();}});
     }
     function drawBars(){
       if(!result)return;var step=stepView&&result.etapes.find(function(s){return s.publication===stepView.publication&&s.index===stepView.index;});
-      summaryTitle.textContent='Bilan';summaryScope.textContent=step?'Étape '+(step.index+1)+' · avant / après':'';summaryScope.hidden=!step;bars.setAttribute('aria-label',step?'Bilan de l’étape '+(step.index+1):'Bilan de toute la synchronisation');backGroup.hidden=!step;
+      summaryScope.textContent=step?'Étape '+(step.index+1):'';summaryScope.hidden=!step;bars.setAttribute('aria-label',step?"Bilan de l'étape "+(step.index+1):'Bilan de toute la synchronisation');backGroup.hidden=!step;
       tempsStatBarres(bars,step?step.avant:result.avant,step?step.apres:result.apres);
-      editor.querySelectorAll('[data-preview]').forEach(function(b){var p=pending()[index];b.disabled=!!foodDraft||!p||!result.etapes.some(function(s){return s.publication===p.id&&s.index===Number(b.dataset.preview);});});
+      editor.querySelectorAll('[data-preview]').forEach(function(b){var p=pending()[index],active=!!(step&&step.index===Number(b.dataset.preview)&&p&&step.publication===p.id);b.disabled=!!foodDraft||!p||!result.etapes.some(function(s){return s.publication===p.id&&s.index===Number(b.dataset.preview);});b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});
+    }
+    function statCell(label,value,cls){var cell=el('div','c '+(cls||''));cell.appendChild(el('span','k',label));cell.appendChild(el('strong','v',value));return cell;}
+    function clockText(h){return [h.heures,h.minutes].concat(h.secondes?[h.secondes]:[]).map(function(n){return String(n).padStart(2,'0');}).join(':');}
+    function dateText(d){return d.jour+' '+Dm.mois[d.mois-1]+' '+d.annee;}
+    function periodCell(label,at){var cell=statCell(label,clockText(at.horloge),'pc-sync-instant');cell.appendChild(el('span','pc-sync-date',dateText(at.date)));return cell;}
+    function weatherPanel(p,start,period){
+      var samples=Dm.lireConditions(p),first=0;while(first+1<samples.length&&samples[first+1].t<=start)first++;
+      samples=samples.slice(first);var lo=Infinity,hi=-Infinity;samples.forEach(function(r){if(Number.isFinite(r.temperature)){lo=Math.min(lo,r.temperature);hi=Math.max(hi,r.temperature);}});
+      var details=el('details','pc-sync-conditions'),summary=el('summary','pc-sync-weather-summary');summary.appendChild(el('span','pc-sync-weather-label','Météo'));summary.appendChild(el('strong','pc-sync-weather-temperature',lo===Infinity?'—':(lo===hi?fmtP(lo):fmtP(lo)+' – '+fmtP(hi))+' °C'));details.appendChild(summary);
+      // Relevés alignés, chargés par lots au lieu de tous les afficher dès l'ouverture.
+      var wrap=el('div','pc-sync-weather-scroll'),table=el('table','pc-sync-weather-table'),head=el('thead'),hr=el('tr');['Date','Heure','°C','Soleil'].forEach(function(t){hr.appendChild(el('th','',t));});head.appendChild(hr);table.appendChild(head);var tbody=el('tbody');table.appendChild(tbody);wrap.appendChild(table);details.appendChild(wrap);
+      var count=0,more=button('Afficher la suite',function(){appendRows();});var moreGroup=group(more);moreGroup.hidden=true;details.appendChild(moreGroup);
+      function appendRows(){var end=Math.min(samples.length,count+48);for(;count<end;count++){var r=samples[count],t=Math.max(start,r.t),h=Dm.horlogePersonnage(t),d=t===start?period.debut.date:r.date,row=el('tr');[dateText(d),clockText(h),r.temperature===null?'—':fmtP(r.temperature),r.soleil.position].forEach(function(v){row.appendChild(el('td','',v));});tbody.appendChild(row);}moreGroup.hidden=count>=samples.length;}
+      details.addEventListener('toggle',function(){if(details.open&&!count)appendRows();});return details;
     }
     function render(){
-      var list=pending();list.forEach(function(p){if(!Object.prototype.hasOwnProperty.call(plans,p.id)){var n=required(p);plans[p.id]=[{type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:'',qualite:initial.qualiteSommeil}];}});index=Math.max(0,Math.min(index,list.length-1));status.replaceChildren(el('div','c pc-info','Personnage · '+Dm.dureeTexte(tempsSecs(initial.horloge))),el('div','c pc-info','Monde · '+Dm.dureeTexte(tempsCible(world))));
-      listBox.replaceChildren(el('h3','pc-block-title','Temps à synchroniser'));editor.replaceChildren();inventory.hidden=true;
-      if(tempsSecs(initial.horloge)>tempsCible(world)||Dm.synchronisationInvalide(world,initial.syncMonde)){editor.hidden=true;listBox.appendChild(el('p','pc-block-note','Le temps déjà résolu a changé. « Ignorer Temps Manquant » recalera uniquement l’horloge ; les barres et l’inventaire resteront identiques.'));return;}
-      if(!list.length){listBox.appendChild(el('p','pc-block-note',tempsSecs(initial.horloge)===tempsCible(world)?'Les horloges correspondent.':'L’horloge peut être recalée avec « Ignorer Temps Manquant ».'));editor.hidden=true;return;}editor.hidden=false;
-      list.forEach(function(p,i){var actions=plans[p.id]||[],missing=Math.max(0,required(p)-used(actions)),b=button('',function(){index=i;stepView=null;changed();},'pc-toggle pc-sync-commit');b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',String(i===index));b.setAttribute('aria-label','Commit '+(i+1)+' : '+Dm.libelleCommit(p).titre);b.dataset.publication=p.id;
-        b.appendChild(el('strong','',Dm.libelleCommit(p).titre));b.appendChild(el('span','',commitSummary(p)));listBox.appendChild(group(b));
+      var list=pending();list.forEach(function(p){if(!Object.prototype.hasOwnProperty.call(plans,p.id)){var n=required(p);plans[p.id]=[{type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:'',qualite:initial.qualiteSommeil}];}});index=Math.max(0,Math.min(index,list.length-1));
+      var character=tempsSecs(initial.horloge),target=tempsCible(world),delta=target-character;
+      status.replaceChildren(statCell('Personnage',durationText(character)),statCell('Monde',durationText(target)),statCell('Écart',(delta<0?'−':'')+durationText(Math.abs(delta)),delta<0?'pc-sync-clock-danger':delta>0?'pc-sync-clock-gap':''));
+      listBox.replaceChildren(el('h3','pc-block-title','Chronologie'));editor.replaceChildren();inventory.hidden=true;
+      if(character>target||Dm.synchronisationInvalide(world,initial.syncMonde)){editor.hidden=true;listBox.appendChild(el('p','pc-block-note','Chronologie modifiée. Recalage de l’horloge avec « Ignorer Temps Manquant ».'));return;}
+      if(!list.length){listBox.appendChild(el('p','pc-block-note',character===target?'Horloges synchronisées.':'Recalage avec « Ignorer Temps Manquant ».'));editor.hidden=true;return;}editor.hidden=false;
+      var commits=el('div','pc-sync-commit-list');listBox.appendChild(commits);
+      list.forEach(function(p,i){var b=button('',function(){index=i;stepView=null;changed();},'pc-toggle pc-sync-commit');b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',String(i===index));b.setAttribute('aria-label','Commit '+(i+1)+' : '+Dm.libelleCommit(p).titre);b.dataset.publication=p.id;
+        b.appendChild(el('strong','pc-sync-commit-name',Dm.libelleCommit(p).titre));b.appendChild(el('span','pc-sync-commit-duration'));updateCommit(b,p);commits.appendChild(b);
       });
-      var p=list[index],actions=plans[p.id]||(plans[p.id]=[]),displayed=Dm.libelleCommit(p),remaining=required(p)-used(actions);
-      editor.appendChild(el('h3','pc-block-title',displayed.titre));var description=el('div','pc-sync-description');notesRendu(description,displayed.description,p.mode||'plain');description.hidden=!displayed.description;editor.appendChild(description);
-      var period=Dm.intervalleCommit(p);function instant(at){return at.date.jour+' '+Dm.mois[at.date.mois-1]+' '+at.date.annee+' · '+[at.horloge.heures,at.horloge.minutes].map(function(n){return String(n).padStart(2,'0');}).join(':');}
-      editor.appendChild(el('p','pc-block-note',instant(period.debut)+' → '+instant(period.fin)));
-      var conditions=el('details','pc-sync-conditions'),samples=Dm.lireConditions(p),temps=samples.map(function(r){return r.temperature;}).filter(function(t){return t!==null;});conditions.appendChild(el('summary','','Météo enregistrée'+(temps.length?' · '+Math.min.apply(null,temps)+' à '+Math.max.apply(null,temps)+' °C':'')));
-      samples.forEach(function(s){conditions.appendChild(el('p','pc-block-note',Dm.dureeTexte(s.t)+' · '+s.temperature+' °C · '+s.soleil.position));});editor.appendChild(conditions);
-      var progress=el('div','pc-segs');var progressCell=el('div','c pc-info',remaining<0?'Durée dépassée de '+durationText(-remaining):remaining?'À répartir · '+durationText(remaining):actions.some(function(a){return a.type==='temps'&&!a.effort;})?(ignore?'Le temps sans effort sera ignoré':'Choisissez l’effort de chaque activité'):'Toute la durée est répartie');progressCell.dataset.syncProgress='1';progress.appendChild(progressCell);editor.appendChild(progress);
+      var p=list[index],actions=plans[p.id]||(plans[p.id]=[]),displayed=Dm.libelleCommit(p),remaining=required(p)-used(actions),start=Math.max(p.debut,character);
+      var context=el('section','pc-block pc-sync-period');context.appendChild(el('h3','pc-block-title',displayed.titre));var description=el('div','pc-sync-description');notesRendu(description,displayed.description,p.mode||'plain');description.hidden=!displayed.description;context.appendChild(description);
+      var period=Dm.intervalleCommit(Object.assign({},p,{debut:start})),periodRow=el('div','pc-stat pc-sync-period-row');periodRow.appendChild(periodCell('Début',period.debut));periodRow.appendChild(statCell('Durée',durationText(required(p)),'pc-sync-period-duration'));periodRow.appendChild(periodCell('Fin',period.fin));context.appendChild(periodRow);context.appendChild(weatherPanel(p,start,period));editor.appendChild(context);
+      var activityHead=el('div','pc-sync-activity-head'),activityTitle=el('h3','pc-block-title','Activités'),progress=el('span','pc-sync-progress');progress.dataset.syncProgress='1';activityHead.appendChild(activityTitle);activityHead.appendChild(progress);editor.appendChild(activityHead);
+      function iconButton(glyph,label,fn,kind){var b=button(glyph,fn,kind);b.title=label;b.setAttribute('aria-label',label);return b;}
       actions.forEach(function(a,i){
-        var row=el('div','pc-sync-action pc-surface-info');row.dataset.action=i;var title=el('div','pc-block-title',a.type==='temps'?'Activité '+(i+1):'Manger / boire');row.appendChild(title);
+        var row=el('div','pc-block pc-sync-action');row.dataset.action=i;var top=el('div','pc-sync-action-head'),title=el('h3','pc-block-title',a.type==='temps'?'Activité '+(i+1):'Manger / boire');top.appendChild(title);
+        var preview=iconButton('','Voir les barres',function(){stepView={publication:p.id,index:i};drawBars();if(window.matchMedia("(max-width:640px)").matches)right.scrollIntoView({block:"start"});},'pc-toggle pc-sync-preview');var chart=el('span','pc-sync-chart-icon');chart.setAttribute('aria-hidden','true');for(var j=0;j<3;j++)chart.appendChild(el('i'));preview.appendChild(chart);preview.dataset.preview=i;preview.disabled=!result||!result.etapes.some(function(s){return s.publication===p.id&&s.index===i;});preview.setAttribute('aria-pressed','false');
+        var up=iconButton('↑',"Monter l'étape "+(i+1),function(){actions.splice(i-1,0,actions.splice(i,1)[0]);changed();});up.disabled=i===0;var down=iconButton('↓',"Descendre l'étape "+(i+1),function(){actions.splice(i+1,0,actions.splice(i,1)[0]);changed();});down.disabled=i===actions.length-1;
+        var remove=iconButton('×','Retirer',function(){actions.splice(i,1);changed();},'pc-action pc-sync-remove');var tools=group(preview,up,down,remove);tools.classList.add('pc-sync-action-tools');top.appendChild(tools);row.appendChild(top);
         if(a.type==='temps'){
           var fields=el('div','pc-sync-time-fields'),amount=el('input','pc-saisie'),unit=el('select','pc-saisie'),effort=el('select','pc-saisie');amount.type='number';amount.min='1';amount.step='1';amount.setAttribute('aria-label','Durée de l’activité '+(i+1));
           var units=[{nom:'Seconde',secondes:1}].concat(Dm.unitesTemps),divisor=a.unite||1;units.forEach(function(u){var op=el('option','',u.nom);op.value=u.secondes;unit.appendChild(op);});unit.value=divisor;unit.setAttribute('aria-label','Unité de l’activité '+(i+1));amount.value=a.secondes/divisor;
           function duration(){a.unite=Number(unit.value);a.secondes=Number(amount.value)*a.unite;changed(false);}amount.addEventListener('input',duration);unit.addEventListener('change',duration);
-          var emptyEffort=el('option','','Choisir un effort');emptyEffort.value='';effort.appendChild(emptyEffort);effortsListe().forEach(function(e){var op=el('option','',e.nom);op.value=e.cle;effort.appendChild(op);});effort.value=a.effort||'';effort.setAttribute('aria-label','Effort de l’activité '+(i+1));effort.addEventListener('change',function(){a.effort=effort.value;changed();});fields.appendChild(fld('Effort',effort,'pc-sync-effort-field'));fields.appendChild(fld('Durée',amount));fields.appendChild(fld('Unité',unit));row.appendChild(fields);
+          var emptyEffort=el('option','','—');emptyEffort.value='';effort.appendChild(emptyEffort);effortsListe().forEach(function(e){var op=el('option','',e.nom);op.value=e.cle;effort.appendChild(op);});effort.value=a.effort||'';effort.setAttribute('aria-label','Effort de l’activité '+(i+1));effort.addEventListener('change',function(){a.effort=effort.value;changed();});fields.appendChild(fld('Effort',effort,'pc-sync-effort-field'));fields.appendChild(fld('Durée',amount));fields.appendChild(fld('Unité',unit));row.appendChild(fields);
           var qualities=tempsDef()&&Array.isArray(tempsDef().qualitesSommeil)?tempsDef().qualitesSommeil:[];
           if(a.effort==='sommeil'&&qualities.length){var quality=el('select','pc-saisie');quality.setAttribute('aria-label','Qualité du sommeil '+(i+1));qualities.forEach(function(q){var op=el('option','',q.nom);op.value=q.cle;quality.appendChild(op);});quality.value=a.qualite||initial.qualiteSommeil;quality.addEventListener('change',function(){a.qualite=quality.value;changed();});row.appendChild(fld('Qualité du sommeil',quality));}
           var split=button('Diviser',function(){if(a.secondes<2)return;var first=Math.floor(a.secondes/2),next=tempsCopie(a);a.secondes=first;a.unite=first%3600===0?3600:first%60===0?60:1;next.secondes-=first;next.unite=next.secondes%3600===0?3600:next.secondes%60===0?60:1;actions.splice(i+1,0,next);changed();});split.disabled=a.secondes<2;split.setAttribute('aria-label','Diviser l’activité '+(i+1));row.appendChild(group(split,button('Manger / boire avant',function(){openFood(p,i);})));
         }else{var food=initial.inv.objets.find(function(it){return it.ref===a.ref;});var foodLine=el('div','pc-sync-food-line');if(food)foodLine.appendChild(invVignetteObjet(food));foodLine.appendChild(el('strong','',a.nom+' × '+fmtP(a.quantite)));row.appendChild(foodLine);}
-        var up=button('↑',function(){actions.splice(i-1,0,actions.splice(i,1)[0]);changed();});up.disabled=i===0;up.setAttribute('aria-label','Monter l’étape '+(i+1));var down=button('↓',function(){actions.splice(i+1,0,actions.splice(i,1)[0]);changed();});down.disabled=i===actions.length-1;down.setAttribute('aria-label','Descendre l’étape '+(i+1));
-        var preview=button('Voir les barres',function(){stepView={publication:p.id,index:i};drawBars();},'pc-toggle');preview.dataset.preview=i;preview.disabled=!result||!result.etapes.some(function(s){return s.publication===p.id&&s.index===i;});
-        row.appendChild(group(up,down,preview,button('Retirer',function(){actions.splice(i,1);changed();})));editor.appendChild(row);
+        editor.appendChild(row);
       });
-      var add=button(actions.length?'Ajouter une durée':'Définir l’effort',function(){var n=required(p)-used(actions);if(n<=0)return;actions.push({type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:initial.effort,qualite:initial.qualiteSommeil});changed();});add.disabled=remaining<=0;add.dataset.syncAdd='1';
-      editor.appendChild(group(add,button('Manger / boire',function(){openFood(p,actions.length);})));controls();
+      var add=button('Ajouter une durée',function(){var n=required(p)-used(actions);if(n<=0)return;actions.push({type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:initial.effort,qualite:initial.qualiteSommeil});changed();});add.disabled=remaining<=0;add.dataset.syncAdd='1';
+      var addGroup=group(add,button('Manger / boire',function(){openFood(p,actions.length);}));addGroup.classList.add('pc-sync-add-actions');editor.appendChild(addGroup);updatePlanSummary();controls();
     }
     function available(it){var n=Number(it.qte)||0;Object.keys(plans).forEach(function(id){plans[id].forEach(function(a){if(a.type==='consommer'&&a.ref===it.ref)n-=a.quantite;});});return Math.max(0,n);}
     function openFood(p,at){
@@ -242,25 +277,25 @@
     }
     function updated(w){
       var old=world.publications||[],next=w.publications||[];
-      if(old.some(function(p,i){return !next[i]||JSON.stringify(p)!==JSON.stringify(next[i]);})){historyInvalid=true;error.textContent='L’historique a changé. Fermez puis rouvrez la synchronisation.';result=null;generation++;controls();return;}
+      if(old.some(function(p,i){return !next[i]||JSON.stringify(p)!==JSON.stringify(next[i]);})){historyInvalid=true;setStatus('L’historique a changé. Fermez puis rouvrez la synchronisation.','error');result=null;generation++;controls();return;}
       if(JSON.stringify(w)!==JSON.stringify(world)){world=tempsCopie(w);changed();}
     }
     tempsWorldListeners.push(updated);
     function finalise(){
       if(!canValidate())return false;
-      busy=true;controls();error.textContent='Vérification de Monde…';var validated=result,signature=JSON.stringify(world),validatedGeneration=generation;
+      busy=true;controls();setStatus('Vérification de Monde…','pending');var validated=result,signature=JSON.stringify(world),validatedGeneration=generation;
       tempsLireFrais().then(function(w){
-        if(closed)return;if(JSON.stringify(w)!==signature){updated(w);if(!historyInvalid)error.textContent='Monde a avancé : terminez les nouveaux commits avant de valider.';return;}
+        if(closed)return;if(JSON.stringify(w)!==signature){updated(w);if(!historyInvalid)setStatus('Monde a avancé : terminez les nouveaux commits avant de valider.','error');return;}
         if(result!==validated||generation!==validatedGeneration)throw new Error('La préparation a changé : vérifiez puis validez à nouveau.');
         if(!ficheModifiable()||JSON.stringify(state)!==baseline)throw new Error('La fiche a été modifiée pendant la préparation. Fermez puis rouvrez la synchronisation.');
         if(!validated.complet||validated.cible!==tempsCible(w)||tempsSecs(validated.state.horloge)!==tempsCible(w))throw new Error('La synchronisation est incomplète.');
         if(window.__owdSyncMondeTransaction)window.__owdSyncMondeTransaction(initial);
         state=tempsCopie(validated.state);effVu=null;effMaxVu={};journalTemps=[];save();popup.fermer();remount();
-      }).catch(function(e){if(!closed){error.textContent=e.message;result=null;}}).finally(function(){busy=false;controls();});return false;
+      }).catch(function(e){if(!closed){setStatus(e.message,'error');result=null;}}).finally(function(){busy=false;controls();});return false;
     }
     var popup=dialogue('Synchronisation avec Monde',body,finalise,'Valider et Synchroniser');tempsPopup=popup;popup.element.classList.add('pc-time-modal');
     var ignoreButton=button('Ignorer Temps Manquant',function(){ignore=!ignore;changed();},'pc-toggle');ignoreButton.setAttribute('aria-pressed','false');
-    var footerLeft=group(ignoreButton),footerRight=group(popup.annuler,popup.valider);popup.annuler.className='c pc-toggle';popup.valider.className='c pc-action';popup.actions.replaceChildren(footerLeft,footerRight);popup.actions.classList.add('pc-sync-footer');popup.valider.disabled=true;
+    var footerLeft=group(ignoreButton),footerRight=group(popup.annuler,popup.valider);popup.annuler.className='c pc-toggle';popup.valider.className='c pc-action pc-sync-validate';popup.actions.replaceChildren(footerLeft,footerRight);popup.actions.classList.add('pc-sync-footer');popup.valider.disabled=true;
     var observer=new MutationObserver(function(){if(!body.isConnected)cleanup();});observer.observe(document.body,{childList:true,subtree:true});
     function cleanup(){if(closed)return;closed=true;generation++;if(previewTimer)clearTimeout(previewTimer);tempsSyncDraftOpen=false;tempsPopup=null;observer.disconnect();engine.frame.remove();var i=tempsWorldListeners.indexOf(updated);if(i>=0)tempsWorldListeners.splice(i,1);demandeTemperatureMonde();}
     render();calculate();
