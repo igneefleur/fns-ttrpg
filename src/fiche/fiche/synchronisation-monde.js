@@ -141,7 +141,7 @@
       close:function(){closed=true;stop();}
     };
   }
-  var tempsBarresOrdre=[['pv','PV'],['pe','PE'],['pm','PM'],['pc','PC'],['pr','Repos'],['ps','Satiété'],['ph','Hydratation'],['pi','Innocence'],['expo','Exposition'],['contenance','Contenance'],['effondrement','Effondrement']];
+  var tempsBarresOrdre=[['pv','PV'],['pe','PE'],['pm','PM'],['pc','PC'],['pr','Repos'],['ps','Satiété'],['ph','Hydratation'],['expo','Exposition'],['contenance','Contenance'],['pi','Innocence'],['effondrement','Effondrement']];
   // Une même échelle pour les deux valeurs, y compris si le maximum change.
   function tempsComparaisonJauge(cle,avant,apres){
     var a=Number.isFinite(avant.valeur)?avant.valeur:0,b=apres&&Number.isFinite(apres.valeur)?apres.valeur:null;
@@ -157,6 +157,29 @@
     return {segments:segments,zero:position(0),before:position(a),after:b===null?null:position(b),delta:b===null?null:b-a,signed:signed,min:min,max:max,
       beforeMax:Number.isFinite(avant.max)?position(avant.max):null,afterMax:apres&&Number.isFinite(apres.max)?position(apres.max):null};
   }
+  // Réutilise la silhouette et le contour EXACTS du module Contenance.
+  // Une même échelle verticale pour avant/après, étendue seulement en surcharge.
+  function tempsEstomacComparaison(chart,values,a,b,description){
+    var current=b||a,fig=el('div','pc-estomac pc-sync-estomac pc-sync-contenance'),svg=jaugeEstomac();
+    var taux=current.max>0?Math.max(0,current.valeur/current.max):current.valeur>0?1.45:0;
+    fig.style.setProperty('--owd-contenance-taux',String(clamp(taux,0,1.45)));
+    fig.classList.toggle('over',current.valeur>current.max);fig.classList.toggle('pc-sync-estomac-noir',taux>=1.45);
+    fig.setAttribute('role','img');fig.setAttribute('aria-label',description);fig.title=values.title;
+    fig.dataset.scaleMin=chart.min;fig.dataset.scaleMax=chart.max;
+    // Le remplissage s'étend du bas (224) jusqu'au haut utile (17) de l'estomac.
+    var original=svg.querySelector('.pc-estomac-plein'),liquide=original.parentNode;original.remove();
+    chart.segments.forEach(function(s){
+      var rect=document.createElementNS(svg.namespaceURI,'rect'),y=224-(s.left+s.width)*2.07,h=s.width*2.07;
+      rect.setAttribute('x','0');rect.setAttribute('y',String(y));rect.setAttribute('width','240');rect.setAttribute('height',String(h));
+      rect.setAttribute('class','pc-sync-estomac-segment '+s.kind);rect.dataset.kind=s.kind;
+      var tip=document.createElementNS(svg.namespaceURI,'title');tip.textContent=s.kind==='base'?(b?'Part conservée':'Valeur avant'):s.kind==='gain'?'Gain':'Perte';rect.appendChild(tip);
+      liquide.appendChild(rect);
+      if(s.kind!=='base'&&s.left>0){
+        var line=document.createElementNS(svg.namespaceURI,'line');line.setAttribute('x1','0');line.setAttribute('x2','240');line.setAttribute('y1',String(224-s.left*2.07));line.setAttribute('y2',String(224-s.left*2.07));line.setAttribute('class','pc-sync-estomac-boundary');liquide.appendChild(line);
+      }
+    });
+    values.className='pc-estomac-val';fig.appendChild(svg);fig.appendChild(values);return fig;
+  }
   function tempsStatBarres(container,before,after){
     container.replaceChildren();
     var modules={};
@@ -168,14 +191,17 @@
       if(visibleDelta){delta.textContent=(visibleDelta>0?'+':'')+number(visibleDelta);delta.dataset.variation=visibleDelta>0?'gain':'loss';}delta.hidden=!visibleDelta;head.appendChild(delta);
       var values=el('span','pc-vital-val'),value=el('strong','pc-vital-num pc-sync-value-after',b?number(b.valeur):'—');values.appendChild(value);
       if(Number.isFinite(current.max))values.appendChild(el('span','pc-vital-max','/ '+(k==='expo'?'±':'')+number(current.max)));
-      values.title='Avant : '+number(a.valeur)+(Number.isFinite(a.max)?' / '+number(a.max):'')+(b?' · Après : '+number(b.valeur)+(Number.isFinite(b.max)?' / '+number(b.max):''):' · Aperçu indisponible');head.appendChild(values);row.appendChild(head);
+      values.title='Avant : '+number(a.valeur)+(Number.isFinite(a.max)?' / '+number(a.max):'')+(b?' · Après : '+number(b.valeur)+(Number.isFinite(b.max)?' / '+number(b.max):''):' · Aperçu indisponible');if(k!=='contenance')head.appendChild(values);row.appendChild(head);
+      var description=info[1]+' : avant '+number(a.valeur)+(b?', après '+number(b.valeur)+', variation '+(visibleDelta>0?'+':'')+number(visibleDelta):', après indisponible')+(Number.isFinite(current.max)?', maximum '+number(current.max):'');
+      if(k==='contenance')row.appendChild(tempsEstomacComparaison(chart,values,a,b,description));
+      else{
       var meter=el('div','pc-vital-jauge pc-sync-jauge'+(k==='effondrement'?' pc-eff-global-jauge':''));meter.setAttribute('role','img');
-      meter.setAttribute('aria-label',info[1]+' : avant '+number(a.valeur)+(b?', après '+number(b.valeur)+', variation '+(visibleDelta>0?'+':'')+number(visibleDelta):', après indisponible')+(Number.isFinite(current.max)?', maximum '+number(current.max):''));
+      meter.setAttribute('aria-label',description);
       meter.dataset.scaleMin=chart.min;meter.dataset.scaleMax=chart.max;
-      if(k==='contenance'){meter.classList.add('pc-sync-contenance');meter.style.setProperty('--owd-contenance-taux',String(current.max>0?Math.abs(current.valeur)/current.max:0));}
       chart.segments.forEach(function(s){var part=el('i','pc-sync-segment '+s.kind+(k==='expo'?' '+s.side:''));part.style.left=s.left+'%';part.style.width=s.width+'%';part.dataset.kind=s.kind;part.title=s.kind==='base'?(b?'Part conservée':'Valeur avant'):s.kind==='gain'?'Gain':'Perte';part.setAttribute('aria-hidden','true');meter.appendChild(part);});
       if(chart.signed){var zero=el('span','pc-sync-zero');zero.style.left=chart.zero+'%';zero.setAttribute('aria-hidden','true');meter.appendChild(zero);}
       row.appendChild(meter);
+      }
       // Même découpage que la fiche : une carte par réserve, sauf Survie.
       var groupe=/^(pr|ps|ph)$/.test(k)?"survie":k;
       if(!modules[groupe]){modules[groupe]=el("div","pc-block pc-vital pc-sync-reserve-card");modules[groupe].dataset.reserveGroup=groupe;container.appendChild(modules[groupe]);}
