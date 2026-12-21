@@ -82,7 +82,7 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.2.6b";
+  var RELEASE = "5.2.7b";
   var SCHEMA = 27;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
@@ -14248,7 +14248,7 @@
         for(var pi=0;pi<publications.length;pi++){
           var p=publications[pi];if(p.fin<=position)continue;
           if(position<p.debut){if(!force)throw new Error('Une partie de l’historique manque.');position=p.debut;state.horloge=Dm.horlogePersonnage(position);}
-          var rows=Dm.lireConditions(p),rowIndex=0,actions=plans[p.id]||[],start=position;
+          var rows=Dm.lireConditions(p),rowIndex=0,actions=plans[p.id]||[],start=position,accesLieu=Dm.lieuCommit(p).soleilPossible;
           for(var ai=0;ai<actions.length;ai++){
             var a=actions[ai],sig=JSON.stringify([p.id,ai,position,a]),cached=memoEnabled&&memo[memoIndex];
             if(cached&&cached.sig===sig){
@@ -14270,7 +14270,7 @@
             }else if(a.type==='temps'){
               if(!Number.isSafeInteger(a.secondes)||a.secondes<=0||position+a.secondes>p.fin)throw new Error('La durée dépasse le temps restant de « '+p.titre+' ».');
               if(!effortsListe().some(function(e){return e.cle===a.effort;})){if(force){position+=a.secondes;state.horloge=Dm.horlogePersonnage(position);continue;}throw new Error('Choisissez un effort pour chaque activité.');}
-              recupSynchroniseSuivi();state.effort=a.effort;if(a.qualite)state.qualiteSommeil=a.qualite;lastAcces=a.rayonsSoleil===true;
+              recupSynchroniseSuivi();state.effort=a.effort;if(a.qualite)state.qualiteSommeil=a.qualite;lastAcces=accesLieu&&a.rayonsSoleil===true;
               var end=position+a.secondes;
               while(position<end){
                 while(rowIndex+1<rows.length&&rows[rowIndex+1].t<=position)rowIndex++;
@@ -14513,7 +14513,7 @@
         b.appendChild(el('strong','pc-sync-commit-name',Dm.libelleCommit(p).titre));b.appendChild(el('span','pc-sync-commit-duration'));updateCommit(b,p);commits.appendChild(b);
       });
       var p=list[index],actions=plans[p.id]||(plans[p.id]=[]),displayed=Dm.libelleCommit(p),remaining=required(p)-used(actions),start=Math.max(p.debut,character);
-      var context=el('section','pc-block pc-sync-period');context.appendChild(el('h3','pc-block-title',displayed.titre));var description=el('div','pc-sync-description');notesRendu(description,displayed.description,p.mode||'plain');description.hidden=!displayed.description;context.appendChild(description);
+      var context=el('section','pc-block pc-sync-period');context.appendChild(el('h3','pc-block-title',displayed.titre));var place=Dm.lieuCommit(p);context.appendChild(el('div','pc-sync-location',place.region+' · '+place.lieu));var description=el('div','pc-sync-description');notesRendu(description,displayed.description,p.mode||'plain');description.hidden=!displayed.description;context.appendChild(description);
       var period=Dm.intervalleCommit(Object.assign({},p,{debut:start})),periodRow=el('div','pc-stat pc-sync-period-row');periodRow.appendChild(periodCell('Début',period.debut));periodRow.appendChild(statCell('Durée',durationText(required(p)),'pc-sync-period-duration'));periodRow.appendChild(periodCell('Fin',period.fin));context.appendChild(periodRow);context.appendChild(weatherPanel(p,start,period));editor.appendChild(context);
       var activityHead=el('div','pc-sync-activity-head'),activityTitle=el('h3','pc-block-title','Activités'),progress=el('span','pc-sync-progress');progress.dataset.syncProgress='1';activityHead.appendChild(activityTitle);activityHead.appendChild(progress);editor.appendChild(activityHead);
       function iconButton(glyph,label,fn,kind){var b=button(glyph,fn,kind);b.title=label;b.setAttribute('aria-label',label);return b;}
@@ -14527,7 +14527,7 @@
           var units=[{nom:'Seconde',secondes:1}].concat(Dm.unitesTemps),divisor=a.unite||1;units.forEach(function(u){var op=el('option','',u.nom);op.value=u.secondes;unit.appendChild(op);});unit.value=divisor;unit.setAttribute('aria-label','Unité de l’activité '+(i+1));amount.value=a.secondes/divisor;
           function duration(){a.unite=Number(unit.value);a.secondes=Number(amount.value)*a.unite;changed(false);}amount.addEventListener('input',duration);unit.addEventListener('change',duration);
           var emptyEffort=el('option','','—');emptyEffort.value='';effort.appendChild(emptyEffort);effortsListe().forEach(function(e){var op=el('option','',e.nom);op.value=e.cle;effort.appendChild(op);});effort.value=a.effort||'';effort.setAttribute('aria-label','Effort de l’activité '+(i+1));effort.addEventListener('change',function(){a.effort=effort.value;changed();});fields.appendChild(fld('Effort',effort,'pc-sync-effort-field'));fields.appendChild(fld('Durée',amount));fields.appendChild(fld('Unité',unit));row.appendChild(fields);
-          var solar=button('Rayons du soleil',function(){a.rayonsSoleil=!a.rayonsSoleil;changed();},'pc-toggle pc-sync-solar');solar.classList.toggle('on',a.rayonsSoleil===true);solar.setAttribute('aria-pressed',String(a.rayonsSoleil===true));solar.title='Accès aux rayons du soleil pendant la journée';row.appendChild(group(solar));
+          var solar=button('Rayons du soleil',function(){a.rayonsSoleil=!a.rayonsSoleil;changed();},'pc-toggle pc-sync-solar');solar.disabled=!place.soleilPossible;solar.classList.toggle('on',place.soleilPossible&&a.rayonsSoleil===true);solar.setAttribute('aria-pressed',String(place.soleilPossible&&a.rayonsSoleil===true));solar.title=place.soleilPossible?'Accès aux rayons du soleil pendant la journée':'Lieu protégé des rayons du soleil';row.appendChild(group(solar));
           var qualities=tempsDef()&&Array.isArray(tempsDef().qualitesSommeil)?tempsDef().qualitesSommeil:[];
           if(a.effort==='sommeil'&&qualities.length){var quality=el('select','pc-saisie');quality.setAttribute('aria-label','Qualité du sommeil '+(i+1));qualities.forEach(function(q){var op=el('option','',q.nom);op.value=q.cle;quality.appendChild(op);});quality.value=a.qualite||initial.qualiteSommeil;quality.addEventListener('change',function(){a.qualite=quality.value;changed();});row.appendChild(fld('Qualité du sommeil',quality));}
           var split=button('Diviser',function(){if(a.secondes<2)return;var first=Math.floor(a.secondes/2),next=tempsCopie(a);a.secondes=first;a.unite=first%3600===0?3600:first%60===0?60:1;next.secondes-=first;next.unite=next.secondes%3600===0?3600:next.secondes%60===0?60:1;actions.splice(i+1,0,next);changed();});split.disabled=a.secondes<2;split.setAttribute('aria-label','Diviser l’activité '+(i+1));row.appendChild(group(split,button('Manger / boire avant',function(){openFood(p,i);})));

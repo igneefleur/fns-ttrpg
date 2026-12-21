@@ -68,9 +68,10 @@
     syncTemperatureChoices();
     var soleil=D.soleil(state),climat=D.climat(state);
     tempBox.dataset.automatique=automatique?'1':'0';
+    tempLabel.hidden=automatique; temperature.title=automatique?'Température du lieu':'Température extérieure';
     autoNotice.hidden=autoCapable;autoNotice.textContent='Mettre à jour l’extension et recharger Roll20 pour activer la température automatique.';
     tempControls.forEach(function(n){n.disabled=!enabled()||automatique;});
-    if(force||automatique||document.activeElement!==temperature)temperature.value=t==null?'':D.arrondi(t);
+    if(force||automatique||document.activeElement!==temperature)temperature.value=(automatique?t:state.temperature)==null?'':D.arrondi(automatique?t:state.temperature);
     sunPhase.textContent=soleil.jour?'Jour':'Nuit';
     sunPhase.dataset.jour=soleil.jour?'1':'0';
     sunLever.textContent=soleil.lever+' h';sunPeak.textContent=soleil.pic+' h';sunSet.textContent=soleil.coucher+' h';
@@ -146,6 +147,7 @@
   temperature.addEventListener('blur',function(){rendu();});
   function addTemp(n){if(!state||state.temperatureAuto===true)return;edit(function(){state.temperature=Math.max(-999,Math.min(999,D.arrondi((state.temperature||0)+n)));});}
   var moins=button('−','Réduire la température de 1 °C',function(){addTemp(-1);}),plus=button('+','Augmenter la température de 1 °C',function(){addTemp(1);});tempControls.push(moins,temperature,plus);
+  var tempLabel=el('div','om-temperature-input-label','Température extérieure');tempBox.insertBefore(tempLabel,modeInfo);
   tempRow.appendChild(moins);tempRow.appendChild(temperature);tempRow.appendChild(el('span','om-temp-unit','°C'));tempRow.appendChild(plus);tempBox.insertBefore(tempRow,modeInfo);tempBox.appendChild(tempSettings);
   var weatherUI=window.OwdMondeMeteo.create({D:D,C:C,el:el,edit:edit,canEdit:enabled,getState:function(){return state;}});
   weatherUI.temperatureSettings.appendChild(tempBox);root.appendChild(weatherUI.element);
@@ -231,7 +233,7 @@
         var period=D.intervalleCommit(p),periodInfo=el('dl','om-history-period');
         [['debut','Du'],['fin','Au']].forEach(function(pair){var at=period[pair[0]],h=at.horloge,value=el('dd'),hour=[h.heures,h.minutes,h.secondes].map(function(n){return String(n).padStart(2,'0');}).join(':');
           periodInfo.appendChild(el('dt','',pair[1]));value.appendChild(el('time','',D.dateTexte(at.date)));value.appendChild(el('span','om-history-hour',hour+' · Jour de campagne '+h.jours));periodInfo.appendChild(value);
-        });body.appendChild(periodInfo);
+        });body.appendChild(periodInfo);var place=D.lieuCommit(p);body.appendChild(el('div','om-history-location',place.region+' · '+place.lieu));
         if(p.auteur&&p.auteur.name)body.appendChild(el('div','pc-block-note om-history-author',p.auteur.name));
         var description=el('div','pc-prose-read om-history-description');window.OwdTexte.rendre(description,displayed.description,p.mode||'plain');description.hidden=!displayed.description;body.appendChild(description);entry.appendChild(body);
         var removeRow=el('div','pc-combat-pied pc-edit-only'),remove=el('button','pc-mini danger','Supprimer');remove.type='button';remove.setAttribute('aria-label','Supprimer le commit '+displayed.titre);

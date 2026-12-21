@@ -75,3 +75,13 @@ html{font-size:18px}body{margin:0}*{box-sizing:border-box}[hidden]{display:none!
 .om-history-description{padding:.35rem .25rem;margin:0}.om-history-entry .pc-combat-pied{margin-top:.3rem}
 .om-format-short{display:none}
 @container (max-width:18rem){.om-format-full{display:none}.om-format-short{display:inline}}
+
+/* Lieu : même modèle de tuile que les régions, quatre cases sur une ligne. */
+.om-place-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+.om-place-tile{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;min-width:0;aspect-ratio:1/1;overflow:hidden;padding:0}
+.om-place-tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.om-place-tile>img[hidden]{display:none}
+.om-place-tile>.pc-obj-foot{position:relative;width:100%;padding:.2rem}.om-place-tile .nm{display:block;text-align:center;font-size:var(--fs-meta);white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+.om-temperature-input-label,.om-history-location{font-size:var(--fs-meta);color:var(--ink-3);margin:.2rem 0}
+@media(max-width:300px){.om-place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.om-place-tile:has(>img[hidden]){align-items:center}.om-place-tile:has(>img[hidden])>.pc-obj-foot{background:transparent}

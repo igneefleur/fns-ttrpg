@@ -73,7 +73,7 @@
     return {jours:Math.floor(total/86400),heures:Math.floor(total%86400/3600),minutes:Math.floor(total%3600/60),secondes:total%60};
   }
   function dureeTexte(n){var h=horlogePersonnage(n),out=[];[['jours','j'],['heures','hr'],['minutes','min'],['secondes','s']].forEach(function(k){if(h[k[0]])out.push(h[k[0]]+' '+k[1]);});return out.join(' ')||'0 s';}
-  function contexteTemps(s){var n={v:1};['horloge','dateDepart','temperature','temperatureAuto','temperatureMode','temperatureSaisonMode','temperatureRegion','meteoSeed','meteoSeedMode','meteoChoix'].forEach(function(k){if(s[k]!==undefined)n[k]=C.copy(s[k]);});return n;}
+  function contexteTemps(s){var n={v:1};['horloge','dateDepart','temperature','temperatureAuto','temperatureMode','temperatureSaisonMode','temperatureRegion','temperatureLieu','meteoSeed','meteoSeedMode','meteoChoix'].forEach(function(k){if(s[k]!==undefined)n[k]=C.copy(s[k]);});return n;}
   function idTemps(){return 't-'+Date.now().toString(36)+'-'+(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2));}
   function conditionsTemps(s,from,to){
     if(Math.ceil((to-from)/3600)>100000)throw new Error('Découpez cette durée en plusieurs publications plus courtes.');
@@ -174,6 +174,7 @@
     if(s.temperatureMode!==undefined&&['brut','progressif'].indexOf(s.temperatureMode)<0)throw new Error('Mode de température invalide');
     if(s.temperatureSaisonMode!==undefined&&['brut','progressif'].indexOf(s.temperatureSaisonMode)<0)throw new Error('Mode saisonnier invalide');
     if(s.temperatureRegion!==undefined&&!Object.prototype.hasOwnProperty.call(REGIONS,s.temperatureRegion))throw new Error('Région inconnue');
+    if(s.temperatureLieu!==undefined&&!Object.prototype.hasOwnProperty.call(LIEUX,s.temperatureLieu))throw new Error('Lieu inconnu');
     if(s.meteoSeed!==undefined&&(typeof s.meteoSeed!=='string'||!s.meteoSeed.trim()||s.meteoSeed.length>80))throw new Error('Graine météo invalide');
     if(s.meteoChoix!==undefined)moteurMeteo().phenomena.validateChoices(s.meteoChoix);
     if(s.meteoSeedMode!==undefined&&['default','custom'].indexOf(s.meteoSeedMode)<0)throw new Error('Mode de graine météo invalide');
@@ -182,6 +183,17 @@
     return s;
   }
   var REGIONS={chersonese:'Chersonèse',enmerkar:'Enmerkar','plateau-antique':'Plateau antique'};
+  // Le milieu s'applique à la température extérieure finale ; les anciens états restent à l'extérieur.
+  var LIEUX={exterieur:'Extérieur',ville:'Ville',interieur:'Intérieur',souterrain:'Souterrain'};
+  function lieu(s){return s.temperatureLieu||'exterieur';}
+  function soleilPossible(s){return lieu(s)==='exterieur'||lieu(s)==='ville';}
+  function temperatureLieu(s,exterieur,sun){
+    if(lieu(s)==='souterrain')return 12;
+    if(exterieur===null)return null;
+    var t=lieu(s)==='interieur'?arrondi((exterieur+18)/2):lieu(s)==='ville'?exterieur+(sun.jour?1:2):exterieur;
+    return Math.max(-999,Math.min(999,t));
+  }
+  function lieuCommit(p){var c=JSON.parse(p.contexte);return {region:REGIONS[c.temperatureRegion||'chersonese'],lieu:LIEUX[lieu(c)],soleilPossible:soleilPossible(c)};}
   var SAISONS={
     'Printemps':{lever:8,pic:14,coucher:20,jour:16,nuit:8},
     'Été':{lever:7,pic:14,coucher:21,jour:32,nuit:18},
@@ -261,13 +273,14 @@
     var base=temperatureBase(s),sun=soleil(s);
     var m=M.getRegionEngine(s.temperatureRegion||'chersonese',s.meteoSeedMode==='default'?'0':s.meteoSeed||'0').getHourly(day,s.horloge.heures,base,sun);
     var thermal=M.phenomena.describe(m,sun.jour,s.meteoChoix);
-    return Object.assign({},m,{phenomena:thermal,temperatureBase:base,
-      temperature:base===null?null:arrondi(base+(s.temperatureAuto===true?thermal.modifier:0))});
+    var exterior=base===null?null:arrondi(base+(s.temperatureAuto===true?thermal.modifier:0));
+    return Object.assign({},m,{phenomena:thermal,temperatureBase:base,temperatureExterieure:exterior,
+      temperature:temperatureLieu(s,exterior,sun)});
   }
   function temperatureMonde(s){
     validate(s);
-    // Une saisie manuelle est déjà une température finale, conservée telle quelle.
-    if(s.temperatureAuto!==true)return s.temperature==null?null:arrondi(s.temperature);
+    // Une saisie manuelle est la température extérieure finale, sans correction météo.
+    if(s.temperatureAuto!==true)return temperatureLieu(s,s.temperature==null?null:arrondi(s.temperature),soleil(s));
     return meteoMonde(s).temperature;
   }
 
@@ -336,6 +349,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={contexteTemps:contexteTemps,supprimerCommit:supprimerCommit,intervalleCommit:intervalleCommit,synchronisationInvalide:synchronisationInvalide,commitTemps:commitTemps,libelleCommit:libelleCommit,creerCommitTemps:creerCommitTemps,pousserCommits:pousserCommits,secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
+  var api={contexteTemps:contexteTemps,supprimerCommit:supprimerCommit,intervalleCommit:intervalleCommit,synchronisationInvalide:synchronisationInvalide,commitTemps:commitTemps,libelleCommit:libelleCommit,creerCommitTemps:creerCommitTemps,pousserCommits:pousserCommits,secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,lieux:LIEUX,lieu:lieu,soleilPossible:soleilPossible,lieuCommit:lieuCommit,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

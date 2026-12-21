@@ -3018,3 +3018,5 @@ button.pc-sync-commit[data-plan-status="missing"],button.pc-sync-commit[data-pla
 
 .pc-sync-summary[aria-busy="true"] .pc-sync-bilan-head::after{content:"";flex:none;width:.65rem;height:.65rem;border:2px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:pc-sync-pending .8s linear infinite}
 @keyframes pc-sync-pending{to{transform:rotate(360deg)}}
+
+.pc-sync-location{font-size:var(--fs-meta);color:var(--ink-3);margin:.1rem 0 .25rem}

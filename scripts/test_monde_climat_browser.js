@@ -14,6 +14,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||chromium.executablePath(),args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   const context=await browser.newContext({viewport:{width:470,height:1100}}),errors=[];
+  await context.route('https://outward.wiki.gg/api.php?**',route=>route.fulfill({json:{parse:{text:''}},headers:{'access-control-allow-origin':'*'}}));
   await context.exposeBinding('backend',async(_,m)=>{if(m.kind==='read')return C.copy(attrs);if(m.kind==='write')attrs[m.data.name]={current:String(m.data.current||''),max:String(m.data.max||'')};});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(url+'/harness');
   const f=page.frameLocator('#monde'),module=f.locator('[data-module="meteo"]'),gear=module.getByRole('button',{name:'Modifier Météo',exact:true});await gear.locator(':scope:enabled').waitFor();
@@ -45,6 +46,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   }
   await page.locator('#monde').evaluate(n=>n.style.width='360px');
   await gear.click();assert.equal(await module.locator('.om-weather-editor').isVisible(),true);assert.equal(await module.locator('.om-weather-details').isVisible(),true);assert.equal(await module.locator('select:visible').count(),0);
+  // Milieux sous la région, sans altérer la température extérieure manuelle/auto.
+  assert.deepEqual(await module.locator('.om-place-tile').evaluateAll(ns=>ns.map(n=>n.dataset.lieu)),['exterieur','ville','interieur','souterrain']);
+  const outside=parseInt(await module.locator('.om-weather-temperature').textContent(),10);
+  for(const [lieu,t] of [['ville',outside+1],['interieur',D.arrondi((outside+18)/2)],['souterrain',12],['exterieur',outside]]){
+   await module.locator('.om-place-tile[data-lieu="'+lieu+'"]').click();assert.equal(await module.locator('.om-weather-temperature').textContent(),t+'°C');
+   assert.equal(await module.locator('.om-place-tile[data-lieu="'+lieu+'"]').getAttribute('aria-pressed'),'true');
+  }
+  for(const region of ['enmerkar','plateau-antique','chersonese']){
+   await module.locator('.om-region-tile[data-region="'+region+'"]').click();
+   assert.equal(await module.locator('.om-place-tile[data-lieu="exterieur"] img').getAttribute('src'),'assets/monde/regions/'+region+'.webp');
+   assert.ok(await module.locator('.om-place-tile').evaluateAll((ns,r)=>ns.every(n=>n.dataset.region===r),region));
+  }
   assert.ok(await module.locator('.om-choice-label').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)),'Libellés des icônes dans leurs cases');
   for(const [category,id] of [['sky','covered'],['wind','strong'],['rain','heavy'],['snow','none'],['hail','none'],['fog','present'],['thunder','present']])await module.locator('[data-category="'+category+'"][data-choice="'+id+'"]').click();
   assert.equal(await module.locator('.om-weather-temperature').textContent(),'2°C');

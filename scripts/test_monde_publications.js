@@ -95,3 +95,37 @@ console.log('OK publications : instantanés horaires immuables, soleil/météo, 
  assert.deepEqual(D.read({[D.sync.BASE]:JSON.stringify({format:1,state:edited})}),edited);
  console.log('OK suppression : durée retirée, calendrier et conditions recalculés, préfixe conservé, curseurs affectés invalidés, aucune mutation de la fiche.');
 }
+
+// Milieux indépendants de la région : température finale et contexte figés.
+{
+ const s={...initial,temperatureAuto:false,temperature:0,horloge:{jours:1,heures:12,minutes:0,secondes:0}};
+ for(const region of Object.keys(D.regions)){
+  const base={...s,temperatureRegion:region};
+  for(const [lieu,jour,nuit] of [['exterieur',0,0],['ville',1,2],['interieur',9,9],['souterrain',12,12]]){
+   const local={...base,temperatureLieu:lieu},night={...local,horloge:{...local.horloge,heures:0}};
+   assert.equal(D.temperatureMonde(local),jour);assert.equal(D.temperatureMonde(night),nuit);
+   assert.equal(D.meteoMonde(local).temperature,jour);assert.equal(D.meteoMonde(night).temperature,nuit);
+   assert.equal(D.meteoMonde(local).temperatureExterieure,0);
+   assert.equal(D.soleilPossible(local),lieu==='exterieur'||lieu==='ville');
+  }
+  assert.equal(D.temperatureMonde({...base,temperature:-20,temperatureLieu:'interieur'}),-1);
+  assert.equal(D.temperatureMonde({...base,temperature:40,temperatureLieu:'interieur'}),29);
+  assert.equal(D.temperatureMonde({...base,temperature:null,temperatureLieu:'souterrain'}),12);
+  assert.equal(D.temperatureMonde({...base,temperature:null,temperatureLieu:'interieur'}),null);
+  const auto={...base,temperatureAuto:true,meteoChoix:{sky:'covered',wind:'strong',rain:'heavy',snow:'none',hail:'none',fog:'present',thunder:'present'}},out=D.temperatureMonde(auto);
+  assert.equal(D.temperatureMonde({...auto,temperatureLieu:'ville'}),out+1);
+  assert.equal(D.temperatureMonde({...auto,temperatureLieu:'interieur'}),D.arrondi((out+18)/2));
+ }
+ assert.throws(()=>D.validate({...s,temperatureLieu:'inconnu'}));
+ const first=D.commitTemps({...s,horloge:{...s.horloge,heures:0},temperatureLieu:'ville',temperatureRegion:'enmerkar'},'Ville','',24*3600);
+ const snapshot=JSON.stringify(first.publications[0]);
+ const second=D.commitTemps({...first,temperatureLieu:'souterrain',temperatureRegion:'plateau-antique'},'Cave','',24*3600);
+ assert.equal(JSON.stringify(second.publications[0]),snapshot);assert.deepEqual(D.lieuCommit(second.publications[0]),{region:'Enmerkar',lieu:'Ville',soleilPossible:true});
+ assert.ok(D.lireConditions(second.publications[0]).every(r=>r.temperature===(r.soleil.jour?1:2)));
+ assert.deepEqual(D.lieuCommit(second.publications[1]),{region:'Plateau antique',lieu:'Souterrain',soleilPossible:false});
+ assert.ok(D.lireConditions(second.publications[1]).every(r=>r.temperature===12));
+ assert.ok(D.previsions({...s,temperatureLieu:'souterrain'},'day',0).every(r=>r.mean===12));
+ assert.ok(D.previsions({...s,temperatureLieu:'interieur'},'day',0).every(r=>r.mean===9));
+ assert.equal(D.lieuCommit(a.publications[0]).lieu,'Extérieur');
+ console.log('OK lieux : 3 régions, jour/nuit, automatique et manuel, prévisions, champs optionnels, commits immuables.');
+}

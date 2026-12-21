@@ -23,3 +23,11 @@ if(process.env.OWD_OLD){
  for(const k of Object.keys(previous.apres)){assert.ok(Math.abs(previous.apres[k].valeur-current.apres[k].valeur)<0.001,k+' valeur');assert.equal(previous.apres[k].max,current.apres[k].max);}
  console.log('OK comparaison, valeurs et maxima');
 }
+
+// Une exposition activée par le joueur ne traverse pas un lieu protégé.
+for(const lieu of ['interieur','souterrain','ville','exterieur']){
+ const place=D.publierTemps({v:1,temperature:20,temperatureAuto:false,temperatureLieu:lieu,dateDepart:{annee:412,mois:1,jour:1},horloge:{jours:1,heures:0,minutes:0,secondes:0}},'Lieu','',86400);
+ const result=sim(initial,data,place,plan(place,[86400,'repos',true]),false);
+ assert.equal(result.complet,true);assert.ok(Math.abs(result.apres.pc.valeur-(['interieur','souterrain'].includes(lieu)?0:5*day/28800))<1e-5,lieu);
+}
+console.log('OK chance : soleil naturel dehors/ville et aucun rayon intérieur/souterrain.');
