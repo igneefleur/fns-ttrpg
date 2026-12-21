@@ -187,22 +187,25 @@
   var LIEUX={exterieur:'Extérieur',ville:'Ville',interieur:'Intérieur',souterrain:'Souterrain'};
   function lieu(s){return s.temperatureLieu||'exterieur';}
   function soleilPossible(s){return lieu(s)==='exterieur'||lieu(s)==='ville';}
+  function levant(s){return s.temperatureRegion==='abrassar'&&lieu(s)==='ville';}
   function temperatureLieu(s,exterieur,sun){
     if(lieu(s)==='souterrain')return s.temperatureRegion==='abrassar'?24:12;
     if(exterieur===null)return null;
+    // Champ de force de Levant : amortir 75 % de l'ecart a 24 degres.
+    if(levant(s))return arrondi(24+(exterieur-24)*0.25);
     var t=lieu(s)==='interieur'?arrondi((exterieur+18)/2):lieu(s)==='ville'?exterieur+(sun.jour?1:2):exterieur;
     return Math.max(-999,Math.min(999,t));
   }
   function lieuCommit(p){var c=JSON.parse(p.contexte);return {region:REGIONS[c.temperatureRegion||'chersonese'],lieu:LIEUX[lieu(c)],soleilPossible:soleilPossible(c)};}
   var SAISONS={
-    'Printemps':{lever:8,pic:14,coucher:20,jour:16,nuit:8},
-    'Été':{lever:7,pic:14,coucher:21,jour:32,nuit:18},
-    'Automne':{lever:8,pic:14,coucher:20,jour:16,nuit:8},
-    'Hiver':{lever:9,pic:14,coucher:19,jour:0,nuit:-6}
+    'Printemps':{lever:8,pic:14,coucher:20,jour:16,nuit:4},
+    'Été':{lever:7,pic:14,coucher:21,jour:32,nuit:16},
+    'Automne':{lever:8,pic:14,coucher:20,jour:16,nuit:4},
+    'Hiver':{lever:9,pic:14,coucher:19,jour:0,nuit:-8}
   };
   // Références Abrassar validées ; même calendrier et évolution du jour que les autres régions.
   var SAISONS_ABRASSAR=createSaisonsAbrassar();
-  function createSaisonsAbrassar(){var o={},temps=[[34,12],[42,18],[36,14],[26,10]];Object.keys(SAISONS).forEach(function(k,i){o[k]=Object.assign({},SAISONS[k],{jour:temps[i][0],nuit:temps[i][1]});});return o;}
+  function createSaisonsAbrassar(){var o={},temps=[[48,12],[64,24],[48,12],[32,0]];Object.keys(SAISONS).forEach(function(k,i){o[k]=Object.assign({},SAISONS[k],{jour:temps[i][0],nuit:temps[i][1]});});return o;}
   var NOMS_SAISONS=['Printemps','Été','Automne','Hiver'],TRANSITIONS=[14,7,14,7];
   function arrondi(n){return Math.sign(n)*Math.floor(Math.abs(n)+0.5+1e-10)||0;}
   function jourAnnee(s){var d=dateMonde(s.horloge,s.dateDepart);return (d.mois-1)*28+d.jour-1;}
@@ -282,7 +285,16 @@
     if(storm&&storm!=='none'){
       var range=M.phenomena.sandstormWind[storm];
       if(s.meteoChoix&&s.meteoChoix.sandstorm){wind=Object.assign({},wind,{speedKph:Math.max(range[0],Math.min(range[1],wind.speedKph))});precipitation={type:'none',active:false,amountMm:0,rateMmH:0,intensity:0};}
-      visibility=Math.min(visibility,M.phenomena.sandstormVisibility[storm]);
+      if(!levant(s))visibility=Math.min(visibility,M.phenomena.sandstormVisibility[storm]);
+    }
+    // Le champ protege uniquement la ville ; les forcages de la region sont conserves.
+    // Le ressenti exterieur (ci-dessus) est amorti une seule fois par temperatureLieu.
+    if(levant(s)){
+      var local=Object.assign({},thermal.selection,{sandstorm:'none'});
+      if(local.wind==='strong'){local.wind='light';wind=Object.assign({},wind,{speedKph:Math.max(M.phenomena.thresholds.lightWindKph,Math.min(M.phenomena.thresholds.strongWindKph-1,wind.speedKph))});}
+      else if(wind.speedKph>=M.phenomena.thresholds.strongWindKph)wind=Object.assign({},wind,{speedKph:M.phenomena.thresholds.strongWindKph-1});
+      var components=M.phenomena.evaluate(local,sun.jour).map(function(c){return Object.assign({},c,{icon:M.phenomena.iconName(c.category,c.id,sun.jour)});});
+      thermal={selection:local,components:components,modifier:components.reduce(function(n,c){return n+c.modifier;},0)};
     }
     return Object.assign({},m,{wind:wind,precipitation:precipitation,visibilityKm:visibility,phenomena:thermal,temperatureBase:base,temperatureExterieure:exterior,
       temperature:temperatureLieu(s,exterior,sun)});
@@ -359,6 +371,6 @@
     return {v:1,horloge:h,temperature:t};
   }
   function read(attrs){var r=sync.read(attrs);return r?validate(r.state):fromLegacy(attrs||{});}
-  var api={contexteTemps:contexteTemps,supprimerCommit:supprimerCommit,intervalleCommit:intervalleCommit,synchronisationInvalide:synchronisationInvalide,commitTemps:commitTemps,libelleCommit:libelleCommit,creerCommitTemps:creerCommitTemps,pousserCommits:pousserCommits,secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,lieux:LIEUX,lieu:lieu,soleilPossible:soleilPossible,lieuCommit:lieuCommit,climatVersion:4,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
+  var api={contexteTemps:contexteTemps,supprimerCommit:supprimerCommit,intervalleCommit:intervalleCommit,synchronisationInvalide:synchronisationInvalide,commitTemps:commitTemps,libelleCommit:libelleCommit,creerCommitTemps:creerCommitTemps,pousserCommits:pousserCommits,secondesCampagne:secondesCampagne,horlogePersonnage:horlogePersonnage,dureeTexte:dureeTexte,publierTemps:publierTemps,lireConditions:lireConditions,sync:sync,clock:clock,advance:advance,dateDepart:dateDepart,dateMonde:dateMonde,mois:MOIS,jours:JOURS,unitesTemps:UNITES_TEMPS,jourSemaine:jourSemaine,dateTexte:dateTexte,validate:validate,read:read,fromLegacy:fromLegacy,regions:REGIONS,lieux:LIEUX,lieu:lieu,soleilPossible:soleilPossible,levant:levant,lieuCommit:lieuCommit,climatVersion:5,meteoMonde:meteoMonde,previsions:previsions,temperatureBase:temperatureBase,temperatureMonde:temperatureMonde,climat:climat,climatJour:climatJour,soleil:soleil,lunes:lunes,arrondi:arrondi};
   root.OwdMondeData=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -63,8 +63,11 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
   const sand=module.locator('[data-phenomenon="sandstorm"]');assert.equal(await sand.isVisible(),true);
   assert.equal(await sand.locator('svg').count(),5);
   await module.locator('[data-category="sky"][data-choice="partly"]').click();await sand.locator('[data-choice="violent"]').click();
-  assert.equal(await module.locator('.om-weather-temperature').textContent(),'29°C');assert.match(await module.locator('.om-weather-time').textContent(),/Visibilité/);
+  assert.equal(await module.locator('.om-weather-temperature').textContent(),'43°C');assert.match(await module.locator('.om-weather-time').textContent(),/Visibilité/);
   assert.equal(await module.locator('[data-category="wind"][data-choice="strong"]').getAttribute('aria-pressed'),'true');assert.equal(await module.locator('[data-category="wind"][data-choice="none"]').isDisabled(),true);
+  await module.locator('.om-place-tile[data-lieu="ville"]').click();assert.equal(await module.locator('.om-weather-temperature').textContent(),'29°C');
+  assert.match(await module.locator('.om-weather-location strong').textContent(),/Levant/);assert.doesNotMatch(await module.locator('.om-weather-time').textContent(),/Visibilité/);assert.doesNotMatch(await module.locator('.om-weather-description').textContent(),/Tempête/);assert.match(await sand.locator('legend').textContent(),/extérieur/);
+  await module.locator('.om-place-tile[data-lieu="exterieur"]').click();assert.equal(await module.locator('.om-weather-temperature').textContent(),'43°C');assert.match(await module.locator('.om-weather-time').textContent(),/Visibilité/);
   await sand.locator('[data-choice="auto"]').click();await module.locator('.om-region-tile[data-region="chersonese"]').click();assert.equal(await sand.isVisible(),false);
   await module.locator('[data-category="sky"][data-choice="auto"]').click();
   assert.ok(await module.locator('.om-choice-label').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)),'Libellés des icônes dans leurs cases');

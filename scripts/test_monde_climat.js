@@ -4,7 +4,7 @@ const D=require('../docs/javascripts/owd-monde-data.js'),C=D.sync;
 const state=(day,h=0,m=0,sec=0)=>({v:1,temperature:17.5,temperatureAuto:true,temperatureMode:'progressif',temperatureSaisonMode:'progressif',temperatureRegion:'chersonese',dateDepart:{annee:412,mois:1,jour:1},horloge:{jours:day+1,heures:h,minutes:m,secondes:sec}});
 const at=(s,h,m=0,sec=0)=>({...s,horloge:{...s.horloge,heures:h,minutes:m,secondes:sec}});
 const proche=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
-const refs=[[16,8],[32,18],[16,8],[0,-6]],desertRefs=[[34,12],[42,18],[36,14],[26,10]],sun=[[8,20],[7,21],[8,20],[9,19]];
+const refs=[[16,4],[32,16],[16,4],[0,-8]],desertRefs=[[48,12],[64,24],[48,12],[32,0]],sun=[[8,20],[7,21],[8,20],[9,19]];
 let checked=0;
 for(const annuel of ['brut','progressif'])for(const region of Object.keys(D.regions))for(let day=0;day<336;day++){
  const s={...state(day),temperatureSaisonMode:annuel,temperatureRegion:region},c=D.climat(s),f=c.lever-1,values=[];
@@ -27,10 +27,10 @@ for(const annuel of ['brut','progressif'])for(const region of Object.keys(D.regi
 }
 // Profils de référence approuvés, y compris la descente nocturne après minuit.
 const profils=[
- [8,8,8,8,8,8,7,6,8,10,12,14,16,16,16,17,18,17,16,16,16,14,12,10],
- [26,24,22,20,18,17,16,19,21,24,27,29,32,32,32,33,34,33,32,32,32,32,30,28],
- [8,8,8,8,8,8,7,6,8,10,12,14,16,16,16,17,18,17,16,16,16,14,12,10],
- [-6,-6,-6,-6,-6,-6,-6,-7,-8,-6,-4,-2,0,0,0,1,2,1,0,0,-2,-4,-6,-6]
+ [8,6,4,4,4,4,3,2,5,8,10,13,16,16,16,17,18,17,16,16,16,14,12,10],
+ [25,23,21,18,16,15,14,17,20,23,26,29,32,32,32,33,34,33,32,32,32,32,30,27],
+ [8,6,4,4,4,4,3,2,5,8,10,13,16,16,16,17,18,17,16,16,16,14,12,10],
+ [-8,-8,-8,-8,-8,-8,-8,-9,-10,-8,-5,-3,0,0,0,1,2,1,0,0,-2,-4,-6,-8]
 ];
 for(let saison=0;saison<4;saison++){
  const s=state(saison*84+19);
@@ -56,13 +56,13 @@ for(const [saison,pair] of refs.entries()){
  for(let j=1;j<=84;j++){
   const c=D.climat(state(saison*84+j-1));
   if(c.jour===pair[0]&&c.nuit===pair[1])plateau.push(j);
-  if((saison===1&&D.temperatureBase(state(84+j-1,16))===38)||(saison===3&&D.temperatureBase(state(252+j-1,c.lever-1))===-12))peak.push(j);
+  if((saison===1&&D.temperatureBase(state(84+j-1,16))===38)||(saison===3&&D.temperatureBase(state(252+j-1,c.lever-1))===-14))peak.push(j);
  }
  if(saison===1||saison===3){assert.deepEqual(peak,[42,43]);assert.equal(plateau.length,56);}else assert.equal(plateau.length,56);
 }
 // Transitions de 21 jours : les deux extrémités d'une saison se rejoignent.
-const summerStart=D.climat(state(84));proche(summerStart.jour,16+16*14.5/21);proche(summerStart.nuit,8+10*14.5/21);
-const winterStart=D.climat(state(252));proche(winterStart.jour,16-16*14.5/21);proche(winterStart.nuit,8-14*14.5/21);
+const summerStart=D.climat(state(84));proche(summerStart.jour,16+16*14.5/21);proche(summerStart.nuit,4+12*14.5/21);
+const winterStart=D.climat(state(252));proche(winterStart.jour,16-16*14.5/21);proche(winterStart.nuit,4-12*14.5/21);
 for(const day of [0,83,84,167,168,251,252,335]){
  const s=state(day),c=D.climat(s),n=D.climat(state((day+1)%336));assert.ok(Math.abs(c.jour-n.jour)<1);assert.ok(Math.abs(c.nuit-n.nuit)<1);
  assert.equal(D.temperatureBase(at(s,23,59,59)),D.temperatureBase(at(s,23)));

@@ -7,14 +7,14 @@ const day=D.previsions(state,'day',0);assert.equal(day.length,24);
 assert.deepEqual(day.map(i=>i.hour),Array.from({length:24},(_,i)=>i));
 for(const item of day){assert.equal(item.report.temperature,D.temperatureMonde({...state,horloge:{...state.horloge,heures:item.hour}}));assert.equal(item.date.mois,2);assert.equal(item.date.jour,3);}
 const week=D.previsions(state,'week',0);assert.equal(week.length,7);assert.deepEqual(week.map(i=>i.date.jour),[3,4,5,6,7,8,9]);
-assert.ok(week.every(i=>i.min===8&&i.max===16));
+assert.ok(week.every(i=>i.min===4&&i.max===16));
 const dayMean=day.reduce((sum,i)=>sum+i.report.temperature,0)/24;
 assert.equal(week[0].mean,dayMean);
 assert.ok(day.every(i=>i.mean===i.report.temperature));
 const year=D.previsions(state,'year',0);assert.equal(year.length,12);assert.deepEqual(year.map(i=>i.date.mois),Array.from({length:12},(_,i)=>i+1));
 assert.deepEqual(year.map(i=>i.label),D.mois);
 assert.ok(year.every(i=>i.date.jour===1&&i.date.annee===412));
-assert.deepEqual(year.map(i=>[i.min,i.max]),[[8,16],[8,16],[8,16],[18,32],[18,32],[18,32],[8,16],[8,16],[8,16],[-6,0],[-6,0],[-6,0]]);
+assert.deepEqual(year.map(i=>[i.min,i.max]),[[4,16],[4,16],[4,16],[16,32],[16,32],[16,32],[4,16],[4,16],[4,16],[-8,0],[-8,0],[-8,0]]);
 const auto={...state,meteoChoix:{}},month=D.previsions(auto,'year',0)[1];let monthlyTotal=0;
 for(let jour=1;jour<=28;jour++)for(let heures=0;heures<24;heures++)monthlyTotal+=D.temperatureMonde({...auto,dateDepart:{annee:412,mois:2,jour},horloge:{jours:1,heures,minutes:0,secondes:0}});
 assert.equal(month.mean,monthlyTotal/(28*24),'Moyenne mensuelle sur toutes les heures et tous les phénomènes');

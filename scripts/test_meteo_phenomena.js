@@ -19,7 +19,7 @@ const before=JSON.stringify(state),m=D.meteoMonde(state);
 assert.equal(D.temperatureBase(state),16);assert.equal(m.phenomena.modifier,-14);assert.equal(m.temperature,2);assert.equal(D.temperatureMonde(state),2);
 assert.equal(JSON.stringify(state),before);assert.ok(!('mouille' in state));
 const night={...state,horloge:{...state.horloge,heures:0}};
-assert.equal(D.temperatureMonde(night),-2); // 8 +2 -5 -3 -4, orage 0.
+assert.equal(D.temperatureMonde(night),-6); // 4 +2 -5 -3 -4, orage 0.
 const manual={...state,temperatureAuto:false};assert.equal(D.temperatureMonde(manual),18);assert.equal(D.meteoMonde(manual).temperature,18);
 assert.equal(D.meteoMonde({...manual,temperature:null}).temperature,null);
 assert.equal(D.temperatureMonde({...state,horloge:{...state.horloge,minutes:59,secondes:59}}),2);
