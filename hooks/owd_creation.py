@@ -986,6 +986,11 @@ def _temps(txt):
     if any(niveaux[c][3] != repos[c] or niveaux[c][4] != survie[c] or niveaux[c][5] != survie[c] for c in cles):
         raise ErreurRegles("récupération : tables d'activité PR/PS/PH contradictoires")
 
+    soleil_niveau = int(_un(r"rayons du soleil, il possède une récupération naturelle de niveau (\d+)",
+                            _section(txt, "Les points de chance", "points de chance"), "récupération solaire des PC").group(1))
+    recups.append({"id": "pc:soleil", "reserve": "pc", "contexte": "Rayons du soleil",
+                   "condition": "soleil", "niveau": soleil_niveau, "categorie": "naturelle"})
+
     return {
         "tranche": tranche,
         "digestion": digestion,

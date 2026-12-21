@@ -13,7 +13,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  assert.equal(await tauxPv.isVisible(),false);await gearPv.click();assert.equal(await tauxPv.isVisible(),true);assert.deepEqual(await tauxPv.locator('.pc-info').allInnerTexts(),['PERTE 100 %','GAIN 100 %']);
  const gainPv=pv.locator('.pc-vital-sources:last-child input');await gainPv.fill('20');await gearPv.click();assert.equal(await tauxPv.isVisible(),true);assert.equal(await tauxPv.locator('.pc-info').last().innerText(),'GAIN 120 %');
  await gearPv.click();await gainPv.fill('');await gearPv.click();assert.equal(await tauxPv.isVisible(),false);assert.equal(await eff.locator('.pc-vital-taux').isVisible(),true);
- assert.equal(await p.locator('[data-module="recuperation"] .pc-rec-row:not(.head)').count(),35);assert.equal(await active.isVisible(),false);
+ assert.equal(await p.locator('[data-module="recuperation"] .pc-rec-row:not(.head)').count(),36);assert.equal(await active.isVisible(),false);
  await change("s.effParties={pr:{mod:3},ps:{mod:2},ph:{mod:1},charge:{mod:2},contenance:{mod:1},froid:{mod:4},chaud:{mod:5}};s.effAlcool=2");
  const disposition=await eff.evaluate(n=>{
    const rect=e=>e.getBoundingClientRect();
@@ -177,5 +177,5 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  assert.ok(await p.getByText("Points d'endurance au maximum de zéro : le personnage est inconscient.",{exact:true}).isVisible());
  assert.doesNotMatch(await p.locator('[data-module="pe"]').innerText(),/inconscient/i);
  await p.setViewportSize({width:390,height:850});assert.equal(await eff.evaluate(n=>n.scrollWidth>n.clientWidth+1),false);assert.deepEqual(errors,[]);
- console.log('OK navigateur : 35 conditions naturelles, effets actifs et sommeil, désactivation, alcool et reprise ancienne, vomissement ciblé, petit écran sans débordement.');
+ console.log('OK navigateur : 36 conditions naturelles, effets actifs et sommeil, désactivation, alcool et reprise ancienne, vomissement ciblé, petit écran sans débordement.');
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;server.close();});

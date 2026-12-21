@@ -2997,3 +2997,10 @@ button.pc-sync-commit[data-plan-status="missing"],button.pc-sync-commit[data-pla
 
 .pc-obj-panel:not(.pc-item-editing) .pc-equip-zone:not(:has(input:checked)){display:none}
 .pc-equip-zone-heading{font-size:.55rem;font-weight:700;color:var(--ink-2)}
+
+/* Synchronisation : aucun défilement ne traverse la modale. */
+.pc-modal-strict,.pc-time-modal,.pc-sync-columns,.pc-sync-plan,.pc-sync-summary,.pc-sync-weather-scroll{overscroll-behavior:contain}
+.pc-sync-action .pc-sync-solar.on{border-color:var(--accent);color:var(--accent)}
+
+.pc-sync-summary[aria-busy="true"] .pc-sync-bilan-head::after{content:"";flex:none;width:.65rem;height:.65rem;border:2px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:pc-sync-pending .8s linear infinite}
+@keyframes pc-sync-pending{to{transform:rotate(360deg)}}

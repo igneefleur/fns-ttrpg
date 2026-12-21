@@ -12,10 +12,14 @@
     var r={};Object.keys(s.etat).forEach(function(k){var m;try{m=maxDe(k);}catch(e){m=null;}var v=s.etat[k];if(typeof v==='number'||v===null){r[k]={valeur:v===null?m:v,max:Number.isFinite(m)?m:null};}});
     r.effondrement={valeur:effondrement(),max:effPlafond()};return r;
   }
+  var tempsMemo=null;
   function tempsSimule(initial,data,w,plans,force){
     if(!window.__owdSimulationOnly)throw new Error('La simulation exige un document isolé.');
     DATA=tempsCopie(data);state=normalize(tempsCopie(initial));journalTemps=[];effVu=null;effMaxVu={};recupExpireModule={};
     executeMods();
+    var memoKey=JSON.stringify([initial,w,force]),memoEnabled=!force&&!(state.mods||[]).length;
+    if(!memoEnabled||!tempsMemo||tempsMemo.key!==memoKey||tempsMemo.data!==data)tempsMemo={key:memoKey,data:data,actions:[]};
+    var memo=tempsMemo.actions,memoIndex=0,lastAcces=null;
     var Dm=window.OwdMondeData,target=Dm.secondesCampagne(w.horloge),before=tempsEtatStat(state),steps=[],complete=true,previewAt=before;
     var savedTemperature=state.temperature,savedLink=state.temperatureMonde;
     var incompatible=tempsSecs(state.horloge)>target||Dm.synchronisationInvalide(w,state.syncMonde);
@@ -34,7 +38,13 @@
           if(position<p.debut){if(!force)throw new Error('Une partie de l’historique manque.');position=p.debut;state.horloge=Dm.horlogePersonnage(position);}
           var rows=Dm.lireConditions(p),rowIndex=0,actions=plans[p.id]||[],start=position;
           for(var ai=0;ai<actions.length;ai++){
-            var a=actions[ai],statsBefore=tempsEtatStat(state);previewAt=statsBefore;
+            var a=actions[ai],sig=JSON.stringify([p.id,ai,position,a]),cached=memoEnabled&&memo[memoIndex];
+            if(cached&&cached.sig===sig){
+              state=tempsCopie(cached.state);position=cached.position;effVu=cached.effVu;effMaxVu=tempsCopie(cached.effMaxVu);seed=cached.seed;
+              temperatureMondeValeur=cached.temperature;temperatureMondeDisponible=cached.disponible;lastAcces=cached.lastAcces;steps.push(tempsCopie(cached.step));previewAt=cached.step.apres;memoIndex++;continue;
+            }
+            if(memoEnabled&&memo.length>memoIndex)memo.length=memoIndex;
+            var statsBefore=tempsEtatStat(state);previewAt=statsBefore;
             if(a.type==='consommer'){
               var left=Number(a.quantite);
               if(!Number.isFinite(left)||left<=0)throw new Error('Quantité à consommer invalide.');
@@ -48,23 +58,30 @@
             }else if(a.type==='temps'){
               if(!Number.isSafeInteger(a.secondes)||a.secondes<=0||position+a.secondes>p.fin)throw new Error('La durée dépasse le temps restant de « '+p.titre+' ».');
               if(!effortsListe().some(function(e){return e.cle===a.effort;})){if(force){position+=a.secondes;state.horloge=Dm.horlogePersonnage(position);continue;}throw new Error('Choisissez un effort pour chaque activité.');}
-              state.effort=a.effort;if(a.qualite)state.qualiteSommeil=a.qualite;recupSynchroniseSuivi();
+              recupSynchroniseSuivi();state.effort=a.effort;if(a.qualite)state.qualiteSommeil=a.qualite;lastAcces=a.rayonsSoleil===true;
               var end=position+a.secondes;
               while(position<end){
                 while(rowIndex+1<rows.length&&rows[rowIndex+1].t<=position)rowIndex++;
-                var sample=rows[rowIndex],stop=Math.min(end,rowIndex+1<rows.length?rows[rowIndex+1].t:p.fin);
+                var sample=rows[rowIndex],next=rowIndex+1;
+                // Les relevés contigus ayant les mêmes conditions de règle constituent une période unique.
+                while(next<rows.length&&rows[next].t<end&&rows[next].temperature===sample.temperature&&rows[next].soleil.jour===sample.soleil.jour)next++;
+                var stop=Math.min(end,next<rows.length?rows[next].t:p.fin);
+                state.rayonsSoleil=lastAcces&&sample.soleil.jour===true;
                 if(sample.temperature===null)throw new Error('Température historique absente : retirez cette activité puis activez « Ignorer Temps Manquant ».');
                 temperatureMondeValeur=sample.temperature;temperatureMondeDisponible=true;state.temperatureMonde=true;
                 var n=stop-position;if(avancerSecondesCalcul(n)!==n)throw new Error('Règles de temps indisponibles.');position=stop;
               }
             }else throw new Error('Étape inconnue');
             steps.push({publication:p.id,index:ai,avant:statsBefore,apres:tempsEtatStat(state),horloge:tempsCopie(state.horloge)});previewAt=steps[steps.length-1].apres;
+            if(memoEnabled&&memoIndex<128)memo[memoIndex]={sig:sig,state:tempsCopie(state),position:position,effVu:effVu,effMaxVu:tempsCopie(effMaxVu),seed:seed,temperature:temperatureMondeValeur,disponible:temperatureMondeDisponible,lastAcces:lastAcces,step:tempsCopie(steps[steps.length-1])};
+            memoIndex++;
           }
           if(position!==p.fin){if(!force){complete=false;break;}position=p.fin;state.horloge=Dm.horlogePersonnage(position);}
           if(position===start&&p.fin>start){complete=false;break;}
         }
         if(position!==target){if(force)state.horloge=Dm.horlogePersonnage(target);else complete=false;}
       }catch(e){if(!e||typeof e!=='object')e=new Error(String(e));e.owdTempsPreview={avant:before,apres:previewAt,etapes:steps,complet:false,cible:target};throw e;}finally{Math.random=random;}
+      if(complete&&lastAcces!==null)state.rayonsSoleil=lastAcces&&Dm.soleil(w).jour===true;
       state.temperature=savedTemperature;state.temperatureMonde=savedLink;state.inv.objets.forEach(function(it){delete it._owdSyncFoodRef;});
     }
     if(complete)state.syncMonde={source:w.chronologieId||null,publication:tempsDernier(w),secondes:target,mode:force?'force':'resolu'};
@@ -96,13 +113,33 @@
     tempsReadWaiters.push(entry);demandeTemperatureMonde(true,id);
   });}
   function tempsMoteurIsole(){
-    var frame=el('iframe');frame.hidden=true;frame.setAttribute('aria-hidden','true');frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     var source=tempsScript||Array.from(document.scripts).map(function(s){return s.src;}).find(function(s){return /owd-fiche\.js/.test(s);});
     if(!source)throw new Error('Adresse du moteur de fiche indisponible.');
-    var scripts=['owd-inventaire-data.js','owd-sync.js','owd-meteo.js','owd-monde-data.js','owd-fiche.js'].map(function(name){var u=new URL(name,source);u.search=new URL(source).search;return '<script src="'+u.href.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"></script>';}).join('');
-    var promise=new Promise(function(resolve,reject){var timer=setTimeout(function(){reject(new Error('Le moteur de simulation ne charge pas.'));},15000);frame.onload=function(){clearTimeout(timer);var api=frame.contentWindow.Owd;if(!api||!api.__simuleTemps)reject(new Error('Moteur de simulation indisponible.'));else resolve(api);};});
-    frame.srcdoc='<!doctype html><meta charset="utf-8"><script>window.__owdSimulationOnly=true;window.__owdLocalStorage={getItem:function(){return null;},setItem:function(){},removeItem:function(){}};window.__owdChat=function(){};</script>'+scripts;document.body.appendChild(frame);
-    return {frame:frame,ready:promise};
+    var url=new URL('owd-temps-worker.js',source);url.search=new URL(source).search;
+    var worker=null,pending=null,initialized=false,closed=false,seq=0;
+    function stop(reason){if(worker)worker.terminate();worker=null;initialized=false;if(pending){var p=pending;pending=null;p.reject(new Error(reason||'Calcul annulé.'));}}
+    function ensure(){
+      if(worker)return;
+      worker=new Worker(url.href);
+      worker.onmessage=function(ev){var m=ev.data;if(!pending||m.id!==pending.id)return;var p=pending;pending=null;
+        if(m.error){var e=new Error(m.error);if(m.preview)e.owdTempsPreview=m.preview;p.reject(e);}else p.resolve(m.result);
+      };
+      worker.onerror=function(e){if(e.preventDefault)e.preventDefault();stop(e.message||'Le moteur de simulation ne charge pas.');};
+      worker.onmessageerror=function(){stop('Réponse de simulation illisible.');};
+    }
+    return {
+      run:function(initial,data,w,plans,ignore){
+        if(closed)return Promise.reject(new Error('Simulation fermée.'));
+        if(pending)stop();
+        return new Promise(function(resolve,reject){
+          try{ensure();var id=++seq;pending={id:id,resolve:resolve,reject:reject};
+            worker.postMessage({id:id,initial:initial,data:initialized?null:data,world:w,plans:plans,ignore:ignore});initialized=true;
+          }catch(e){stop(e.message);reject(e);}
+        });
+      },
+      cancel:function(){if(pending)stop();},
+      close:function(){closed=true;stop();}
+    };
   }
   var tempsBarresOrdre=[['pv','PV'],['pe','PE'],['pm','PM'],['pc','PC'],['pr','Repos'],['ps','Satiété'],['ph','Hydratation'],['pi','Innocence'],['expo','Exposition'],['contenance','Contenance'],['effondrement','Effondrement']];
   // Une même échelle pour les deux valeurs, y compris si le maximum change.
@@ -184,25 +221,27 @@
       editor.querySelectorAll('[data-action]').forEach(function(row){var a=actions[Number(row.dataset.action)];if(!a||a.type!=='temps')return;row.dataset.effort=a.effort?'set':ignore?'ignored':'missing';var input=row.querySelector('.pc-sync-effort-field select');if(input)input.setAttribute('aria-invalid',String(!a.effort&&!ignore));});
     }
     function changed(rebuild){
-      result=null;if(rebuild!==false){stepView=null;foodDraft=null;render();}else updatePlanSummary();
+      engine.cancel();result=null;if(rebuild!==false){
+        var focus=document.activeElement,field=focus&&focus.getAttribute('aria-label'),row=focus&&focus.closest('[data-action]'),action=row&&row.dataset.action,scroll=left.scrollTop,weather=editor.querySelector('.pc-sync-conditions'),opened=weather&&weather.open;
+        stepView=null;foodDraft=null;render();left.scrollTop=scroll;if(opened){var details=editor.querySelector('.pc-sync-conditions');if(details)details.open=true;}
+        if(field&&row){var updatedRow=Array.from(editor.querySelectorAll('[data-action]')).find(function(n){return n.dataset.action===action;}),target=updatedRow&&Array.from(updatedRow.querySelectorAll('[aria-label]')).find(function(n){return n.getAttribute('aria-label')===field;});if(target&&!target.disabled)target.focus({preventScroll:true});}
+      }else updatePlanSummary();
       if(!stepView){summaryScope.hidden=true;backGroup.hidden=true;}generation++;controls();
       if(previewTimer)clearTimeout(previewTimer);previewTimer=setTimeout(function(){previewTimer=null;calculate();},70);
     }
     function calculate(){
       var gen=++generation;setStatus('Calcul de l’aperçu.','pending');controls();
-      engine.ready.then(function(api){return new Promise(function(resolve){setTimeout(function(){resolve(api);},0);});}).then(function(api){
-        if(closed||gen!==generation||historyInvalid)return;
-        var simPlans=plans,draftValid=foodDraft&&Number.isFinite(foodDraft.quantite)&&foodDraft.quantite>0&&foodDraft.quantite<=foodDraft.available;
-        if(draftValid){simPlans=tempsCopie(plans);simPlans[foodDraft.publication]=simPlans[foodDraft.publication]||[];simPlans[foodDraft.publication].splice(foodDraft.at,0,{type:'consommer',ref:foodDraft.ref,nom:foodDraft.nom,quantite:foodDraft.quantite});}
-        var r,problem='';try{r=api.__simuleTemps(initial,D(),world,simPlans,ignore);}catch(e){
-          if(e.owdTempsPreview){r=e.owdTempsPreview;problem=e.message;}else{if(!beforeStats)beforeStats=api.__simuleTemps(initial,D(),world,{},true).avant;tempsStatBarres(bars,beforeStats,null);throw e;}
-        }
+      var simPlans=plans,draftValid=foodDraft&&Number.isFinite(foodDraft.quantite)&&foodDraft.quantite>0&&foodDraft.quantite<=foodDraft.available;
+      if(draftValid){simPlans=tempsCopie(plans);simPlans[foodDraft.publication]=simPlans[foodDraft.publication]||[];simPlans[foodDraft.publication].splice(foodDraft.at,0,{type:'consommer',ref:foodDraft.ref,nom:foodDraft.nom,quantite:foodDraft.quantite});}
+      var problem='';
+      engine.run(initial,D(),world,simPlans,ignore).catch(function(e){if(closed||gen!==generation||historyInvalid)throw e;if(e.owdTempsPreview){problem=e.message;return e.owdTempsPreview;}throw e;}).then(function(r){
+        if(historyInvalid)return;
         if(closed||gen!==generation)return;beforeStats=r.avant;result=r;drawBars();
         if(foodDraft)setStatus(draftValid?'Aperçu de la consommation.':'Quantité indisponible.',draftValid?'draft':'error');
         else if(problem)setStatus(problem,problem==='Choisissez un effort pour chaque activité.'?'plan':'error');
         else setStatus(r.complet?(ignore?'Prêt à valider. Le temps non réparti sera ignoré.':'Prêt à valider.'):'Répartissez le temps restant, ou activez « Ignorer Temps Manquant ».',r.complet?'ready':'plan');
         controls();
-      }).catch(function(e){if(!closed&&gen===generation){result=null;setStatus(e.message,'error');controls();}});
+      }).catch(function(e){if(!closed&&gen===generation&&!historyInvalid){result=null;setStatus(e.message,'error');controls();}});
     }
     function drawBars(){
       if(!result)return;var step=stepView&&result.etapes.find(function(s){return s.publication===stepView.publication&&s.index===stepView.index;});
@@ -225,14 +264,14 @@
       details.addEventListener('toggle',function(){if(details.open&&!count)appendRows();});return details;
     }
     function render(){
-      var list=pending();list.forEach(function(p){if(!Object.prototype.hasOwnProperty.call(plans,p.id)){var n=required(p);plans[p.id]=[{type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:'',qualite:initial.qualiteSommeil}];}});index=Math.max(0,Math.min(index,list.length-1));
+      var list=pending();list.forEach(function(p){if(!Object.prototype.hasOwnProperty.call(plans,p.id)){var n=required(p);plans[p.id]=[{type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:'',qualite:initial.qualiteSommeil,rayonsSoleil:initial.rayonsSoleil===true}];}});index=Math.max(0,Math.min(index,list.length-1));
       var character=tempsSecs(initial.horloge),target=tempsCible(world),delta=target-character;
       status.replaceChildren(statCell('Personnage',durationText(character)),statCell('Monde',durationText(target)),statCell('Écart',(delta<0?'−':'')+durationText(Math.abs(delta)),delta<0?'pc-sync-clock-danger':delta>0?'pc-sync-clock-gap':''));
       listBox.replaceChildren(el('h3','pc-block-title','Chronologie'));editor.replaceChildren();inventory.hidden=true;
       if(character>target||Dm.synchronisationInvalide(world,initial.syncMonde)){editor.hidden=true;listBox.appendChild(el('p','pc-block-note','Chronologie modifiée. Recalage de l’horloge avec « Ignorer Temps Manquant ».'));return;}
       if(!list.length){listBox.appendChild(el('p','pc-block-note',character===target?'Horloges synchronisées.':'Recalage avec « Ignorer Temps Manquant ».'));editor.hidden=true;return;}editor.hidden=false;
       var commits=el('div','pc-sync-commit-list');listBox.appendChild(commits);
-      list.forEach(function(p,i){var b=button('',function(){index=i;stepView=null;changed();},'pc-toggle pc-sync-commit');b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',String(i===index));b.setAttribute('aria-label','Commit '+(i+1)+' : '+Dm.libelleCommit(p).titre);b.dataset.publication=p.id;
+      list.forEach(function(p,i){var b=button('',function(){index=i;stepView=null;if(foodDraft)changed();else{render();drawBars();controls();}},'pc-toggle pc-sync-commit');b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',String(i===index));b.setAttribute('aria-label','Commit '+(i+1)+' : '+Dm.libelleCommit(p).titre);b.dataset.publication=p.id;
         b.appendChild(el('strong','pc-sync-commit-name',Dm.libelleCommit(p).titre));b.appendChild(el('span','pc-sync-commit-duration'));updateCommit(b,p);commits.appendChild(b);
       });
       var p=list[index],actions=plans[p.id]||(plans[p.id]=[]),displayed=Dm.libelleCommit(p),remaining=required(p)-used(actions),start=Math.max(p.debut,character);
@@ -250,13 +289,14 @@
           var units=[{nom:'Seconde',secondes:1}].concat(Dm.unitesTemps),divisor=a.unite||1;units.forEach(function(u){var op=el('option','',u.nom);op.value=u.secondes;unit.appendChild(op);});unit.value=divisor;unit.setAttribute('aria-label','Unité de l’activité '+(i+1));amount.value=a.secondes/divisor;
           function duration(){a.unite=Number(unit.value);a.secondes=Number(amount.value)*a.unite;changed(false);}amount.addEventListener('input',duration);unit.addEventListener('change',duration);
           var emptyEffort=el('option','','—');emptyEffort.value='';effort.appendChild(emptyEffort);effortsListe().forEach(function(e){var op=el('option','',e.nom);op.value=e.cle;effort.appendChild(op);});effort.value=a.effort||'';effort.setAttribute('aria-label','Effort de l’activité '+(i+1));effort.addEventListener('change',function(){a.effort=effort.value;changed();});fields.appendChild(fld('Effort',effort,'pc-sync-effort-field'));fields.appendChild(fld('Durée',amount));fields.appendChild(fld('Unité',unit));row.appendChild(fields);
+          var solar=button('Rayons du soleil',function(){a.rayonsSoleil=!a.rayonsSoleil;changed();},'pc-toggle pc-sync-solar');solar.classList.toggle('on',a.rayonsSoleil===true);solar.setAttribute('aria-pressed',String(a.rayonsSoleil===true));solar.title='Accès aux rayons du soleil pendant la journée';row.appendChild(group(solar));
           var qualities=tempsDef()&&Array.isArray(tempsDef().qualitesSommeil)?tempsDef().qualitesSommeil:[];
           if(a.effort==='sommeil'&&qualities.length){var quality=el('select','pc-saisie');quality.setAttribute('aria-label','Qualité du sommeil '+(i+1));qualities.forEach(function(q){var op=el('option','',q.nom);op.value=q.cle;quality.appendChild(op);});quality.value=a.qualite||initial.qualiteSommeil;quality.addEventListener('change',function(){a.qualite=quality.value;changed();});row.appendChild(fld('Qualité du sommeil',quality));}
           var split=button('Diviser',function(){if(a.secondes<2)return;var first=Math.floor(a.secondes/2),next=tempsCopie(a);a.secondes=first;a.unite=first%3600===0?3600:first%60===0?60:1;next.secondes-=first;next.unite=next.secondes%3600===0?3600:next.secondes%60===0?60:1;actions.splice(i+1,0,next);changed();});split.disabled=a.secondes<2;split.setAttribute('aria-label','Diviser l’activité '+(i+1));row.appendChild(group(split,button('Manger / boire avant',function(){openFood(p,i);})));
         }else{var food=initial.inv.objets.find(function(it){return it.ref===a.ref;});var foodLine=el('div','pc-sync-food-line');if(food)foodLine.appendChild(invVignetteObjet(food));foodLine.appendChild(el('strong','',a.nom+' × '+fmtP(a.quantite)));row.appendChild(foodLine);}
         editor.appendChild(row);
       });
-      var add=button('Ajouter une durée',function(){var n=required(p)-used(actions);if(n<=0)return;actions.push({type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:initial.effort,qualite:initial.qualiteSommeil});changed();});add.disabled=remaining<=0;add.dataset.syncAdd='1';
+      var add=button('Ajouter une durée',function(){var n=required(p)-used(actions);if(n<=0)return;actions.push({type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:initial.effort,qualite:initial.qualiteSommeil,rayonsSoleil:initial.rayonsSoleil===true});changed();});add.disabled=remaining<=0;add.dataset.syncAdd='1';
       var addGroup=group(add,button('Manger / boire',function(){openFood(p,actions.length);}));addGroup.classList.add('pc-sync-add-actions');editor.appendChild(addGroup);updatePlanSummary();controls();
     }
     function available(it){var n=Number(it.qte)||0;Object.keys(plans).forEach(function(id){plans[id].forEach(function(a){if(a.type==='consommer'&&a.ref===it.ref)n-=a.quantite;});});return Math.max(0,n);}
@@ -277,7 +317,7 @@
     }
     function updated(w){
       var old=world.publications||[],next=w.publications||[];
-      if(old.some(function(p,i){return !next[i]||JSON.stringify(p)!==JSON.stringify(next[i]);})){historyInvalid=true;setStatus('L’historique a changé. Fermez puis rouvrez la synchronisation.','error');result=null;generation++;controls();return;}
+      if(old.some(function(p,i){return !next[i]||JSON.stringify(p)!==JSON.stringify(next[i]);})){historyInvalid=true;engine.cancel();setStatus('L’historique a changé. Fermez puis rouvrez la synchronisation.','error');result=null;generation++;controls();return;}
       if(JSON.stringify(w)!==JSON.stringify(world)){world=tempsCopie(w);changed();}
     }
     tempsWorldListeners.push(updated);
@@ -293,11 +333,11 @@
         state=tempsCopie(validated.state);effVu=null;effMaxVu={};journalTemps=[];save();popup.fermer();remount();
       }).catch(function(e){if(!closed){setStatus(e.message,'error');result=null;}}).finally(function(){busy=false;controls();});return false;
     }
-    var popup=dialogue('Synchronisation avec Monde',body,finalise,'Valider et Synchroniser');tempsPopup=popup;popup.element.classList.add('pc-time-modal');
+    var popup=dialogue('Synchronisation avec Monde',body,finalise,'Valider et Synchroniser',{strict:true});tempsPopup=popup;popup.element.classList.add('pc-time-modal');
     var ignoreButton=button('Ignorer Temps Manquant',function(){ignore=!ignore;changed();},'pc-toggle');ignoreButton.setAttribute('aria-pressed','false');
     var footerLeft=group(ignoreButton),footerRight=group(popup.annuler,popup.valider);popup.annuler.className='c pc-toggle';popup.valider.className='c pc-action pc-sync-validate';popup.actions.replaceChildren(footerLeft,footerRight);popup.actions.classList.add('pc-sync-footer');popup.valider.disabled=true;
     var observer=new MutationObserver(function(){if(!body.isConnected)cleanup();});observer.observe(document.body,{childList:true,subtree:true});
-    function cleanup(){if(closed)return;closed=true;generation++;if(previewTimer)clearTimeout(previewTimer);tempsSyncDraftOpen=false;tempsPopup=null;observer.disconnect();engine.frame.remove();var i=tempsWorldListeners.indexOf(updated);if(i>=0)tempsWorldListeners.splice(i,1);demandeTemperatureMonde();}
+    function cleanup(){if(closed)return;closed=true;generation++;if(previewTimer)clearTimeout(previewTimer);tempsSyncDraftOpen=false;tempsPopup=null;observer.disconnect();popup.deverrouiller();engine.close();var i=tempsWorldListeners.indexOf(updated);if(i>=0)tempsWorldListeners.splice(i,1);demandeTemperatureMonde();}
     render();calculate();
   }
   function buildSynchronisationMonde(parent){

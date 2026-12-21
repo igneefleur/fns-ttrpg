@@ -89,12 +89,13 @@
   function recupCondition(r) {
     if (!r) return false;
     if (r.condition === "toujours") return true;
+    if (r.condition === "soleil") return state.rayonsSoleil === true;
     if (r.condition === "effort") return state.effort === r.valeur;
     if (r.condition === "sommeil") return (state.effort === "sommeil") === !!r.valeur;
     return false;
   }
   function recupQualiteSommeil(niveau, r) {
-    if (!(niveau > 0) || !r || r.categorie === "speciale") return niveau;
+    if (!(niveau > 0) || !r || r.categorie === "speciale" || r.condition === "soleil") return niveau;
     var liee = (r.condition === "sommeil" && !!r.valeur) ||
                (r.condition === "effort" && r.valeur === "sommeil") ||
                (r.condition === "toujours" && state.effort === "sommeil");
@@ -133,9 +134,10 @@
   }
   // État COMPLET d'une récupération : valeur réglée, modificateurs du
   // personnage et cadence réellement applicable à cet instant.
+  var recupSpecTemps = null;
   function recupEtat(r) {
     var base = recupNiveauBase(r);
-    var niveau = recupQualiteSommeil(base, r) + (r.categorie === "naturelle" ? num(effSpecifiques()[r.reserve], 0) : 0);
+    var niveau = recupQualiteSommeil(base, r) + (r.categorie === "naturelle" && /^(pe|pm|ps|ph)$/.test(r.reserve) ? num((recupSpecTemps||effSpecifiques())[r.reserve], 0) : 0);
     var condition = recupCondition(r), bloque = condition && recupBloquee(r);
     var c = recupCadence(clamp(niveau, -20, 20)), exp = null;
     var raison = "";
@@ -207,7 +209,7 @@
   function recupSynchroniseSuivi() {
     var suivi = recupSuivi(false), deltas = {}, liste = recupListeTemps();
     liste.forEach(function(r) {
-      var u=suivi[r.id], e=recupEtatTemps(r), cadence=e && recupCadenceSecondes(e.cadence);
+      var u=suivi[r.id];if(!u)return;var e=recupEtatTemps(r), cadence=e && recupCadenceSecondes(e.cadence);
       if(u && e.actif && cadence && u.signature===recupSignatureTemps(r,e))
         deltas[r.reserve]=num(deltas[r.reserve],0)+recupDeltaTickTemps(r,e)*Math.max(0,num(u.secondes,0))/cadence;
     });
@@ -344,15 +346,18 @@
   // ---- débits simultanés et échéances ----
   var recupSensTemps = null;
   function recupDebitsTemps() {
-    var debits={};
-    recupListeTemps().forEach(function(r){
-      var e=recupEtatTemps(r), c=e && recupCadenceSecondes(e.cadence);
-      if(e && e.actif && c)debits[r.reserve]=num(debits[r.reserve],0)+recupDeltaTickTemps(r,e)/c;
-    });
-    if(typeof effetsSources==='function')effetsSources().forEach(function(x){
-      var r=x.d.ops.regen;
-      if(r && r.cadence>0)debits[r.reserve]=num(debits[r.reserve],0)+r.points*num(x.e.facteur,1)/r.cadence;
-    });
+    var debits={};recupSpecTemps=effSpecifiques();
+    try {
+      recupListeTemps().forEach(function(r){
+        if(!r.perso&&!recupCondition(r))return;
+        var e=recupEtatTemps(r), c=e && recupCadenceSecondes(e.cadence);
+        if(e && e.actif && c)debits[r.reserve]=num(debits[r.reserve],0)+recupDeltaTickTemps(r,e)/c;
+      });
+      if(typeof effetsSources==='function')effetsSources().forEach(function(x){
+        var r=x.d.ops.regen;
+        if(r && r.cadence>0)debits[r.reserve]=num(debits[r.reserve],0)+r.points*num(x.e.facteur,1)/r.cadence;
+      });
+    }finally{recupSpecTemps=null;}
     return debits;
   }
   function recupAppliqueDebitsTemps(debits, secondes) {
@@ -366,7 +371,7 @@
     });
   }
   function recupDureesPasTemps(secondes,sens) {
-    recupListeTemps().forEach(function(r){var e=recupEtatTemps(r),a=recupSecondesDisponiblesTemps(r,e,secondes,sens);if(a>0)recupApresPasTemps(r,e,a,sens);});
+    recupListeTemps().forEach(function(r){if(!r.perso)return;var e=recupEtatTemps(r),a=recupSecondesDisponiblesTemps(r,e,secondes,sens);if(a>0)recupApresPasTemps(r,e,a,sens);});
   }
   function recupAppliquePas(secondes, sens) {
     var debits={};
@@ -381,7 +386,7 @@
     function stop(n){if(n>1e-8 && n<pas)pas=n;}
     // Expirations : même un effet sans récupération peut modifier les plafonds.
     (state.effetsActifs||[]).forEach(function(e){if(e.actif && e.reste!==null)stop(e.reste);});
-    recupListeTemps().forEach(function(r){var e=recupEtatTemps(r);if(r.perso && r.permanente !== true && e.actif)stop(r.resteSecondes);});
+    recupListeTemps().forEach(function(r){if(!r.perso||r.permanente===true)return;var e=recupEtatTemps(r);if(e.actif)stop(r.resteSecondes);});
     Object.keys(debits).forEach(function(k){
       var d=debits[k],v=courant(k),m=maxDe(k);
       if(!d)return;
@@ -393,10 +398,12 @@
         if(cible>=0 && cible<=m)stop((cible-v)/d);
       }
     });
-    var t=tempsDef(),cadence=Math.max(1,num(t.tranche,10)*60);
-    if(actualiseRegimeExposition())stop(cadence-secondesHorlogeProcessus('horlogeExposition')%cadence);
+    var t=tempsDef(),cadence=Math.max(1,num(t.tranche,10)*60),p=paliersClimat(),regime=actualiseRegimeExposition();
+    // Toute fin de regime ou frontiere d'effondrement reste une echeance.
+    // Les ticks qui ne changent aucune regle sont appliques en bloc.
+    if(regime)stop(prochainStopExposition(p,cadence));
     cadence=digestionCadenceSecondes();
-    if(cadence && snum(state.etat.contenance)>0)stop(cadence-secondesHorlogeProcessus('horlogeDigestion')%cadence);
+    if(cadence && snum(state.etat.contenance)>0)stop(prochainStopDigestion(cadence));
     if(state.effAlcool>0){cadence=alcoolCadenceSecondes();stop(cadence-secondesHorlogeProcessus('horlogeAlcool')%cadence);}
     return pas;
   }
@@ -409,6 +416,16 @@
     var t = tempsDef(), dg = t && t.digestion;
     if (!dg || !(num(dg.minutes, 0) > 0)) return 0;
     return Math.max(1, Math.round(num(dg.minutes, 0) * 60));
+  }
+  function tempsReglesPersonnalisees(){return (state.mods||[]).some(function(m){return m.actif!==false;})||(state.effetsActifs||[]).some(function(e){return e.actif&&e.reste!==null;});}
+  function prochainStopDigestion(cadence){
+    var debut=secondesHorlogeProcessus('horlogeDigestion'),premier=cadence-debut%cadence,v=snum(state.etat.contenance),volume=Math.max(0,num(tempsDef().digestion.volume,0));
+    if(tempsReglesPersonnalisees())return premier;
+    if(!volume)return Infinity;
+    var n=Math.max(1,Math.ceil(v/volume)),m=contenance(),niveau=effSurcharge(v,m);
+    // Chaque seuil de surcharge et le ventre vide, jamais une perte de volume sans changement de regle.
+    if(niveau>0){var lo=1,hi=n;while(lo<hi){var mid=Math.floor((lo+hi)/2),apres=Math.max(0,Math.round((v-mid*volume)*1000)/1000);if(effSurcharge(apres,m)<niveau)hi=mid;else lo=mid+1;}n=lo;}
+    return premier+(n-1)*cadence;
   }
   function appliqueDigestionSecondes(secondes, sens) {
     var t = tempsDef(), dg = t && t.digestion, cadence = digestionCadenceSecondes();
@@ -461,19 +478,34 @@
     var cadence=Math.max(1,num(t.tranche,10)*60), tranches=Math.max(1,Math.floor(secondesHorlogeProcessus("horlogeExposition")/cadence));
     return Math.min(num(r.max,0),num(r.depart,0)+(tranches-1)*num(r.increment,0));
   }
+  function expoStable(p,x,cap){return !!p && x===Math.sign(p)*cap;}
+  function expoRegimeValeur(x,p,cap){return x&&(!p||x*p<0||Math.abs(x)>cap)?(x>0?'resorption:chaud':'resorption:froid'):(p?'intensite:'+p:'');}
+  function expoTickValeur(x,p,cap,m,r){
+    if(p&&x*p>0&&Math.abs(x)>cap)x=(x<0?-1:1)*Math.max(cap,Math.abs(x)-Math.max(0,r-Math.abs(p)));
+    else{if(r)x=(x<0?-1:1)*Math.max(0,Math.abs(x)-r);if(p)x=p>0?Math.min(cap,x+p):Math.max(-cap,x+p);}
+    return Math.round(clamp(x,-m,m)*1000000)/1000000;
+  }
+  function prochainStopExposition(p,cadence){
+    var h=secondesHorlogeProcessus('horlogeExposition'),premier=cadence-h%cadence,x=snum(state.etat.expo),m=expoMax(),cap=plafondExpo(p),regime=expoRegimeValeur(x,p,cap),t=tempsDef(),r=t.resorption;
+    if(tempsReglesPersonnalisees())return premier;
+    if(!(m>0)||expoStable(p,x,cap))return Infinity;
+    var niveau=Math.floor(Math.abs(x)/m*100/effTranche()),signe=Math.sign(x),n=0,base=Math.floor(h/cadence);
+    // Calcul local peu couteux, sans recalcul des capacites ou des effets a chaque tick.
+    // Borne prudente : conserver une echeance meme avec des donnees personnalisees inhabituelles.
+    while(n<10000){n++;
+      var res=regime.indexOf('resorption:')===0&&r?Math.min(num(r.max,0),num(r.depart,0)+(Math.max(1,base+n)-1)*num(r.increment,0)):0;
+      var y=expoTickValeur(x,p,cap,m,res),suivant=expoRegimeValeur(y,p,cap);
+      if(suivant!==regime||Math.sign(y)!==signe||Math.floor(Math.abs(y)/m*100/effTranche())!==niveau||expoStable(p,y,cap))return premier+(n-1)*cadence;
+      if(y===x&&res&&r&&res>=num(r.max,0))return Infinity;
+      x=y;
+    }
+    return premier+(n-1)*cadence;
+  }
   function appliqueTickExposition(intensite) {
     var t=tempsDef(),p=intensite===undefined?paliersClimat():intensite,m=expoMax(),x=snum(state.etat.expo);
     if(!t||!(m>0))return;
     var resorption=resorptionApplicable(x,p)?niveauResorptionExposition():0;
-    if(p && x*p>0 && Math.abs(x)>plafondExpo(p)) {
-      // Le bilan ne peut ni aggraver le dépassement ni traverser son plafond.
-      var baisse=Math.max(0,resorption-Math.abs(p));
-      x=(x<0?-1:1)*Math.max(plafondExpo(p),Math.abs(x)-baisse);
-    } else {
-      if(resorption)x=(x<0?-1:1)*Math.max(0,Math.abs(x)-resorption);
-      if(p){var cap=plafondExpo(p);x=p>0?Math.min(cap,x+p):Math.max(-cap,x+p);}
-    }
-    state.etat.expo=Math.round(clamp(x,-m,m)*1000000)/1000000;
+    state.etat.expo=expoTickValeur(x,p,plafondExpo(p),m,resorption);
   }
   function appliqueExpositionSecondes(secondes, sens, intensite) {
     var t=tempsDef();if(!t||!(secondes>0))return;
@@ -488,6 +520,8 @@
       var regime=regimeExposition(intensite),h=horlogeProcessus("horlogeExposition","");
       if(!regime){resetHorlogeProcessus("horlogeExposition","");return;}
       if(h.regime!==regime)resetHorlogeProcessus("horlogeExposition",regime);
+      var p=intensite===undefined?paliersClimat():intensite;
+      if(!tempsReglesPersonnalisees()&&expoStable(p,snum(state.etat.expo),plafondExpo(p))){avanceHorlogeProcessus("horlogeExposition",reste,regime);return;}
       var avant=secondesHorlogeProcessus("horlogeExposition"),pas=Math.min(reste,cadence-avant%cadence);
       avanceHorlogeProcessus("horlogeExposition",pas,regime);reste-=pas;
       if(Math.abs((avant+pas)/cadence-Math.round((avant+pas)/cadence))<1e-9){

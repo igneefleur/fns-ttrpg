@@ -82,7 +82,7 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.2.4b";
+  var RELEASE = "5.2.5b";
   var SCHEMA = 27;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
@@ -415,7 +415,7 @@
       // sommeil, repos, leger, intermediaire, lourd) et la température de
       // l'air en °C. Le module Temps s'en sert pour faire
       // passer le temps ; rien d'autre ne les lit.
-      effort: "leger", temperature: 20, temperatureMonde: false, qualiteSommeil: "confortable",
+      effort: "leger", temperature: 20, temperatureMonde: false, rayonsSoleil: false, qualiteSommeil: "confortable",
       // Trois horloges internes invisibles, toutes normalisées J/H/M/S.
       // `horloge` est le temps du monde. Les deux autres ne tournent que tant
       // que leur processus est actif : ventre non vide pour la digestion,
@@ -792,6 +792,7 @@
       : [];
     s.temperature = clamp(Math.round(num(s.temperature, b.temperature) * 10) / 10, -999, 999);
     s.temperatureMonde = s.temperatureMonde === true;
+    s.rayonsSoleil = s.rayonsSoleil === true;
     // Les horloges sont stockées en J/H/M/S, jamais en total de secondes. Une
     // valeur débordante est reportée vers l'unité supérieure. Digestion et
     // Exposition utilisent exactement la même forme que l'horloge du monde.
@@ -2436,12 +2437,13 @@
   function recupCondition(r) {
     if (!r) return false;
     if (r.condition === "toujours") return true;
+    if (r.condition === "soleil") return state.rayonsSoleil === true;
     if (r.condition === "effort") return state.effort === r.valeur;
     if (r.condition === "sommeil") return (state.effort === "sommeil") === !!r.valeur;
     return false;
   }
   function recupQualiteSommeil(niveau, r) {
-    if (!(niveau > 0) || !r || r.categorie === "speciale") return niveau;
+    if (!(niveau > 0) || !r || r.categorie === "speciale" || r.condition === "soleil") return niveau;
     var liee = (r.condition === "sommeil" && !!r.valeur) ||
                (r.condition === "effort" && r.valeur === "sommeil") ||
                (r.condition === "toujours" && state.effort === "sommeil");
@@ -2480,9 +2482,10 @@
   }
   // État COMPLET d'une récupération : valeur réglée, modificateurs du
   // personnage et cadence réellement applicable à cet instant.
+  var recupSpecTemps = null;
   function recupEtat(r) {
     var base = recupNiveauBase(r);
-    var niveau = recupQualiteSommeil(base, r) + (r.categorie === "naturelle" ? num(effSpecifiques()[r.reserve], 0) : 0);
+    var niveau = recupQualiteSommeil(base, r) + (r.categorie === "naturelle" && /^(pe|pm|ps|ph)$/.test(r.reserve) ? num((recupSpecTemps||effSpecifiques())[r.reserve], 0) : 0);
     var condition = recupCondition(r), bloque = condition && recupBloquee(r);
     var c = recupCadence(clamp(niveau, -20, 20)), exp = null;
     var raison = "";
@@ -2554,7 +2557,7 @@
   function recupSynchroniseSuivi() {
     var suivi = recupSuivi(false), deltas = {}, liste = recupListeTemps();
     liste.forEach(function(r) {
-      var u=suivi[r.id], e=recupEtatTemps(r), cadence=e && recupCadenceSecondes(e.cadence);
+      var u=suivi[r.id];if(!u)return;var e=recupEtatTemps(r), cadence=e && recupCadenceSecondes(e.cadence);
       if(u && e.actif && cadence && u.signature===recupSignatureTemps(r,e))
         deltas[r.reserve]=num(deltas[r.reserve],0)+recupDeltaTickTemps(r,e)*Math.max(0,num(u.secondes,0))/cadence;
     });
@@ -2691,15 +2694,18 @@
   // ---- débits simultanés et échéances ----
   var recupSensTemps = null;
   function recupDebitsTemps() {
-    var debits={};
-    recupListeTemps().forEach(function(r){
-      var e=recupEtatTemps(r), c=e && recupCadenceSecondes(e.cadence);
-      if(e && e.actif && c)debits[r.reserve]=num(debits[r.reserve],0)+recupDeltaTickTemps(r,e)/c;
-    });
-    if(typeof effetsSources==='function')effetsSources().forEach(function(x){
-      var r=x.d.ops.regen;
-      if(r && r.cadence>0)debits[r.reserve]=num(debits[r.reserve],0)+r.points*num(x.e.facteur,1)/r.cadence;
-    });
+    var debits={};recupSpecTemps=effSpecifiques();
+    try {
+      recupListeTemps().forEach(function(r){
+        if(!r.perso&&!recupCondition(r))return;
+        var e=recupEtatTemps(r), c=e && recupCadenceSecondes(e.cadence);
+        if(e && e.actif && c)debits[r.reserve]=num(debits[r.reserve],0)+recupDeltaTickTemps(r,e)/c;
+      });
+      if(typeof effetsSources==='function')effetsSources().forEach(function(x){
+        var r=x.d.ops.regen;
+        if(r && r.cadence>0)debits[r.reserve]=num(debits[r.reserve],0)+r.points*num(x.e.facteur,1)/r.cadence;
+      });
+    }finally{recupSpecTemps=null;}
     return debits;
   }
   function recupAppliqueDebitsTemps(debits, secondes) {
@@ -2713,7 +2719,7 @@
     });
   }
   function recupDureesPasTemps(secondes,sens) {
-    recupListeTemps().forEach(function(r){var e=recupEtatTemps(r),a=recupSecondesDisponiblesTemps(r,e,secondes,sens);if(a>0)recupApresPasTemps(r,e,a,sens);});
+    recupListeTemps().forEach(function(r){if(!r.perso)return;var e=recupEtatTemps(r),a=recupSecondesDisponiblesTemps(r,e,secondes,sens);if(a>0)recupApresPasTemps(r,e,a,sens);});
   }
   function recupAppliquePas(secondes, sens) {
     var debits={};
@@ -2728,7 +2734,7 @@
     function stop(n){if(n>1e-8 && n<pas)pas=n;}
     // Expirations : même un effet sans récupération peut modifier les plafonds.
     (state.effetsActifs||[]).forEach(function(e){if(e.actif && e.reste!==null)stop(e.reste);});
-    recupListeTemps().forEach(function(r){var e=recupEtatTemps(r);if(r.perso && r.permanente !== true && e.actif)stop(r.resteSecondes);});
+    recupListeTemps().forEach(function(r){if(!r.perso||r.permanente===true)return;var e=recupEtatTemps(r);if(e.actif)stop(r.resteSecondes);});
     Object.keys(debits).forEach(function(k){
       var d=debits[k],v=courant(k),m=maxDe(k);
       if(!d)return;
@@ -2740,10 +2746,12 @@
         if(cible>=0 && cible<=m)stop((cible-v)/d);
       }
     });
-    var t=tempsDef(),cadence=Math.max(1,num(t.tranche,10)*60);
-    if(actualiseRegimeExposition())stop(cadence-secondesHorlogeProcessus('horlogeExposition')%cadence);
+    var t=tempsDef(),cadence=Math.max(1,num(t.tranche,10)*60),p=paliersClimat(),regime=actualiseRegimeExposition();
+    // Toute fin de regime ou frontiere d'effondrement reste une echeance.
+    // Les ticks qui ne changent aucune regle sont appliques en bloc.
+    if(regime)stop(prochainStopExposition(p,cadence));
     cadence=digestionCadenceSecondes();
-    if(cadence && snum(state.etat.contenance)>0)stop(cadence-secondesHorlogeProcessus('horlogeDigestion')%cadence);
+    if(cadence && snum(state.etat.contenance)>0)stop(prochainStopDigestion(cadence));
     if(state.effAlcool>0){cadence=alcoolCadenceSecondes();stop(cadence-secondesHorlogeProcessus('horlogeAlcool')%cadence);}
     return pas;
   }
@@ -2756,6 +2764,16 @@
     var t = tempsDef(), dg = t && t.digestion;
     if (!dg || !(num(dg.minutes, 0) > 0)) return 0;
     return Math.max(1, Math.round(num(dg.minutes, 0) * 60));
+  }
+  function tempsReglesPersonnalisees(){return (state.mods||[]).some(function(m){return m.actif!==false;})||(state.effetsActifs||[]).some(function(e){return e.actif&&e.reste!==null;});}
+  function prochainStopDigestion(cadence){
+    var debut=secondesHorlogeProcessus('horlogeDigestion'),premier=cadence-debut%cadence,v=snum(state.etat.contenance),volume=Math.max(0,num(tempsDef().digestion.volume,0));
+    if(tempsReglesPersonnalisees())return premier;
+    if(!volume)return Infinity;
+    var n=Math.max(1,Math.ceil(v/volume)),m=contenance(),niveau=effSurcharge(v,m);
+    // Chaque seuil de surcharge et le ventre vide, jamais une perte de volume sans changement de regle.
+    if(niveau>0){var lo=1,hi=n;while(lo<hi){var mid=Math.floor((lo+hi)/2),apres=Math.max(0,Math.round((v-mid*volume)*1000)/1000);if(effSurcharge(apres,m)<niveau)hi=mid;else lo=mid+1;}n=lo;}
+    return premier+(n-1)*cadence;
   }
   function appliqueDigestionSecondes(secondes, sens) {
     var t = tempsDef(), dg = t && t.digestion, cadence = digestionCadenceSecondes();
@@ -2808,19 +2826,34 @@
     var cadence=Math.max(1,num(t.tranche,10)*60), tranches=Math.max(1,Math.floor(secondesHorlogeProcessus("horlogeExposition")/cadence));
     return Math.min(num(r.max,0),num(r.depart,0)+(tranches-1)*num(r.increment,0));
   }
+  function expoStable(p,x,cap){return !!p && x===Math.sign(p)*cap;}
+  function expoRegimeValeur(x,p,cap){return x&&(!p||x*p<0||Math.abs(x)>cap)?(x>0?'resorption:chaud':'resorption:froid'):(p?'intensite:'+p:'');}
+  function expoTickValeur(x,p,cap,m,r){
+    if(p&&x*p>0&&Math.abs(x)>cap)x=(x<0?-1:1)*Math.max(cap,Math.abs(x)-Math.max(0,r-Math.abs(p)));
+    else{if(r)x=(x<0?-1:1)*Math.max(0,Math.abs(x)-r);if(p)x=p>0?Math.min(cap,x+p):Math.max(-cap,x+p);}
+    return Math.round(clamp(x,-m,m)*1000000)/1000000;
+  }
+  function prochainStopExposition(p,cadence){
+    var h=secondesHorlogeProcessus('horlogeExposition'),premier=cadence-h%cadence,x=snum(state.etat.expo),m=expoMax(),cap=plafondExpo(p),regime=expoRegimeValeur(x,p,cap),t=tempsDef(),r=t.resorption;
+    if(tempsReglesPersonnalisees())return premier;
+    if(!(m>0)||expoStable(p,x,cap))return Infinity;
+    var niveau=Math.floor(Math.abs(x)/m*100/effTranche()),signe=Math.sign(x),n=0,base=Math.floor(h/cadence);
+    // Calcul local peu couteux, sans recalcul des capacites ou des effets a chaque tick.
+    // Borne prudente : conserver une echeance meme avec des donnees personnalisees inhabituelles.
+    while(n<10000){n++;
+      var res=regime.indexOf('resorption:')===0&&r?Math.min(num(r.max,0),num(r.depart,0)+(Math.max(1,base+n)-1)*num(r.increment,0)):0;
+      var y=expoTickValeur(x,p,cap,m,res),suivant=expoRegimeValeur(y,p,cap);
+      if(suivant!==regime||Math.sign(y)!==signe||Math.floor(Math.abs(y)/m*100/effTranche())!==niveau||expoStable(p,y,cap))return premier+(n-1)*cadence;
+      if(y===x&&res&&r&&res>=num(r.max,0))return Infinity;
+      x=y;
+    }
+    return premier+(n-1)*cadence;
+  }
   function appliqueTickExposition(intensite) {
     var t=tempsDef(),p=intensite===undefined?paliersClimat():intensite,m=expoMax(),x=snum(state.etat.expo);
     if(!t||!(m>0))return;
     var resorption=resorptionApplicable(x,p)?niveauResorptionExposition():0;
-    if(p && x*p>0 && Math.abs(x)>plafondExpo(p)) {
-      // Le bilan ne peut ni aggraver le dépassement ni traverser son plafond.
-      var baisse=Math.max(0,resorption-Math.abs(p));
-      x=(x<0?-1:1)*Math.max(plafondExpo(p),Math.abs(x)-baisse);
-    } else {
-      if(resorption)x=(x<0?-1:1)*Math.max(0,Math.abs(x)-resorption);
-      if(p){var cap=plafondExpo(p);x=p>0?Math.min(cap,x+p):Math.max(-cap,x+p);}
-    }
-    state.etat.expo=Math.round(clamp(x,-m,m)*1000000)/1000000;
+    state.etat.expo=expoTickValeur(x,p,plafondExpo(p),m,resorption);
   }
   function appliqueExpositionSecondes(secondes, sens, intensite) {
     var t=tempsDef();if(!t||!(secondes>0))return;
@@ -2835,6 +2868,8 @@
       var regime=regimeExposition(intensite),h=horlogeProcessus("horlogeExposition","");
       if(!regime){resetHorlogeProcessus("horlogeExposition","");return;}
       if(h.regime!==regime)resetHorlogeProcessus("horlogeExposition",regime);
+      var p=intensite===undefined?paliersClimat():intensite;
+      if(!tempsReglesPersonnalisees()&&expoStable(p,snum(state.etat.expo),plafondExpo(p))){avanceHorlogeProcessus("horlogeExposition",reste,regime);return;}
       var avant=secondesHorlogeProcessus("horlogeExposition"),pas=Math.min(reste,cadence-avant%cadence);
       avanceHorlogeProcessus("horlogeExposition",pas,regime);reste-=pas;
       if(Math.abs((avant+pas)/cadence-Math.round((avant+pas)/cadence))<1e-9){
@@ -3068,7 +3103,7 @@
     enregistrementEtat=json;
     var out={},caps=card.capacites,caracs=card.caracs;
     function set(id,parts){out[id]=JSON.stringify(parts);}
-    var own={caracs:['caracs','caracsXp','xpTotal','prestige'],effort:['effort','qualiteSommeil','horloge'],exposition:['temperature','temperatureMonde','horlogeExposition'],mouvement:['allure','allureCran'],effondrement:['effParties','effAutre','effAlcool','effAlcoolSecondes','horlogeAlcool','effDesactive','effPause'],desaction:['desTailles','desUtilises'],attaque:['attaques'],defense:['defenses'],comps:['comps','compsDisposition'],effets:['effetsActifs','effetsPermanents'],techniques:['techniques'],recettes:['recettes'],notesOrganisees:['notesOrganisees'],avantages:['avantages'],notes:['notes'],jets:['de'],modcaracs:['caracsLeviers'],optcaps:['capsLeviers'],optcomps:['compsLeviers'],modules:['modules','modActifs'],mods:['mods'],bg:['background'],inv:['inv']};
+    var own={caracs:['caracs','caracsXp','xpTotal','prestige'],effort:['effort','qualiteSommeil','rayonsSoleil','horloge'],exposition:['temperature','temperatureMonde','horlogeExposition'],mouvement:['allure','allureCran'],effondrement:['effParties','effAutre','effAlcool','effAlcoolSecondes','horlogeAlcool','effDesactive','effPause'],desaction:['desTailles','desUtilises'],attaque:['attaques'],defense:['defenses'],comps:['comps','compsDisposition'],effets:['effetsActifs','effetsPermanents'],techniques:['techniques'],recettes:['recettes'],notesOrganisees:['notesOrganisees'],avantages:['avantages'],notes:['notes'],jets:['de'],modcaracs:['caracsLeviers'],optcaps:['capsLeviers'],optcomps:['compsLeviers'],modules:['modules','modActifs'],mods:['mods'],bg:['background'],inv:['inv']};
     Object.keys(own).forEach(function(id){set(id,own[id].map(function(k){return state[k];}));});
     Object.keys(state.modData||{}).forEach(function(id){set(id,[out[id],state.modData[id]]);});
     function add(id,value){set(id,[out[id],value]);}
@@ -5818,6 +5853,7 @@
     });
     sommeilQualite.style.display = (state.effort === "sommeil" && qualites.length) ? "" : "none";
     effortSection.appendChild(sommeilQualite);
+    var soleilRow=el("div","pc-segs"),soleil=el("button","c pc-toggle","Rayons du soleil");soleil.type="button";soleil.setAttribute("aria-label","Rayons du soleil");soleil.addEventListener("click",function(){recupSynchroniseSuivi();state.rayonsSoleil=!state.rayonsSoleil;refresh();});soleilRow.appendChild(soleil);effortSection.appendChild(soleilRow);
 
     // TEMPS : [ MONDE | saisie ou valeur partagée | °C ]. MONDE occupe la
     // moitié du rang ; le champ prend ce qui reste après la case d'unité.
@@ -5933,6 +5969,7 @@
     ecoulementSection.appendChild(rapide);
 
     hooks.push(function () {
+      soleil.classList.toggle("on",state.rayonsSoleil===true);soleil.setAttribute("aria-pressed",String(state.rayonsSoleil===true));
       boutons.forEach(function (x) {
         var actif = x[1] === state.effort;
         x[0].classList.toggle("on", actif);
@@ -10378,7 +10415,7 @@
   // et un retrait y était annulé en silence. TOUT formulaire, TOUTE
   // confirmation passe donc par cette couche, posée dans le document de la
   // fiche. Il n'y a pas une seule exception dans ce fichier.
-  function dialogue(titre, corps, valider, libelleValider) {
+  function dialogue(titre, corps, valider, libelleValider, options) {
     var lecture=!!corps.closest('[data-consultation]');
     var over = el("div", "pc-modal-over");
     if(lecture)over.setAttribute('data-consultation','1');
@@ -10386,7 +10423,8 @@
     box.appendChild(el("div", "pc-modal-title", titre));
     box.appendChild(corps);
     var pied = el("div", "pc-modal-actions");
-    function fermer() { if (over.parentNode) over.parentNode.removeChild(over); }
+    var unlock=function(){};
+    function fermer() { if (over.parentNode) over.parentNode.removeChild(over);unlock(); }
     var annuler=miniBtn("Annuler", null, fermer);annuler.setAttribute('data-consultation','1');pied.appendChild(annuler);
     // valider() qui rend explicitement false LAISSE le dialogue ouvert ; toute
     // autre valeur ferme.
@@ -10396,15 +10434,30 @@
     }, "primary");pied.appendChild(validation);
     box.appendChild(pied);
     over.appendChild(box);
-    over.addEventListener("mousedown", function (e) { if (e.target === over) fermer(); });
+    over.addEventListener("mousedown", function (e) { if (e.target === over && !(options&&options.strict)) fermer(); });
     // DANS .perso-fiche : c'est lui qui porte les jetons de couleur (jour et
     // nuit) ; accroché plus haut, le dialogue perdrait tout son habillage.
     (appEl || rootEl || document.body).appendChild(over);
+    if(options&&options.strict){
+      var active=document.activeElement,html=document.documentElement,body=document.body,ho=html.style.overflow,bo=body.style.overflow,blocked=[],node=over;
+      // Toutes les branches soeurs de la modale sont inertes, y compris les autres modules.
+      while(node&&node.parentElement){Array.from(node.parentElement.children).forEach(function(n){if(n!==node&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){blocked.push([n,n.inert]);n.inert=true;}});node=node.parentElement;if(node===body)break;}
+      html.style.overflow='hidden';body.style.overflow='hidden';over.classList.add('pc-modal-strict');over.addEventListener('keydown',function(e){e.stopPropagation();});box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.tabIndex=-1;
+      function key(e){
+        if(!box.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();box.focus();return;}
+        if(e.key==='Tab'){var focusables=Array.from(box.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex="0"]')).filter(function(n){return n.getClientRects().length;});if(!focusables.length){e.preventDefault();box.focus();return;}if(e.shiftKey&&document.activeElement===focusables[0]){e.preventDefault();focusables[focusables.length-1].focus();}else if(!e.shiftKey&&document.activeElement===focusables[focusables.length-1]){e.preventDefault();focusables[0].focus();}}
+        if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();}
+      }
+      function scroll(e){if(!box.contains(e.target))e.preventDefault();}
+      document.addEventListener('keydown',key,true);document.addEventListener('wheel',scroll,{capture:true,passive:false});document.addEventListener('touchmove',scroll,{capture:true,passive:false});
+      var unlocked=false;unlock=function(){if(unlocked)return;unlocked=true;blocked.forEach(function(a){a[0].inert=a[1];});html.style.overflow=ho;body.style.overflow=bo;document.removeEventListener('keydown',key,true);document.removeEventListener('wheel',scroll,true);document.removeEventListener('touchmove',scroll,true);if(active&&active.isConnected&&active.focus)active.focus({preventScroll:true});};
+      box.focus({preventScroll:true});
+    }
     setTimeout(function () {
       var f = box.querySelector("input, textarea, select");
       if (f) { f.focus(); if (f.select) f.select(); }
     }, 0);
-    return { fermer: fermer, element: box, actions: pied, valider: validation, annuler: annuler };
+    return { fermer: fermer, deverrouiller: unlock, element: box, actions: pied, valider: validation, annuler: annuler };
   }
   function confirmer(titre, texte, libelle, fn) {
     var corps = el("div", "pc-modal-body");
@@ -13558,7 +13611,7 @@
     comps:"Compétences", compsDisposition:"Organisation des compétences", techniques:"Techniques", notes:"Notes", messages:"Messages", text:"Texte", mode:"Format", at:"Date", format:"Format",
     inv:"Inventaire", objets:"Objets", nom:"Nom", qte:"Quantité", ou:"Emplacement", dans:"Contenant", emp:"Accroche", rang:"Rang", groupe:"Groupe", ordre:"Ordre", order:"Ordre",
     attaques:"Attaques", defenses:"Défenses", avantages:"Avantages", modules:"Disposition des modules", modActifs:"Modules actifs", mods:"Mods", modData:"Données des modules",
-    syncMonde:"Synchronisation avec Monde", effort:"Effort", horloge:"Horloge", horlogeDigestion:"Digestion", horlogeExposition:"Exposition", horlogeAlcool:"Alcool", temperature:"Température", qualiteSommeil:"Qualité du sommeil",
+    syncMonde:"Synchronisation avec Monde", effort:"Effort", horloge:"Horloge", horlogeDigestion:"Digestion", horlogeExposition:"Exposition", horlogeAlcool:"Alcool", temperature:"Température", qualiteSommeil:"Qualité du sommeil", rayonsSoleil:"Rayons du soleil",
     effetsActifs:"Effets actifs", effetsPermanents:"Effets permanents", effParties:"Effondrement", effDesactive:"Désactiver Effondrement", allure:"Allure", allureCran:"Vitesse",
     capsLeviers:"Réglages des capacités", caracsLeviers:"Réglages des caractéristiques", compsLeviers:"Réglages des compétences", combatOptions:"Options de combat", impregnation:"Imprégnation", combatModifiers:"Modificateurs de combat", combatAffichage:"Affichage de combat",
     desTailles:"Dés d’action", desUtilises:"Dés utilisés", v:"Format de fiche", rel:"Version", de:"Jets"
@@ -14171,10 +14224,14 @@
     var r={};Object.keys(s.etat).forEach(function(k){var m;try{m=maxDe(k);}catch(e){m=null;}var v=s.etat[k];if(typeof v==='number'||v===null){r[k]={valeur:v===null?m:v,max:Number.isFinite(m)?m:null};}});
     r.effondrement={valeur:effondrement(),max:effPlafond()};return r;
   }
+  var tempsMemo=null;
   function tempsSimule(initial,data,w,plans,force){
     if(!window.__owdSimulationOnly)throw new Error('La simulation exige un document isolé.');
     DATA=tempsCopie(data);state=normalize(tempsCopie(initial));journalTemps=[];effVu=null;effMaxVu={};recupExpireModule={};
     executeMods();
+    var memoKey=JSON.stringify([initial,w,force]),memoEnabled=!force&&!(state.mods||[]).length;
+    if(!memoEnabled||!tempsMemo||tempsMemo.key!==memoKey||tempsMemo.data!==data)tempsMemo={key:memoKey,data:data,actions:[]};
+    var memo=tempsMemo.actions,memoIndex=0,lastAcces=null;
     var Dm=window.OwdMondeData,target=Dm.secondesCampagne(w.horloge),before=tempsEtatStat(state),steps=[],complete=true,previewAt=before;
     var savedTemperature=state.temperature,savedLink=state.temperatureMonde;
     var incompatible=tempsSecs(state.horloge)>target||Dm.synchronisationInvalide(w,state.syncMonde);
@@ -14193,7 +14250,13 @@
           if(position<p.debut){if(!force)throw new Error('Une partie de l’historique manque.');position=p.debut;state.horloge=Dm.horlogePersonnage(position);}
           var rows=Dm.lireConditions(p),rowIndex=0,actions=plans[p.id]||[],start=position;
           for(var ai=0;ai<actions.length;ai++){
-            var a=actions[ai],statsBefore=tempsEtatStat(state);previewAt=statsBefore;
+            var a=actions[ai],sig=JSON.stringify([p.id,ai,position,a]),cached=memoEnabled&&memo[memoIndex];
+            if(cached&&cached.sig===sig){
+              state=tempsCopie(cached.state);position=cached.position;effVu=cached.effVu;effMaxVu=tempsCopie(cached.effMaxVu);seed=cached.seed;
+              temperatureMondeValeur=cached.temperature;temperatureMondeDisponible=cached.disponible;lastAcces=cached.lastAcces;steps.push(tempsCopie(cached.step));previewAt=cached.step.apres;memoIndex++;continue;
+            }
+            if(memoEnabled&&memo.length>memoIndex)memo.length=memoIndex;
+            var statsBefore=tempsEtatStat(state);previewAt=statsBefore;
             if(a.type==='consommer'){
               var left=Number(a.quantite);
               if(!Number.isFinite(left)||left<=0)throw new Error('Quantité à consommer invalide.');
@@ -14207,23 +14270,30 @@
             }else if(a.type==='temps'){
               if(!Number.isSafeInteger(a.secondes)||a.secondes<=0||position+a.secondes>p.fin)throw new Error('La durée dépasse le temps restant de « '+p.titre+' ».');
               if(!effortsListe().some(function(e){return e.cle===a.effort;})){if(force){position+=a.secondes;state.horloge=Dm.horlogePersonnage(position);continue;}throw new Error('Choisissez un effort pour chaque activité.');}
-              state.effort=a.effort;if(a.qualite)state.qualiteSommeil=a.qualite;recupSynchroniseSuivi();
+              recupSynchroniseSuivi();state.effort=a.effort;if(a.qualite)state.qualiteSommeil=a.qualite;lastAcces=a.rayonsSoleil===true;
               var end=position+a.secondes;
               while(position<end){
                 while(rowIndex+1<rows.length&&rows[rowIndex+1].t<=position)rowIndex++;
-                var sample=rows[rowIndex],stop=Math.min(end,rowIndex+1<rows.length?rows[rowIndex+1].t:p.fin);
+                var sample=rows[rowIndex],next=rowIndex+1;
+                // Les relevés contigus ayant les mêmes conditions de règle constituent une période unique.
+                while(next<rows.length&&rows[next].t<end&&rows[next].temperature===sample.temperature&&rows[next].soleil.jour===sample.soleil.jour)next++;
+                var stop=Math.min(end,next<rows.length?rows[next].t:p.fin);
+                state.rayonsSoleil=lastAcces&&sample.soleil.jour===true;
                 if(sample.temperature===null)throw new Error('Température historique absente : retirez cette activité puis activez « Ignorer Temps Manquant ».');
                 temperatureMondeValeur=sample.temperature;temperatureMondeDisponible=true;state.temperatureMonde=true;
                 var n=stop-position;if(avancerSecondesCalcul(n)!==n)throw new Error('Règles de temps indisponibles.');position=stop;
               }
             }else throw new Error('Étape inconnue');
             steps.push({publication:p.id,index:ai,avant:statsBefore,apres:tempsEtatStat(state),horloge:tempsCopie(state.horloge)});previewAt=steps[steps.length-1].apres;
+            if(memoEnabled&&memoIndex<128)memo[memoIndex]={sig:sig,state:tempsCopie(state),position:position,effVu:effVu,effMaxVu:tempsCopie(effMaxVu),seed:seed,temperature:temperatureMondeValeur,disponible:temperatureMondeDisponible,lastAcces:lastAcces,step:tempsCopie(steps[steps.length-1])};
+            memoIndex++;
           }
           if(position!==p.fin){if(!force){complete=false;break;}position=p.fin;state.horloge=Dm.horlogePersonnage(position);}
           if(position===start&&p.fin>start){complete=false;break;}
         }
         if(position!==target){if(force)state.horloge=Dm.horlogePersonnage(target);else complete=false;}
       }catch(e){if(!e||typeof e!=='object')e=new Error(String(e));e.owdTempsPreview={avant:before,apres:previewAt,etapes:steps,complet:false,cible:target};throw e;}finally{Math.random=random;}
+      if(complete&&lastAcces!==null)state.rayonsSoleil=lastAcces&&Dm.soleil(w).jour===true;
       state.temperature=savedTemperature;state.temperatureMonde=savedLink;state.inv.objets.forEach(function(it){delete it._owdSyncFoodRef;});
     }
     if(complete)state.syncMonde={source:w.chronologieId||null,publication:tempsDernier(w),secondes:target,mode:force?'force':'resolu'};
@@ -14255,13 +14325,33 @@
     tempsReadWaiters.push(entry);demandeTemperatureMonde(true,id);
   });}
   function tempsMoteurIsole(){
-    var frame=el('iframe');frame.hidden=true;frame.setAttribute('aria-hidden','true');frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     var source=tempsScript||Array.from(document.scripts).map(function(s){return s.src;}).find(function(s){return /owd-fiche\.js/.test(s);});
     if(!source)throw new Error('Adresse du moteur de fiche indisponible.');
-    var scripts=['owd-inventaire-data.js','owd-sync.js','owd-meteo.js','owd-monde-data.js','owd-fiche.js'].map(function(name){var u=new URL(name,source);u.search=new URL(source).search;return '<script src="'+u.href.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"></script>';}).join('');
-    var promise=new Promise(function(resolve,reject){var timer=setTimeout(function(){reject(new Error('Le moteur de simulation ne charge pas.'));},15000);frame.onload=function(){clearTimeout(timer);var api=frame.contentWindow.Owd;if(!api||!api.__simuleTemps)reject(new Error('Moteur de simulation indisponible.'));else resolve(api);};});
-    frame.srcdoc='<!doctype html><meta charset="utf-8"><script>window.__owdSimulationOnly=true;window.__owdLocalStorage={getItem:function(){return null;},setItem:function(){},removeItem:function(){}};window.__owdChat=function(){};</script>'+scripts;document.body.appendChild(frame);
-    return {frame:frame,ready:promise};
+    var url=new URL('owd-temps-worker.js',source);url.search=new URL(source).search;
+    var worker=null,pending=null,initialized=false,closed=false,seq=0;
+    function stop(reason){if(worker)worker.terminate();worker=null;initialized=false;if(pending){var p=pending;pending=null;p.reject(new Error(reason||'Calcul annulé.'));}}
+    function ensure(){
+      if(worker)return;
+      worker=new Worker(url.href);
+      worker.onmessage=function(ev){var m=ev.data;if(!pending||m.id!==pending.id)return;var p=pending;pending=null;
+        if(m.error){var e=new Error(m.error);if(m.preview)e.owdTempsPreview=m.preview;p.reject(e);}else p.resolve(m.result);
+      };
+      worker.onerror=function(e){if(e.preventDefault)e.preventDefault();stop(e.message||'Le moteur de simulation ne charge pas.');};
+      worker.onmessageerror=function(){stop('Réponse de simulation illisible.');};
+    }
+    return {
+      run:function(initial,data,w,plans,ignore){
+        if(closed)return Promise.reject(new Error('Simulation fermée.'));
+        if(pending)stop();
+        return new Promise(function(resolve,reject){
+          try{ensure();var id=++seq;pending={id:id,resolve:resolve,reject:reject};
+            worker.postMessage({id:id,initial:initial,data:initialized?null:data,world:w,plans:plans,ignore:ignore});initialized=true;
+          }catch(e){stop(e.message);reject(e);}
+        });
+      },
+      cancel:function(){if(pending)stop();},
+      close:function(){closed=true;stop();}
+    };
   }
   var tempsBarresOrdre=[['pv','PV'],['pe','PE'],['pm','PM'],['pc','PC'],['pr','Repos'],['ps','Satiété'],['ph','Hydratation'],['pi','Innocence'],['expo','Exposition'],['contenance','Contenance'],['effondrement','Effondrement']];
   // Une même échelle pour les deux valeurs, y compris si le maximum change.
@@ -14343,25 +14433,27 @@
       editor.querySelectorAll('[data-action]').forEach(function(row){var a=actions[Number(row.dataset.action)];if(!a||a.type!=='temps')return;row.dataset.effort=a.effort?'set':ignore?'ignored':'missing';var input=row.querySelector('.pc-sync-effort-field select');if(input)input.setAttribute('aria-invalid',String(!a.effort&&!ignore));});
     }
     function changed(rebuild){
-      result=null;if(rebuild!==false){stepView=null;foodDraft=null;render();}else updatePlanSummary();
+      engine.cancel();result=null;if(rebuild!==false){
+        var focus=document.activeElement,field=focus&&focus.getAttribute('aria-label'),row=focus&&focus.closest('[data-action]'),action=row&&row.dataset.action,scroll=left.scrollTop,weather=editor.querySelector('.pc-sync-conditions'),opened=weather&&weather.open;
+        stepView=null;foodDraft=null;render();left.scrollTop=scroll;if(opened){var details=editor.querySelector('.pc-sync-conditions');if(details)details.open=true;}
+        if(field&&row){var updatedRow=Array.from(editor.querySelectorAll('[data-action]')).find(function(n){return n.dataset.action===action;}),target=updatedRow&&Array.from(updatedRow.querySelectorAll('[aria-label]')).find(function(n){return n.getAttribute('aria-label')===field;});if(target&&!target.disabled)target.focus({preventScroll:true});}
+      }else updatePlanSummary();
       if(!stepView){summaryScope.hidden=true;backGroup.hidden=true;}generation++;controls();
       if(previewTimer)clearTimeout(previewTimer);previewTimer=setTimeout(function(){previewTimer=null;calculate();},70);
     }
     function calculate(){
       var gen=++generation;setStatus('Calcul de l’aperçu.','pending');controls();
-      engine.ready.then(function(api){return new Promise(function(resolve){setTimeout(function(){resolve(api);},0);});}).then(function(api){
-        if(closed||gen!==generation||historyInvalid)return;
-        var simPlans=plans,draftValid=foodDraft&&Number.isFinite(foodDraft.quantite)&&foodDraft.quantite>0&&foodDraft.quantite<=foodDraft.available;
-        if(draftValid){simPlans=tempsCopie(plans);simPlans[foodDraft.publication]=simPlans[foodDraft.publication]||[];simPlans[foodDraft.publication].splice(foodDraft.at,0,{type:'consommer',ref:foodDraft.ref,nom:foodDraft.nom,quantite:foodDraft.quantite});}
-        var r,problem='';try{r=api.__simuleTemps(initial,D(),world,simPlans,ignore);}catch(e){
-          if(e.owdTempsPreview){r=e.owdTempsPreview;problem=e.message;}else{if(!beforeStats)beforeStats=api.__simuleTemps(initial,D(),world,{},true).avant;tempsStatBarres(bars,beforeStats,null);throw e;}
-        }
+      var simPlans=plans,draftValid=foodDraft&&Number.isFinite(foodDraft.quantite)&&foodDraft.quantite>0&&foodDraft.quantite<=foodDraft.available;
+      if(draftValid){simPlans=tempsCopie(plans);simPlans[foodDraft.publication]=simPlans[foodDraft.publication]||[];simPlans[foodDraft.publication].splice(foodDraft.at,0,{type:'consommer',ref:foodDraft.ref,nom:foodDraft.nom,quantite:foodDraft.quantite});}
+      var problem='';
+      engine.run(initial,D(),world,simPlans,ignore).catch(function(e){if(closed||gen!==generation||historyInvalid)throw e;if(e.owdTempsPreview){problem=e.message;return e.owdTempsPreview;}throw e;}).then(function(r){
+        if(historyInvalid)return;
         if(closed||gen!==generation)return;beforeStats=r.avant;result=r;drawBars();
         if(foodDraft)setStatus(draftValid?'Aperçu de la consommation.':'Quantité indisponible.',draftValid?'draft':'error');
         else if(problem)setStatus(problem,problem==='Choisissez un effort pour chaque activité.'?'plan':'error');
         else setStatus(r.complet?(ignore?'Prêt à valider. Le temps non réparti sera ignoré.':'Prêt à valider.'):'Répartissez le temps restant, ou activez « Ignorer Temps Manquant ».',r.complet?'ready':'plan');
         controls();
-      }).catch(function(e){if(!closed&&gen===generation){result=null;setStatus(e.message,'error');controls();}});
+      }).catch(function(e){if(!closed&&gen===generation&&!historyInvalid){result=null;setStatus(e.message,'error');controls();}});
     }
     function drawBars(){
       if(!result)return;var step=stepView&&result.etapes.find(function(s){return s.publication===stepView.publication&&s.index===stepView.index;});
@@ -14384,14 +14476,14 @@
       details.addEventListener('toggle',function(){if(details.open&&!count)appendRows();});return details;
     }
     function render(){
-      var list=pending();list.forEach(function(p){if(!Object.prototype.hasOwnProperty.call(plans,p.id)){var n=required(p);plans[p.id]=[{type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:'',qualite:initial.qualiteSommeil}];}});index=Math.max(0,Math.min(index,list.length-1));
+      var list=pending();list.forEach(function(p){if(!Object.prototype.hasOwnProperty.call(plans,p.id)){var n=required(p);plans[p.id]=[{type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:'',qualite:initial.qualiteSommeil,rayonsSoleil:initial.rayonsSoleil===true}];}});index=Math.max(0,Math.min(index,list.length-1));
       var character=tempsSecs(initial.horloge),target=tempsCible(world),delta=target-character;
       status.replaceChildren(statCell('Personnage',durationText(character)),statCell('Monde',durationText(target)),statCell('Écart',(delta<0?'−':'')+durationText(Math.abs(delta)),delta<0?'pc-sync-clock-danger':delta>0?'pc-sync-clock-gap':''));
       listBox.replaceChildren(el('h3','pc-block-title','Chronologie'));editor.replaceChildren();inventory.hidden=true;
       if(character>target||Dm.synchronisationInvalide(world,initial.syncMonde)){editor.hidden=true;listBox.appendChild(el('p','pc-block-note','Chronologie modifiée. Recalage de l’horloge avec « Ignorer Temps Manquant ».'));return;}
       if(!list.length){listBox.appendChild(el('p','pc-block-note',character===target?'Horloges synchronisées.':'Recalage avec « Ignorer Temps Manquant ».'));editor.hidden=true;return;}editor.hidden=false;
       var commits=el('div','pc-sync-commit-list');listBox.appendChild(commits);
-      list.forEach(function(p,i){var b=button('',function(){index=i;stepView=null;changed();},'pc-toggle pc-sync-commit');b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',String(i===index));b.setAttribute('aria-label','Commit '+(i+1)+' : '+Dm.libelleCommit(p).titre);b.dataset.publication=p.id;
+      list.forEach(function(p,i){var b=button('',function(){index=i;stepView=null;if(foodDraft)changed();else{render();drawBars();controls();}},'pc-toggle pc-sync-commit');b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',String(i===index));b.setAttribute('aria-label','Commit '+(i+1)+' : '+Dm.libelleCommit(p).titre);b.dataset.publication=p.id;
         b.appendChild(el('strong','pc-sync-commit-name',Dm.libelleCommit(p).titre));b.appendChild(el('span','pc-sync-commit-duration'));updateCommit(b,p);commits.appendChild(b);
       });
       var p=list[index],actions=plans[p.id]||(plans[p.id]=[]),displayed=Dm.libelleCommit(p),remaining=required(p)-used(actions),start=Math.max(p.debut,character);
@@ -14409,13 +14501,14 @@
           var units=[{nom:'Seconde',secondes:1}].concat(Dm.unitesTemps),divisor=a.unite||1;units.forEach(function(u){var op=el('option','',u.nom);op.value=u.secondes;unit.appendChild(op);});unit.value=divisor;unit.setAttribute('aria-label','Unité de l’activité '+(i+1));amount.value=a.secondes/divisor;
           function duration(){a.unite=Number(unit.value);a.secondes=Number(amount.value)*a.unite;changed(false);}amount.addEventListener('input',duration);unit.addEventListener('change',duration);
           var emptyEffort=el('option','','—');emptyEffort.value='';effort.appendChild(emptyEffort);effortsListe().forEach(function(e){var op=el('option','',e.nom);op.value=e.cle;effort.appendChild(op);});effort.value=a.effort||'';effort.setAttribute('aria-label','Effort de l’activité '+(i+1));effort.addEventListener('change',function(){a.effort=effort.value;changed();});fields.appendChild(fld('Effort',effort,'pc-sync-effort-field'));fields.appendChild(fld('Durée',amount));fields.appendChild(fld('Unité',unit));row.appendChild(fields);
+          var solar=button('Rayons du soleil',function(){a.rayonsSoleil=!a.rayonsSoleil;changed();},'pc-toggle pc-sync-solar');solar.classList.toggle('on',a.rayonsSoleil===true);solar.setAttribute('aria-pressed',String(a.rayonsSoleil===true));solar.title='Accès aux rayons du soleil pendant la journée';row.appendChild(group(solar));
           var qualities=tempsDef()&&Array.isArray(tempsDef().qualitesSommeil)?tempsDef().qualitesSommeil:[];
           if(a.effort==='sommeil'&&qualities.length){var quality=el('select','pc-saisie');quality.setAttribute('aria-label','Qualité du sommeil '+(i+1));qualities.forEach(function(q){var op=el('option','',q.nom);op.value=q.cle;quality.appendChild(op);});quality.value=a.qualite||initial.qualiteSommeil;quality.addEventListener('change',function(){a.qualite=quality.value;changed();});row.appendChild(fld('Qualité du sommeil',quality));}
           var split=button('Diviser',function(){if(a.secondes<2)return;var first=Math.floor(a.secondes/2),next=tempsCopie(a);a.secondes=first;a.unite=first%3600===0?3600:first%60===0?60:1;next.secondes-=first;next.unite=next.secondes%3600===0?3600:next.secondes%60===0?60:1;actions.splice(i+1,0,next);changed();});split.disabled=a.secondes<2;split.setAttribute('aria-label','Diviser l’activité '+(i+1));row.appendChild(group(split,button('Manger / boire avant',function(){openFood(p,i);})));
         }else{var food=initial.inv.objets.find(function(it){return it.ref===a.ref;});var foodLine=el('div','pc-sync-food-line');if(food)foodLine.appendChild(invVignetteObjet(food));foodLine.appendChild(el('strong','',a.nom+' × '+fmtP(a.quantite)));row.appendChild(foodLine);}
         editor.appendChild(row);
       });
-      var add=button('Ajouter une durée',function(){var n=required(p)-used(actions);if(n<=0)return;actions.push({type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:initial.effort,qualite:initial.qualiteSommeil});changed();});add.disabled=remaining<=0;add.dataset.syncAdd='1';
+      var add=button('Ajouter une durée',function(){var n=required(p)-used(actions);if(n<=0)return;actions.push({type:'temps',secondes:n,unite:n%3600===0?3600:n%60===0?60:1,effort:initial.effort,qualite:initial.qualiteSommeil,rayonsSoleil:initial.rayonsSoleil===true});changed();});add.disabled=remaining<=0;add.dataset.syncAdd='1';
       var addGroup=group(add,button('Manger / boire',function(){openFood(p,actions.length);}));addGroup.classList.add('pc-sync-add-actions');editor.appendChild(addGroup);updatePlanSummary();controls();
     }
     function available(it){var n=Number(it.qte)||0;Object.keys(plans).forEach(function(id){plans[id].forEach(function(a){if(a.type==='consommer'&&a.ref===it.ref)n-=a.quantite;});});return Math.max(0,n);}
@@ -14436,7 +14529,7 @@
     }
     function updated(w){
       var old=world.publications||[],next=w.publications||[];
-      if(old.some(function(p,i){return !next[i]||JSON.stringify(p)!==JSON.stringify(next[i]);})){historyInvalid=true;setStatus('L’historique a changé. Fermez puis rouvrez la synchronisation.','error');result=null;generation++;controls();return;}
+      if(old.some(function(p,i){return !next[i]||JSON.stringify(p)!==JSON.stringify(next[i]);})){historyInvalid=true;engine.cancel();setStatus('L’historique a changé. Fermez puis rouvrez la synchronisation.','error');result=null;generation++;controls();return;}
       if(JSON.stringify(w)!==JSON.stringify(world)){world=tempsCopie(w);changed();}
     }
     tempsWorldListeners.push(updated);
@@ -14452,11 +14545,11 @@
         state=tempsCopie(validated.state);effVu=null;effMaxVu={};journalTemps=[];save();popup.fermer();remount();
       }).catch(function(e){if(!closed){setStatus(e.message,'error');result=null;}}).finally(function(){busy=false;controls();});return false;
     }
-    var popup=dialogue('Synchronisation avec Monde',body,finalise,'Valider et Synchroniser');tempsPopup=popup;popup.element.classList.add('pc-time-modal');
+    var popup=dialogue('Synchronisation avec Monde',body,finalise,'Valider et Synchroniser',{strict:true});tempsPopup=popup;popup.element.classList.add('pc-time-modal');
     var ignoreButton=button('Ignorer Temps Manquant',function(){ignore=!ignore;changed();},'pc-toggle');ignoreButton.setAttribute('aria-pressed','false');
     var footerLeft=group(ignoreButton),footerRight=group(popup.annuler,popup.valider);popup.annuler.className='c pc-toggle';popup.valider.className='c pc-action pc-sync-validate';popup.actions.replaceChildren(footerLeft,footerRight);popup.actions.classList.add('pc-sync-footer');popup.valider.disabled=true;
     var observer=new MutationObserver(function(){if(!body.isConnected)cleanup();});observer.observe(document.body,{childList:true,subtree:true});
-    function cleanup(){if(closed)return;closed=true;generation++;if(previewTimer)clearTimeout(previewTimer);tempsSyncDraftOpen=false;tempsPopup=null;observer.disconnect();engine.frame.remove();var i=tempsWorldListeners.indexOf(updated);if(i>=0)tempsWorldListeners.splice(i,1);demandeTemperatureMonde();}
+    function cleanup(){if(closed)return;closed=true;generation++;if(previewTimer)clearTimeout(previewTimer);tempsSyncDraftOpen=false;tempsPopup=null;observer.disconnect();popup.deverrouiller();engine.close();var i=tempsWorldListeners.indexOf(updated);if(i>=0)tempsWorldListeners.splice(i,1);demandeTemperatureMonde();}
     render();calculate();
   }
   function buildSynchronisationMonde(parent){
@@ -14480,7 +14573,7 @@
     var changes=Object.keys(state).concat(Object.keys(s).filter(function(k){return !Object.prototype.hasOwnProperty.call(state,k);})).filter(function(k){return JSON.stringify(s[k])!==JSON.stringify(state[k]);});
     if(!changes.length)return;
     var structural={notes:[],background:['bg'],avantages:['avantages'],comps:['comps','optcomps','attaque','defense'],compsDisposition:['comps','optcomps'],techniques:['techniques'],inv:['inv','attaque','defense','effets'],attaques:['attaque'],defenses:['defense'],combatOptions:['attaque','defense'],combatModifiers:['attaque','defense'],combatAffichage:['attaque','defense'],effetsActifs:['effets','recuperation'],effetsPermanents:['effets','recuperation'],caracs:['caracs'],caracsXp:['caracs'],caracsLeviers:['modcaracs'],capsLeviers:['optcaps'],compsLeviers:['optcomps','comps']};
-    var scalar=['name','portrait','age','sexe','genre','espece','taille','xpTotal','etat','effort','temperature','temperatureMonde','qualiteSommeil','horloge','horlogeDigestion','horlogeExposition','horlogeAlcool','effAlcool','effAlcoolSecondes','effParties','effAutre','effDesactive','effPause','allure','allureCran','desTailles','desUtilises'];
+    var scalar=['name','portrait','age','sexe','genre','espece','taille','xpTotal','etat','effort','temperature','temperatureMonde','rayonsSoleil','qualiteSommeil','horloge','horlogeDigestion','horlogeExposition','horlogeAlcool','effAlcool','effAlcoolSecondes','effParties','effAutre','effDesactive','effPause','allure','allureCran','desTailles','desUtilises'];
     var oldData=state.modData||{},newData=s.modData||{};
     var modulesDonnees = ["recuperation", "comps", "optcomps", "attaque"];
     var modulesDonneesChanges = Object.keys(Object.assign({}, oldData, newData)).filter(function (k) {

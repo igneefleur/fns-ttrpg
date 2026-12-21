@@ -2,10 +2,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),cp=require('node:child_process');
 const M=require('../docs/javascripts/owd-attr-map.js'),C=require('../docs/javascripts/owd-sync.js').Compact;
 const catalogue=require('../docs/data/owd-boutique.json');
-const rules=JSON.parse(cp.execFileSync('python3',['-c',`import json
+const rules=JSON.parse(cp.execFileSync(process.env.PYTHON||'python3',['-c',`import json
 from pathlib import Path
 from hooks.owd_creation import _temps,_effondrement
-s=Path('docs/content/regles/base/capacites-physiques.md').read_text()
+s=Path('docs/content/regles/base/capacites-physiques.md').read_text(encoding='utf8')
 print(json.dumps(dict(temps=_temps(s),effondrement=_effondrement(s,[{'cle':k,'libelle':v} for k,v in [('pr','points de repos'),('ps','points de satiété'),('ph','points d’hydratation')]]))))`],{encoding:'utf8'}));
 let count=0;const near=(a,b,tol=1.1e-6)=>assert.ok(Math.abs(a-b)<tol,`${a} ≠ ${b}`);
 function test(n,f){f();count++;console.log('OK '+n);}
@@ -213,4 +213,23 @@ test('la relecture des effets et récupérations garde durées et facteurs fract
  w.ctx.recupNormaliseAjoutModule(custom);assert.equal(custom.temps,0.125);
 });
 
+test('PC : niveau 1, interruption des rayons et reprise sans perte',()=>{
+ const w=setup(true);w.maxima.pc=100;w.state.etat.pc=0;w.state.rayonsSoleil=false;
+ w.advance(8*3600);near(w.value('pc'),0);
+ w.state.rayonsSoleil=true;w.advance(4*3600);near(w.value('pc'),2.5);
+ w.state.rayonsSoleil=false;w.advance(4*3600);near(w.value('pc'),2.5);
+ w.state.rayonsSoleil=true;w.advance(4*3600);near(w.value('pc'),5);
+});
+test('plafond d’exposition : pas de ticks inutiles, reprise des variations dans les deux sens',()=>{
+ const w=setup();w.state.temperature=100;w.state.etat.expo=100;
+ w.advance(28*86400);near(w.state.etat.expo,100);assert.ok(w.segments()<10);
+ w.state.temperature=30;w.advance(600);near(w.state.etat.expo,99);
+ w.state.temperature=100;w.advance(600);near(w.state.etat.expo,100);
+ w.state.temperature=-100;w.advance(600);assert.ok(w.state.etat.expo<100);
+});
+test('digestion groupée : même état et mêmes seuils que les ticks successifs',()=>{
+ const a=setup(),b=setup();a.state.etat.contenance=b.state.etat.contenance=60;
+ a.advance(60*600);for(let i=0;i<60;i++)b.advance(600);
+ assert.deepEqual(a.state.etat,b.state.etat);assert.deepEqual(a.state.horlogeDigestion,b.state.horlogeDigestion);assert.ok(a.segments()<b.segments());
+});
 console.log(count+' scénarios de récupération progressive validés.');

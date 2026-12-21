@@ -113,6 +113,7 @@
     });
     sommeilQualite.style.display = (state.effort === "sommeil" && qualites.length) ? "" : "none";
     effortSection.appendChild(sommeilQualite);
+    var soleilRow=el("div","pc-segs"),soleil=el("button","c pc-toggle","Rayons du soleil");soleil.type="button";soleil.setAttribute("aria-label","Rayons du soleil");soleil.addEventListener("click",function(){recupSynchroniseSuivi();state.rayonsSoleil=!state.rayonsSoleil;refresh();});soleilRow.appendChild(soleil);effortSection.appendChild(soleilRow);
 
     // TEMPS : [ MONDE | saisie ou valeur partagée | °C ]. MONDE occupe la
     // moitié du rang ; le champ prend ce qui reste après la case d'unité.
@@ -228,6 +229,7 @@
     ecoulementSection.appendChild(rapide);
 
     hooks.push(function () {
+      soleil.classList.toggle("on",state.rayonsSoleil===true);soleil.setAttribute("aria-pressed",String(state.rayonsSoleil===true));
       boutons.forEach(function (x) {
         var actif = x[1] === state.effort;
         x[0].classList.toggle("on", actif);

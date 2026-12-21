@@ -33,6 +33,12 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  let modal=f.locator('.pc-time-sync');const validate=()=>f.getByRole('button',{name:'Valider et Synchroniser',exact:true}),ignore=()=>f.getByRole('button',{name:'Ignorer Temps Manquant',exact:true});
  async function ready(){await modal.locator('.pc-sync-status').filter({hasText:'Prêt à valider.'}).waitFor();await validate().locator(':scope:enabled').waitFor();}
  async function choose(index,value='repos'){await modal.getByLabel('Effort de l’activité '+index,{exact:true}).selectOption(value);}
+ assert.equal(await modal.locator('xpath=..').getAttribute('aria-modal'),'true');
+ assert.equal(await frame.evaluate(()=>document.documentElement.style.overflow),'hidden');
+ assert.ok(await frame.evaluate(()=>document.querySelector('.pc-sheet').inert));
+ await frame.evaluate(()=>document.querySelector('.pc-modal-over').dispatchEvent(new MouseEvent('mousedown',{bubbles:true})));
+ assert.equal(await modal.count(),1);
+ assert.equal(await modal.getByRole('button',{name:'Rayons du soleil',exact:true}).getAttribute('aria-pressed'),'false');
  await modal.getByText('Choisissez un effort pour chaque activité.',{exact:true}).waitFor();assert.equal(await validate().isDisabled(),true);assert.equal(JSON.stringify(await read()),baseline);
   assert.equal(await modal.locator('.pc-sync-action[data-effort="missing"]').count(),1);
  assert.equal(await modal.locator('.pc-sync-commit[data-plan-status="missing"]').count(),1);

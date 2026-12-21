@@ -357,7 +357,7 @@ Les points de chance mesurent ce qu'un personnage peut infléchir en sa faveur. 
 
 <p class="formula">Points de chance = Chance ÷ 5, arrondi à l'inférieur</p>
 
-Le personnage en dépense pour infléchir un résultat.
+Le personnage en dépense pour infléchir un résultat. Lorsqu’il est exposé aux rayons du soleil, il possède une récupération naturelle de niveau 1 (+5 PC / 8 hr).
 
 <div class="memo" markdown>
 
