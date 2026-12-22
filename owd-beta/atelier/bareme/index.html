@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/cartes.css?v=24">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=4">
+      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=5">
     
       <link rel="stylesheet" href="../../stylesheets/owd-nouvelle-boutique.css?v=1">
     
@@ -685,6 +685,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fils-par-type-de-vetement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fils par type de vêtement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#assemblage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -846,6 +857,17 @@
     <span class="md-ellipsis">
       
         Familles, rigidités et techniques
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fils-par-type-de-vetement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fils par type de vêtement
       
     </span>
   </a>
@@ -1645,7 +1667,7 @@
 </tbody>
 </table>
 <h2 id="fabrication">Fabrication</h2>
-<p>Chaque emplacement couvert comporte de une à trois couches, de l'intérieur vers l'extérieur. Une couche utilise un matériau individuel, une technique compatible et une rigidité. Les côtés gauche et droit sont indépendants. Les couches ne remplacent pas les catégories d'équipement. De futurs arts pourront éventuellement étendre la limite des couches ; cette extension n'est pas encore implémentée.</p>
+<p>Le vêtement comporte une à trois couches complètes, de l’intérieur vers l’extérieur. Le nombre de slots de structure pour chaque couche est la somme des unités des emplacements couverts. Chaque slot textile accepte un tissu de la Nouvelle Boutique ; les autres familles gardent leurs données provisoires. Les couches ne remplacent pas les catégories d’équipement.</p>
 <h3 id="quantites-de-structure">Quantités de structure</h3>
 <table>
 <thead>
@@ -1751,6 +1773,117 @@
 </tbody>
 </table>
 <p>Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est ferme lorsqu'il est assemblé sous forme de lamelles pliables ou articulées, et rigide lorsqu'il est constitué de pièces non pliables. Le liège est réservé aux composants comme les semelles. Une cotte de mailles est ferme.</p>
+<h3 id="fils-par-type-de-vetement">Fils par type de vêtement</h3>
+<table>
+<thead>
+<tr>
+<th>Type technique</th>
+<th style="text-align: right;">Fils par pièce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>couvre_chef</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>masque</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>casque</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>masque_col</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>col</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>passe_montagne</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>cache_face</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>haut_sans_manches</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>haut</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>haut_montant_sans_manches</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>haut_montant</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>manche</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>bolero</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>gant</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>gant_montant</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>culotte</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>bas</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>bas_integral</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>jambiere</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>chaussure</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>cuissarde</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>body_sans_manches</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>body_manches</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>robe_sans_manches</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>robe</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
 <h3 id="assemblage">Assemblage</h3>
 <table>
 <thead>
@@ -1764,7 +1897,7 @@
 <tr>
 <td>Couture</td>
 <td>Fil</td>
-<td>Emplacements cousus</td>
+<td>Fils par type</td>
 </tr>
 <tr>
 <td>Laçage</td>
@@ -1798,7 +1931,7 @@
 </tr>
 </tbody>
 </table>
-<p>La couture nécessite une unité de fil par emplacement utilisant la couture, même lorsque plusieurs couches sont cousues sur cet emplacement. Les autres quantités et masses de composants sont à renseigner provisoirement pour chaque couche ; le calculateur ne les invente pas. Un composant obligatoire ne peut pas être renseigné à zéro ; un apport de soudage facultatif peut l'être. Un calcul incomplet peut être exporté comme brouillon, sans prétendre donner un poids final.</p>
+<p>La couture utilise le nombre de fils fixé pour le type de vêtement, dès qu’au moins une couche est cousue. Le nombre de couches n’augmente pas cette quantité. Pour une paire de pièces latéralisées, doubler la quantité par pièce. Les autres quantités et masses de composants restent provisoires ; un composant obligatoire ne peut pas être nul, sauf le métal d’apport facultatif. Un calcul incomplet peut être exporté comme brouillon.</p>
 <p>Chaque pied couvert nécessite exactement une semelle ferme ou rigide, indépendamment du nombre de couches. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la couche ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.</p>
 <p>Les affinités futures appartiendront aux matériaux individuels, pas aux familles : une technique privilégiée pourra apporter un avantage, sans pénaliser les autres techniques compatibles. Aucune valeur d'affinité, règle de volume, quantité d'assemblage non validée ou conversion entre matériaux et budget de propriétés n'est encore fixée. Le budget reste fondé sur le prix d'achat saisi.</p>
 
@@ -1918,9 +2051,9 @@
       
         <script src="../../javascripts/owd-fiche.js?v=380"></script>
       
-        <script src="../../javascripts/owd-atelier.js?v=6"></script>
+        <script src="../../javascripts/owd-atelier.js?v=7"></script>
       
-        <script src="../../javascripts/owd-nouvelle-boutique.js?v=1"></script>
+        <script src="../../javascripts/owd-nouvelle-boutique.js?v=2"></script>
       
         <script src="../../javascripts/copybtn.js"></script>
       

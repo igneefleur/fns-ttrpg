@@ -1,0 +1,46 @@
+Patrons vectorisés : trait blanc, fond transparent. Les légendes et traits de gravure restent ceux des références, sauf les deux nettoyages demandés.
+
+vetement-couvre_chef.svg : Knit cap.jpg ; Bonnet simple
+vetement-col.svg : Stiff collar.jpg ; Col rigide
+vetement-passe_montagne.svg : Hood (headgear).jpg ; Proche ; vérifier tête et cou, visage dégagé
+vetement-haut_sans_manches.svg : Bodice.jpg ; Proche ; vérifier l'absence de manches
+vetement-haut.svg : Gambeson.jpg ; Gambison, pertinent pour OWD
+vetement-haut_montant.svg : Roll-neck.tif ; Référence de col montant ; vérifier si le vêtement entier est représenté
+vetement-manche.svg : Long sleeve.jpg ; Manche seule
+vetement-gant.svg : Gauntlet (clothing).jpg ; Classé comme gant, conformément à la remarque
+vetement-culotte.svg : Loincloth.jpg ; Pagne
+vetement-bas.svg : Trousers (drawing).jpg ; Pantalon
+vetement-jambiere.svg : Gaiters (clothing).jpg ; Proche ; vérifier limites exactes
+vetement-chaussure.svg : Moccasins.jpg ; Chaussure souple
+vetement-cuissarde.svg : Riding boots.jpg ; Botte haute ; longueur à vérifier
+vetement-body_sans_manches.svg : Swim suit.jpg ; Proche ; torse et taille
+vetement-body_manches.svg : Leotard.tif ; Proche ; peut nécessiter l'ajout de manches
+vetement-robe_sans_manches.svg : Pinafore dress.tif ; Robe sans manches
+vetement-robe.svg : Robe à l'anglaise.tif ; Robe historique
+sousvetement-sous_bonnet.svg : Undercap.tif ; Sous-bonnet
+sousvetement-cache_cou.svg : Neckerchief.jpg ; Foulard au cou
+sousvetement-cache_tete.svg : Coif.jpg ; Coiffe ; vérifier couverture du cou
+sousvetement-camisole.svg : Camisole.tif ; Camisole
+sousvetement-chemise.svg : Chemise (drawing).jpg ; Chemise
+sousvetement-chemise_montante.svg : Roll-neck.tif ; Référence de col ; vérifier le vêtement complet
+sousvetement-manchon_bras.svg : Long sleeve.jpg ; Proche ; forme de manche
+sousvetement-sous_gant.svg : Glove.jpg ; Gant simple à adapter
+sousvetement-culotte.svg : Drawers (clothing).jpg ; Culotte courte — réaffectation validée
+sousvetement-braies.svg : Underpants.jpg ; Braies longues — réaffectation validée
+sousvetement-manchon_jambe.svg : Leg warmers.jpg ; Manchon de jambe
+sousvetement-chaussette.svg : Socks.jpg ; Chaussette
+sousvetement-chausse.svg : Stockings (drawing).jpg ; Chausse longue
+sousvetement-collant.svg : Pantyhose (drawing).jpg ; Collant
+sousvetement-body_sans_manches.svg : Swim suit.jpg ; Proche ; forme
+sousvetement-body_manches.svg : Leotard.tif ; Vérifier manches
+sousvetement-combinaison_sans_manches.svg : Combination.jpg ; Vérifier couverture des jambes
+sousvetement-combinaison.svg : Coverall.tif ; Combinaison complète
+survetement-echarpe.svg : Scarf (costume accessory).jpg ; Écharpe
+survetement-manteau.svg : Frock coat.jpg ; Manteau historique
+survetement-cape.svg : Cloak (drawing).jpg ; Cape longue ; vérifier capuche éventuelle
+survetement-pelerine.svg : Pelerine.jpg ; Pèlerine
+survetement-harnais_superieur.svg : braces ; David Ring, MoMu, CC0 — https://lastmuseum.com/art/braces-3
+survetement-cuissard.svg : Garter (cropped).tif ; David Ring, MoMu, CC0 — https://commons.wikimedia.org/wiki/File:Garter_(cropped).tif
+vetement-casque.svg : Armet (PSF).png ; Pearson Scott Foresman, domaine public — https://commons.wikimedia.org/wiki/File:Armet_(PSF).png
+vetement-bolero.svg : Smilla's Sleeves, Anne Ventzel (https://anneventzel.com/shop/4-english/115-smillaacutes-sleeves-english/) ; nettoyage assisté par IA, non identique pixel à pixel. Licence de republication à vérifier.
+vetement-casque.svg : Armet (PSF), domaine public ; nettoyage assisté par IA des annotations.
