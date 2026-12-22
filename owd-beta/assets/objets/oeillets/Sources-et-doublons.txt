@@ -1,0 +1,86 @@
+OWD — ŒILLETS : sources et doublons
+Dix matériaux ; six silhouettes colorées distinctes provenant de FFXIV. Les images identiques sont conservées pour les dix matériaux validés.
+PNG de sortie 84 × 128 avec alpha, fond rouge entièrement séparé ; détourage de la boîte et de son contenu sans recoloration.
+Comparaison des dix sources par dimensions et SHA-256 des pixels ARGB 32 bits décodés.
+Le palladium reprend volontairement l'icône des anneaux en mithril ; c'est un nom OWD et non un item palladium de FFXIV.
+
+Œillets en cuivre — 5086-copper-rings.png
+Source : FINAL FANTASY XIV — ID 5086 | Anneaux en cuivre | Copper Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png
+Hash pixels source : 80x80:8C000362158B848EE6FE4D1AB6A5E89AD72A2E3747094BAAECEAFEE0BA0D5930
+Items partageant exactement les pixels : 2 (représentant inclus)
+  ID 5081 | Anneaux en bronze | Bronze Rings | 5081-bronze-rings.png | ui/icon/020000/020912_hr1.tex
+  ID 5086 | Anneaux en cuivre | Copper Rings | 5086-copper-rings.png | ui/icon/020000/020912_hr1.tex
+
+Œillets en bronze — 5081-bronze-rings.png
+Source : FINAL FANTASY XIV — ID 5081 | Anneaux en bronze | Bronze Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png
+Hash pixels source : 80x80:8C000362158B848EE6FE4D1AB6A5E89AD72A2E3747094BAAECEAFEE0BA0D5930
+Items partageant exactement les pixels : 2 (représentant inclus)
+  ID 5081 | Anneaux en bronze | Bronze Rings | 5081-bronze-rings.png | ui/icon/020000/020912_hr1.tex
+  ID 5086 | Anneaux en cuivre | Copper Rings | 5086-copper-rings.png | ui/icon/020000/020912_hr1.tex
+
+Œillets en laiton — 5087-brass-rings.png
+Source : FINAL FANTASY XIV — ID 5087 | Anneaux en laiton | Brass Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020914_hr1.tex&format=png
+Hash pixels source : 80x80:FD91E8CDD72078DC62CF8C87AE4A9EE4A12508034C52003FEE167D9279786BED
+Items partageant exactement les pixels : 1 (représentant inclus)
+  ID 5087 | Anneaux en laiton | Brass Rings | 5087-brass-rings.png | ui/icon/020000/020914_hr1.tex
+
+Œillets en fer — 5082-iron-rings.png
+Source : FINAL FANTASY XIV — ID 5082 | Anneaux en fer | Iron Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020910_hr1.tex&format=png
+Hash pixels source : 80x80:D614014C1C0B59C6145F66CEE1DF28DF69F2FB64C2E30E4CC5BC70A0C45E6F72
+Items partageant exactement les pixels : 2 (représentant inclus)
+  ID 5082 | Anneaux en fer | Iron Rings | 5082-iron-rings.png | ui/icon/020000/020910_hr1.tex
+  ID 5085 | Anneaux en sombracier | Darksteel Rings | 5085-darksteel-rings.png | ui/icon/020000/020910_hr1.tex
+
+Œillets en acier — 5083-steel-rings.png
+Source : FINAL FANTASY XIV — ID 5083 | Anneaux en acier | Steel Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png
+Hash pixels source : 80x80:F4D6A18D984C5F27AFC9C986BF61D8AE18B08D947295ACE0AEF7CA267ED089BB
+Items partageant exactement les pixels : 3 (représentant inclus)
+  ID 5083 | Anneaux en acier | Steel Rings | 5083-steel-rings.png | ui/icon/020000/020911_hr1.tex
+  ID 5084 | Anneaux en cobalt | Cobalt Rings | 5084-cobalt-rings.png | ui/icon/020000/020911_hr1.tex
+  ID 5088 | Anneaux en argent | Silver Rings | 5088-silver-rings.png | ui/icon/020000/020911_hr1.tex
+
+Œillets en argent — 5088-silver-rings.png
+Source : FINAL FANTASY XIV — ID 5088 | Anneaux en argent | Silver Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png
+Hash pixels source : 80x80:F4D6A18D984C5F27AFC9C986BF61D8AE18B08D947295ACE0AEF7CA267ED089BB
+Items partageant exactement les pixels : 3 (représentant inclus)
+  ID 5083 | Anneaux en acier | Steel Rings | 5083-steel-rings.png | ui/icon/020000/020911_hr1.tex
+  ID 5084 | Anneaux en cobalt | Cobalt Rings | 5084-cobalt-rings.png | ui/icon/020000/020911_hr1.tex
+  ID 5088 | Anneaux en argent | Silver Rings | 5088-silver-rings.png | ui/icon/020000/020911_hr1.tex
+
+Œillets en cobalt — 5084-cobalt-rings.png
+Source : FINAL FANTASY XIV — ID 5084 | Anneaux en cobalt | Cobalt Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png
+Hash pixels source : 80x80:F4D6A18D984C5F27AFC9C986BF61D8AE18B08D947295ACE0AEF7CA267ED089BB
+Items partageant exactement les pixels : 3 (représentant inclus)
+  ID 5083 | Anneaux en acier | Steel Rings | 5083-steel-rings.png | ui/icon/020000/020911_hr1.tex
+  ID 5084 | Anneaux en cobalt | Cobalt Rings | 5084-cobalt-rings.png | ui/icon/020000/020911_hr1.tex
+  ID 5088 | Anneaux en argent | Silver Rings | 5088-silver-rings.png | ui/icon/020000/020911_hr1.tex
+
+Œillets en électrum — 5090-electrum-rings.png
+Source : FINAL FANTASY XIV — ID 5090 | Anneaux en électrum | Electrum Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020915_hr1.tex&format=png
+Hash pixels source : 80x80:4AFCA9E5CD38CBC3CEC88A66F3FF1AA34DC2F7E3FC63CBB47200B0378EB32EEF
+Items partageant exactement les pixels : 1 (représentant inclus)
+  ID 5090 | Anneaux en électrum | Electrum Rings | 5090-electrum-rings.png | ui/icon/020000/020915_hr1.tex
+
+Œillets en palladium — 5089-palladium.png
+Source : FINAL FANTASY XIV — ID 5089 | Anneaux en mithril | Mythril Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020913_hr1.tex&format=png
+Hash pixels source : 80x80:46DF4FE213FC7F703E9CB4EC71854C2DF47CE61665D841F16FFBF2FA987C367F
+Items partageant exactement les pixels : 1 (représentant inclus)
+  ID 5089 | Anneaux en mithril | Mythril Rings | 5089-mythril-rings.png | ui/icon/020000/020913_hr1.tex
+
+Œillets en acier sombre — 5085-darksteel-rings.png
+Source : FINAL FANTASY XIV — ID 5085 | Anneaux en sombracier | Darksteel Rings
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020910_hr1.tex&format=png
+Hash pixels source : 80x80:D614014C1C0B59C6145F66CEE1DF28DF69F2FB64C2E30E4CC5BC70A0C45E6F72
+Items partageant exactement les pixels : 2 (représentant inclus)
+  ID 5082 | Anneaux en fer | Iron Rings | 5082-iron-rings.png | ui/icon/020000/020910_hr1.tex
+  ID 5085 | Anneaux en sombracier | Darksteel Rings | 5085-darksteel-rings.png | ui/icon/020000/020910_hr1.tex
+
