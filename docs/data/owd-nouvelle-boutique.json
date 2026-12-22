@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -856,6 +856,206 @@
         "nomOriginal": "Linen String",
         "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/linen-string-icon.png",
         "fichierOriginal": "paxdei-linen-string.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5086",
+      "nom": "Œillets en cuivre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5086-copper-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5086,
+        "nomOriginal": "Copper Rings",
+        "nomOriginalFr": "Anneaux en cuivre",
+        "icone": "ui/icon/020000/020912_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png",
+        "fichierOriginal": "5086-copper-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5081",
+      "nom": "Œillets en bronze",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5081-bronze-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5081,
+        "nomOriginal": "Bronze Rings",
+        "nomOriginalFr": "Anneaux en bronze",
+        "icone": "ui/icon/020000/020912_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png",
+        "fichierOriginal": "5081-bronze-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5087",
+      "nom": "Œillets en laiton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5087-brass-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5087,
+        "nomOriginal": "Brass Rings",
+        "nomOriginalFr": "Anneaux en laiton",
+        "icone": "ui/icon/020000/020914_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020914_hr1.tex&format=png",
+        "fichierOriginal": "5087-brass-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5082",
+      "nom": "Œillets en fer",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5082-iron-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5082,
+        "nomOriginal": "Iron Rings",
+        "nomOriginalFr": "Anneaux en fer",
+        "icone": "ui/icon/020000/020910_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020910_hr1.tex&format=png",
+        "fichierOriginal": "5082-iron-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5083",
+      "nom": "Œillets en acier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5083-steel-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5088",
+      "nom": "Œillets en argent",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5088-silver-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5088,
+        "nomOriginal": "Silver Rings",
+        "nomOriginalFr": "Anneaux en argent",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5088-silver-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5084",
+      "nom": "Œillets en cobalt",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5084-cobalt-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5084,
+        "nomOriginal": "Cobalt Rings",
+        "nomOriginalFr": "Anneaux en cobalt",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5084-cobalt-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5090",
+      "nom": "Œillets en électrum",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5090-electrum-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5090,
+        "nomOriginal": "Electrum Rings",
+        "nomOriginalFr": "Anneaux en électrum",
+        "icone": "ui/icon/020000/020915_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020915_hr1.tex&format=png",
+        "fichierOriginal": "5090-electrum-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5089",
+      "nom": "Œillets en palladium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5089-palladium.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5089,
+        "nomOriginal": "Mythril Rings",
+        "nomOriginalFr": "Anneaux en mithril",
+        "icone": "ui/icon/020000/020913_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020913_hr1.tex&format=png",
+        "fichierOriginal": "5089-mythril-rings.png"
+      }
+    },
+    {
+      "id": "ffxiv:oeillets:5085",
+      "nom": "Œillets en acier sombre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/5085-darksteel-rings.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5085,
+        "nomOriginal": "Darksteel Rings",
+        "nomOriginalFr": "Anneaux en sombracier",
+        "icone": "ui/icon/020000/020910_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020910_hr1.tex&format=png",
+        "fichierOriginal": "5085-darksteel-rings.png"
       }
     }
   ]
