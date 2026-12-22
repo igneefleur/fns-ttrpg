@@ -1,0 +1,47 @@
+OWD — Images originales, sources et doublons
+PNG 84 × 128 avec transparence ; fond rouge distinct, jamais intégré.
+Doublons FFXIV : comparaison des dimensions et SHA-256 des pixels ARGB des 300 PNG sources.
+
+Lacet de kudzu — 19981-kudzu-thread.png
+Source : FINAL FANTASY XIV — ID 19981 | Fibre de kudzu | Kudzu Thread
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021667_hr1.tex&format=png
+Hash pixels source : 80x80:75CD353C606AF9F5914B1D8A0487370BB1777146DC6E4E39ED028D1C112942BC
+Items partageant exactement les pixels : 2 (représentant inclus)
+  ID 16907 | Macramé authentique | New World Macrame | 16907-new-world-macrame.png | ui/icon/021000/021667_hr1.tex
+  ID 19981 | Fibre de kudzu | Kudzu Thread | 19981-kudzu-thread.png | ui/icon/021000/021667_hr1.tex
+
+Ficelle — witcher-twine.png
+Source : The Witcher 3 | Twine | witcher-twine.webp
+Image : https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/junk/twine_64x64.webp
+Hash pixels source : 64x64:28F165C4E0D26D7302392E7FC365C7820F1BAEA1FE5467FB109D39368357E3CD
+
+Cordon — witcher-string.png
+Source : The Witcher 3 | String | witcher-string.webp
+Image : https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/junk/string_64x64.webp
+Hash pixels source : 64x64:8B2BB50BCD77B073AB7AF4F57609D4C872B71092CB8E6C04C61D9BD3858BAD33
+
+Lanières de cuir — witcher-leather-straps.png
+Source : The Witcher 3 | Leather Straps | witcher-leather-straps.webp
+Image : https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/leather_straps_64x64.webp
+Hash pixels source : 64x64:8C7244BD0B9B1CC0F7A0B776EEAED4A7C3BBF4B2FC56BD6113313DA7140AB58D
+
+Lacet de coton — paxdei-cotton-cord.png
+Source : Pax Dei | Cotton Cord | paxdei-cotton-cord.png
+Image : https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/cotton-cord-icon.png
+Hash pixels source : 256x256:5EE7F433997166A697BFB09776AE18A28315AC2E9C88F0665BF69927AB4B43CC
+
+Lacet de cuir grossier — paxdei-coarse-leather-string.png
+Source : Pax Dei | Coarse Leather String | paxdei-coarse-leather-string.png
+Image : https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/coarse-leather-string-icon.png
+Hash pixels source : 256x256:43C8655E7139377F2B3AA72DB4462B3058ADC727A57EC3A64F8BA9AB5B17EBF6
+
+Lacet de cuir — paxdei-leather-string.png
+Source : Pax Dei | Leather String | paxdei-leather-string.png
+Image : https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/leather-string-icon.png
+Hash pixels source : 256x256:D2B1689C7DD6729D2D7C82045D1C186E17AB8C7201BB4FF0078B2B4A864D66C7
+
+Lacet de lin — paxdei-linen-string.png
+Source : Pax Dei | Linen String | paxdei-linen-string.png
+Image : https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/linen-string-icon.png
+Hash pixels source : 256x256:892E0E5E4C3DD11A3A9A72F6B52E6A1790B03F26AB10D6BD9E8149C184908669
+

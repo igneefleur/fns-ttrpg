@@ -1,0 +1,74 @@
+OWD — Images originales, sources et doublons
+PNG 84 × 128 avec transparence ; fond rouge distinct, jamais intégré.
+Doublons FFXIV : comparaison des dimensions et SHA-256 des pixels ARGB des 300 PNG sources.
+
+Fil de chanvre — 5333-hempen-yarn.png
+Source : FINAL FANTASY XIV — ID 5333 | Fil de chanvre | Hempen Yarn
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021658_hr1.tex&format=png
+Hash pixels source : 80x80:9770A9A075882C11B60596B4DB6CBA94AE6B4124C41998F9410F1DCE2C53DA22
+Items partageant exactement les pixels : 3 (représentant inclus)
+  ID 5333 | Fil de chanvre | Hempen Yarn | 5333-hempen-yarn.png | ui/icon/021000/021658_hr1.tex
+  ID 7777 | Toile de jute | Jute Yarn | 7777-jute-yarn.png | ui/icon/021000/021658_hr1.tex
+  ID 19975 | Fil d'akaso | Bloodhempen Yarn | 19975-bloodhempen-yarn.png | ui/icon/021000/021658_hr1.tex
+
+Fil de coton — 5334-cotton-yarn.png
+Source : FINAL FANTASY XIV — ID 5334 | Fil de coton | Cotton Yarn
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021656_hr1.tex&format=png
+Hash pixels source : 80x80:112D2436C48AF9048629161ADD74877D0D347278B9D6EEC523B89881E9966ACE
+Items partageant exactement les pixels : 5 (représentant inclus)
+  ID 5334 | Fil de coton | Cotton Yarn | 5334-cotton-yarn.png | ui/icon/021000/021656_hr1.tex
+  ID 14188 | Fil à coudre | Sewing Thread | 14188-sewing-thread.png | ui/icon/021000/021656_hr1.tex
+  ID 19978 | Fil de rubicoton | Ruby Cotton Yarn | 19978-ruby-cotton-yarn.png | ui/icon/021000/021656_hr1.tex
+  ID 24247 | Fil de coton poussière de comète | Stardust Cotton Yarn | 24247-stardust-cotton-yarn.png | ui/icon/021000/021656_hr1.tex
+  ID 27752 | Fil de coton pixie | Pixie Floss | 27752-pixie-floss.png | ui/icon/021000/021656_hr1.tex
+
+Fil de lin — 5336-linen-yarn.png
+Source : FINAL FANTASY XIV — ID 5336 | Fil de lin | Linen Yarn
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021659_hr1.tex&format=png
+Hash pixels source : 80x80:4D57E0AD245DBD15D43C17DA38B4C7A4C2F9D7FF1C2D8E3CEE3446FAFCEA825A
+Items partageant exactement les pixels : 3 (représentant inclus)
+  ID 5336 | Fil de lin | Linen Yarn | 5336-linen-yarn.png | ui/icon/021000/021659_hr1.tex
+  ID 12595 | Fil de ramie | Ramie Thread | 12595-ramie-thread.png | ui/icon/021000/021659_hr1.tex
+  ID 27746 | Fil de lin blanc | Bright Linen Yarn | 27746-bright-linen-yarn.png | ui/icon/021000/021659_hr1.tex
+
+Fil de laine — 5337-woolen-yarn.png
+Source : FINAL FANTASY XIV — ID 5337 | Fil de laine | Woolen Yarn
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021660_hr1.tex&format=png
+Hash pixels source : 80x80:B9E72C0D07FD1BD66451CEC4DF1C0D4F1117ED8ADE629C3B7D728D120B7CB25C
+Items partageant exactement les pixels : 3 (représentant inclus)
+  ID 5337 | Fil de laine | Woolen Yarn | 5337-woolen-yarn.png | ui/icon/021000/021660_hr1.tex
+  ID 19984 | Laine peignée | Worsted Yarn | 19984-worsted-yarn.png | ui/icon/021000/021660_hr1.tex
+  ID 27755 | Fil de laine d'ovim | Ovim Wool Yarn | 27755-ovim-wool-yarn.png | ui/icon/021000/021660_hr1.tex
+
+Fil de soie — 5338-silk-thread.png
+Source : FINAL FANTASY XIV — ID 5338 | Fil de soie | Silk Thread
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021657_hr1.tex&format=png
+Hash pixels source : 80x80:33E2DF6DE6A148C6A02E9E1851CE313794096C1077F7DFC086DB4F4572BBA5A6
+Items partageant exactement les pixels : 8 (représentant inclus)
+  ID 5335 | Fil de la rosée | Dew Thread | 5335-dew-thread.png | ui/icon/021000/021657_hr1.tex
+  ID 5338 | Fil de soie | Silk Thread | 5338-silk-thread.png | ui/icon/021000/021657_hr1.tex
+  ID 9365 | Fibre allagoise | Allagan Silk | 9365-allagan-silk.png | ui/icon/021000/021657_hr1.tex
+  ID 12596 | Fil de soie de chenille | Crawler Silk | 12596-crawler-silk.png | ui/icon/021000/021657_hr1.tex
+  ID 14153 | Fibre primordiale | Eikon Fiber | 14153-eikon-fiber.png | ui/icon/021000/021657_hr1.tex
+  ID 16729 | Fil de soie extra fin | Invisible Silk | 16729-invisible-silk.png | ui/icon/021000/021657_hr1.tex
+  ID 19988 | Fil de doublesoie | Twinthread | 19988-twinthread.png | ui/icon/021000/021657_hr1.tex
+  ID 27749 | Fil de soie iridescente | Iridescent Silk Thread | 27749-iridescent-silk-thread.png | ui/icon/021000/021657_hr1.tex
+
+Fil arc-en-ciel — 12594-rainbow-thread.png
+Source : FINAL FANTASY XIV — ID 12594 | Fil arc-en-ciel | Rainbow Thread
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021668_hr1.tex&format=png
+Hash pixels source : 80x80:ADDB14FAB57E41D84D5590719EDE095BBA9B58ED96FCEC5223588AB593997623
+Items partageant exactement les pixels : 3 (représentant inclus)
+  ID 12594 | Fil arc-en-ciel | Rainbow Thread | 12594-rainbow-thread.png | ui/icon/021000/021668_hr1.tex
+  ID 27758 | Fil de coton nain | Dwarven Cotton Thread | 27758-dwarven-cotton-thread.png | ui/icon/021000/021668_hr1.tex
+  ID 44144 | Fil de coton pelupelu | Pelupelu Yarn | 44144-pelupelu-yarn.png | ui/icon/021000/021668_hr1.tex
+
+Fil de soie du clair de lune — 12934-moonbeam-silk.png
+Source : FINAL FANTASY XIV — ID 12934 | Fil de soie du clair de lune | Moonbeam Silk
+Image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021669_hr1.tex&format=png
+Hash pixels source : 80x80:B107C2D7CE5907CEAF9780CA295BDEEE4E10E9CE6C7953521BC1226399779267
+Items partageant exactement les pixels : 3 (représentant inclus)
+  ID 12934 | Fil de soie du clair de lune | Moonbeam Silk | 12934-moonbeam-silk.png | ui/icon/021000/021669_hr1.tex
+  ID 29650 | Fil de soie du clair de lune d'affinage | Oddly Specific Moonbeam Silk | 29650-oddly-specific-moonbeam-silk.png | ui/icon/021000/021669_hr1.tex
+  ID 36221 | Fil de soie de Thavnair | Thavnairian Thread | 36221-thavnairian-thread.png | ui/icon/021000/021669_hr1.tex
+
