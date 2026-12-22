@@ -1,0 +1,135 @@
+/* Nouvelle Boutique : palette et typographie du livre OWD, sans toucher
+   au CSS de la fiche ni à celui de la boutique historique. */
+#owd-nouvelle-boutique {
+  color: var(--ink);
+  margin: 0 auto;
+  max-width: 50rem;
+}
+#owd-nouvelle-boutique, #owd-nouvelle-boutique * { box-sizing: border-box; }
+#owd-nouvelle-boutique .nb-category {
+  margin: 0 0 .75rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+  background: var(--paper);
+}
+#owd-nouvelle-boutique .nb-category-title {
+  color: var(--sur-bandeau);
+  background: var(--bandeau);
+  margin: 0;
+  padding: .36rem .65rem;
+  text-align: left;
+  font-size: .85rem;
+  line-height: 1.15;
+  font-weight: 750;
+}
+#owd-nouvelle-boutique .nb-subcategory {
+  padding: .45rem .65rem .65rem;
+}
+#owd-nouvelle-boutique .nb-subcategory + .nb-subcategory {
+  border-top: 1px solid var(--trait);
+}
+#owd-nouvelle-boutique .nb-subcategory-title {
+  color: var(--or-titre);
+  margin: .15rem 0 .6rem;
+  padding-bottom: .28rem;
+  border-bottom: 1px solid var(--trait-or);
+  text-align: left;
+  font-size: .72rem;
+  font-weight: 700;
+}
+#owd-nouvelle-boutique .nb-gallery {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(126px, 100%), 1fr));
+  gap: .75rem .45rem;
+  align-items: start;
+}
+#owd-nouvelle-boutique .nb-item {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+#owd-nouvelle-boutique .nb-figure {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+#owd-nouvelle-boutique .nb-portrait {
+  position: relative;
+  width: 84px;
+  height: 128px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--trait);
+}
+#owd-nouvelle-boutique .nb-portrait > img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 84px;
+  height: 128px;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#owd-nouvelle-boutique .nb-background { z-index: 0; }
+#owd-nouvelle-boutique .nb-foreground { z-index: 1; }
+#owd-nouvelle-boutique .nb-name {
+  display: block;
+  margin: .25rem 0 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  color: var(--ink);
+  font-size: .70rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#owd-nouvelle-boutique .nb-error { color: var(--ink); }
+@media screen and (max-width: 40em) {
+  #owd-nouvelle-boutique .nb-subcategory { padding: .4rem; }
+  #owd-nouvelle-boutique .nb-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(min(105px, 100%), 1fr));
+    gap: .6rem .25rem;
+  }
+}
+
+/* Pas de rail vide sur l'écran de catalogue. Sur mobile, le menu Material
+   reste disponible via le hamburger ; sa largeur OWD de 14rem exige une
+   translation relative à sa largeur réelle pour qu'il ne masque aucun item. */
+body:has(#owd-nouvelle-boutique) .md-content {
+  padding-left: 0 !important;
+}
+@media screen and (min-width: 76.25em) {
+  body:has(#owd-nouvelle-boutique) .md-sidebar--primary {
+    display: none !important;
+  }
+}
+@media screen and (max-width: 76.249em) {
+  body:has(#owd-nouvelle-boutique) .md-sidebar--primary {
+    left: 0 !important;
+    max-width: 84vw;
+    transform: translateX(-100%) !important;
+  }
+  body:has(#owd-nouvelle-boutique) #__drawer:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(0) !important;
+  }
+}

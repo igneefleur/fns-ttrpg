@@ -1,0 +1,613 @@
+﻿OWD — TEXTILES : SOURCES ET DOUBLONS
+32 actifs ; 1 image Fauconnier en réserve (hors boutique).
+Source : FINAL FANTASY XIV — icônes originales téléchargées via XIVAPI v2.
+Comparaison : les 300 PNG sources ont été décodés en ARGB 32 bits ; mêmes dimensions et mêmes pixels (SHA-256 des pixels). Les doublons ci-dessous incluent ceux écartés lors du tri initial.
+Images de travail : PNG 84 × 128 avec alpha, détourage par silhouette, source 80 × 80 redimensionnée à 72 × 72 et centrée ; aucun fond intégré.
+Les fichiers originaux sont archivés dans FFXIV-textiles-sources (espace de travail OWD, hors dépôt) ; les URL ci-dessous permettent de les retrouver. Le Fauconnier reste archivé hors boutique.
+Les noms français ci-dessous proviennent du manifeste de téléchargement corrigé, et ne sont pas renommés librement.
+
+============================================================================
+[ACTIF] Étoffe de chanvre — ID 5324
+PNG OWD : 5324-undyed-hempen-cloth.png
+Source originale : 5324-undyed-hempen-cloth.png
+Nom EN : Undyed Hempen Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021601_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021601_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/5324?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:588BBD5389C9ED33C1CC5A42E651224E9FBEE357FB1FBE4ED2F3F8DF8A72E29A
+Doublons : 4 autre(s) item(s) ayant exactement cette image.
+  ID 5324 | Étoffe de chanvre | Undyed Hempen Cloth [représentant]
+    5324-undyed-hempen-cloth.png | ui/icon/021000/021601_hr1.tex | tri : Tissu
+  ID 19974 | Étoffe d'akaso | Bloodhempen Cloth
+    19974-bloodhempen-cloth.png | ui/icon/021000/021601_hr1.tex | tri : Tissu
+  ID 22414 | Coton thavnairois | Thavnairian Cotton
+    22414-thavnairian-cotton.png | ui/icon/021000/021601_hr1.tex | tri : Tissu
+  ID 27762 | Étoffe de coton de la halle | Multifaceted Cotton Cloth
+    27762-multifaceted-cotton-cloth.png | ui/icon/021000/021601_hr1.tex | tri : Tissu
+  ID 44032 | Étoffe de serge de rroneek | Rroneek Serge
+    44032-rroneek-serge.png | ui/icon/021000/021601_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de coton — ID 5325
+PNG OWD : 5325-undyed-cotton-cloth.png
+Source originale : 5325-undyed-cotton-cloth.png
+Nom EN : Undyed Cotton Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021602_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021602_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/5325?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:A08A2F27D625B6BE766314CCB65271021FF60D2F5AB476E223BE96CD1CA75C8D
+Doublons : 5 autre(s) item(s) ayant exactement cette image.
+  ID 5325 | Étoffe de coton | Undyed Cotton Cloth [représentant]
+    5325-undyed-cotton-cloth.png | ui/icon/021000/021602_hr1.tex | tri : Tissu
+  ID 7025 | Canevas de coton | Cotton Canvas
+    7025-cotton-canvas.png | ui/icon/021000/021602_hr1.tex | tri : Tissu
+  ID 8027 | Coton imperméable | Waterproof Cotton Cloth
+    8027-waterproof-cotton-cloth.png | ui/icon/021000/021602_hr1.tex | tri : Tissu
+  ID 19977 | Étoffe de rubicoton | Ruby Cotton Cloth
+    19977-ruby-cotton-cloth.png | ui/icon/021000/021602_hr1.tex | tri : Tissu
+  ID 24254 | Étoffe de coton poussière de comète | Stardust Cotton Cloth
+    24254-stardust-cotton-cloth.png | ui/icon/021000/021602_hr1.tex | tri : Tissu
+  ID 27751 | Étoffe de coton pixie | Pixie Cotton
+    27751-pixie-cotton.png | ui/icon/021000/021602_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de veloutine — ID 5326
+PNG OWD : 5326-undyed-velveteen.png
+Source originale : 5326-undyed-velveteen.png
+Nom EN : Undyed Velveteen
+Chemin de l'icône FFXIV : ui/icon/021000/021604_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021604_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/5326?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:9A82732E372E23B2C197D2D9EFD98847071871689A8D2CF28E8EBDEBA344E00D
+Doublons : 2 autre(s) item(s) ayant exactement cette image.
+  ID 5326 | Étoffe de veloutine | Undyed Velveteen [représentant]
+    5326-undyed-velveteen.png | ui/icon/021000/021604_hr1.tex | tri : Tissu
+  ID 7795 | Étoffe de taffetas | Taffeta Cloth
+    7795-taffeta-cloth.png | ui/icon/021000/021604_hr1.tex | tri : Tissu
+  ID 9362 | Veloutine d'Arachne | Arachne Velveteen
+    9362-arachne-velveteen.png | ui/icon/021000/021604_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de lin — ID 5327
+PNG OWD : 5327-undyed-linen.png
+Source originale : 5327-undyed-linen.png
+Nom EN : Undyed Linen
+Chemin de l'icône FFXIV : ui/icon/021000/021605_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021605_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/5327?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:B1304B67A44DAFEDCB8C0595ED847D427784E59921447D98F1070592A4FF0762
+Doublons : 6 autre(s) item(s) ayant exactement cette image.
+  ID 5327 | Étoffe de lin | Undyed Linen [représentant]
+    5327-undyed-linen.png | ui/icon/021000/021605_hr1.tex | tri : Tissu
+  ID 7026 | Canevas de lin | Linen Canvas
+    7026-linen-canvas.png | ui/icon/021000/021605_hr1.tex | tri : Tissu
+  ID 12590 | Étoffe de ramie | Ramie Cloth
+    12590-ramie-cloth.png | ui/icon/021000/021605_hr1.tex | tri : Tissu
+  ID 13748 | Étoffe des nuages | Cloud Cloth
+    13748-cloud-cloth.png | ui/icon/021000/021605_hr1.tex | tri : Tissu
+  ID 19992 | Étoffe de crêpe domien | Doman Weave
+    19992-doman-weave.png | ui/icon/021000/021605_hr1.tex | tri : Tissu
+  ID 27745 | Étoffe de lin blanc | Bright Linen Cloth
+    27745-bright-linen-cloth.png | ui/icon/021000/021605_hr1.tex | tri : Tissu
+  ID 46261 | Étoffe de lin léger | Summerlight Linen
+    46261-summerlight-linen.png | ui/icon/021000/021605_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de laine — ID 5328
+PNG OWD : 5328-undyed-woolen-cloth.png
+Source originale : 5328-undyed-woolen-cloth.png
+Nom EN : Undyed Woolen Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021606_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021606_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/5328?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:044C56693950BD458A653F0AB984AC26A822C0E4B3857167F123479F2FD57D06
+Doublons : 5 autre(s) item(s) ayant exactement cette image.
+  ID 5328 | Étoffe de laine | Undyed Woolen Cloth [représentant]
+    5328-undyed-woolen-cloth.png | ui/icon/021000/021606_hr1.tex | tri : Tissu
+  ID 7609 | Étoffe de cachemire | Cashmere Cloth
+    7609-cashmere-cloth.png | ui/icon/021000/021606_hr1.tex | tri : Tissu
+  ID 12591 | Étoffe de ramie sacrée | Hallowed Ramie Cloth
+    12591-hallowed-ramie-cloth.png | ui/icon/021000/021606_hr1.tex | tri : Tissu
+  ID 16906 | Fil de laine peignée | Wool Top
+    16906-wool-top.png | ui/icon/021000/021606_hr1.tex | tri : Ecarte
+  ID 19983 | Étoffe de serge des steppes | Steppe Serge
+    19983-steppe-serge.png | ui/icon/021000/021606_hr1.tex | tri : Tissu
+  ID 27754 | Étoffe de laine d'ovim | Ovim Wool
+    27754-ovim-wool.png | ui/icon/021000/021606_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de feutre — ID 5329
+PNG OWD : 5329-undyed-felt.png
+Source originale : 5329-undyed-felt.png
+Nom EN : Undyed Felt
+Chemin de l'icône FFXIV : ui/icon/021000/021607_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021607_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/5329?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:81C191BD98756BCF58FFA0C8CE86231B690A19C737B493B97E423F96DFDE9D86
+Doublons : 4 autre(s) item(s) ayant exactement cette image.
+  ID 5329 | Étoffe de feutre | Undyed Felt [représentant]
+    5329-undyed-felt.png | ui/icon/021000/021607_hr1.tex | tri : Tissu
+  ID 7027 | Isolant en feutre | Felt Lining
+    7027-felt-lining.png | ui/icon/021000/021607_hr1.tex | tri : Ecarte
+  ID 19980 | Étoffe de kudzu | Kudzu Cloth
+    19980-kudzu-cloth.png | ui/icon/021000/021607_hr1.tex | tri : Tissu
+  ID 36209 | Étoffe de serge d'almasty | Almasty Serge
+    36209-almasty-serge.png | ui/icon/021000/021607_hr1.tex | tri : Tissu
+  ID 37829 | Étoffe de kudzu blanc | Palebloom Kudzu Cloth
+    37829-palebloom-kudzu-cloth.png | ui/icon/021000/021607_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de robe — ID 7771
+PNG OWD : 7771-dress-material.png
+Source originale : 7771-dress-material.png
+Nom EN : Dress Material
+Chemin de l'icône FFXIV : ui/icon/023000/023253_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023253_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/7771?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:98897AC8D61A9AF5779FB8CCBB208ACB71FF514ABB163AACDD121E77D86AD37C
+Doublons : 0 autre(s) item(s) ayant exactement cette image.
+  ID 7771 | Étoffe de robe | Dress Material [représentant]
+    7771-dress-material.png | ui/icon/023000/023253_hr1.tex | tri : Cas particulier
+
+============================================================================
+[ACTIF] Étoffe de coton imperméable — ID 7772
+PNG OWD : 7772-mariner-cotton-cloth.png
+Source originale : 7772-mariner-cotton-cloth.png
+Nom EN : Mariner Cotton Cloth
+Chemin de l'icône FFXIV : ui/icon/023000/023153_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023153_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/7772?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:EB91C6E583F3255C6877504F8D467AA6CA9A2F509FF73C7E03E1CFA700EDE8A8
+Doublons : 1 autre(s) item(s) ayant exactement cette image.
+  ID 7772 | Étoffe de coton imperméable | Mariner Cotton Cloth [représentant]
+    7772-mariner-cotton-cloth.png | ui/icon/023000/023153_hr1.tex | tri : Tissu
+  ID 39714 | Coton hannois | Hannish Cotton
+    39714-hannish-cotton.png | ui/icon/023000/023153_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Camelot — ID 10105
+PNG OWD : 10105-camlet.png
+Source originale : 10105-camlet.png
+Nom EN : Camlet
+Chemin de l'icône FFXIV : ui/icon/023000/023152_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023152_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/10105?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:4F7F4E9F8600EADFE9360A75D9CC312006FCA3B5D285052B0344693F058FC2EF
+Doublons : 1 autre(s) item(s) ayant exactement cette image.
+  ID 9529 | Vieux tissu sale | Stained Cloth
+    9529-stained-cloth.png | ui/icon/023000/023152_hr1.tex | tri : Ecarte
+  ID 10105 | Camelot | Camlet [représentant]
+    10105-camlet.png | ui/icon/023000/023152_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe arc-en-ciel — ID 12588
+PNG OWD : 12588-rainbow-cloth.png
+Source originale : 12588-rainbow-cloth.png
+Nom EN : Rainbow Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021617_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021617_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/12588?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:8E34F6730D53CB4EB0F7C426985621949A6CDA8086D174613CCB3BD2FF247F49
+Doublons : 5 autre(s) item(s) ayant exactement cette image.
+  ID 12588 | Étoffe arc-en-ciel | Rainbow Cloth [représentant]
+    12588-rainbow-cloth.png | ui/icon/021000/021617_hr1.tex | tri : Tissu
+  ID 23375 | Tissu d'hédoniste | Cloth Cointe Quaint
+    23375-cloth-cointe-quaint.png | ui/icon/021000/021617_hr1.tex | tri : Tissu
+  ID 23377 | Batiste de créateur de mode | Boutique Batiste
+    23377-boutique-batiste.png | ui/icon/021000/021617_hr1.tex | tri : Tissu
+  ID 27757 | Étoffe de coton nain | Dwarven Cotton
+    27757-dwarven-cotton.png | ui/icon/021000/021617_hr1.tex | tri : Tissu
+  ID 39770 | Tissu imperméable des merveilles | Select Waterproof Cloth
+    39770-select-waterproof-cloth.png | ui/icon/021000/021617_hr1.tex | tri : Ecarte
+  ID 44029 | Étoffe de cotonneige | Snow Cotton Cloth
+    44029-snow-cotton-cloth.png | ui/icon/021000/021617_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe arc-en-ciel sacrée — ID 12589
+PNG OWD : 12589-holy-rainbow-cloth.png
+Source originale : 12589-holy-rainbow-cloth.png
+Nom EN : Holy Rainbow Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021618_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021618_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/12589?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:B0CAC2626698376563FC01AF658FA5AF2C19CB972E821E7C155A98629055B44C
+Doublons : 2 autre(s) item(s) ayant exactement cette image.
+  ID 12589 | Étoffe arc-en-ciel sacrée | Holy Rainbow Cloth [représentant]
+    12589-holy-rainbow-cloth.png | ui/icon/021000/021618_hr1.tex | tri : Tissu
+  ID 31114 | Étoffe de laine d'affinage | Oddly Specific Undyed Woolen Cloth
+    31114-oddly-specific-undyed-woolen-cloth.png | ui/icon/021000/021618_hr1.tex | tri : Ecarte
+  ID 39589 | Étoffe Hagnos | Hagnos Cloth
+    39589-hagnos-cloth.png | ui/icon/021000/021618_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de feutre chimérique — ID 12592
+PNG OWD : 12592-chimerical-felt.png
+Source originale : 12592-chimerical-felt.png
+Nom EN : Chimerical Felt
+Chemin de l'icône FFXIV : ui/icon/021000/021619_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021619_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/12592?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:0728D8665BF0E3C2C7F9FF7C3BB4F242CD57C99E02CDCAAD00DB8FF1D0F254E9
+Doublons : 4 autre(s) item(s) ayant exactement cette image.
+  ID 12592 | Étoffe de feutre chimérique | Chimerical Felt [représentant]
+    12592-chimerical-felt.png | ui/icon/021000/021619_hr1.tex | tri : Tissu
+  ID 28908 | Étoffe de Cielacier | Skysteel Cloth
+    28908-skysteel-cloth.png | ui/icon/021000/021619_hr1.tex | tri : Tissu
+  ID 29961 | Étoffe de grémil | Duskcourt Cloth
+    29961-duskcourt-cloth.png | ui/icon/021000/021619_hr1.tex | tri : Tissu
+  ID 41251 | Étoffe de grémil des merveilles | Select Duskcourt Cloth
+    41251-select-duskcourt-cloth.png | ui/icon/021000/021619_hr1.tex | tri : Ecarte
+  ID 50831 | Velour de voyance | Fortune-teller's Velvet
+    50831-fortune-teller-s-velvet.png | ui/icon/021000/021619_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de soie astrale — ID 12593
+PNG OWD : 12593-astral-silk.png
+Source originale : 12593-astral-silk.png
+Nom EN : Astral Silk
+Chemin de l'icône FFXIV : ui/icon/021000/021620_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021620_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/12593?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:EE6756E293A2882C10B7C584B91F7B39B47848B7BBA2B4AFA38EDC0D0A108078
+Doublons : 3 autre(s) item(s) ayant exactement cette image.
+  ID 12593 | Étoffe de soie astrale | Astral Silk [représentant]
+    12593-astral-silk.png | ui/icon/021000/021620_hr1.tex | tri : Tissu
+  ID 16707 | Velours étoilé | Star Velvet
+    16707-star-velvet.png | ui/icon/021000/021620_hr1.tex | tri : Tissu
+  ID 27760 | Étoffe mousseuse | Ethereal Silk
+    27760-ethereal-silk.png | ui/icon/021000/021620_hr1.tex | tri : Tissu
+  ID 36212 | Velours de Caean | AR-Caean Velvet
+    36212-ar-caean-velvet.png | ui/icon/021000/021620_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe primordiale — ID 14152
+PNG OWD : 14152-eikon-cloth.png
+Source originale : 14152-eikon-cloth.png
+Nom EN : Eikon Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021621_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021621_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/14152?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:5703A57E2C6498E3FBC71224035CA965A6FBEB3F61E23ABB880708080D1590A9
+Doublons : 4 autre(s) item(s) ayant exactement cette image.
+  ID 14152 | Étoffe primordiale | Eikon Cloth [représentant]
+    14152-eikon-cloth.png | ui/icon/021000/021621_hr1.tex | tri : Tissu
+  ID 19124 | Étole de Lakshmi | Blissful Shroud
+    19124-blissful-shroud.png | ui/icon/021000/021621_hr1.tex | tri : Ecarte
+  ID 29658 | Velours d'affinage | Oddly Specific Velvet
+    29658-oddly-specific-velvet.png | ui/icon/021000/021621_hr1.tex | tri : Ecarte
+  ID 37488 | Fibre ludodromique | Exciting Fiber
+    37488-exciting-fiber.png | ui/icon/021000/021621_hr1.tex | tri : Tissu
+  ID 49217 | Étoffe de lin d'Urqopacha | Urqopacha Linen
+    49217-urqopacha-linen.png | ui/icon/021000/021621_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de L'Écume des cieux — ID 17568
+PNG OWD : 17568-stormcloud-cotton-cloth.png
+Source originale : 17568-stormcloud-cotton-cloth.png
+Nom EN : Stormcloud Cotton Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021611_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021611_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/17568?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:D81D587305B3058C6BCA668646D35747713DA1E9F0D097684643073E23E3D3A5
+Doublons : 1 autre(s) item(s) ayant exactement cette image.
+  ID 17568 | Étoffe de L'Écume des cieux | Stormcloud Cotton Cloth [représentant]
+    17568-stormcloud-cotton-cloth.png | ui/icon/021000/021611_hr1.tex | tri : Tissu
+  ID 31106 | Étoffe d'affinage | Oddly Specific Cloth
+    31106-oddly-specific-cloth.png | ui/icon/021000/021611_hr1.tex | tri : Ecarte
+
+============================================================================
+[ACTIF] Flanelle — ID 17574
+PNG OWD : 17574-flannel.png
+Source originale : 17574-flannel.png
+Nom EN : Flannel
+Chemin de l'icône FFXIV : ui/icon/021000/021614_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021614_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/17574?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:81C524D2F0F52750D1B7146577EB74CBCC651629F3A273F58C044A9BFFE6EE46
+Doublons : 0 autre(s) item(s) ayant exactement cette image.
+  ID 17574 | Flanelle | Flannel [représentant]
+    17574-flannel.png | ui/icon/021000/021614_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de doublesoie — ID 19987
+PNG OWD : 19987-twinsilk.png
+Source originale : 19987-twinsilk.png
+Nom EN : Twinsilk
+Chemin de l'icône FFXIV : ui/icon/021000/021608_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021608_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/19987?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:F6759C956013455A16F1BBFC352A3868808ED4314FEDCA322D8DBA22B4EA8BFD
+Doublons : 14 autre(s) item(s) ayant exactement cette image.
+  ID 5330 | Étoffe de soie vanya | Vanya Silk
+    5330-vanya-silk.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 7028 | Étoffe de soie sylphe | Sylphic Silk
+    7028-sylphic-silk.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 7617 | Brocart en argent | Silver Brocade
+    7617-silver-brocade.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 8026 | Étoffe de soie brume | Mist Silk
+    8026-mist-silk.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 8037 | Brocart fin en argent | Intricate Silver Brocade
+    8037-intricate-silver-brocade.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 12646 | Étoffe de soie de Thavnair | Thavnairian Silk
+    12646-thavnairian-silk.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 13744 | Étoffe de soie des vents | Wind Silk
+    13744-wind-silk.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 19987 | Étoffe de doublesoie | Twinsilk [représentant]
+    19987-twinsilk.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 20270 | Étoffe de soie fine de Nagxia | Nagxian Silk
+    20270-nagxian-silk.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 21205 | Étoffe de laine épaisse de Radz-at-Han | Hannish Wool
+    21205-hannish-wool.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 24804 | Étoffe de coton hydrophobe | Waterproof Cloth
+    24804-waterproof-cloth.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 27748 | Étoffe de soie iridescente | Iridescent Silk
+    27748-iridescent-silk.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 36210 | Étoffe de lin boréal | Snow Linen
+    36210-snow-linen.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 40700 | Coton marracos | Malake Karpasos
+    40700-malake-karpasos.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+  ID 44030 | Étoffe de lin des montagnes | Mountain Linen
+    44030-mountain-linen.png | ui/icon/021000/021608_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de laine épaisse thavnairoise — ID 21206
+PNG OWD : 21206-thavnairian-wool.png
+Source originale : 21206-thavnairian-wool.png
+Nom EN : Thavnairian Wool
+Chemin de l'icône FFXIV : ui/icon/021000/021613_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021613_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/21206?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:5FA3C4C27FDCE305B4630A03755B0BF7B435B680A189F7981F6F6196BF158F94
+Doublons : 0 autre(s) item(s) ayant exactement cette image.
+  ID 21206 | Étoffe de laine épaisse thavnairoise | Thavnairian Wool [représentant]
+    21206-thavnairian-wool.png | ui/icon/021000/021613_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe oronir — ID 23371
+PNG OWD : 23371-oroniri-cloth.png
+Source originale : 23371-oroniri-cloth.png
+Nom EN : Oroniri Cloth
+Chemin de l'icône FFXIV : ui/icon/023000/023155_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023155_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/23371?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:2468F55A0DC408DDBAE5E6FED6DEE58C81C2537169C94ACE63885C0E8A3A7133
+Doublons : 1 autre(s) item(s) ayant exactement cette image.
+  ID 23371 | Étoffe oronir | Oroniri Cloth [représentant]
+    23371-oroniri-cloth.png | ui/icon/023000/023155_hr1.tex | tri : Tissu
+  ID 38686 | Ludocuir | Exciting Leather
+    38686-exciting-leather.png | ui/icon/023000/023155_hr1.tex | tri : Ecarte
+
+============================================================================
+[ACTIF] Étoffe de damas — ID 24816
+PNG OWD : 24816-damascene-cloth.png
+Source originale : 24816-damascene-cloth.png
+Nom EN : Damascene Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021622_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021622_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/24816?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:10EA2D42FCEA147A7E90F89D316CD9553DBD05DD4E2F169A664181E9F0784C9C
+Doublons : 4 autre(s) item(s) ayant exactement cette image.
+  ID 19990 | Étoffe de coutil indigo | Rhea Cloth
+    19990-rhea-cloth.png | ui/icon/021000/021622_hr1.tex | tri : Tissu
+  ID 24816 | Étoffe de damas | Damascene Cloth [représentant]
+    24816-damascene-cloth.png | ui/icon/021000/021622_hr1.tex | tri : Tissu
+  ID 31755 | Étoffe de coutil indigo d'affinage final | Oddly Delicate Rhea Cloth
+    31755-oddly-delicate-rhea-cloth.png | ui/icon/021000/021622_hr1.tex | tri : Ecarte
+  ID 44033 | Étoffe de soie des Prés fulgurants | Thunderyards Silk
+    44033-thunderyards-silk.png | ui/icon/021000/021622_hr1.tex | tri : Tissu
+  ID 45579 | Étoffe de damas royal | Royal Damask
+    45579-royal-damask.png | ui/icon/021000/021622_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe des eaux méridionales — ID 31091
+PNG OWD : 31091-seacloth.png
+Source originale : 31091-seacloth.png
+Nom EN : Seacloth
+Chemin de l'icône FFXIV : ui/icon/021000/021612_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021612_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/31091?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:0E7CC98D155AA49304DA1D9B9188338972AD92D22F40EA008042D7BA8D5A88C8
+Doublons : 3 autre(s) item(s) ayant exactement cette image.
+  ID 9517 | Étoffe antique parfaite | Perfect Cloth
+    9517-perfect-cloth.png | ui/icon/021000/021612_hr1.tex | tri : Ecarte
+  ID 31091 | Étoffe des eaux méridionales | Seacloth [représentant]
+    31091-seacloth.png | ui/icon/021000/021612_hr1.tex | tri : Tissu
+  ID 44132 | Étoffe antique turalienne | Timeless Turali Cloth
+    44132-timeless-turali-cloth.png | ui/icon/021000/021612_hr1.tex | tri : Tissu
+  ID 50830 | Tissu de héraut mythique | Cloth of Legend
+    50830-cloth-of-legend.png | ui/icon/021000/021612_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de mûrier à papier — ID 36208
+PNG OWD : 36208-dark-hempen-cloth.png
+Source originale : 36208-dark-hempen-cloth.png
+Nom EN : Dark Hempen Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021609_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021609_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/36208?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:9BE8738D974A01444080B32729AF6843DEACD6853CF8F6DFB84323BD6454A4CB
+Doublons : 2 autre(s) item(s) ayant exactement cette image.
+  ID 22493 | Étoffe de lin hingashien | True Linen
+    22493-true-linen.png | ui/icon/021000/021609_hr1.tex | tri : Tissu
+  ID 23209 | Lambeau du kimono de Tsukuyomi | Celestial Kimono Remnant
+    23209-celestial-kimono-remnant.png | ui/icon/021000/021609_hr1.tex | tri : Ecarte
+  ID 36208 | Étoffe de mûrier à papier | Dark Hempen Cloth [représentant]
+    36208-dark-hempen-cloth.png | ui/icon/021000/021609_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de moko vermillon — ID 36211
+PNG OWD : 36211-scarlet-moko-cloth.png
+Source originale : 36211-scarlet-moko-cloth.png
+Nom EN : Scarlet Moko Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021680_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021680_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/36211?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:950F8099729A6B19B2F0326A586F8F74E79C654FF71A1C73A535EF0AA07F223C
+Doublons : 2 autre(s) item(s) ayant exactement cette image.
+  ID 36211 | Étoffe de moko vermillon | Scarlet Moko Cloth [représentant]
+    36211-scarlet-moko-cloth.png | ui/icon/021000/021680_hr1.tex | tri : Tissu
+  ID 38753 | Étoffe de moko vermillon des merveilles | Select Scarlet Moko Cloth
+    38753-select-scarlet-moko-cloth.png | ui/icon/021000/021680_hr1.tex | tri : Ecarte
+  ID 45978 | Étoffe de poils de Diatryma | Diatryma Felt
+    45978-diatryma-felt.png | ui/icon/021000/021680_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de soie dorée — ID 36213
+PNG OWD : 36213-golden-silk.png
+Source originale : 36213-golden-silk.png
+Nom EN : Golden Silk
+Chemin de l'icône FFXIV : ui/icon/021000/021623_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021623_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/36213?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:7BD125DC8520C4D95759EA6CE795507E8B012973601426ADC13460C4D9EDD9A4
+Doublons : 1 autre(s) item(s) ayant exactement cette image.
+  ID 32937 | Étoffe de gardénia | Saffron Cloth
+    32937-saffron-cloth.png | ui/icon/021000/021623_hr1.tex | tri : Tissu
+  ID 36213 | Étoffe de soie dorée | Golden Silk [représentant]
+    36213-golden-silk.png | ui/icon/021000/021623_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe du bonheur — ID 36628
+PNG OWD : 36628-cloth-of-happiness.png
+Source originale : 36628-cloth-of-happiness.png
+Nom EN : Cloth of Happiness
+Chemin de l'icône FFXIV : ui/icon/021000/021610_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021610_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/36628?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:F36486BD1D6E95EFE4569F273A3DA12CB7F939FA32EAF89C4591CF56C602628E
+Doublons : 3 autre(s) item(s) ayant exactement cette image.
+  ID 14931 | Tissu ancien | Antique Rug
+    14931-antique-rug.png | ui/icon/021000/021610_hr1.tex | tri : Ecarte
+  ID 21083 | Fibre mhigoise | Ala Mhigan Burdet
+    21083-ala-mhigan-burdet.png | ui/icon/021000/021610_hr1.tex | tri : Tissu
+  ID 22464 | Tissu mhigois | Ala Mhigan Weave
+    22464-ala-mhigan-weave.png | ui/icon/021000/021610_hr1.tex | tri : Tissu
+  ID 36628 | Étoffe du bonheur | Cloth of Happiness [représentant]
+    36628-cloth-of-happiness.png | ui/icon/021000/021610_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de myrica — ID 37834
+PNG OWD : 37834-bayberry-cloth.png
+Source originale : 37834-bayberry-cloth.png
+Nom EN : Bayberry Cloth
+Chemin de l'icône FFXIV : ui/icon/021000/021684_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021684_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/37834?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:7979E4EB8FEC20B7CE2DA399C1008194E780911E5D0D6F08686615B7442A0F21
+Doublons : 0 autre(s) item(s) ayant exactement cette image.
+  ID 37834 | Étoffe de myrica | Bayberry Cloth [représentant]
+    37834-bayberry-cloth.png | ui/icon/021000/021684_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Toile en tissu tous temps — ID 38684
+PNG OWD : 38684-weatherproof-cloth.png
+Source originale : 38684-weatherproof-cloth.png
+Nom EN : Weatherproof Cloth
+Chemin de l'icône FFXIV : ui/icon/023000/023158_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023158_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/38684?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:32B056B77B124BA7BBD6AA41C691B203BF66F515B391B7884DAFE7A3264AB9CE
+Doublons : 0 autre(s) item(s) ayant exactement cette image.
+  ID 38684 | Toile en tissu tous temps | Weatherproof Cloth [représentant]
+    38684-weatherproof-cloth.png | ui/icon/023000/023158_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Coton grenat — ID 39720
+PNG OWD : 39720-garnet-cotton.png
+Source originale : 39720-garnet-cotton.png
+Nom EN : Garnet Cotton
+Chemin de l'icône FFXIV : ui/icon/021000/021615_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021615_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/39720?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:2BA39AFD2AF7786D0A380CE2F99B845281B6D53D2D4D365007C043DC1A8126B9
+Doublons : 5 autre(s) item(s) ayant exactement cette image.
+  ID 5331 | Matériaux pour bonnet onirique | Dream Hat Materials
+    5331-dream-hat-materials.png | ui/icon/021000/021615_hr1.tex | tri : Ecarte
+  ID 5332 | Matériaux pour tunique onirique | Dream Tunic Materials
+    5332-dream-tunic-materials.png | ui/icon/021000/021615_hr1.tex | tri : Ecarte
+  ID 10120 | Toile enduite éthéréenne | Magicked Oilcloth
+    10120-magicked-oilcloth.png | ui/icon/021000/021615_hr1.tex | tri : Tissu
+  ID 22463 | Étoffe de lin bénit | Holy Linen
+    22463-holy-linen.png | ui/icon/021000/021615_hr1.tex | tri : Tissu
+  ID 33869 | Étoffe des nouvelles frontières | Frontier Cloth
+    33869-frontier-cloth.png | ui/icon/021000/021615_hr1.tex | tri : Tissu
+  ID 39720 | Coton grenat | Garnet Cotton [représentant]
+    39720-garnet-cotton.png | ui/icon/021000/021615_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Étoffe de coton des îles — ID 44150
+PNG OWD : 44150-blackseed-cotton-cloth.png
+Source originale : 44150-blackseed-cotton-cloth.png
+Nom EN : Blackseed Cotton Cloth
+Chemin de l'icône FFXIV : ui/icon/023000/023252_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023252_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/44150?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:7633149E0F6F0C10CFFDFAF2B23512F06639A70739BC4D077EC6F2E9CD722CB1
+Doublons : 1 autre(s) item(s) ayant exactement cette image.
+  ID 20272 | Étoffe de toile dàoshi | Taoist's Wool
+    20272-taoist-s-wool.png | ui/icon/023000/023252_hr1.tex | tri : Tissu
+  ID 44150 | Étoffe de coton des îles | Blackseed Cotton Cloth [représentant]
+    44150-blackseed-cotton-cloth.png | ui/icon/023000/023252_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Velours côtelé — ID 45072
+PNG OWD : 45072-corduroy-felt.png
+Source originale : 45072-corduroy-felt.png
+Nom EN : Corduroy Felt
+Chemin de l'icône FFXIV : ui/icon/023000/023151_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023151_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/45072?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:0715DDCB541C59C13D6F6047634127A1D2419E587534CCEC3FA50B2F5119647E
+Doublons : 0 autre(s) item(s) ayant exactement cette image.
+  ID 45072 | Velours côtelé | Corduroy Felt [représentant]
+    45072-corduroy-felt.png | ui/icon/023000/023151_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Tissu molletonné — ID 52630
+PNG OWD : 52630-sweatcloth.png
+Source originale : 52630-sweatcloth.png
+Nom EN : Sweatcloth
+Chemin de l'icône FFXIV : ui/icon/023000/023251_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023251_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/52630?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:3E481E487CD10347113C8DEF771A74B8E62B2667897C06B7E9A090A6768F14A7
+Doublons : 0 autre(s) item(s) ayant exactement cette image.
+  ID 52630 | Tissu molletonné | Sweatcloth [représentant]
+    52630-sweatcloth.png | ui/icon/023000/023251_hr1.tex | tri : Tissu
+
+============================================================================
+[ACTIF] Tissu en twill indigo — ID 52631
+PNG OWD : 52631-indigo-twill-cloth.png
+Source originale : 52631-indigo-twill-cloth.png
+Nom EN : Indigo Twill Cloth
+Chemin de l'icône FFXIV : ui/icon/023000/023154_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023154_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/52631?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:716D1A63A778AEEA44E11829727FDB68B7AAA3AB1BB1C7F3966956388F6306D4
+Doublons : 4 autre(s) item(s) ayant exactement cette image.
+  ID 23372 | Étoffe dotharl | Dotharli Cloth
+    23372-dotharli-cloth.png | ui/icon/023000/023154_hr1.tex | tri : Tissu
+  ID 27975 | Rouleau d'étoffe bleu azur | Indigo Cloth
+    27975-indigo-cloth.png | ui/icon/023000/023154_hr1.tex | tri : Tissu
+  ID 41653 | Étoffe d'athlète | Athletikos Cloth
+    41653-athletikos-cloth.png | ui/icon/023000/023154_hr1.tex | tri : Tissu
+  ID 44031 | Étoffe de sarcenet | Sarcenet Cloth
+    44031-sarcenet-cloth.png | ui/icon/023000/023154_hr1.tex | tri : Tissu
+  ID 52631 | Tissu en twill indigo | Indigo Twill Cloth [représentant]
+    52631-indigo-twill-cloth.png | ui/icon/023000/023154_hr1.tex | tri : Tissu
+
+============================================================================
+[EN RESERVE] Étoffe de chanvre de fauconnier — ID 13746
+PNG OWD : En-reserve/13746-fauconnier.png
+Source originale : 13746-falconer-s-hemp.png
+Nom EN : Falconer's Hemp
+Chemin de l'icône FFXIV : ui/icon/021000/021603_hr1.tex
+URL de l'image : https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021603_hr1.tex&format=png
+Fiche source : https://v2.xivapi.com/api/sheet/Item/13746?fields=Name,Name%40fr,Icon
+Empreinte des pixels : 80x80:81D9CC43CBAF497EB2063052F171077CF03C7203A53A33252EE71479F42ADCC5
+Doublons : 1 autre(s) item(s) ayant exactement cette image.
+  ID 12231 | Canevas de la côte des Adieux | Farreach Canvas
+    12231-farreach-canvas.png | ui/icon/021000/021603_hr1.tex | tri : Tissu
+  ID 13746 | Étoffe de chanvre de fauconnier | Falconer's Hemp [représentant]
+    13746-falconer-s-hemp.png | ui/icon/021000/021603_hr1.tex | tri : Tissu
+

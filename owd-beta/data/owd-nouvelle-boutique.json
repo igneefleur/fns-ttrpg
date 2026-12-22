@@ -1,0 +1,591 @@
+{
+  "version": 1,
+  "fonds": {
+    "rouge": {
+      "img": "assets/objets/background/plateau-rouge.png",
+      "hd": "assets/objets/background/plateau-rouge-hd.png"
+    },
+    "marron": {
+      "img": "assets/objets/background/plateau.png",
+      "hd": "assets/objets/background/plateau-marron-hd.png"
+    }
+  },
+  "equipements": [
+    {
+      "id": "ffxiv:textile:5324",
+      "nom": "Étoffe de chanvre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/5324-undyed-hempen-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5324,
+        "nomOriginal": "Undyed Hempen Cloth",
+        "icone": "ui/icon/021000/021601_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021601_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:5325",
+      "nom": "Étoffe de coton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/5325-undyed-cotton-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5325,
+        "nomOriginal": "Undyed Cotton Cloth",
+        "icone": "ui/icon/021000/021602_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021602_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:5326",
+      "nom": "Étoffe de veloutine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/5326-undyed-velveteen.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5326,
+        "nomOriginal": "Undyed Velveteen",
+        "icone": "ui/icon/021000/021604_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021604_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:5327",
+      "nom": "Étoffe de lin",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/5327-undyed-linen.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5327,
+        "nomOriginal": "Undyed Linen",
+        "icone": "ui/icon/021000/021605_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021605_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:5328",
+      "nom": "Étoffe de laine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/5328-undyed-woolen-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5328,
+        "nomOriginal": "Undyed Woolen Cloth",
+        "icone": "ui/icon/021000/021606_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021606_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:5329",
+      "nom": "Étoffe de feutre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/5329-undyed-felt.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5329,
+        "nomOriginal": "Undyed Felt",
+        "icone": "ui/icon/021000/021607_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021607_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:19987",
+      "nom": "Étoffe de doublesoie",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/19987-twinsilk.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 19987,
+        "nomOriginal": "Twinsilk",
+        "icone": "ui/icon/021000/021608_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021608_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:7771",
+      "nom": "Étoffe de robe",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/7771-dress-material.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 7771,
+        "nomOriginal": "Dress Material",
+        "icone": "ui/icon/023000/023253_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023253_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:7772",
+      "nom": "Étoffe de coton imperméable",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/7772-mariner-cotton-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 7772,
+        "nomOriginal": "Mariner Cotton Cloth",
+        "icone": "ui/icon/023000/023153_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023153_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:10105",
+      "nom": "Camelot",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/10105-camlet.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 10105,
+        "nomOriginal": "Camlet",
+        "icone": "ui/icon/023000/023152_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023152_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:39720",
+      "nom": "Coton grenat",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/39720-garnet-cotton.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 39720,
+        "nomOriginal": "Garnet Cotton",
+        "icone": "ui/icon/021000/021615_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021615_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:12588",
+      "nom": "Étoffe arc-en-ciel",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/12588-rainbow-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 12588,
+        "nomOriginal": "Rainbow Cloth",
+        "icone": "ui/icon/021000/021617_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021617_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:12589",
+      "nom": "Étoffe arc-en-ciel sacrée",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/12589-holy-rainbow-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 12589,
+        "nomOriginal": "Holy Rainbow Cloth",
+        "icone": "ui/icon/021000/021618_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021618_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:12592",
+      "nom": "Étoffe de feutre chimérique",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/12592-chimerical-felt.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 12592,
+        "nomOriginal": "Chimerical Felt",
+        "icone": "ui/icon/021000/021619_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021619_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:12593",
+      "nom": "Étoffe de soie astrale",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/12593-astral-silk.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 12593,
+        "nomOriginal": "Astral Silk",
+        "icone": "ui/icon/021000/021620_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021620_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:14152",
+      "nom": "Étoffe primordiale",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/14152-eikon-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 14152,
+        "nomOriginal": "Eikon Cloth",
+        "icone": "ui/icon/021000/021621_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021621_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:17568",
+      "nom": "Étoffe de L'Écume des cieux",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/17568-stormcloud-cotton-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 17568,
+        "nomOriginal": "Stormcloud Cotton Cloth",
+        "icone": "ui/icon/021000/021611_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021611_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:17574",
+      "nom": "Flanelle",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/17574-flannel.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 17574,
+        "nomOriginal": "Flannel",
+        "icone": "ui/icon/021000/021614_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021614_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:24816",
+      "nom": "Étoffe de damas",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/24816-damascene-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 24816,
+        "nomOriginal": "Damascene Cloth",
+        "icone": "ui/icon/021000/021622_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021622_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:44150",
+      "nom": "Étoffe de coton des îles",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/44150-blackseed-cotton-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 44150,
+        "nomOriginal": "Blackseed Cotton Cloth",
+        "icone": "ui/icon/023000/023252_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023252_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:36628",
+      "nom": "Étoffe du bonheur",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/36628-cloth-of-happiness.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 36628,
+        "nomOriginal": "Cloth of Happiness",
+        "icone": "ui/icon/021000/021610_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021610_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:21206",
+      "nom": "Étoffe de laine épaisse thavnairoise",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/21206-thavnairian-wool.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 21206,
+        "nomOriginal": "Thavnairian Wool",
+        "icone": "ui/icon/021000/021613_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021613_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:36208",
+      "nom": "Étoffe de mûrier à papier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/36208-dark-hempen-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 36208,
+        "nomOriginal": "Dark Hempen Cloth",
+        "icone": "ui/icon/021000/021609_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021609_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:23371",
+      "nom": "Étoffe oronir",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/23371-oroniri-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 23371,
+        "nomOriginal": "Oroniri Cloth",
+        "icone": "ui/icon/023000/023155_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023155_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:52631",
+      "nom": "Tissu en twill indigo",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/52631-indigo-twill-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 52631,
+        "nomOriginal": "Indigo Twill Cloth",
+        "icone": "ui/icon/023000/023154_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023154_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:31091",
+      "nom": "Étoffe des eaux méridionales",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/31091-seacloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 31091,
+        "nomOriginal": "Seacloth",
+        "icone": "ui/icon/021000/021612_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021612_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:36213",
+      "nom": "Étoffe de soie dorée",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/36213-golden-silk.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 36213,
+        "nomOriginal": "Golden Silk",
+        "icone": "ui/icon/021000/021623_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021623_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:36211",
+      "nom": "Étoffe de moko vermillon",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/36211-scarlet-moko-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 36211,
+        "nomOriginal": "Scarlet Moko Cloth",
+        "icone": "ui/icon/021000/021680_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021680_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:37834",
+      "nom": "Étoffe de myrica",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/37834-bayberry-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 37834,
+        "nomOriginal": "Bayberry Cloth",
+        "icone": "ui/icon/021000/021684_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021684_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:38684",
+      "nom": "Toile en tissu tous temps",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/38684-weatherproof-cloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 38684,
+        "nomOriginal": "Weatherproof Cloth",
+        "icone": "ui/icon/023000/023158_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023158_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:45072",
+      "nom": "Velours côtelé",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/45072-corduroy-felt.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 45072,
+        "nomOriginal": "Corduroy Felt",
+        "icone": "ui/icon/023000/023151_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023151_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:textile:52630",
+      "nom": "Tissu molletonné",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Tissus",
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "img": "assets/objets/tissus/52630-sweatcloth.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 52630,
+        "nomOriginal": "Sweatcloth",
+        "icone": "ui/icon/023000/023251_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023251_hr1.tex&format=png"
+      }
+    }
+  ]
+}
