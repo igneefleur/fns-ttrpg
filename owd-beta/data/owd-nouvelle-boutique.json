@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 3,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -585,6 +585,277 @@
         "nomOriginal": "Sweatcloth",
         "icone": "ui/icon/023000/023251_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023251_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:fils:5333",
+      "nom": "Fil de chanvre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fils",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/fils/5333-hempen-yarn.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5333,
+        "nomOriginal": "Hempen Yarn",
+        "nomOriginalFr": "Fil de chanvre",
+        "icone": "ui/icon/021000/021658_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021658_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:fils:5334",
+      "nom": "Fil de coton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fils",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/fils/5334-cotton-yarn.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5334,
+        "nomOriginal": "Cotton Yarn",
+        "nomOriginalFr": "Fil de coton",
+        "icone": "ui/icon/021000/021656_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021656_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:fils:5336",
+      "nom": "Fil de lin",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fils",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/fils/5336-linen-yarn.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5336,
+        "nomOriginal": "Linen Yarn",
+        "nomOriginalFr": "Fil de lin",
+        "icone": "ui/icon/021000/021659_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021659_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:fils:5337",
+      "nom": "Fil de laine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fils",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/fils/5337-woolen-yarn.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5337,
+        "nomOriginal": "Woolen Yarn",
+        "nomOriginalFr": "Fil de laine",
+        "icone": "ui/icon/021000/021660_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021660_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:fils:5338",
+      "nom": "Fil de soie",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fils",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/fils/5338-silk-thread.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5338,
+        "nomOriginal": "Silk Thread",
+        "nomOriginalFr": "Fil de soie",
+        "icone": "ui/icon/021000/021657_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021657_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:fils:12594",
+      "nom": "Fil arc-en-ciel",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fils",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/fils/12594-rainbow-thread.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 12594,
+        "nomOriginal": "Rainbow Thread",
+        "nomOriginalFr": "Fil arc-en-ciel",
+        "icone": "ui/icon/021000/021668_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021668_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:fils:12934",
+      "nom": "Fil de soie du clair de lune",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fils",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/fils/12934-moonbeam-silk.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 12934,
+        "nomOriginal": "Moonbeam Silk",
+        "nomOriginalFr": "Fil de soie du clair de lune",
+        "icone": "ui/icon/021000/021669_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021669_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "ffxiv:lacets:19981",
+      "nom": "Lacet de kudzu",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lacets",
+      "poids": 0.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/lacets/19981-kudzu-thread.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 19981,
+        "nomOriginal": "Kudzu Thread",
+        "nomOriginalFr": "Fibre de kudzu",
+        "icone": "ui/icon/021000/021667_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021667_hr1.tex&format=png"
+      }
+    },
+    {
+      "id": "witcher-twine",
+      "nom": "Ficelle",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lacets",
+      "poids": 0.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/lacets/witcher-twine.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "The Witcher 3",
+        "nomOriginal": "Twine",
+        "url": "https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/junk/twine_64x64.webp",
+        "fichierOriginal": "witcher-twine.webp"
+      }
+    },
+    {
+      "id": "witcher-string",
+      "nom": "Cordon",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lacets",
+      "poids": 0.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/lacets/witcher-string.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "The Witcher 3",
+        "nomOriginal": "String",
+        "url": "https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/junk/string_64x64.webp",
+        "fichierOriginal": "witcher-string.webp"
+      }
+    },
+    {
+      "id": "witcher-leather-straps",
+      "nom": "Lanières de cuir",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lacets",
+      "poids": 0.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/lacets/witcher-leather-straps.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "The Witcher 3",
+        "nomOriginal": "Leather Straps",
+        "url": "https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/leather_straps_64x64.webp",
+        "fichierOriginal": "witcher-leather-straps.webp"
+      }
+    },
+    {
+      "id": "paxdei-cotton-cord",
+      "nom": "Lacet de coton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lacets",
+      "poids": 0.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/lacets/paxdei-cotton-cord.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Pax Dei",
+        "nomOriginal": "Cotton Cord",
+        "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/cotton-cord-icon.png",
+        "fichierOriginal": "paxdei-cotton-cord.png"
+      }
+    },
+    {
+      "id": "paxdei-coarse-leather-string",
+      "nom": "Lacet de cuir grossier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lacets",
+      "poids": 0.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/lacets/paxdei-coarse-leather-string.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Pax Dei",
+        "nomOriginal": "Coarse Leather String",
+        "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/coarse-leather-string-icon.png",
+        "fichierOriginal": "paxdei-coarse-leather-string.png"
+      }
+    },
+    {
+      "id": "paxdei-leather-string",
+      "nom": "Lacet de cuir",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lacets",
+      "poids": 0.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/lacets/paxdei-leather-string.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Pax Dei",
+        "nomOriginal": "Leather String",
+        "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/leather-string-icon.png",
+        "fichierOriginal": "paxdei-leather-string.png"
+      }
+    },
+    {
+      "id": "paxdei-linen-string",
+      "nom": "Lacet de lin",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lacets",
+      "poids": 0.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/lacets/paxdei-linen-string.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Pax Dei",
+        "nomOriginal": "Linen String",
+        "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/linen-string-icon.png",
+        "fichierOriginal": "paxdei-linen-string.png"
       }
     }
   ]
