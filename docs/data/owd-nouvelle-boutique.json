@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -1058,5 +1058,50 @@
         "fichierOriginal": "5085-darksteel-rings.png"
       }
     }
-  ]
+  ],
+  "patrons": {
+    "vetement:couvre_chef": "assets/atelier/patrons/vetement-couvre_chef.svg",
+    "vetement:col": "assets/atelier/patrons/vetement-col.svg",
+    "vetement:passe_montagne": "assets/atelier/patrons/vetement-passe_montagne.svg",
+    "vetement:haut_sans_manches": "assets/atelier/patrons/vetement-haut_sans_manches.svg",
+    "vetement:haut": "assets/atelier/patrons/vetement-haut.svg",
+    "vetement:haut_montant": "assets/atelier/patrons/vetement-haut_montant.svg",
+    "vetement:manche": "assets/atelier/patrons/vetement-manche.svg",
+    "vetement:gant": "assets/atelier/patrons/vetement-gant.svg",
+    "vetement:culotte": "assets/atelier/patrons/vetement-culotte.svg",
+    "vetement:bas": "assets/atelier/patrons/vetement-bas.svg",
+    "vetement:jambiere": "assets/atelier/patrons/vetement-jambiere.svg",
+    "vetement:chaussure": "assets/atelier/patrons/vetement-chaussure.svg",
+    "vetement:cuissarde": "assets/atelier/patrons/vetement-cuissarde.svg",
+    "vetement:body_sans_manches": "assets/atelier/patrons/vetement-body_sans_manches.svg",
+    "vetement:body_manches": "assets/atelier/patrons/vetement-body_manches.svg",
+    "vetement:robe_sans_manches": "assets/atelier/patrons/vetement-robe_sans_manches.svg",
+    "vetement:robe": "assets/atelier/patrons/vetement-robe.svg",
+    "sousvetement:sous_bonnet": "assets/atelier/patrons/sousvetement-sous_bonnet.svg",
+    "sousvetement:cache_cou": "assets/atelier/patrons/sousvetement-cache_cou.svg",
+    "sousvetement:cache_tete": "assets/atelier/patrons/sousvetement-cache_tete.svg",
+    "sousvetement:camisole": "assets/atelier/patrons/sousvetement-camisole.svg",
+    "sousvetement:chemise": "assets/atelier/patrons/sousvetement-chemise.svg",
+    "sousvetement:chemise_montante": "assets/atelier/patrons/sousvetement-chemise_montante.svg",
+    "sousvetement:manchon_bras": "assets/atelier/patrons/sousvetement-manchon_bras.svg",
+    "sousvetement:sous_gant": "assets/atelier/patrons/sousvetement-sous_gant.svg",
+    "sousvetement:culotte": "assets/atelier/patrons/sousvetement-culotte.svg",
+    "sousvetement:braies": "assets/atelier/patrons/sousvetement-braies.svg",
+    "sousvetement:manchon_jambe": "assets/atelier/patrons/sousvetement-manchon_jambe.svg",
+    "sousvetement:chaussette": "assets/atelier/patrons/sousvetement-chaussette.svg",
+    "sousvetement:chausse": "assets/atelier/patrons/sousvetement-chausse.svg",
+    "sousvetement:collant": "assets/atelier/patrons/sousvetement-collant.svg",
+    "sousvetement:body_sans_manches": "assets/atelier/patrons/sousvetement-body_sans_manches.svg",
+    "sousvetement:body_manches": "assets/atelier/patrons/sousvetement-body_manches.svg",
+    "sousvetement:combinaison_sans_manches": "assets/atelier/patrons/sousvetement-combinaison_sans_manches.svg",
+    "sousvetement:combinaison": "assets/atelier/patrons/sousvetement-combinaison.svg",
+    "survetement:echarpe": "assets/atelier/patrons/survetement-echarpe.svg",
+    "survetement:manteau": "assets/atelier/patrons/survetement-manteau.svg",
+    "survetement:cape": "assets/atelier/patrons/survetement-cape.svg",
+    "survetement:pelerine": "assets/atelier/patrons/survetement-pelerine.svg",
+    "survetement:harnais_superieur": "assets/atelier/patrons/survetement-harnais_superieur.svg",
+    "survetement:cuissard": "assets/atelier/patrons/survetement-cuissard.svg",
+    "vetement:casque": "assets/atelier/patrons/vetement-casque.svg",
+    "vetement:bolero": "assets/atelier/patrons/vetement-bolero.svg"
+  }
 }

@@ -78,7 +78,7 @@ Les colonnes bras, main, jambe et pied représentent chacune les deux emplacemen
 
 ## Fabrication
 
-Chaque emplacement couvert comporte de une à trois couches, de l'intérieur vers l'extérieur. Une couche utilise un matériau individuel, une technique compatible et une rigidité. Les côtés gauche et droit sont indépendants. Les couches ne remplacent pas les catégories d'équipement. De futurs arts pourront éventuellement étendre la limite des couches ; cette extension n'est pas encore implémentée.
+Le vêtement comporte une à trois couches complètes, de l’intérieur vers l’extérieur. Le nombre de slots de structure pour chaque couche est la somme des unités des emplacements couverts. Chaque slot textile accepte un tissu de la Nouvelle Boutique ; les autres familles gardent leurs données provisoires. Les couches ne remplacent pas les catégories d’équipement.
 
 ### Quantités de structure
 
@@ -112,11 +112,41 @@ Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraite
 
 Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est ferme lorsqu'il est assemblé sous forme de lamelles pliables ou articulées, et rigide lorsqu'il est constitué de pièces non pliables. Le liège est réservé aux composants comme les semelles. Une cotte de mailles est ferme.
 
+### Fils par type de vêtement
+
+| Type technique | Fils par pièce |
+| --- | ---: |
+| couvre_chef | 1 |
+| masque | 1 |
+| casque | 2 |
+| masque_col | 1 |
+| col | 1 |
+| passe_montagne | 2 |
+| cache_face | 2 |
+| haut_sans_manches | 2 |
+| haut | 3 |
+| haut_montant_sans_manches | 2 |
+| haut_montant | 3 |
+| manche | 1 |
+| bolero | 2 |
+| gant | 1 |
+| gant_montant | 2 |
+| culotte | 1 |
+| bas | 3 |
+| bas_integral | 4 |
+| jambiere | 1 |
+| chaussure | 1 |
+| cuissarde | 2 |
+| body_sans_manches | 3 |
+| body_manches | 4 |
+| robe_sans_manches | 4 |
+| robe | 5 |
+
 ### Assemblage
 
 | Technique | Composant | Règle de quantité |
 | --- | --- | --- |
-| Couture | Fil | Emplacements cousus |
+| Couture | Fil | Fils par type |
 | Laçage | Cordon ou lanière | À définir |
 | Fixation | Rivet, vis ou agrafe | À définir |
 | Collage | Colle | À définir |
@@ -124,7 +154,7 @@ Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; o
 | Emboîtement | — | Aucun |
 | Façonnage | — | Aucun |
 
-La couture nécessite une unité de fil par emplacement utilisant la couture, même lorsque plusieurs couches sont cousues sur cet emplacement. Les autres quantités et masses de composants sont à renseigner provisoirement pour chaque couche ; le calculateur ne les invente pas. Un composant obligatoire ne peut pas être renseigné à zéro ; un apport de soudage facultatif peut l'être. Un calcul incomplet peut être exporté comme brouillon, sans prétendre donner un poids final.
+La couture utilise le nombre de fils fixé pour le type de vêtement, dès qu’au moins une couche est cousue. Le nombre de couches n’augmente pas cette quantité. Pour une paire de pièces latéralisées, doubler la quantité par pièce. Les autres quantités et masses de composants restent provisoires ; un composant obligatoire ne peut pas être nul, sauf le métal d’apport facultatif. Un calcul incomplet peut être exporté comme brouillon.
 
 Chaque pied couvert nécessite exactement une semelle ferme ou rigide, indépendamment du nombre de couches. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la couche ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.
 

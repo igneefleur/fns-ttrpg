@@ -175,3 +175,27 @@ html.night .oa :is(.oa-choice,.oa-slot-choice,.oa-layer-tab)[aria-pressed="true"
   .oa-chart-value {font-size:.65rem;}
   .oa-chart-ticks {font-size:.55rem;}
 }
+
+/* Fabrication v5 : patron indépendant et slots de matériaux communs. */
+.oa .oa-coverage{color:var(--ink-3);font-size:var(--fs-meta)}
+.oa .oa-material-picker{display:flex;align-items:end;gap:.24rem;flex-wrap:wrap}
+.oa .oa-material-picker .oa-field{flex:1 1 8rem}
+.oa .oa-material-picker>.oa-btn{min-height:1.35rem}
+.oa .oa-patron-stage{position:relative;overflow:hidden;padding:.45rem;border:1px solid var(--line-2);border-radius:5px;background:var(--bandeau,#282522);min-height:7rem}
+.oa .oa-patron-background{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;opacity:.29;pointer-events:none}
+.oa .oa-material-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(3.2rem,100%),1fr));gap:.22rem;position:relative;z-index:1}
+.oa .oa-material-cell{position:relative;min-width:0}
+.oa .oa-material-slot{display:flex;width:100%;min-height:3.3rem;flex-direction:column;justify-content:center;align-items:center;padding:.15rem;gap:.1rem;text-align:center;background:var(--card);border:1px solid var(--line-2);border-radius:5px}
+.oa .oa-material-cell.empty .oa-material-slot{background:rgba(255,255,255,.07);color:#fff;border:1px dashed rgba(255,255,255,.38)}
+.oa .oa-material-name{font-size:var(--fs-meta);line-height:1.08;overflow-wrap:anywhere;max-width:100%}
+.oa .oa-slot-plus{font-size:1rem;font-weight:600;line-height:1}
+.oa .oa-material-portrait{position:relative;width:1.55rem;aspect-ratio:84/128;display:block}
+.oa .oa-material-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.oa .oa-material-remove{position:absolute;right:.08rem;top:.08rem;width:.8rem;height:.8rem;padding:0;line-height:1;font-size:.57rem;min-height:0}
+.oa .oa-unfilled{color:var(--danger)!important}
+@media(max-width:480px){.oa .oa-material-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Réserver une zone de lecture du patron, même lorsque tous les slots sont remplis. */
+.oa .oa-patron-stage:not(:has(.oa-patron-background)){min-height:0}
+.oa .oa-patron-stage:has(.oa-patron-background){padding-top:7.8rem}
+.oa .oa-patron-background{inset:.3rem 5% auto;height:7.3rem;opacity:.62}
+.oa .oa-patron-stage:has(.oa-patron-background) .oa-material-slots{z-index:1}
