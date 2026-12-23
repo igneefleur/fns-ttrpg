@@ -69,7 +69,7 @@ Les quantités et compatibilités ci-dessous concernent les vêtements. Les prop
 
 ## Fabrication
 
-Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts (20 pour le corps entier). Chaque emplacement dispose de ses propres cases de structure. En couture et laçage, chaque case accepte au choix du tissu ou de la peau ; les deux peuvent être mélangés. En tricotage, elle accepte un écheveau. Les quantités de structure du tableau restent identiques à titre provisoire.
+Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts (20 pour le corps entier). Chaque emplacement dispose de ses propres cases de structure. En couture et laçage, chaque case accepte au choix du tissu ou de la peau ; les deux peuvent être mélangés. En tricotage, elle accepte un pelote. Les quantités de structure du tableau restent identiques à titre provisoire.
 
 ### Quantités de structure
 
@@ -85,7 +85,7 @@ Le vêtement comporte une seule structure. Le nombre de slots de structure est l
 | Jambe | 2 |
 | Pied | 1 |
 
-Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les masses des peaux et des écheveaux seront définies dans la boutique.
+Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les masses des peaux et des pelotes seront définies dans la boutique.
 
 ### Rigidité
 
@@ -104,8 +104,8 @@ Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraite
 | Emboîtement | — | Aucun |
 | Façonnage | — | Aucun |
 
-Chaque emplacement corporel couvert nécessite un fil pour la couture, ou un lacet et un set d'œillets pour le laçage. Le tricotage utilise directement les écheveaux, sans fil de couture ni lacet supplémentaire. Les autres techniques restent indisponibles.
+Chaque emplacement corporel couvert nécessite un fil pour la couture, ou un lacet et un set d'œillets pour le laçage. Le tricotage utilise directement les pelotes, sans fil de couture ni lacet supplémentaire. Les autres techniques restent indisponibles.
 
 Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.
 
-Les propriétés, masses et volumes des écheveaux et des peaux restent à définir. Les points génériques de qualité et de jet suivent le même barème.
+Les propriétés, masses et volumes des pelotes et des peaux restent à définir. Les points génériques de qualité et de jet suivent le même barème.

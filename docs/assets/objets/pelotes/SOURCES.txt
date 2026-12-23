@@ -1,0 +1,29 @@
+Pelotes : sept illustrations générées pour OWD, fournies par l’utilisateur (PNG originaux déjà transparents). Les images ont été recadrées puis redimensionnées sur un calque transparent de 84 × 128 px, sans incorporer le fond de boutique.
+
+Pelote de chanvre — hemp.png
+PNG original : Engraved hemp yarn ball-1.png
+Référence de couleur : Fil de chanvre — ffxiv:fils:5333 — Square Enix — https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021658_hr1.tex&format=png
+
+Pelote de coton — cotton.png
+PNG original : Ivory cotton thread ball-2.png
+Référence de couleur : Fil de coton — ffxiv:fils:5334 — Square Enix — https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021656_hr1.tex&format=png
+
+Pelote de lin — flax.png
+PNG original : Natural linen yarn ball icon-3.png
+Référence de couleur : Fil de lin — ffxiv:fils:5336 — Square Enix — https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021659_hr1.tex&format=png
+
+Pelote de soie — silk.png
+PNG original : Pearl-toned silk thread icon-4.png
+Référence de couleur : Fil de soie — ffxiv:fils:5338 — Square Enix — https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021657_hr1.tex&format=png
+
+Pelote de laine — wool.png
+PNG original : Warm golden wool ball icon-5.png
+Référence de couleur : Fil de laine — ffxiv:fils:5337 — Square Enix — https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021660_hr1.tex&format=png
+
+Pelote de soie du clair de lune — moonbeam.png
+PNG original : Iridescent Moonbeam Silk Yarn-6.png
+Référence de couleur : Fil de soie du clair de lune — ffxiv:fils:12934 — Square Enix — https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021669_hr1.tex&format=png
+
+Pelote arc-en-ciel — rainbow.png
+PNG original : Opalescent rainbow yarn ball-7.png
+Référence de couleur : Fil arc-en-ciel — ffxiv:fils:12594 — Square Enix — https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021668_hr1.tex&format=png
