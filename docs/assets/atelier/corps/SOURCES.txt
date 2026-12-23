@@ -2,3 +2,28 @@ Bassin — jozlixart — https://tips.clip-studio.com/fr-fr/articles/6714
 Image originale : https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/8fce/1748897/34f98be959aaa758fac84d903da4108b
 Pied gauche et pied droit — Clip Studio TIPS, auteur non identifié — https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/1976/1764501/b415a22116830dc0bdb543fab7e55ff1
 Trait blanc sur transparent ; recadrage, suppression des flèches colorées et vectorisation sans génération de nouvelles lignes. Autorisation de republication à vérifier.
+
+Pied gauche : symetrie horizontale du premier croquis pour corriger la lateralite.
+
+crane.svg — OUKO Digital Art — https://ouko.artstation.com/
+Image originale : https://i.pinimg.com/originals/14/21/3b/14213b78f13697a6c9e2876e4f3e0c96.jpg
+
+visage.svg — Kevinhernandezr — https://tips.clip-studio.com/en-us/articles/3878
+Image originale : https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/a55c/969024/211f5d54c8935683009569485df0fa78
+
+cou.svg — Eridey — https://www.clipstudio.net/how-to-draw/archives/161109
+Image originale : https://www.clipstudio.net/wp-content/uploads/2020/06/0114_003.jpg
+
+main-gauche.svg — Miyuli — https://www.clipstudio.net/how-to-draw/archives/156318
+Image originale : https://www.clipstudio.net/wp-content/uploads/2019/10/0046_005_en-us.jpg
+
+main-droite.svg — Miyuli — https://www.clipstudio.net/how-to-draw/archives/156318
+Image originale : https://www.clipstudio.net/wp-content/uploads/2019/10/0046_005_en-us.jpg
+
+jambe-gauche.svg — Sellenin — https://www.deviantart.com/sellenin/art/Legs-sitting-poses-554310670
+Image originale : https://i.pinimg.com/originals/11/af/1a/11af1a06f20263ca2276b1ffab77a186.jpg
+
+jambe-droite.svg — Sellenin — https://www.deviantart.com/sellenin/art/Legs-sitting-poses-554310670
+Image originale : https://i.pinimg.com/originals/11/af/1a/11af1a06f20263ca2276b1ffab77a186.jpg
+
+Croquis recadrés, annotations colorées supprimées, traits blancs transparents convertis en SVG. Main gauche : miroir de la main droite. J3 : deux poses distinctes. Autorisation de republication et d’adaptation non vérifiée.

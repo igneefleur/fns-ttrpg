@@ -4,7 +4,7 @@ Les quantités et compatibilités ci-dessous concernent les vêtements. Les prop
 
 ## Propriétés
 
-- Chaque tissu de qualité 0 à 10 apporte **5 points génériques par niveau de qualité**. Chaque emplacement reçoit aussi **2 × le résultat du jet de fabrication** en points génériques, indépendamment du nombre de tissus.
+- Chaque tissu de qualité 0 à 10 apporte **5 points génériques par niveau de qualité**. Chaque emplacement reçoit aussi **2 × le résultat de son propre jet de fabrication** en points génériques, indépendamment du nombre de tissus.
 - Les points naturels restent réservés à leur propriété. Lin : +10 en défense chaud ; laine : +10 en défense froid ; soie : +10 en Perte PE ; coton : +10 en Perte PM. Le chanvre est neutre. Les autres textiles restent à définir.
 - Pour un emplacement de N tissus, les niveaux 1 à N coûtent 10 points chacun, N+1 à 2N coûtent 20, puis 30, etc. Le même coût s'applique à toutes les propriétés. Les points verrouillés sont utilisés en priorité ; leur reliquat réduit le coût du prochain niveau de cette propriété. Les génériques ne sont pas transférables entre emplacements.
 - Les valeurs des propriétés sont additionnées sur l'objet. Perte signifie réduction de la perte ; Gain signifie augmentation du gain. Aucun malus ni bonus des fils, lacets ou autres familles n'est défini pour l'instant.
