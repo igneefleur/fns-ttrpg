@@ -204,3 +204,61 @@ html.night .oa :is(.oa-choice,.oa-slot-choice,.oa-layer-tab)[aria-pressed="true"
 .oa .oa-shop-affinity{font-size:var(--fs-meta);color:var(--ink-3);line-height:1.13;overflow-wrap:anywhere;max-width:100%}
 
 .oa .oa-illustration-credit{position:relative;z-index:2;display:block;width:fit-content;max-width:100%;margin:0 auto .12rem 0;padding:.1rem .18rem;color:var(--ink-3);font-size:var(--fs-meta);line-height:1.15;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;opacity:.85}.oa .oa-illustration-credit:hover,.oa .oa-illustration-credit:focus-visible{color:var(--accent,var(--ink));opacity:1}.oa .oa-zone-material-area{position:relative;isolation:isolate;min-width:0}.oa .oa-zone-illustrated{min-height:6.5rem}.oa .oa-body-background{position:absolute;inset:.3rem 0 .1rem;width:100%;height:calc(100% - .4rem);object-fit:contain;opacity:.22;z-index:-1;pointer-events:none}.oa .oa-zone-material-area .oa-fabric-group{position:relative}.oa .oa-zone-material-area .oa-illustration-credit{font-size:.62rem}.oa .oa-zone-illustrated .oa-material-slot{background-color:rgba(0,0,0,.25)}
+
+/* V10 : la boutique reste une extension du plan de travail. */
+.oa .oa-sheet{position:relative;margin-inline:auto}
+.oa .oa-sheet.oa-shop-open{transition:none}
+.oa .oa-layout{display:block;position:static}
+.oa [hidden]{display:none!important}
+.oa .oa-shop{position:absolute;right:calc(100% + .35rem);left:auto;top:0;width:16rem;z-index:20}
+.oa .oa-shop-module{box-shadow:0 3px 14px #0002}
+.oa .oa-shop-close{margin-left:auto;min-width:1.15rem;min-height:1.15rem;padding:.03rem .25rem;font-size:.85rem;line-height:1}
+.oa .oa-shop-controls{display:grid;grid-template-columns:minmax(0,1fr) 3.2rem;align-items:end;gap:.3rem}
+.oa .oa-shop-quality{display:grid;gap:.08rem;font-size:var(--fs-meta);color:var(--ink-2)}
+.oa .oa-shop-quality select{width:100%;min-height:1.55rem;padding:.15rem .25rem;background:var(--card);color:var(--ink);border:1px solid var(--line-2);border-radius:5px;font:inherit}
+.oa .oa-shop-quality select:disabled{opacity:.45}
+.oa .oa-shop-gallery{max-height:calc(100dvh - 9rem)}
+.oa .oa-setup-grid{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);align-items:start;gap:var(--gut);margin-bottom:var(--gut)}
+.oa .oa-category-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.22rem}
+.oa .oa-garment-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.18rem;min-width:0;min-height:3.1rem;padding:.22rem .1rem}
+.oa .oa-garment-choice:disabled{opacity:.36}
+.oa .oa-garment-icon{display:block;flex:none;width:1.85rem;height:1.85rem;background:currentColor;mask-repeat:no-repeat;mask-size:contain;mask-position:center}
+.oa .oa-garment-name{font-size:var(--fs-meta);line-height:1.13;overflow-wrap:anywhere;max-width:100%}
+.oa .oa-type-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem .45rem}
+.oa .oa-type-group{min-width:0}
+.oa .oa-type-group-title{margin:0 0 .18rem!important;padding:0!important;font-size:var(--fs-meta)!important;letter-spacing:.04em;color:var(--ink-3);font-weight:700;text-transform:uppercase;text-align:left}
+.oa .oa-type-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(3.35rem,100%),1fr));gap:.18rem}
+.oa .oa-type-selected{width:100%;flex-direction:row;min-height:2.5rem;justify-content:flex-start;padding:.25rem .4rem;gap:.35rem}
+.oa .oa-type-selected .oa-garment-icon{width:1.5rem;height:1.5rem}
+.oa .oa-type-selected .oa-garment-name{font-size:var(--fs-body)}
+.oa .oa-type-chevron{margin-left:auto;font-size:.9rem}
+.oa .oa-side-area{display:grid;gap:.08rem;flex:0 1 8rem}
+.oa .oa-side-label{font-size:.52rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.oa .oa-side-area .oa-choice-row{flex-wrap:nowrap}
+.oa .oa-assembly-slots-label{margin:0!important;font-size:var(--fs-label)!important;line-height:1.1;color:var(--sur-bandeau);text-transform:uppercase}
+.oa .oa-material-q{position:absolute;bottom:.09rem;left:.09rem;z-index:1;border-radius:3px;padding:.05rem .13rem;background:#201b16e6;color:#f5e1c0;font-size:.5rem;font-weight:700;line-height:1.05;pointer-events:none}
+.oa .oa-zone-material-area{position:relative;padding:.12rem .05rem .75rem}
+.oa .oa-zone-illustrated{min-height:6.5rem;display:grid;align-content:center}
+.oa .oa-illustration-credit{position:absolute;bottom:.08rem;left:.1rem;margin:0;padding:.1rem .18rem;z-index:3;opacity:.25;transition:opacity .12s}
+.oa .oa-illustration-credit:hover,.oa .oa-illustration-credit:focus-visible{opacity:1}
+.oa .oa-stage-credited .oa-patron-overlay{padding-bottom:.8rem}
+.oa .oa-patron-overlay>.oa-illustration-credit{color:var(--sur-bandeau)}
+@media(min-width:1500px){.oa .oa-sheet.oa-shop-open{left:8.2rem}}
+@media(max-width:1499px){
+  .oa .oa-shop{position:fixed;left:.35rem;right:auto;top:3.1rem;bottom:auto;width:min(16rem,calc(100vw - .7rem));max-height:calc(100dvh - 3.5rem);overflow:auto;z-index:30}
+  .oa .oa-shop-gallery{max-height:calc(100dvh - 10.1rem)}
+}
+@media(max-width:760px){
+  .oa .oa-setup-grid{grid-template-columns:minmax(0,1fr)}
+  .oa .oa-type-groups{grid-template-columns:minmax(0,1fr)}
+  .oa .oa-category-choices .oa-garment-choice{min-height:2.8rem}
+  .oa .oa-shop-tabs .pc-tab{font-size:var(--fs-meta)}
+  .oa .oa-side-area{flex:1 1 100%}
+}
+
+/* Sur grand écran, le catalogue reste visible pendant le défilement du patron. */
+@media(min-width:1500px){
+  .oa .oa-shop{position:fixed;left:calc(50% - 33.15rem);right:auto;top:3.1rem;max-height:calc(100dvh - 3.5rem);overflow:auto}
+  .oa .oa-shop-gallery{max-height:calc(100dvh - 10.1rem)}
+}
+.oa .oa-patron-stage>.oa-illustration-credit{color:var(--sur-bandeau)}
