@@ -319,7 +319,8 @@ html.night .oa .oa-morphology-choice[aria-pressed=true]{color:#1a1a1a}
 .oa .oa-zone-fabrication .oa-morphology-label{display:none}
 
 .oa .oa-external-icon{background:none!important;mask:none!important;object-fit:contain;display:block;filter:brightness(0) invert(1);margin:0;padding:0;border:0}
-[data-md-color-scheme="default"] .oa .oa-external-icon{filter:brightness(0)}
+html:not(.night) .oa .oa-external-icon{filter:brightness(0)}
+html.night .oa .oa-external-icon,html:not(.night) [data-md-color-scheme="slate"] .oa .oa-external-icon{filter:brightness(0) invert(1)}
 .oa .oa-item-external{object-fit:contain!important;padding:10% 7%!important;box-sizing:border-box}
 
 .oa .oa-mixed-icons{display:flex;align-items:center;justify-content:center;gap:.12rem;pointer-events:none}.oa .oa-mixed-icons .oa-empty-icon{width:.82rem;height:.94rem}
@@ -341,7 +342,9 @@ html.night .oa .oa-morphology-choice[aria-pressed=true]{color:#1a1a1a}
 .oa .oa-anatomical-row .oa-zone[data-zone=PiedG]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=PiedD]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=MainD]>.oa-body-background{object-position:left center}
 .oa .oa-anatomical-row .oa-zone[data-zone=BrasG]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=JambeG]>.oa-body-background{object-position:center top}
 .oa .oa-anatomical-row .oa-zone[data-zone=BrasD]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=JambeD]>.oa-body-background{object-position:center top}
-[data-md-color-scheme="default"] .oa .oa-anatomical-row .oa-zone>.oa-body-background{filter:invert(1);opacity:.2}
+/* Le thème OWD bascule html.night sans changer data-md-color-scheme. */
+html:not(.night) .oa .oa-anatomical-row .oa-zone>.oa-body-background{filter:brightness(0);opacity:.24}
+html.night .oa .oa-anatomical-row .oa-zone>.oa-body-background,html:not(.night) [data-md-color-scheme="slate"] .oa .oa-anatomical-row .oa-zone>.oa-body-background{filter:none;opacity:.36}
 .oa .oa-anatomical-row .oa-zone-material-area{display:grid;align-content:center;justify-items:center;min-height:0;padding:0;isolation:auto;overflow:visible}
 .oa .oa-anatomical-row .oa-material-strip{gap:.22rem;max-width:100%;align-items:center;justify-content:center}
 .oa .oa-anatomical-row .oa-zone-assembly{gap:.18rem}

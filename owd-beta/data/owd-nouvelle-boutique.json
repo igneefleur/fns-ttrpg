@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 19,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -216,92 +216,150 @@
       }
     },
     {
-      "id": "owd:skein:cotton",
-      "nom": "Écheveau de coton",
+      "id": "owd:skein:hemp",
+      "nom": "Pelote de chanvre",
       "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Écheveaux",
+      "sousCategorieBoutique": "Pelotes",
       "mains": 1,
       "defini": false,
       "pointsSpecifiques": null,
-      "img": "assets/objets/echeveaux/cotton.png",
+      "img": "assets/objets/pelotes/hemp.png",
       "fond": "rouge",
       "source": {
-        "jeu": "V Rising",
-        "auteur": "Stunlock Studios",
-        "nomOriginal": "Cotton Yarn",
-        "page": "https://www.gamerguides.com/v-rising/database/tailoring/tailoring/cotton-yarn",
-        "url": "https://www.gamerguides.com/assets/media/15/40333/cotton_yarn-f584e78a.png"
+        "auteur": "Illustration générée pour OWD",
+        "nomOriginal": "Engraved hemp yarn ball-1.png",
+        "referenceCouleur": {
+          "id": "ffxiv:fils:5333",
+          "nom": "Fil de chanvre",
+          "auteur": "Square Enix",
+          "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021658_hr1.tex&format=png"
+        }
       }
     },
     {
-      "id": "owd:skein:hemp",
-      "nom": "Écheveau de chanvre",
+      "id": "owd:skein:cotton",
+      "nom": "Pelote de coton",
       "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Écheveaux",
+      "sousCategorieBoutique": "Pelotes",
       "mains": 1,
       "defini": false,
       "pointsSpecifiques": null,
-      "img": "assets/objets/echeveaux/hemp.png",
+      "img": "assets/objets/pelotes/cotton.png",
       "fond": "rouge",
       "source": {
-        "auteur": "David Baumgart",
-        "nomOriginal": "Pelote de ficelle",
-        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
-        "url": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism"
+        "auteur": "Illustration générée pour OWD",
+        "nomOriginal": "Ivory cotton thread ball-2.png",
+        "referenceCouleur": {
+          "id": "ffxiv:fils:5334",
+          "nom": "Fil de coton",
+          "auteur": "Square Enix",
+          "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021656_hr1.tex&format=png"
+        }
       }
     },
     {
       "id": "owd:skein:flax",
-      "nom": "Écheveau de lin",
+      "nom": "Pelote de lin",
       "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Écheveaux",
+      "sousCategorieBoutique": "Pelotes",
       "mains": 1,
       "defini": false,
       "pointsSpecifiques": null,
-      "img": "assets/objets/echeveaux/flax.png",
+      "img": "assets/objets/pelotes/flax.png",
       "fond": "rouge",
       "source": {
-        "jeu": "RuneScape: Dragonwilds",
-        "auteur": "Jagex",
-        "nomOriginal": "Coarse Thread",
-        "page": "https://dragonwilds.gameslantern.com/items/coarse-thread",
-        "url": "https://dragonwilds.gameslantern.com/storage/sites/dragonwilds/Game/Art/UI/Icons/Resources_ConceptArt/T_Icon_Resource_Thread.webp"
-      }
-    },
-    {
-      "id": "owd:skein:wool",
-      "nom": "Écheveau de laine",
-      "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Écheveaux",
-      "mains": 1,
-      "defini": false,
-      "pointsSpecifiques": null,
-      "img": "assets/objets/echeveaux/wool.png",
-      "fond": "rouge",
-      "source": {
-        "jeu": "RuneScape: Dragonwilds",
-        "auteur": "Jagex",
-        "nomOriginal": "Ball of Wool Thread",
-        "page": "https://static.metaforge.app/dragonwilds/icons/T_Icon_Resource_Ball_Of_Wool.png",
-        "url": "https://static.metaforge.app/dragonwilds/icons/T_Icon_Resource_Ball_Of_Wool.png"
+        "auteur": "Illustration générée pour OWD",
+        "nomOriginal": "Natural linen yarn ball icon-3.png",
+        "referenceCouleur": {
+          "id": "ffxiv:fils:5336",
+          "nom": "Fil de lin",
+          "auteur": "Square Enix",
+          "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021659_hr1.tex&format=png"
+        }
       }
     },
     {
       "id": "owd:skein:silk",
-      "nom": "Écheveau de soie",
+      "nom": "Pelote de soie",
       "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Écheveaux",
+      "sousCategorieBoutique": "Pelotes",
       "mains": 1,
       "defini": false,
       "pointsSpecifiques": null,
-      "img": "assets/objets/echeveaux/silk.png",
+      "img": "assets/objets/pelotes/silk.png",
       "fond": "rouge",
       "source": {
-        "jeu": "The Seven Deadly Sins: Origin",
-        "auteur": "Netmarble",
-        "nomOriginal": "White Yarn",
-        "page": "https://img.game8.co/4448412/67c70f468947042067ccc8392bb78a8f.png/show",
-        "url": "https://img.game8.co/4448412/67c70f468947042067ccc8392bb78a8f.png/show"
+        "auteur": "Illustration générée pour OWD",
+        "nomOriginal": "Pearl-toned silk thread icon-4.png",
+        "referenceCouleur": {
+          "id": "ffxiv:fils:5338",
+          "nom": "Fil de soie",
+          "auteur": "Square Enix",
+          "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021657_hr1.tex&format=png"
+        }
+      }
+    },
+    {
+      "id": "owd:skein:wool",
+      "nom": "Pelote de laine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Pelotes",
+      "mains": 1,
+      "defini": false,
+      "pointsSpecifiques": null,
+      "img": "assets/objets/pelotes/wool.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "Illustration générée pour OWD",
+        "nomOriginal": "Warm golden wool ball icon-5.png",
+        "referenceCouleur": {
+          "id": "ffxiv:fils:5337",
+          "nom": "Fil de laine",
+          "auteur": "Square Enix",
+          "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021660_hr1.tex&format=png"
+        }
+      }
+    },
+    {
+      "id": "owd:skein:moonbeam",
+      "categorieBoutique": "Matériaux",
+      "mains": 1,
+      "defini": false,
+      "pointsSpecifiques": null,
+      "fond": "rouge",
+      "nom": "Pelote de soie du clair de lune",
+      "sousCategorieBoutique": "Pelotes",
+      "img": "assets/objets/pelotes/moonbeam.png",
+      "source": {
+        "auteur": "Illustration générée pour OWD",
+        "nomOriginal": "Iridescent Moonbeam Silk Yarn-6.png",
+        "referenceCouleur": {
+          "id": "ffxiv:fils:12934",
+          "nom": "Fil de soie du clair de lune",
+          "auteur": "Square Enix",
+          "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021669_hr1.tex&format=png"
+        }
+      }
+    },
+    {
+      "id": "owd:skein:rainbow",
+      "categorieBoutique": "Matériaux",
+      "mains": 1,
+      "defini": false,
+      "pointsSpecifiques": null,
+      "fond": "rouge",
+      "nom": "Pelote arc-en-ciel",
+      "sousCategorieBoutique": "Pelotes",
+      "img": "assets/objets/pelotes/rainbow.png",
+      "source": {
+        "auteur": "Illustration générée pour OWD",
+        "nomOriginal": "Opalescent rainbow yarn ball-7.png",
+        "referenceCouleur": {
+          "id": "ffxiv:fils:12594",
+          "nom": "Fil arc-en-ciel",
+          "auteur": "Square Enix",
+          "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021668_hr1.tex&format=png"
+        }
       }
     },
     {
