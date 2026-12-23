@@ -370,7 +370,7 @@
     }
     function refreshProperties(){propertyViews.forEach(function(v){v();});}
     function propertyEditor(parent,key,zone,n){
-      var panel=add(parent,"div","oa-properties"),budget=add(panel,"div","oa-zone-budget"),rows=add(panel,"div","oa-property-rows"),controls=add(panel,"div","oa-property-add");
+      var panel=add(parent,"div","oa-properties"),budget=add(panel,"div","oa-zone-budget"),rows=add(panel,"div","oa-property-rows"),controls=add(panel,"div","oa-property-add");rows.tabIndex=0;rows.setAttribute("aria-label","Propriétés de "+labels[key]);
       var picker=add(controls,"select");picker.setAttribute("aria-label","Propriété de "+labels[key]);var groups={};properties.forEach(function(p){if(!groups[p.group]){groups[p.group]=add(picker,"optgroup");groups[p.group].label=p.group;}option(groups[p.group],p.id,p.label);});
       var plus=button(controls,"+",function(){adjust(picker.value,1);},"oa-btn oa-property-increase");
       function adjust(id,delta){var b=normalizeAllocations(craft,zone,n),r=b.rows[id];if(delta>0&&r.next>b.remaining)return;if(delta<0&&!r.extra)return;zone.allocations[id]=r.extra+delta;refreshProperties();onChange();}
@@ -402,11 +402,11 @@
         keys.forEach(function(key){
           var z=layer.bySlot[key],n=craft.quantities[zoneOf(key)],zone=add(row,"section","oa-zone");zone.dataset.zone=key;
           add(zone,"h3","oa-zone-title",labels[key]);
-          var fabrication=add(zone,"div","oa-zone-fabrication"),roll=input(fabrication,"number","Jet de fabrication",z.jet);
+          var fabrication=add(zone,"div","oa-zone-fabrication"),roll=input(fabrication,"number","Jet de fabrication",z.jet);roll.parentElement.classList.add("oa-roll-field");
           roll.min="0";roll.step="1";roll.max="10000000";roll.setAttribute("aria-label","Jet de fabrication : "+labels[key]);
           roll.addEventListener("change",function(){z.jet=integer(roll.value,1e7);roll.value=z.jet;refreshProperties();onChange();});
           var materialArea;
-          function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);materialArea.querySelectorAll(".oa-body-background,.oa-illustration-credit").forEach(function(e){e.remove();});materialArea.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;materialArea.prepend(img);illustrationCredit(materialArea,ref);}}
+          function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);zone.querySelectorAll(":scope > .oa-body-background,:scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;zone.prepend(img);illustrationCredit(zone,ref);}}
           morphologyPicker(fabrication,key,refreshIllustration);materialArea=add(zone,"div","oa-zone-material-area");refreshIllustration();
           var strip=add(materialArea,"div","oa-material-strip");
           slotGroup(strip,z.materials,materialMode(layer.technique),z.qualities);
