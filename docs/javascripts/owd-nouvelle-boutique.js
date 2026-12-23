@@ -31,6 +31,12 @@
     if (!fondo || !item.nom || !item.id) throw Error("Objet incomplet.");
     const slot = el("li", "nb-item");
     slot.dataset.id = item.id;
+    const naturalLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Perte PE",perte_pm:"Perte PM"};
+    if(item.sousCategorieBoutique==="Tissus"){
+      const property=naturalLabels[item.proprieteNaturelle];
+      slot.title=property?`${item.nom} — +10 points en ${property}`:item.pointsSpecifiques===0?`${item.nom} — neutre`:`${item.nom} — propriété naturelle à définir`;
+      slot.setAttribute("aria-label",slot.title);
+    }
     const figure = el("figure", "nb-figure");
     const portrait = el("div", "nb-portrait");
     // Deux fichiers superposés à la même dimension. Jamais de fusion.

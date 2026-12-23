@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -27,7 +27,9 @@
         "nomOriginal": "Undyed Hempen Cloth",
         "icone": "ui/icon/021000/021601_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021601_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": 0
     },
     {
       "id": "ffxiv:textile:5325",
@@ -45,7 +47,9 @@
         "nomOriginal": "Undyed Cotton Cloth",
         "icone": "ui/icon/021000/021602_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021602_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": "perte_pm",
+      "pointsSpecifiques": 10
     },
     {
       "id": "ffxiv:textile:5326",
@@ -63,7 +67,9 @@
         "nomOriginal": "Undyed Velveteen",
         "icone": "ui/icon/021000/021604_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021604_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:5327",
@@ -81,7 +87,9 @@
         "nomOriginal": "Undyed Linen",
         "icone": "ui/icon/021000/021605_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021605_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": "defense_chaud",
+      "pointsSpecifiques": 10
     },
     {
       "id": "ffxiv:textile:5328",
@@ -99,7 +107,9 @@
         "nomOriginal": "Undyed Woolen Cloth",
         "icone": "ui/icon/021000/021606_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021606_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": "defense_froid",
+      "pointsSpecifiques": 10
     },
     {
       "id": "ffxiv:textile:5329",
@@ -117,11 +127,13 @@
         "nomOriginal": "Undyed Felt",
         "icone": "ui/icon/021000/021607_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021607_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:19987",
-      "nom": "Étoffe de doublesoie",
+      "nom": "Étoffe de soie",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
       "poids": 0.1,
@@ -135,7 +147,9 @@
         "nomOriginal": "Twinsilk",
         "icone": "ui/icon/021000/021608_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021608_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": "perte_pe",
+      "pointsSpecifiques": 10
     },
     {
       "id": "ffxiv:textile:7771",
@@ -153,7 +167,9 @@
         "nomOriginal": "Dress Material",
         "icone": "ui/icon/023000/023253_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023253_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:7772",
@@ -171,7 +187,9 @@
         "nomOriginal": "Mariner Cotton Cloth",
         "icone": "ui/icon/023000/023153_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023153_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:10105",
@@ -189,7 +207,9 @@
         "nomOriginal": "Camlet",
         "icone": "ui/icon/023000/023152_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023152_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:39720",
@@ -207,7 +227,9 @@
         "nomOriginal": "Garnet Cotton",
         "icone": "ui/icon/021000/021615_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021615_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:12588",
@@ -225,7 +247,9 @@
         "nomOriginal": "Rainbow Cloth",
         "icone": "ui/icon/021000/021617_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021617_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:12589",
@@ -243,7 +267,9 @@
         "nomOriginal": "Holy Rainbow Cloth",
         "icone": "ui/icon/021000/021618_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021618_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:12592",
@@ -261,7 +287,9 @@
         "nomOriginal": "Chimerical Felt",
         "icone": "ui/icon/021000/021619_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021619_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:12593",
@@ -279,7 +307,9 @@
         "nomOriginal": "Astral Silk",
         "icone": "ui/icon/021000/021620_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021620_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:14152",
@@ -297,7 +327,9 @@
         "nomOriginal": "Eikon Cloth",
         "icone": "ui/icon/021000/021621_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021621_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:17568",
@@ -315,7 +347,9 @@
         "nomOriginal": "Stormcloud Cotton Cloth",
         "icone": "ui/icon/021000/021611_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021611_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:17574",
@@ -333,7 +367,9 @@
         "nomOriginal": "Flannel",
         "icone": "ui/icon/021000/021614_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021614_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:24816",
@@ -351,7 +387,9 @@
         "nomOriginal": "Damascene Cloth",
         "icone": "ui/icon/021000/021622_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021622_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:44150",
@@ -369,7 +407,9 @@
         "nomOriginal": "Blackseed Cotton Cloth",
         "icone": "ui/icon/023000/023252_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023252_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:36628",
@@ -387,7 +427,9 @@
         "nomOriginal": "Cloth of Happiness",
         "icone": "ui/icon/021000/021610_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021610_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:21206",
@@ -405,7 +447,9 @@
         "nomOriginal": "Thavnairian Wool",
         "icone": "ui/icon/021000/021613_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021613_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:36208",
@@ -423,7 +467,9 @@
         "nomOriginal": "Dark Hempen Cloth",
         "icone": "ui/icon/021000/021609_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021609_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:23371",
@@ -441,7 +487,9 @@
         "nomOriginal": "Oroniri Cloth",
         "icone": "ui/icon/023000/023155_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023155_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:52631",
@@ -459,7 +507,9 @@
         "nomOriginal": "Indigo Twill Cloth",
         "icone": "ui/icon/023000/023154_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023154_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:31091",
@@ -477,7 +527,9 @@
         "nomOriginal": "Seacloth",
         "icone": "ui/icon/021000/021612_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021612_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:36213",
@@ -495,7 +547,9 @@
         "nomOriginal": "Golden Silk",
         "icone": "ui/icon/021000/021623_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021623_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:36211",
@@ -513,7 +567,9 @@
         "nomOriginal": "Scarlet Moko Cloth",
         "icone": "ui/icon/021000/021680_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021680_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:37834",
@@ -531,7 +587,9 @@
         "nomOriginal": "Bayberry Cloth",
         "icone": "ui/icon/021000/021684_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021684_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:38684",
@@ -549,7 +607,9 @@
         "nomOriginal": "Weatherproof Cloth",
         "icone": "ui/icon/023000/023158_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023158_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:45072",
@@ -567,7 +627,9 @@
         "nomOriginal": "Corduroy Felt",
         "icone": "ui/icon/023000/023151_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023151_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:textile:52630",
@@ -585,7 +647,9 @@
         "nomOriginal": "Sweatcloth",
         "icone": "ui/icon/023000/023251_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023251_hr1.tex&format=png"
-      }
+      },
+      "proprieteNaturelle": null,
+      "pointsSpecifiques": null
     },
     {
       "id": "ffxiv:fils:5333",
