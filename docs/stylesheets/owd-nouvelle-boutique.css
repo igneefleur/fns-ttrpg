@@ -1,135 +1,54 @@
-/* Nouvelle Boutique : palette et typographie du livre OWD, sans toucher
-   au CSS de la fiche ni à celui de la boutique historique. */
-#owd-nouvelle-boutique {
-  color: var(--ink);
-  margin: 0 auto;
-  max-width: 50rem;
-}
-#owd-nouvelle-boutique, #owd-nouvelle-boutique * { box-sizing: border-box; }
-#owd-nouvelle-boutique .nb-category {
-  margin: 0 0 .75rem;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--trait);
-  border-radius: 6px;
-  background: var(--paper);
-}
-#owd-nouvelle-boutique .nb-category-title {
-  color: var(--sur-bandeau);
-  background: var(--bandeau);
-  margin: 0;
-  padding: .36rem .65rem;
-  text-align: left;
-  font-size: .85rem;
-  line-height: 1.15;
-  font-weight: 750;
-}
-#owd-nouvelle-boutique .nb-subcategory {
-  padding: .45rem .65rem .65rem;
-}
-#owd-nouvelle-boutique .nb-subcategory + .nb-subcategory {
-  border-top: 1px solid var(--trait);
-}
-#owd-nouvelle-boutique .nb-subcategory-title {
-  color: var(--or-titre);
-  margin: .15rem 0 .6rem;
-  padding-bottom: .28rem;
-  border-bottom: 1px solid var(--trait-or);
-  text-align: left;
-  font-size: .72rem;
-  font-weight: 700;
-}
-#owd-nouvelle-boutique .nb-gallery {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(126px, 100%), 1fr));
-  gap: .75rem .45rem;
-  align-items: start;
-}
-#owd-nouvelle-boutique .nb-item {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-}
-#owd-nouvelle-boutique .nb-figure {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  max-width: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-#owd-nouvelle-boutique .nb-portrait {
-  position: relative;
-  width: 84px;
-  height: 128px;
-  flex: none;
-  overflow: hidden;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px var(--trait);
-}
-#owd-nouvelle-boutique .nb-portrait > img {
-  display: block;
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  width: 84px;
-  height: 128px;
-  max-width: none;
-  max-height: none;
-  object-fit: fill;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-#owd-nouvelle-boutique .nb-background { z-index: 0; }
-#owd-nouvelle-boutique .nb-foreground { z-index: 1; }
-#owd-nouvelle-boutique .nb-name {
-  display: block;
-  margin: .25rem 0 0;
-  padding: 0;
-  width: 100%;
-  max-width: none;
-  color: var(--ink);
-  font-size: .70rem;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-#owd-nouvelle-boutique .nb-error { color: var(--ink); }
-@media screen and (max-width: 40em) {
-  #owd-nouvelle-boutique .nb-subcategory { padding: .4rem; }
-  #owd-nouvelle-boutique .nb-gallery {
-    grid-template-columns: repeat(auto-fill, minmax(min(105px, 100%), 1fr));
-    gap: .6rem .25rem;
-  }
-}
-
-/* Pas de rail vide sur l'écran de catalogue. Sur mobile, le menu Material
-   reste disponible via le hamburger ; sa largeur OWD de 14rem exige une
-   translation relative à sa largeur réelle pour qu'il ne masque aucun item. */
-body:has(#owd-nouvelle-boutique) .md-content {
-  padding-left: 0 !important;
-}
-@media screen and (min-width: 76.25em) {
-  body:has(#owd-nouvelle-boutique) .md-sidebar--primary {
-    display: none !important;
-  }
-}
-@media screen and (max-width: 76.249em) {
-  body:has(#owd-nouvelle-boutique) .md-sidebar--primary {
-    left: 0 !important;
-    max-width: 84vw;
-    transform: translateX(-100%) !important;
-  }
-  body:has(#owd-nouvelle-boutique) #__drawer:checked ~ .md-container .md-sidebar--primary {
-    transform: translateX(0) !important;
-  }
-}
+/* Catalogue OWD : trois panneaux, calques d'illustration séparés, même palette que le livre. */
+body:has(#owd-nouvelle-boutique) .md-grid {max-width:none!important;}
+body:has(#owd-nouvelle-boutique) .md-content {padding-left:0!important;}
+body:has(#owd-nouvelle-boutique) .md-content__inner {max-width:70rem!important;margin:0 auto!important;padding:0 .55rem 1rem!important;}
+body:has(#owd-nouvelle-boutique) .md-sidebar--secondary {display:none!important;}
+@media (min-width:76.25em){body:has(#owd-nouvelle-boutique) .md-sidebar--primary {display:none!important;}}
+@media (max-width:76.249em){body:has(#owd-nouvelle-boutique) .md-sidebar--primary {left:0!important;max-width:84vw;transform:translateX(-100%)!important;}body:has(#owd-nouvelle-boutique) #__drawer:checked~.md-container .md-sidebar--primary {transform:translateX(0)!important;}}
+#owd-nouvelle-boutique {color:var(--ink);width:100%;margin:0 auto;max-width:66rem;}
+#owd-nouvelle-boutique,#owd-nouvelle-boutique * {box-sizing:border-box;}
+#owd-nouvelle-boutique .nb-layout {display:grid;grid-template-columns:minmax(8.7rem, .9fr) minmax(0,2.7fr) minmax(10.3rem,1.1fr);align-items:start;gap:.45rem;}
+#owd-nouvelle-boutique .nb-panel {min-width:0;background:var(--paper);border:1px solid var(--trait);border-radius:6px;overflow:hidden;}
+#owd-nouvelle-boutique .nb-heading {text-align:left;background:var(--bandeau);color:var(--sur-bandeau);font-weight:750;font-size:.80rem;line-height:1.2;padding:.42rem .55rem;margin:0;overflow-wrap:anywhere;}
+#owd-nouvelle-boutique .nb-panel-body {padding:.45rem;min-width:0;}
+#owd-nouvelle-boutique :is(button,input) {font-family:inherit;font-size:.65rem;line-height:1.25;color:var(--ink);}
+#owd-nouvelle-boutique button {cursor:pointer;}
+#owd-nouvelle-boutique button:focus-visible,#owd-nouvelle-boutique input:focus-visible {outline:2px solid var(--or-titre);outline-offset:1px;}
+#owd-nouvelle-boutique .nb-filters,#owd-nouvelle-boutique .nb-detail {position:sticky;top:3.2rem;max-height:calc(100dvh - 3.6rem);overflow:auto;scrollbar-width:thin;}
+#owd-nouvelle-boutique .nb-filter-body {display:grid;gap:.42rem;}
+#owd-nouvelle-boutique .nb-search {width:100%;padding:.32rem .35rem;background:var(--paper);border:1px solid var(--trait);border-radius:4px;}
+#owd-nouvelle-boutique .nb-toggle {width:100%;text-align:left;padding:.34rem .38rem;background:transparent;border:1px solid var(--trait);border-radius:4px;font-weight:600;}
+#owd-nouvelle-boutique .nb-toggle[aria-pressed=true] {border-color:var(--or-titre);color:var(--or-titre);background:var(--wash,transparent);}
+#owd-nouvelle-boutique .nb-filter-list {display:grid;gap:.16rem;}
+#owd-nouvelle-boutique .nb-filter-group {border-top:1px solid var(--trait);padding-top:.18rem;}
+#owd-nouvelle-boutique .nb-filter {display:block;text-align:left;width:100%;padding:.38rem .35rem;border:1px solid transparent;border-radius:4px;background:transparent;font-weight:600;}
+#owd-nouvelle-boutique .nb-filter-subcategory {font-weight:500;}
+#owd-nouvelle-boutique .nb-filter-category {color:var(--or-titre);}
+#owd-nouvelle-boutique .nb-filter-children {border-left:1px solid var(--trait);margin-left:.45rem;padding-left:.2rem;}
+#owd-nouvelle-boutique .nb-filter:hover,#owd-nouvelle-boutique .nb-toggle:hover {border-color:var(--trait-or);}
+#owd-nouvelle-boutique .nb-filter[aria-pressed=true] {border-color:var(--trait-or);background:var(--bandeau);color:var(--sur-bandeau);}
+#owd-nouvelle-boutique .nb-gallery {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(103px,100%),1fr));align-content:start;gap:.32rem;list-style:none;padding:.45rem;margin:0;}
+#owd-nouvelle-boutique .nb-item {list-style:none;margin:0;padding:0;min-width:0;}
+#owd-nouvelle-boutique .nb-item-button {display:flex;flex-direction:column;align-items:center;gap:.17rem;width:100%;height:100%;min-width:0;padding:.24rem .12rem .32rem;border:1px solid var(--trait);background:var(--paper);border-radius:5px;text-align:center;transition:border-color .12s,background-color .12s;}
+#owd-nouvelle-boutique .nb-item-button:hover {border-color:var(--or-titre);}
+#owd-nouvelle-boutique .nb-item-button[aria-pressed=true] {border-color:var(--or-titre);box-shadow:inset 0 0 0 1px var(--or-titre);background:var(--wash,transparent);}
+#owd-nouvelle-boutique .nb-portrait {position:relative;width:84px;height:128px;flex:none;overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px var(--trait);}
+#owd-nouvelle-boutique .nb-portrait>img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;}
+#owd-nouvelle-boutique .nb-background {z-index:0;}
+#owd-nouvelle-boutique .nb-foreground {z-index:1;}
+#owd-nouvelle-boutique .nb-name {color:var(--ink);font-size:.64rem;line-height:1.2;font-weight:600;overflow-wrap:anywhere;}
+#owd-nouvelle-boutique .nb-detail-body {display:grid;gap:.45rem;}
+#owd-nouvelle-boutique .nb-detail-figure {display:flex;flex-direction:column;align-items:center;position:relative;margin:0;padding:.15rem 0 0;max-width:none;}
+#owd-nouvelle-boutique .nb-portrait-large {width:min(126px,100%);height:auto;aspect-ratio:84/128;}
+#owd-nouvelle-boutique .nb-credit {align-self:flex-start;max-width:100%;font-size:.47rem;color:var(--ink);text-decoration:none;opacity:.25;line-height:1.2;margin:.12rem 0 0;overflow-wrap:anywhere;}
+#owd-nouvelle-boutique .nb-credit:hover,#owd-nouvelle-boutique .nb-credit:focus-visible {opacity:1;}
+#owd-nouvelle-boutique .nb-stats {font-size:.67rem;margin:0;display:grid;gap:0;}
+#owd-nouvelle-boutique .nb-stat {display:flex;justify-content:space-between;align-items:baseline;gap:.25rem;padding:.28rem .12rem;border-bottom:1px solid var(--trait);min-width:0;}
+#owd-nouvelle-boutique .nb-stat:last-child {border-bottom:0;}
+#owd-nouvelle-boutique .nb-stat dt {font-weight:600;margin:0;min-width:0;}
+#owd-nouvelle-boutique .nb-stat dd {font-variant-numeric:tabular-nums;font-weight:650;margin:0;text-align:right;overflow-wrap:anywhere;}
+#owd-nouvelle-boutique .nb-section-label {font-size:.68rem;color:var(--or-titre);margin:0 0 .25rem;text-align:left;border-bottom:1px solid var(--trait-or);}
+#owd-nouvelle-boutique .nb-description p {font-size:.67rem;line-height:1.4;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;}
+#owd-nouvelle-boutique .nb-empty {font-size:.65rem;margin:.25rem 0;opacity:.7;list-style:none;}
+@media (max-width:1100px) {#owd-nouvelle-boutique .nb-layout {grid-template-columns:minmax(7.4rem,.9fr) minmax(0,2fr) minmax(8.3rem,1fr);gap:.32rem;}}
+@media (max-width:720px) {#owd-nouvelle-boutique .nb-layout {grid-template-columns:minmax(0,1fr);}#owd-nouvelle-boutique .nb-filters,#owd-nouvelle-boutique .nb-detail {position:static;max-height:none;}#owd-nouvelle-boutique .nb-filter-children {display:flex;flex-wrap:wrap;gap:.12rem;}#owd-nouvelle-boutique .nb-filter-subcategory {width:auto;}#owd-nouvelle-boutique .nb-gallery {grid-template-columns:repeat(auto-fill,minmax(min(99px,100%),1fr));}#owd-nouvelle-boutique .nb-detail-figure {align-items:center;}}
