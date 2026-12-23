@@ -76,7 +76,9 @@
   function sewingUnits(craft,type,slots){return slots.length;}
   var assemblyCategories={couture:['Fils'],lacage:['Lacets','Œillets']};
   var assemblyLabels={Fils:'Fil',Lacets:'Lacet','Œillets':'Œillets'};
-  var anatomicalRows=[['Tete'],['Visage'],['Cou'],['Torse'],['BrasG','BrasD'],['MainG','MainD'],['Taille'],['JambeG','JambeD'],['PiedG','PiedD']];
+  var anatomicalRows=[['Tete','Visage','Cou'],['BrasG','Torse','BrasD'],['MainG','Taille','MainD'],['JambeG','JambeD'],['PiedG','PiedD']];
+  var morphologyOptions={Torse:{id:'poitrine',label:'Poitrine',choices:[{id:'plate',label:'Plate',icon:'poitrine-plate.svg'},{id:'developpee',label:'Développée',icon:'poitrine-developpee.svg'}]},Taille:{id:'entrejambe',label:'Entrejambe',choices:[{id:'avec-penis',label:'Avec pénis',icon:'bassin-avec-penis.svg'},{id:'sans-penis',label:'Sans pénis',icon:'bassin-sans-penis.svg'}]}};
+  function normalizeMorphology(slots,source){var out={};source=source||{};slots.forEach(function(key){var spec=morphologyOptions[key];if(spec)out[spec.id]=spec.choices.some(function(choice){return choice.id===source[spec.id];})?source[spec.id]:null;});return out;}
   function anatomicalLayout(slots){return anatomicalRows.map(function(row){return row.filter(function(key){return slots.includes(key);});}).filter(function(row){return row.length;});}
   function materialRecord(craft,value,category){
     if(!value)return null;
@@ -92,7 +94,7 @@
       materials:Array(count||0).fill(null),component:makeComponent(craft.techniques[f.techniques[0]])};
   }
   function normalizeCraft(craft,slots,source,type) {
-    source=source||{};var count=structureUnits(craft,slots),out={structure:null,soles:{},jet:integer(source.jet,1e7)};
+    source=source||{};var count=structureUnits(craft,slots),out={structure:null,soles:{},jet:integer(source.jet,1e7),morphologie:normalizeMorphology(slots,source.morphologie)};
     var legacy=!Array.isArray(source.layers)&&source.layers;
     var oldLayers=Array.isArray(source.layers)?source.layers:
       legacy? Array.from({length:Math.max(1,...slots.map(function(s){return (legacy[s]||[]).length;}))},function(_,i){
@@ -205,7 +207,7 @@
     // disposent de deux figures si une paire est sélectionnée.
     l.pair=pair;l.mirror=side==="G"&&["manche","gant","gant_montant","jambiere","chaussure","cuissarde"].includes(type);if(l.mirror)l.points=l.points.map(function(p){return [l.w-p[0],p[1]];});return l;
   }
-  var api = {properties:properties,propertyCost:propertyCost,slotBudget:slotBudget,totalsProperties:totalsProperties,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,silhouette:silhouette,garmentGroups:garmentGroups};
+  var api = {properties:properties,propertyCost:propertyCost,slotBudget:slotBudget,totalsProperties:totalsProperties,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeMorphology:normalizeMorphology,silhouette:silhouette,garmentGroups:garmentGroups};
   if (typeof module === "object" && module.exports) module.exports=api;
   if (typeof document === "undefined") return;
   var scriptUrl=document.currentScript && document.currentScript.src;
@@ -384,15 +386,22 @@
       var a=add(parent,"a","oa-illustration-credit",ref.author||"Source");
       a.href=ref.url;a.target="_blank";a.rel="noopener noreferrer";a.title=ref.author?"Illustration : "+ref.author+" — voir la source":"Voir la source originale";
     }
+    function morphologyPicker(parent,key){
+      var spec=morphologyOptions[key];if(!spec)return;
+      var group=add(parent,"div","oa-morphology-choices");group.dataset.morphology=spec.id;group.setAttribute("role","group");group.setAttribute("aria-label",spec.label);
+      spec.choices.forEach(function(choice){var b=button(group,"",function(){state.craft.morphologie[spec.id]=choice.id;Array.from(group.querySelectorAll('button')).forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.morphologyChoice===choice.id));});onChange();},"oa-btn oa-morphology-choice");b.dataset.morphologyChoice=choice.id;b.setAttribute('aria-pressed',String(state.craft.morphologie[spec.id]===choice.id));b.setAttribute('aria-label',spec.label+' '+choice.label.toLowerCase());b.title=spec.label+' : '+choice.label;
+        var icon=add(b,"span","oa-morphology-icon");icon.style.maskImage="url("+new URL('morphologie/'+choice.icon,iconUrl).href+")";icon.setAttribute('aria-hidden','true');add(b,"span","oa-morphology-label",choice.label);
+      });
+    }
     function patronStage(parent,layer,slots){
       var categories=assemblyCategories[layer.technique]||[];
-      if(layer.family!=="textile"&&!categories.length)return;
       var layout=add(parent,"div","oa-zones oa-anatomical-layout");
       anatomicalLayout(slots).forEach(function(keys){
-        var row=add(layout,"div","oa-anatomical-row"+(keys.length===2?" oa-paired-row":""));
+        var row=add(layout,"div","oa-anatomical-row");row.dataset.columns=String(keys.length);row.style.setProperty("--oa-zone-count",String(keys.length));
         keys.forEach(function(key){
           var z=layer.bySlot[key],n=craft.quantities[zoneOf(key)],zone=add(row,"section","oa-zone");zone.dataset.zone=key;
-          add(zone,"h3","oa-zone-title",labels[key]);var ref=craft.corps[key];
+          add(zone,"h3","oa-zone-title",labels[key]);morphologyPicker(zone,key);var ref=craft.corps[key];
+          if(layer.family!=="textile"&&!categories.length&&!ref)return;
           var materialArea=add(zone,"div","oa-zone-material-area");
           if(ref){materialArea.classList.add("oa-zone-illustrated");var img=add(materialArea,"img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;illustrationCredit(materialArea,ref);}
           var strip=add(materialArea,"div","oa-material-strip");
@@ -461,6 +470,7 @@
     var copy=button(actions,"Copier le récapitulatif",function(){
       var ct=craftTotals(data.craft,slots(),state.craft);
       var text=[state.name||inv.clothingTypes[state.type].label,inv.clothingTypes[state.type].label];var pt=totalsProperties(data.craft,slots(),state.craft);Object.entries(pt.values).forEach(function(e){var p=propertyMap[e[0]];text.push(p.label+" : "+e[1]+" "+p.unit);});
+      Object.entries(morphologyOptions).forEach(function(entry){var spec=entry[1],choice=spec.choices.find(function(c){return c.id===state.craft.morphologie[spec.id];});if(choice)text.push(spec.label+" : "+choice.label);});
       text.push("Rigidité : "+ct.rigidity,"Poids : "+(ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus (incomplet)"));
       ct.items.forEach(function(r){text.push((r.quantity===null?"?":r.quantity)+" × "+r.name+(r.qualite!==undefined?" (Q"+r.qualite+")":""));});
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text.join("\n")).then(function(){copy.textContent="Copié";},function(){root.prompt("Copier le récapitulatif",text.join("\n"));});
