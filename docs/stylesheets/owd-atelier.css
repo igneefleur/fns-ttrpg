@@ -91,20 +91,6 @@ html.night .oa :is(.oa-choice,.oa-slot-choice,.oa-layer-tab)[aria-pressed="true"
 .oa .oa-craft-summary>.oa-muted {padding:.25rem .15rem 0;color:var(--ink-2);}
 .oa .oa-result-actions {display:grid;gap:.25rem;}
 .oa .oa-result-actions .oa-btn {min-height:1.5rem;}
-/* Propriétés : même sélection d'emplacement, puis un seul module à éditer. */
-.oa .oa-allocations {display:grid;gap:.18rem;min-width:0;}
-.oa .oa-allocation {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(3rem,4.2rem) auto;gap:.25rem;align-items:center;padding:.3rem;background:var(--card);border:1px solid var(--line-2);border-radius:5px;}
-.oa .oa-prop-name,.oa .oa-cost {display:flex;flex-direction:column;min-width:0;}
-.oa .oa-prop-name strong {overflow-wrap:anywhere;}
-.oa .oa-allocation small {color:var(--ink-3);font-size:var(--fs-meta);line-height:1.2;}
-.oa .oa-cost {text-align:right;}
-.oa .oa-counter {width:5.5rem;margin:0;}
-.oa .oa-counter .c {flex:1;min-width:0;padding:0;font-size:.70rem;height:1.35rem;}
-.oa .oa-counter input.c {flex:2;appearance:textfield;-moz-appearance:textfield;}
-.oa .oa-counter input::-webkit-inner-spin-button,.oa .oa-counter input::-webkit-outer-spin-button {appearance:none;margin:0;}
-.oa .oa-remove {padding:.15rem .32rem;min-width:1.1rem;min-height:1.35rem;}
-.oa .oa-add {display:flex;align-items:stretch;gap:.25rem;margin-top:.15rem;}
-.oa .oa-add select {flex:1;min-width:0;color:var(--ink);background:var(--card);border:1px solid var(--line-2);border-radius:5px;padding:.2rem .35rem;font-size:var(--fs-body);}
 @media (max-width:44em) {
   #owd-atelier.oa.perso-fiche {padding:0 0 .6rem;}
   .oa .oa-sheet {margin:0;padding:.6rem .5rem .8rem;}
@@ -121,61 +107,6 @@ html.night .oa :is(.oa-choice,.oa-slot-choice,.oa-layer-tab)[aria-pressed="true"
   .oa .oa-icon-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
   .oa .oa-layer-bar {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
-
-/* Barème : onglets et diagrammes rectangulaires. L'échelle est fixe
-   (0 à 1,6) pour que les propriétés restent comparables entre elles. */
-.oa-bareme {color:var(--ink);font-size:.72rem;font-variant-numeric:tabular-nums;margin:1rem 0;}
-.oa-bareme * {box-sizing:border-box;}
-.oa-chart-tabs,.oa-chart-subtabs {display:flex;flex-wrap:wrap;gap:1px;}
-.oa-chart-tabs {padding:.22rem;background:var(--bandeau);border:1px solid var(--bandeau);}
-.oa-chart-tab {color:inherit;font:inherit;font-weight:650;cursor:pointer;border:0;padding:.43rem .63rem;min-height:1.75rem;text-align:center;line-height:1.2;}
-.oa-chart-tabs .oa-chart-tab {background:var(--bandeau);color:var(--sur-bandeau);flex:1 0 auto;}
-.oa-chart-tabs .oa-chart-tab:hover {background:#414141;}
-.oa-chart-tabs .oa-chart-tab[aria-selected="true"] {background:var(--or-vif);color:#262626;}
-.oa-chart-tab:focus-visible {outline:2px solid var(--or-titre);outline-offset:-2px;}
-.oa-chart-panel {border:1px solid var(--trait);border-top:0;background:var(--paper);}
-.oa-chart-subtabs {background:var(--row-a);padding:.22rem;gap:.2rem;border-bottom:1px solid var(--trait);}
-.oa-chart-subtabs[hidden] {display:none!important;}
-.oa-chart-subtabs .oa-chart-tab {background:var(--paper);color:var(--ink);border:1px solid var(--trait);flex:1 0 auto;}
-.oa-chart-subtabs .oa-chart-tab[aria-selected="true"] {border-color:var(--or-titre);color:var(--or-titre);box-shadow:inset 0 -2px var(--or-titre);}
-.oa-chart-subtabs .oa-chart-tab:hover {border-color:var(--or-titre);}
-.oa-chart-content {padding:.65rem .8rem .7rem;}
-.oa-chart-top {display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;}
-.oa-bareme .oa-chart-title {font-size:1.05rem;margin:0;color:var(--or-titre);font-weight:750;}
-.oa-chart-metrics {display:flex;gap:.28rem;flex-wrap:wrap;}
-.oa-chart-metric {display:flex;flex-direction:column;justify-content:center;min-width:5.2rem;padding:.25rem .45rem;border:1px solid var(--trait);background:var(--row-a);}
-.oa-chart-metric span {font-size:.58rem;color:var(--ink-2);}
-.oa-chart-metric strong {font-size:.69rem;}
-.oa-rect-chart {display:grid;gap:.14rem;}
-.oa-chart-grid {display:grid;grid-template-columns:minmax(5.1rem,7rem) minmax(0,1fr) 2.45rem;gap:.4rem;align-items:center;}
-.oa-chart-axis {font-size:.62rem;color:var(--ink-2);min-height:1rem;}
-.oa-chart-axis-label {text-align:left;}
-.oa-chart-axis-value {text-align:right;}
-.oa-chart-ticks {position:relative;height:.85rem;}
-.oa-chart-ticks>span {position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;line-height:.85rem;}
-.oa-chart-ticks>span:first-child {transform:none;}
-.oa-chart-ticks>span:last-child {transform:translateX(-100%);}
-.oa-chart-row {min-height:1.28rem;padding:.1rem 0;}
-.oa-chart-label {line-height:1.15;}
-.oa-chart-track {position:relative;height:.88rem;background:repeating-linear-gradient(to right,var(--row-a) 0,var(--row-a) calc(25% - 1px),var(--trait) calc(25% - 1px),var(--trait) 25%);border:1px solid var(--trait);overflow:hidden;}
-.oa-chart-rect {position:absolute;inset:0 auto 0 0;background:var(--or-titre);max-width:100%;}
-.oa-chart-neutral {position:absolute;inset:0 auto 0 62.5%;border-left:2px dashed var(--ink);opacity:.85;}
-.oa-chart-value {text-align:right;font-size:.73rem;white-space:nowrap;}
-.oa-chart-legend {display:flex;justify-content:space-between;align-items:center;gap:.35rem;flex-wrap:wrap;font-size:.63rem;color:var(--ink-2);border-top:1px solid var(--trait);padding-top:.45rem;margin-top:.4rem;}
-.oa-chart-ref {display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;}
-.oa-chart-ref i {display:block;border-left:2px dashed var(--ink);height:.7rem;}
-.oa-reference-table {margin:.6rem 0;border:1px solid var(--trait);padding:.45rem;}
-.oa-reference-table>summary {cursor:pointer;font-weight:650;color:var(--or-titre);}
-.oa-reference-table .md-typeset__table {max-width:100%;overflow-x:auto;}
-@media(max-width:550px) {
-  .oa-chart-tab {font-size:.65rem;padding:.4rem .42rem;}
-  .oa-chart-content {padding:.45rem .45rem .55rem;}
-  .oa-chart-grid {grid-template-columns:minmax(4.4rem,5.1rem) minmax(0,1fr) 2.1rem;gap:.25rem;}
-  .oa-chart-label {font-size:.65rem;}
-  .oa-chart-value {font-size:.65rem;}
-  .oa-chart-ticks {font-size:.55rem;}
-}
-
 
 /* Atelier v6 : une boutique à gauche, un patron de travail à droite. */
 .oa .oa-layout{grid-template-columns:minmax(0, .86fr) minmax(0,1.44fr);align-items:start}
@@ -246,3 +177,25 @@ html.night .oa :is(.oa-choice,.oa-slot-choice,.oa-layer-tab)[aria-pressed="true"
 .oa .oa-shop-gallery{grid-template-columns:repeat(auto-fill,minmax(min(4.5rem,100%),1fr))}
 @media(max-width:900px){.oa .oa-shop-gallery{grid-template-columns:repeat(auto-fill,minmax(min(3.8rem,100%),1fr))}}
 @media(max-width:760px){.oa .oa-shop-gallery{grid-template-columns:repeat(auto-fill,minmax(min(3.75rem,100%),1fr))}}
+
+/* Atelier : patron de travail à composition spécifique au vêtement. */
+.oa .oa-patron-stage{padding:.5rem;min-height:0;align-items:start}
+.oa .oa-patron-overlay{gap:.65rem;justify-items:stretch}
+.oa .oa-shaped-slots{display:block;position:relative;width:min(100%,calc(var(--shape-w) * 2.85rem));aspect-ratio:calc(var(--shape-w) * 84) / calc(var(--shape-h) * 108);max-width:100%;isolation:isolate;overflow:visible}
+.oa .oa-shaped-slots .oa-patron-background{inset:0;width:100%;height:100%;opacity:.31;object-fit:contain;z-index:0}
+.oa .oa-shaped-slots .oa-patron-pair{width:50%;left:0;right:auto}
+.oa .oa-shaped-slots .oa-patron-twin{left:50%;transform:scaleX(-1)}
+.oa .oa-shaped-slots .oa-material-cell{position:absolute;width:calc(83% / var(--shape-w));max-width:unset;transform:translate(-50%,-50%);z-index:1;aspect-ratio:84/108}
+.oa .oa-shaped-slots .oa-material-cell:focus-within,.oa .oa-shaped-slots .oa-material-cell:hover{z-index:2}
+.oa .oa-material-cell.empty .oa-material-slot{background:rgba(25,21,18,.24)}
+.oa .oa-patron-preview{width:100%;height:12rem;object-fit:contain;opacity:.31;pointer-events:none}
+.oa .oa-fabric-group{gap:.35rem}
+.oa .oa-thread-group{padding-top:.45rem;border-top:1px solid rgba(255,215,127,.14)}
+.oa .oa-shaped-slots .oa-material-portrait{aspect-ratio:84/128}
+.oa .oa-toolbar select optgroup{font-weight:700;color:var(--ink)}
+.oa .oa-toolbar select option{font-weight:400;color:var(--ink);background:var(--card)}
+@media(max-width:480px){.oa .oa-shaped-slots .oa-material-remove{width:.68rem;height:.68rem;font-size:.55rem}.oa .oa-shaped-slots .oa-empty-icon{width:.8rem;height:.8rem}}
+
+.oa .oa-shaped-slots.oa-large-shape{width:min(100%,calc(var(--shape-w) * 2.35rem))}
+.oa .oa-shaped-slots .oa-material-cell.empty .oa-material-slot{border-color:rgba(230,213,181,.55);background:rgba(25,21,18,.38)}
+.oa .oa-shaped-slots.oa-selection-compatible .oa-material-cell.empty .oa-material-slot{border-color:rgba(255,215,127,.78);background:rgba(60,47,26,.42)}
