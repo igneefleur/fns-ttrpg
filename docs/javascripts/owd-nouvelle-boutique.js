@@ -13,7 +13,7 @@
   function portrait(item,fonds,large=false) {
     const p=el("div","nb-portrait"+(large?" nb-portrait-large":""));
     const bg=fonds[item.fond];if(!bg)throw Error("Fond invalide");
-    p.append(img(large?(bg.hd||bg.img):bg.img,"nb-background"),img(item.img,"nb-foreground"));return p;
+    const front=img(item.img,"nb-foreground");if(item.imageFallback){front.onerror=()=>{front.onerror=null;front.classList.add("nb-external");front.src=item.imageFallback;};}p.append(img(large?(bg.hd||bg.img):bg.img,"nb-background"),front);return p;
   }
   function render(mount,data) {
     if(!data||!Array.isArray(data.equipements)||!data.fonds)throw Error("Catalogue invalide");

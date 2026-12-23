@@ -317,3 +317,9 @@ html.night .oa .oa-morphology-choice[aria-pressed=true]{color:#1a1a1a}
 .oa .oa-zone-fabrication>.oa-morphology-choices{flex:0 0 auto;flex-wrap:nowrap;gap:.15rem;margin:0;align-items:flex-end}
 .oa .oa-zone-fabrication .oa-morphology-choice{padding:.12rem .2rem;min-width:1.55rem;min-height:1.55rem}
 .oa .oa-zone-fabrication .oa-morphology-label{display:none}
+
+.oa .oa-external-icon{background:none!important;mask:none!important;object-fit:contain;display:block;filter:brightness(0) invert(1);margin:0;padding:0;border:0}
+[data-md-color-scheme="default"] .oa .oa-external-icon{filter:brightness(0)}
+.oa .oa-item-external{object-fit:contain!important;padding:10% 7%!important;box-sizing:border-box}
+
+.oa .oa-mixed-icons{display:flex;align-items:center;justify-content:center;gap:.12rem;pointer-events:none}.oa .oa-mixed-icons .oa-empty-icon{width:.82rem;height:.94rem}

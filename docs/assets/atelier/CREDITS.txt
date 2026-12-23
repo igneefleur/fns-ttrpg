@@ -23,3 +23,9 @@ Catégories :
 categories/sous-vetement.svg - Underwear shorts - Delapouite - https://game-icons.net/1x1/delapouite/underwear-shorts.html
 categories/vetement.svg - Shirt - Lucas - https://game-icons.net/1x1/lucasms/shirt.html
 categories/survetement.svg - Pirate coat - Delapouite - https://game-icons.net/1x1/delapouite/pirate-coat.html
+
+echeveau.svg - Yarn icon - Delapouite - https://game-icons.net/1x1/delapouite/yarn.html (CC BY 3.0).
+fil.svg - Wire coil - Delapouite - https://game-icons.net/1x1/delapouite/wire-coil.html (CC BY 3.0).
+peau.png - Leather - KMG Design / Icons8 - https://img.icons8.com/external-kmg-design-glyph-kmg-design/1200/external-leather-sewing-kmg-design-glyph-kmg-design-2.jpg (traits de mesure et pointillés retirés).
+tricotage.svg - Pictogramme provisoire original OWD ; référence non intégrée : Maralingstad / 123RF, illustration 45910896.
+Sous-vêtement : Lingerie 775325 — Smashicons / Flaticon — https://www.flaticon.com/free-icon/lingerie_775325 (attribution requise).

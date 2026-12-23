@@ -52,3 +52,5 @@ body:has(#owd-nouvelle-boutique) .md-sidebar--secondary {display:none!important;
 #owd-nouvelle-boutique .nb-empty {font-size:.65rem;margin:.25rem 0;opacity:.7;list-style:none;}
 @media (max-width:1100px) {#owd-nouvelle-boutique .nb-layout {grid-template-columns:minmax(7.4rem,.9fr) minmax(0,2fr) minmax(8.3rem,1fr);gap:.32rem;}}
 @media (max-width:720px) {#owd-nouvelle-boutique .nb-layout {grid-template-columns:minmax(0,1fr);}#owd-nouvelle-boutique .nb-filters,#owd-nouvelle-boutique .nb-detail {position:static;max-height:none;}#owd-nouvelle-boutique .nb-filter-children {display:flex;flex-wrap:wrap;gap:.12rem;}#owd-nouvelle-boutique .nb-filter-subcategory {width:auto;}#owd-nouvelle-boutique .nb-gallery {grid-template-columns:repeat(auto-fill,minmax(min(99px,100%),1fr));}#owd-nouvelle-boutique .nb-detail-figure {align-items:center;}}
+
+#owd-nouvelle-boutique .nb-portrait>img.nb-external{object-fit:contain;padding:10% 7%;box-sizing:border-box}
