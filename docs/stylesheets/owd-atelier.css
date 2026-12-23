@@ -293,3 +293,20 @@ html.night .oa :is(.oa-choice,.oa-slot-choice,.oa-layer-tab)[aria-pressed="true"
 .oa .oa-anatomical-row .oa-fabric-group{flex:0 0 auto;width:min(100%,calc(var(--oa-slot-cols)*2.55rem + (var(--oa-slot-cols) - 1)*.17rem));padding-top:calc(var(--fs-meta) * 1.1 + .15rem)}
 .oa .oa-anatomical-row .oa-fabric-group .oa-material-slots{width:100%}
 @media(max-width:480px){.oa .oa-anatomical-row .oa-fabric-group{width:min(100%,calc(var(--oa-slot-cols)*2.15rem + (var(--oa-slot-cols) - 1)*.17rem))}}
+/* Grille anatomique universelle : cinq rangées de référence, uniquement les zones couvertes. */
+.oa .oa-anatomical-layout{container-name:oa-patron;container-type:inline-size}
+.oa .oa-anatomical-row{grid-template-columns:repeat(var(--oa-zone-count,1),minmax(0,1fr));gap:0;align-items:start}
+.oa .oa-anatomical-row>.oa-zone+.oa-zone{border-left:1px solid var(--line-2)}
+.oa .oa-morphology-choices{display:flex;justify-content:center;align-items:stretch;gap:.22rem;flex-wrap:wrap;min-width:0;margin:0 0 .12rem}
+.oa .oa-morphology-choice{display:flex;align-items:center;justify-content:center;gap:.21rem;min-height:1.55rem;min-width:0;padding:.15rem .32rem;border:1px solid var(--line-2);background:var(--paper);color:var(--ink-2);border-radius:4px;line-height:1.1}
+.oa .oa-morphology-choice[aria-pressed=true]{background:var(--accent);border-color:var(--accent-deep);color:#fff}
+html.night .oa .oa-morphology-choice[aria-pressed=true]{color:#1a1a1a}
+.oa .oa-morphology-choice:hover:not([aria-pressed=true]){border-color:var(--accent);color:var(--ink)}
+.oa .oa-morphology-icon{display:block;width:1.38rem;height:1.38rem;flex:none;background:currentColor;mask-repeat:no-repeat;mask-size:contain;mask-position:center}
+.oa .oa-morphology-label{font-size:var(--fs-meta);overflow-wrap:anywhere;line-height:1.05}
+.oa .oa-anatomical-row[data-columns="3"] .oa-zone{padding-inline:.26rem}
+.oa .oa-anatomical-row[data-columns="3"] .oa-material-strip{gap:.22rem}
+.oa .oa-anatomical-row[data-columns="3"] .oa-property-info{min-width:0}
+/* Sous 550 px utiles, conserver la lisibilité des contrôles plutôt que trois colonnes écrasées. */
+@container oa-patron (max-width:25rem){.oa .oa-anatomical-row[data-columns="3"]{grid-template-columns:minmax(0,1fr)}.oa .oa-anatomical-row[data-columns="3"]>.oa-zone+.oa-zone{border-left:0;border-top:1px solid var(--line-2);padding-top:.28rem}.oa .oa-anatomical-row .oa-morphology-label{font-size:.54rem}}
+@container oa-patron (max-width:13rem){.oa .oa-anatomical-row[data-columns="2"]{grid-template-columns:minmax(0,1fr)}.oa .oa-anatomical-row[data-columns="2"]>.oa-zone+.oa-zone{border-left:0;border-top:1px solid var(--line-2);padding-top:.28rem}}

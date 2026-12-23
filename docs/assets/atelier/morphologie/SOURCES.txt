@@ -1,0 +1,5 @@
+Source : image de reference fournie par l'utilisateur dans le chat (image(10).webp).
+Recherche de provenance fournie : https://www.google.com/search?q=man+%2F+female+torso+icon&udm=2
+Auteur et licence de la planche originale : non identifies.
+Transformation : trace vectoriel manuel depuis la planche visible, retrait des cercles, details internes transparents.
+Ne pas presenter comme une planche originale sous licence libre.
