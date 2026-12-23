@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -1558,6 +1558,41 @@
       "author": null,
       "url": "https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/1976/1764501/b415a22116830dc0bdb543fab7e55ff1",
       "img": "assets/atelier/corps/pied-droit.svg"
+    },
+    "Tete": {
+      "img": "assets/atelier/corps/crane.svg",
+      "author": "OUKO Digital Art",
+      "url": "https://ouko.artstation.com/"
+    },
+    "Visage": {
+      "img": "assets/atelier/corps/visage.svg",
+      "author": "Kevinhernandezr",
+      "url": "https://tips.clip-studio.com/en-us/articles/3878"
+    },
+    "Cou": {
+      "img": "assets/atelier/corps/cou.svg",
+      "author": "Eridey",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/161109"
+    },
+    "MainG": {
+      "img": "assets/atelier/corps/main-gauche.svg",
+      "author": "Miyuli",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/156318"
+    },
+    "MainD": {
+      "img": "assets/atelier/corps/main-droite.svg",
+      "author": "Miyuli",
+      "url": "https://www.clipstudio.net/how-to-draw/archives/156318"
+    },
+    "JambeG": {
+      "img": "assets/atelier/corps/jambe-gauche.svg",
+      "author": "Sellenin",
+      "url": "https://www.deviantart.com/sellenin/art/Legs-sitting-poses-554310670"
+    },
+    "JambeD": {
+      "img": "assets/atelier/corps/jambe-droite.svg",
+      "author": "Sellenin",
+      "url": "https://www.deviantart.com/sellenin/art/Legs-sitting-poses-554310670"
     }
   },
   "creditsPatrons": {
@@ -1732,6 +1767,21 @@
     "assets/atelier/patrons/vetement-bolero.svg": {
       "author": "Anne Ventzel",
       "url": "https://anneventzel.com/shop/4-english/115-smillaacutes-sleeves-english/"
+    },
+    "assets/atelier/categories/sous-vetement.svg": {
+      "author": "Delapouite",
+      "url": "https://game-icons.net/1x1/delapouite/underwear-shorts.html",
+      "license": "CC BY 3.0"
+    },
+    "assets/atelier/categories/vetement.svg": {
+      "author": "Lucas",
+      "url": "https://game-icons.net/1x1/lucasms/shirt.html",
+      "license": "CC BY 3.0"
+    },
+    "assets/atelier/categories/survetement.svg": {
+      "author": "Delapouite",
+      "url": "https://game-icons.net/1x1/delapouite/pirate-coat.html",
+      "license": "CC BY 3.0"
     }
   }
 }

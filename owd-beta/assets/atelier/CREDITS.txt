@@ -19,3 +19,7 @@ collage.svg — Paint brush icon — Delapouite — https://game-icons.net/1x1/d
 soudage.svg — Anvil impact icon — Lorc — https://game-icons.net/1x1/lorc/anvil-impact.html
 emboitement.svg — Puzzle icon — Delapouite — https://game-icons.net/1x1/delapouite/puzzle.html
 faconnage.svg — Chisel icon — Delapouite — https://game-icons.net/1x1/delapouite/chisel.html
+Catégories :
+categories/sous-vetement.svg - Underwear shorts - Delapouite - https://game-icons.net/1x1/delapouite/underwear-shorts.html
+categories/vetement.svg - Shirt - Lucas - https://game-icons.net/1x1/lucasms/shirt.html
+categories/survetement.svg - Pirate coat - Delapouite - https://game-icons.net/1x1/delapouite/pirate-coat.html
