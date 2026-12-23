@@ -4,7 +4,7 @@ Les quantités et compatibilités ci-dessous concernent les vêtements. Les prop
 
 ## Propriétés
 
-- Chaque tissu de qualité 0 à 10 apporte **5 points génériques par niveau de qualité**. Chaque emplacement reçoit aussi **2 × le résultat du jet de crafting** en points génériques, indépendamment du nombre de tissus.
+- Chaque tissu de qualité 0 à 10 apporte **5 points génériques par niveau de qualité**. Chaque emplacement reçoit aussi **2 × le résultat du jet de fabrication** en points génériques, indépendamment du nombre de tissus.
 - Les points naturels restent réservés à leur propriété. Lin : +10 en défense chaud ; laine : +10 en défense froid ; soie : +10 en Perte PE ; coton : +10 en Perte PM. Le chanvre est neutre. Les autres textiles restent à définir.
 - Pour un emplacement de N tissus, les niveaux 1 à N coûtent 10 points chacun, N+1 à 2N coûtent 20, puis 30, etc. Le même coût s'applique à toutes les propriétés. Les points verrouillés sont utilisés en priorité ; leur reliquat réduit le coût du prochain niveau de cette propriété. Les génériques ne sont pas transférables entre emplacements.
 - Les valeurs des propriétés sont additionnées sur l'objet. Perte signifie réduction de la perte ; Gain signifie augmentation du gain. Aucun malus ni bonus des fils, lacets ou autres familles n'est défini pour l'instant.
@@ -103,49 +103,19 @@ Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraite
 
 Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est ferme lorsqu'il est assemblé sous forme de lamelles pliables ou articulées, et rigide lorsqu'il est constitué de pièces non pliables. Le liège est réservé aux composants comme les semelles. Une cotte de mailles est ferme.
 
-### Fils par type de vêtement
-
-| Type technique | Fils par pièce |
-| --- | ---: |
-| couvre_chef | 1 |
-| masque | 1 |
-| casque | 2 |
-| masque_col | 1 |
-| col | 1 |
-| passe_montagne | 2 |
-| cache_face | 2 |
-| haut_sans_manches | 2 |
-| haut | 3 |
-| haut_montant_sans_manches | 2 |
-| haut_montant | 3 |
-| manche | 1 |
-| bolero | 2 |
-| gant | 1 |
-| gant_montant | 2 |
-| culotte | 1 |
-| bas | 3 |
-| bas_integral | 4 |
-| jambiere | 1 |
-| chaussure | 1 |
-| cuissarde | 2 |
-| body_sans_manches | 3 |
-| body_manches | 4 |
-| robe_sans_manches | 4 |
-| robe | 5 |
-
 ### Assemblage
 
 | Technique | Composant | Règle de quantité |
 | --- | --- | --- |
-| Couture | Fil | Fils par type |
-| Laçage | Cordon ou lanière | À définir |
+| Couture | Fil | 1 par emplacement |
+| Laçage | Lacet et set d’œillets | 1 de chaque par emplacement |
 | Fixation | Rivet, vis ou agrafe | À définir |
 | Collage | Colle | À définir |
 | Soudage | Métal d'apport (facultatif) | À définir |
 | Emboîtement | — | Aucun |
 | Façonnage | — | Aucun |
 
-La couture utilise le nombre de fils fixé pour le type de vêtement, lorsque la technique choisie est la couture. Pour une paire de pièces latéralisées, doubler la quantité par pièce. Les autres quantités et masses de composants restent provisoires ; un composant obligatoire ne peut pas être nul, sauf le métal d’apport facultatif. Un calcul incomplet peut être exporté comme brouillon.
+Chaque emplacement corporel couvert nécessite un fil pour la couture, ou un lacet et un set d’œillets pour le laçage. Les autres quantités et masses de composants restent provisoires ; un composant obligatoire ne peut pas être nul, sauf le métal d’apport facultatif. Un calcul incomplet peut être exporté comme brouillon.
 
 Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.
 

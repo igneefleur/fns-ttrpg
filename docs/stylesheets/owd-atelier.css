@@ -262,3 +262,34 @@ html.night .oa :is(.oa-choice,.oa-slot-choice,.oa-layer-tab)[aria-pressed="true"
   .oa .oa-shop-gallery{max-height:calc(100dvh - 10.1rem)}
 }
 .oa .oa-patron-stage>.oa-illustration-credit{color:var(--sur-bandeau)}
+/* Patron : une surface unique, organisée du haut vers le bas. */
+.oa .oa-patron-fields{display:grid;grid-template-columns:minmax(0,1fr) min(8.5rem,42%);gap:.45rem;align-items:end;margin-bottom:.3rem}
+.oa .oa-patron-fields .oa-field{width:100%;min-width:0}
+.oa .oa-patron-fields .oa-field>input{width:100%;min-width:0}
+.oa .oa-patron-fields .oa-field:last-child input{text-align:center}
+.oa .oa-anatomical-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch}
+.oa .oa-anatomical-row{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;padding:.45rem 0;min-width:0;align-items:start;border-top:1px solid var(--line-2)}
+.oa .oa-anatomical-row.oa-paired-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.oa .oa-anatomical-row .oa-zone{display:grid;min-width:0;gap:.22rem;padding:.1rem .35rem .15rem;border:0;border-radius:0;background:transparent;box-shadow:none}
+.oa .oa-paired-row>.oa-zone+ .oa-zone{border-left:1px solid var(--line-2)}
+.oa .oa-anatomical-row .oa-zone-title{padding:0 0 .12rem;margin:0!important;justify-content:center;text-align:center;background:none;border:0;border-radius:0;color:var(--ink);font-weight:750;letter-spacing:.035em;text-transform:uppercase;font-size:var(--fs-label)!important}
+.oa .oa-anatomical-row .oa-zone-material-area{padding:.2rem .1rem;min-height:0;display:grid;align-content:center}
+.oa .oa-anatomical-row .oa-zone-illustrated{min-height:6.5rem;padding-bottom:.8rem}
+.oa .oa-anatomical-row .oa-body-background{opacity:.22;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.oa .oa-material-strip{display:flex;justify-content:center;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
+.oa .oa-zone-assembly{display:flex;align-items:center;justify-content:center;gap:.25rem;flex-wrap:wrap;min-width:0}
+.oa .oa-zone-assembly .oa-slot-group{gap:.15rem;min-width:0}
+.oa .oa-anatomical-row .oa-slot-group .oa-material-slots{--oa-cell-width:2.55rem;gap:.17rem}
+.oa .oa-anatomical-row .oa-assembly-slots-label{font-size:var(--fs-meta)!important;line-height:1.1;color:var(--ink-3);text-transform:none;margin:0!important;font-weight:600}
+.oa .oa-anatomical-row .oa-slot-group{max-width:100%;min-width:0}
+.oa .oa-anatomical-row .oa-fabric-group .oa-material-slots{width:min(100%,calc(var(--oa-slot-cols)*2.55rem + (var(--oa-slot-cols) - 1)*.17rem))}
+.oa .oa-anatomical-row .oa-assembly-group .oa-material-slots{width:2.55rem;max-width:100%}
+.oa .oa-anatomical-row .oa-zone .oa-material-slot{aspect-ratio:84/108}
+.oa .oa-anatomical-row .oa-zone .oa-properties{padding-top:.22rem;gap:.15rem;border-top:0}
+.oa .oa-anatomical-row .oa-property-row{border:0;border-bottom:1px solid var(--line-2);border-radius:0;padding:.12rem 0}
+.oa .oa-anatomical-row .oa-illustration-credit{opacity:.25}
+.oa .oa-anatomical-row .oa-illustration-credit:hover,.oa .oa-anatomical-row .oa-illustration-credit:focus-visible{opacity:1}
+@media(max-width:480px){.oa .oa-patron-fields{grid-template-columns:minmax(0,1fr) min(7.5rem,45%);gap:.25rem}.oa .oa-anatomical-row .oa-zone{padding-inline:.15rem}.oa .oa-material-strip{gap:.3rem}.oa .oa-anatomical-row .oa-slot-group .oa-material-slots{--oa-cell-width:2.15rem}.oa .oa-anatomical-row .oa-fabric-group .oa-material-slots{width:min(100%,calc(var(--oa-slot-cols)*2.15rem + (var(--oa-slot-cols) - 1)*.17rem))}.oa .oa-anatomical-row .oa-assembly-group .oa-material-slots{width:2.15rem}.oa .oa-anatomical-row .oa-property-add{grid-template-columns:minmax(0,1fr)}.oa .oa-anatomical-row .oa-property-add button{width:100%}}
+.oa .oa-anatomical-row .oa-fabric-group{flex:0 0 auto;width:min(100%,calc(var(--oa-slot-cols)*2.55rem + (var(--oa-slot-cols) - 1)*.17rem));padding-top:calc(var(--fs-meta) * 1.1 + .15rem)}
+.oa .oa-anatomical-row .oa-fabric-group .oa-material-slots{width:100%}
+@media(max-width:480px){.oa .oa-anatomical-row .oa-fabric-group{width:min(100%,calc(var(--oa-slot-cols)*2.15rem + (var(--oa-slot-cols) - 1)*.17rem))}}
