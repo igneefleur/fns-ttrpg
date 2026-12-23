@@ -55,9 +55,9 @@
     
       <link rel="stylesheet" href="../../stylesheets/cartes.css?v=24">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=13">
+      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=14">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-nouvelle-boutique.css?v=2">
+      <link rel="stylesheet" href="../../stylesheets/owd-nouvelle-boutique.css?v=3">
     
       <link rel="stylesheet" href="../../stylesheets/owd-fiche.css?v=380">
     
@@ -680,10 +680,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#familles-rigidites-et-techniques" class="md-nav__link">
+  <a href="#rigidite" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Familles, rigidités et techniques
+        Rigidité
       
     </span>
   </a>
@@ -691,10 +691,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#assemblage" class="md-nav__link">
+  <a href="#techniques-de-fabrication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Assemblage
+        Techniques de fabrication
       
     </span>
   </a>
@@ -854,10 +854,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#familles-rigidites-et-techniques" class="md-nav__link">
+  <a href="#rigidite" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Familles, rigidités et techniques
+        Rigidité
       
     </span>
   </a>
@@ -865,10 +865,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#assemblage" class="md-nav__link">
+  <a href="#techniques-de-fabrication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Assemblage
+        Techniques de fabrication
       
     </span>
   </a>
@@ -901,15 +901,15 @@
 <p>Les quantités et compatibilités ci-dessous concernent les vêtements. Les propriétés sont calculées indépendamment sur chaque emplacement.</p>
 <h2 id="proprietes">Propriétés</h2>
 <ul>
-<li>Chaque tissu de qualité 0 à 10 apporte <strong>5 points génériques par niveau de qualité</strong>. Chaque emplacement reçoit aussi <strong>2 × le résultat de son propre jet de fabrication</strong> en points génériques, indépendamment du nombre de tissus.</li>
+<li>Chaque matériau de structure de qualité 0 à 10 apporte <strong>5 points génériques par niveau de qualité</strong>. Chaque emplacement reçoit aussi <strong>2 × le résultat de son propre jet de fabrication</strong> en points génériques, indépendamment du nombre de matériaux.</li>
 <li>Les points naturels restent réservés à leur propriété. Lin : +10 en défense chaud ; laine : +10 en défense froid ; soie : +10 en Perte PE ; coton : +10 en Perte PM. Le chanvre est neutre. Les autres textiles restent à définir.</li>
-<li>Pour un emplacement de N tissus, les niveaux 1 à N coûtent 10 points chacun, N+1 à 2N coûtent 20, puis 30, etc. Le même coût s'applique à toutes les propriétés. Les points verrouillés sont utilisés en priorité ; leur reliquat réduit le coût du prochain niveau de cette propriété. Les génériques ne sont pas transférables entre emplacements.</li>
+<li>Pour un emplacement de N matériaux de structure, les niveaux 1 à N coûtent 10 points chacun, N+1 à 2N coûtent 20, puis 30, etc. Le même coût s'applique à toutes les propriétés. Les points verrouillés sont utilisés en priorité ; leur reliquat réduit le coût du prochain niveau de cette propriété. Les génériques ne sont pas transférables entre emplacements.</li>
 <li>Les valeurs des propriétés sont additionnées sur l'objet. Perte signifie réduction de la perte ; Gain signifie augmentation du gain. Aucun malus ni bonus des fils, lacets ou autres familles n'est défini pour l'instant.</li>
 </ul>
 <table>
 <thead>
 <tr>
-<th>Emplacement (nombre de tissus)</th>
+<th>Emplacement (nombre de matériaux)</th>
 <th>10 points par niveau</th>
 <th>20 points par niveau</th>
 <th>30 points par niveau</th>
@@ -1136,7 +1136,7 @@
 </tbody>
 </table>
 <h2 id="fabrication">Fabrication</h2>
-<p>Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts (20 pour le corps entier). Chaque emplacement dispose de ses propres cases de tissu. Chaque slot textile accepte un tissu de la Nouvelle Boutique ; les autres familles gardent leurs données provisoires.</p>
+<p>Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts (20 pour le corps entier). Chaque emplacement dispose de ses propres cases de structure. En couture et laçage, chaque case accepte au choix du tissu ou de la peau ; les deux peuvent être mélangés. En tricotage, elle accepte un écheveau. Les quantités de structure du tableau restent identiques à titre provisoire.</p>
 <h3 id="quantites-de-structure">Quantités de structure</h3>
 <table>
 <thead>
@@ -1184,65 +1184,10 @@
 </tr>
 </tbody>
 </table>
-<p>Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les poids des autres matériaux individuels ne sont pas encore calibrés : on peut renseigner leur masse unitaire à titre provisoire.</p>
-<h3 id="familles-rigidites-et-techniques">Familles, rigidités et techniques</h3>
-<p><strong>Souple</strong> : facilement pliable ; <strong>Ferme</strong> : pliable avec une certaine résistance ; <strong>Rigide</strong> : non pliable.</p>
-<table>
-<thead>
-<tr>
-<th>Famille</th>
-<th>Rigidités</th>
-<th>Techniques compatibles</th>
-<th style="text-align: right;">Masse de référence (kg)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Textile</td>
-<td>Souple, Ferme</td>
-<td>Couture, Laçage, Fixation, Collage, Façonnage</td>
-<td style="text-align: right;">0.1</td>
-</tr>
-<tr>
-<td>Peau</td>
-<td>Souple, Ferme</td>
-<td>Couture, Laçage, Fixation, Collage, Façonnage</td>
-<td style="text-align: right;">—</td>
-</tr>
-<tr>
-<td>Métal</td>
-<td>Ferme, Rigide</td>
-<td>Laçage, Fixation, Soudage, Emboîtement, Façonnage</td>
-<td style="text-align: right;">—</td>
-</tr>
-<tr>
-<td>Bois</td>
-<td>Ferme, Rigide</td>
-<td>Laçage, Fixation, Collage, Emboîtement, Façonnage</td>
-<td style="text-align: right;">-</td>
-</tr>
-<tr>
-<td>Os</td>
-<td>Rigide</td>
-<td>Laçage, Fixation, Collage, Emboîtement, Façonnage</td>
-<td style="text-align: right;">—</td>
-</tr>
-<tr>
-<td>Écaille</td>
-<td>Ferme, Rigide</td>
-<td>Couture, Laçage, Fixation, Collage, Façonnage</td>
-<td style="text-align: right;">—</td>
-</tr>
-<tr>
-<td>Minéral</td>
-<td>Rigide</td>
-<td>Laçage, Fixation, Collage, Emboîtement, Façonnage</td>
-<td style="text-align: right;">—</td>
-</tr>
-</tbody>
-</table>
-<p>Textile inclut notamment les tissus et feutres ; peau les cuirs et fourrures ; os inclut les cornes et défenses ; écaille inclut carapaces et coquilles ; minéral inclut pierre, cristal et verre. Le bois est ferme lorsqu'il est assemblé sous forme de lamelles pliables ou articulées, et rigide lorsqu'il est constitué de pièces non pliables. Le liège est réservé aux composants comme les semelles. Une cotte de mailles est ferme.</p>
-<h3 id="assemblage">Assemblage</h3>
+<p>Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les masses des peaux et des écheveaux seront définies dans la boutique.</p>
+<h3 id="rigidite">Rigidité</h3>
+<p><strong>Souple</strong> : facilement pliable ; <strong>Ferme</strong> : pliable avec une certaine résistance.</p>
+<h3 id="techniques-de-fabrication">Techniques de fabrication</h3>
 <table>
 <thead>
 <tr>
@@ -1261,6 +1206,11 @@
 <td>Laçage</td>
 <td>Lacet et set d’œillets</td>
 <td>1 de chaque par emplacement</td>
+</tr>
+<tr>
+<td>Tricotage</td>
+<td>-</td>
+<td>Aucun</td>
 </tr>
 <tr>
 <td>Fixation</td>
@@ -1289,9 +1239,9 @@
 </tr>
 </tbody>
 </table>
-<p>Chaque emplacement corporel couvert nécessite un fil pour la couture, ou un lacet et un set d’œillets pour le laçage. Les autres quantités et masses de composants restent provisoires ; un composant obligatoire ne peut pas être nul, sauf le métal d’apport facultatif. Un calcul incomplet peut être exporté comme brouillon.</p>
+<p>Chaque emplacement corporel couvert nécessite un fil pour la couture, ou un lacet et un set d'œillets pour le laçage. Le tricotage utilise directement les écheveaux, sans fil de couture ni lacet supplémentaire. Les autres techniques restent indisponibles.</p>
 <p>Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.</p>
-<p>Les affinités des autres familles et les quantités d'assemblage non validées restent à définir.</p>
+<p>Les propriétés, masses et volumes des écheveaux et des peaux restent à définir. Les points génériques de qualité et de jet suivent le même barème.</p>
 
 
 
@@ -1409,9 +1359,9 @@
       
         <script src="../../javascripts/owd-fiche.js?v=381"></script>
       
-        <script src="../../javascripts/owd-atelier.js?v=15"></script>
+        <script src="../../javascripts/owd-atelier.js?v=16"></script>
       
-        <script src="../../javascripts/owd-nouvelle-boutique.js?v=4"></script>
+        <script src="../../javascripts/owd-nouvelle-boutique.js?v=5"></script>
       
         <script src="../../javascripts/copybtn.js"></script>
       

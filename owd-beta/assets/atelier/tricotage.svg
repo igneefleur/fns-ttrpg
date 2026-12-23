@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Tricotage — pictogramme provisoire OWD</title>
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M131 74 395 448M367 66 121 449" stroke-width="19"/>
+  <circle cx="128" cy="68" r="20" fill="#fff" stroke="none"/>
+  <circle cx="370" cy="59" r="20" fill="#fff" stroke="none"/>
+  <circle cx="253" cy="269" r="150" stroke-width="19"/>
+  <path d="M133 190q101 24 226 153M112 237q102 7 221 135M111 281q91 5 186 112M164 151q124 42 220 145M212 125q105 45 183 134M145 369q99-5 161-81M180 397q98-13 147-77M338 145q-17 54-57 90M371 181q-19 59-57 89M388 222q-13 40-48 83" stroke-width="15"/>
+  <path d="M338 397q66 32 108-14" stroke-width="13"/>
+</g></svg>

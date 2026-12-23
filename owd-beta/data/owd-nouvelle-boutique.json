@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -213,6 +213,95 @@
         "nomOriginal": "Silk",
         "page": "https://www.gamerguides.com/black-myth-wukong/database/items/materials/silk",
         "url": "https://www.gamerguides.com/assets/media/15/96522/item_icon_3951_t-ac7efe4a.png"
+      }
+    },
+    {
+      "id": "owd:skein:cotton",
+      "nom": "Écheveau de coton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Écheveaux",
+      "mains": 1,
+      "defini": false,
+      "pointsSpecifiques": null,
+      "img": "assets/objets/echeveaux/cotton.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "V Rising",
+        "auteur": "Stunlock Studios",
+        "nomOriginal": "Cotton Yarn",
+        "page": "https://www.gamerguides.com/v-rising/database/tailoring/tailoring/cotton-yarn",
+        "url": "https://www.gamerguides.com/assets/media/15/40333/cotton_yarn-f584e78a.png"
+      }
+    },
+    {
+      "id": "owd:skein:hemp",
+      "nom": "Écheveau de chanvre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Écheveaux",
+      "mains": 1,
+      "defini": false,
+      "pointsSpecifiques": null,
+      "img": "assets/objets/echeveaux/hemp.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Pelote de ficelle",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "url": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism"
+      }
+    },
+    {
+      "id": "owd:skein:flax",
+      "nom": "Écheveau de lin",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Écheveaux",
+      "mains": 1,
+      "defini": false,
+      "pointsSpecifiques": null,
+      "img": "assets/objets/echeveaux/flax.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "RuneScape: Dragonwilds",
+        "auteur": "Jagex",
+        "nomOriginal": "Coarse Thread",
+        "page": "https://dragonwilds.gameslantern.com/items/coarse-thread",
+        "url": "https://dragonwilds.gameslantern.com/storage/sites/dragonwilds/Game/Art/UI/Icons/Resources_ConceptArt/T_Icon_Resource_Thread.webp"
+      }
+    },
+    {
+      "id": "owd:skein:wool",
+      "nom": "Écheveau de laine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Écheveaux",
+      "mains": 1,
+      "defini": false,
+      "pointsSpecifiques": null,
+      "img": "assets/objets/echeveaux/wool.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "RuneScape: Dragonwilds",
+        "auteur": "Jagex",
+        "nomOriginal": "Ball of Wool Thread",
+        "page": "https://static.metaforge.app/dragonwilds/icons/T_Icon_Resource_Ball_Of_Wool.png",
+        "url": "https://static.metaforge.app/dragonwilds/icons/T_Icon_Resource_Ball_Of_Wool.png"
+      }
+    },
+    {
+      "id": "owd:skein:silk",
+      "nom": "Écheveau de soie",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Écheveaux",
+      "mains": 1,
+      "defini": false,
+      "pointsSpecifiques": null,
+      "img": "assets/objets/echeveaux/silk.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "The Seven Deadly Sins: Origin",
+        "auteur": "Netmarble",
+        "nomOriginal": "White Yarn",
+        "page": "https://img.game8.co/4448412/67c70f468947042067ccc8392bb78a8f.png/show",
+        "url": "https://img.game8.co/4448412/67c70f468947042067ccc8392bb78a8f.png/show"
       }
     },
     {
