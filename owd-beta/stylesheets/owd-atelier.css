@@ -323,3 +323,61 @@ html.night .oa .oa-morphology-choice[aria-pressed=true]{color:#1a1a1a}
 .oa .oa-item-external{object-fit:contain!important;padding:10% 7%!important;box-sizing:border-box}
 
 .oa .oa-mixed-icons{display:flex;align-items:center;justify-content:center;gap:.12rem;pointer-events:none}.oa .oa-mixed-icons .oa-empty-icon{width:.82rem;height:.94rem}
+
+/* Patron : cartes de dimensions communes, quelle que soit la couverture du vêtement. */
+.oa .oa-anatomical-layout{--oa-card-gap:.55rem;--oa-card-height:16.5rem;--oa-card-width:calc((100% - 2 * var(--oa-card-gap))/3);gap:var(--oa-card-gap);padding:.15rem 0}
+.oa .oa-anatomical-row,.oa .oa-anatomical-row[data-columns="2"],.oa .oa-anatomical-row[data-columns="3"]{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:var(--oa-card-gap);padding:0;border:0}
+.oa .oa-anatomical-row>.oa-zone,.oa .oa-anatomical-row[data-columns="3"]>.oa-zone,.oa .oa-anatomical-row>.oa-zone+.oa-zone,.oa .oa-anatomical-row[data-columns="3"]>.oa-zone+.oa-zone,.oa .oa-anatomical-row[data-columns="2"]>.oa-zone+.oa-zone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;flex:0 0 var(--oa-card-width);width:var(--oa-card-width);height:var(--oa-card-height);min-width:0;display:grid;grid-template-rows:1.55rem 1.65rem minmax(0,1fr) 4.65rem;gap:.22rem;padding:.38rem .45rem .95rem;border:1px solid var(--line-2);border-radius:8px;background:var(--card);box-shadow:none}
+.oa .oa-anatomical-row .oa-zone-title{align-self:start;display:flex;justify-content:center;align-items:center;margin:0!important;padding:.15rem .1rem!important;height:1.55rem;border-bottom:1px solid var(--line-2);color:var(--ink);font-weight:750;font-size:var(--fs-label)!important;letter-spacing:.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oa .oa-anatomical-row .oa-zone-fabrication{justify-content:space-between;align-items:center;gap:.18rem;margin:0;min-width:0}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-roll-field{display:flex;flex:0 1 auto;flex-direction:row;align-items:center;gap:.23rem;min-width:0;max-width:100%;margin:0;padding:0}
+.oa .oa-anatomical-row .oa-roll-field>span{font-size:.58rem!important;line-height:1.1;letter-spacing:0;text-transform:none;color:var(--ink-2);white-space:nowrap}
+.oa .oa-anatomical-row .oa-roll-field>input{box-sizing:border-box;flex:none;width:2.55rem;min-width:2.4rem;max-width:2.55rem;height:1.45rem;min-height:0;padding:.08rem .14rem!important;font-size:var(--fs-body)!important;text-align:center;border:1px solid var(--line-2);border-radius:4px;background:var(--paper);color:var(--ink)}
+.oa .oa-anatomical-row .oa-roll-field>input::-webkit-inner-spin-button,.oa .oa-anatomical-row .oa-roll-field>input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-morphology-choices{flex:none;gap:.12rem;margin:0}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-morphology-choice{min-height:1.45rem;min-width:1.45rem;padding:.08rem}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-morphology-icon{width:1.1rem;height:1.1rem}
+.oa .oa-anatomical-row .oa-zone>.oa-body-background{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:.29;z-index:-1;pointer-events:none}
+.oa .oa-anatomical-row .oa-zone[data-zone=PiedG]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=PiedD]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=MainD]>.oa-body-background{object-position:left center}
+.oa .oa-anatomical-row .oa-zone[data-zone=BrasG]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=JambeG]>.oa-body-background{object-position:center top}
+.oa .oa-anatomical-row .oa-zone[data-zone=BrasD]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=JambeD]>.oa-body-background{object-position:center top}
+[data-md-color-scheme="default"] .oa .oa-anatomical-row .oa-zone>.oa-body-background{filter:invert(1);opacity:.2}
+.oa .oa-anatomical-row .oa-zone-material-area{display:grid;align-content:center;justify-items:center;min-height:0;padding:0;isolation:auto;overflow:visible}
+.oa .oa-anatomical-row .oa-material-strip{gap:.22rem;max-width:100%;align-items:center;justify-content:center}
+.oa .oa-anatomical-row .oa-zone-assembly{gap:.18rem}
+.oa .oa-anatomical-row .oa-zone .oa-slot-group{gap:.11rem;min-width:0;max-width:100%}
+.oa .oa-anatomical-row .oa-slot-group .oa-material-slots{--oa-cell-width:2.38rem;gap:.14rem}
+.oa .oa-anatomical-row .oa-fabric-group{width:min(100%,calc(var(--oa-slot-cols)*2.38rem + (var(--oa-slot-cols) - 1)*.14rem));padding-top:0}
+.oa .oa-anatomical-row .oa-assembly-group .oa-material-slots{width:2.38rem}
+.oa .oa-anatomical-row .oa-zone .oa-material-slot{background-color:rgba(0,0,0,.32);aspect-ratio:84/108}
+.oa .oa-anatomical-row .oa-zone .oa-properties{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.14rem;padding:.22rem .2rem .12rem;border-top:1px solid var(--line-2);background:var(--card);border-radius:4px;box-shadow:0 -1px 5px -5px var(--ink)}
+.oa .oa-anatomical-row .oa-zone-budget{gap:.04rem;min-height:0}
+.oa .oa-anatomical-row .oa-zone-budget .oa-muted{font-size:.54rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oa .oa-anatomical-row .oa-property-rows{min-height:0;overflow-y:auto;scrollbar-width:thin;align-content:start}
+.oa .oa-anatomical-row .oa-property-rows:empty{visibility:hidden}
+.oa .oa-anatomical-row .oa-property-add{grid-template-columns:minmax(0,1fr) auto;gap:.12rem;align-self:end}
+.oa .oa-anatomical-row .oa-property-add button{width:auto;padding:.1rem .18rem;font-size:.57rem;white-space:nowrap}
+.oa .oa-anatomical-row .oa-property-add select{height:1.15rem;font-size:.58rem}
+.oa .oa-anatomical-row .oa-zone>.oa-illustration-credit{position:absolute;left:.35rem;bottom:.11rem;font-size:.58rem;opacity:.25;line-height:1.05;max-width:calc(100% - .7rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oa .oa-anatomical-row .oa-zone>.oa-illustration-credit:hover,.oa .oa-anatomical-row .oa-zone>.oa-illustration-credit:focus-visible{opacity:1}
+@container oa-patron (max-width:40rem){.oa .oa-anatomical-layout{--oa-card-width:calc((100% - var(--oa-card-gap))/2)}}
+@container oa-patron (max-width:25rem){.oa .oa-anatomical-layout{--oa-card-width:100%;--oa-card-height:16.5rem}}
+/* The row, not the container itself, consumes the responsive width. */
+@container oa-patron (max-width:40rem){.oa .oa-anatomical-row{--oa-card-width:calc((100% - var(--oa-card-gap))/2)}}
+@container oa-patron (max-width:25rem){.oa .oa-anatomical-row{--oa-card-width:100%}}
+/* Le plateau utilise toute la largeur intérieure, sans repousser les composants sous le jet. */
+.oa .oa-anatomical-row .oa-zone-material-area{justify-items:stretch}
+.oa .oa-anatomical-row .oa-material-strip{width:100%;flex-wrap:nowrap;gap:.22rem}
+.oa .oa-anatomical-row .oa-fabric-group{flex:0 1 auto}
+.oa .oa-anatomical-row .oa-zone-assembly{flex:0 0 auto;flex-wrap:nowrap}
+.oa .oa-anatomical-row .oa-assembly-group{flex:0 0 auto}
+.oa .oa-anatomical-row .oa-zone .oa-slot-group .oa-material-slots{--oa-cell-width:2.16rem}
+.oa .oa-anatomical-row .oa-fabric-group{width:min(100%,calc(var(--oa-slot-cols)*2.16rem + (var(--oa-slot-cols) - 1)*.14rem))}
+.oa .oa-anatomical-row .oa-assembly-group .oa-material-slots{width:2.16rem}
+.oa .oa-anatomical-row .oa-zone-material-area .oa-material-slot{max-height:2.78rem}
+.oa .oa-anatomical-row .oa-zone-fabrication{z-index:1}
+.oa .oa-anatomical-row .oa-zone>.oa-properties{z-index:1}
+.oa .oa-anatomical-row .oa-zone>.oa-properties{background:color-mix(in srgb,var(--card) 86%,transparent)}
+.oa .oa-anatomical-row .oa-zone-title{background:color-mix(in srgb,var(--card) 76%,transparent)}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-roll-field{background:color-mix(in srgb,var(--card) 78%,transparent);border-radius:4px;padding-right:.08rem}
+.oa .oa-anatomical-row .oa-zone[data-zone=PiedG]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=PiedD]>.oa-body-background{object-position:left center}
