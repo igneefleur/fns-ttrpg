@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -1167,5 +1167,196 @@
     "survetement:cuissard": "assets/atelier/patrons/survetement-cuissard.svg",
     "vetement:casque": "assets/atelier/patrons/vetement-casque.svg",
     "vetement:bolero": "assets/atelier/patrons/vetement-bolero.svg"
+  },
+  "corps": {
+    "Taille": {
+      "img": "assets/atelier/corps/bassin.svg",
+      "author": "jozlixart",
+      "url": "https://tips.clip-studio.com/fr-fr/articles/6714"
+    },
+    "PiedG": {
+      "author": null,
+      "url": "https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/1976/1764501/b415a22116830dc0bdb543fab7e55ff1",
+      "img": "assets/atelier/corps/pied-gauche.svg"
+    },
+    "PiedD": {
+      "author": null,
+      "url": "https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/1976/1764501/b415a22116830dc0bdb543fab7e55ff1",
+      "img": "assets/atelier/corps/pied-droit.svg"
+    }
+  },
+  "creditsPatrons": {
+    "assets/atelier/patrons/vetement-couvre_chef.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Knit_cap.jpg"
+    },
+    "assets/atelier/patrons/vetement-col.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Stiff_collar.jpg"
+    },
+    "assets/atelier/patrons/vetement-passe_montagne.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Hood_(headgear).jpg"
+    },
+    "assets/atelier/patrons/vetement-haut_sans_manches.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Bodice.jpg"
+    },
+    "assets/atelier/patrons/vetement-haut.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Gambeson.jpg"
+    },
+    "assets/atelier/patrons/vetement-haut_montant.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Roll-neck.tif"
+    },
+    "assets/atelier/patrons/vetement-manche.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Long_sleeve.jpg"
+    },
+    "assets/atelier/patrons/vetement-gant.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Gauntlet_(clothing).jpg"
+    },
+    "assets/atelier/patrons/vetement-culotte.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Loincloth.jpg"
+    },
+    "assets/atelier/patrons/vetement-bas.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Trousers_(drawing).jpg"
+    },
+    "assets/atelier/patrons/vetement-jambiere.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Gaiters_(clothing).jpg"
+    },
+    "assets/atelier/patrons/vetement-chaussure.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Moccasins.jpg"
+    },
+    "assets/atelier/patrons/vetement-cuissarde.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Riding_boots.jpg"
+    },
+    "assets/atelier/patrons/vetement-body_sans_manches.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Swim_suit.jpg"
+    },
+    "assets/atelier/patrons/vetement-body_manches.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Leotard.tif"
+    },
+    "assets/atelier/patrons/vetement-robe_sans_manches.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Pinafore_dress.tif"
+    },
+    "assets/atelier/patrons/vetement-robe.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Robe_%C3%A0_l'anglaise.tif"
+    },
+    "assets/atelier/patrons/sousvetement-sous_bonnet.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Undercap.tif"
+    },
+    "assets/atelier/patrons/sousvetement-cache_cou.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Neckerchief.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-cache_tete.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Coif.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-camisole.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Camisole.tif"
+    },
+    "assets/atelier/patrons/sousvetement-chemise.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Chemise_(drawing).jpg"
+    },
+    "assets/atelier/patrons/sousvetement-chemise_montante.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Roll-neck.tif"
+    },
+    "assets/atelier/patrons/sousvetement-manchon_bras.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Long_sleeve.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-sous_gant.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Glove.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-culotte.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Drawers_(clothing).jpg"
+    },
+    "assets/atelier/patrons/sousvetement-braies.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Underpants.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-manchon_jambe.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Leg_warmers.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-chaussette.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Socks.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-chausse.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Stockings_(drawing).jpg"
+    },
+    "assets/atelier/patrons/sousvetement-collant.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Pantyhose_(drawing).jpg"
+    },
+    "assets/atelier/patrons/sousvetement-body_sans_manches.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Swim_suit.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-body_manches.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Leotard.tif"
+    },
+    "assets/atelier/patrons/sousvetement-combinaison_sans_manches.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Combination.jpg"
+    },
+    "assets/atelier/patrons/sousvetement-combinaison.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Coverall.tif"
+    },
+    "assets/atelier/patrons/survetement-echarpe.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Scarf_(costume_accessory).jpg"
+    },
+    "assets/atelier/patrons/survetement-manteau.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Frock_coat.jpg"
+    },
+    "assets/atelier/patrons/survetement-cape.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Cloak_(drawing).jpg"
+    },
+    "assets/atelier/patrons/survetement-pelerine.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Pelerine.jpg"
+    },
+    "assets/atelier/patrons/survetement-harnais_superieur.svg": {
+      "author": "David Ring",
+      "url": "https://lastmuseum.com/art/braces-3"
+    },
+    "assets/atelier/patrons/survetement-cuissard.svg": {
+      "author": "David Ring",
+      "url": "https://commons.wikimedia.org/wiki/File:Garter_(cropped).tif"
+    },
+    "assets/atelier/patrons/vetement-casque.svg": {
+      "author": "Pearson Scott Foresman",
+      "url": "https://commons.wikimedia.org/wiki/File:Armet_(PSF).png"
+    },
+    "assets/atelier/patrons/vetement-bolero.svg": {
+      "author": "Anne Ventzel",
+      "url": "https://anneventzel.com/shop/4-english/115-smillaacutes-sleeves-english/"
+    }
   }
 }

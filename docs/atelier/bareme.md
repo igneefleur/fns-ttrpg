@@ -81,7 +81,7 @@ Le vêtement comporte une seule structure. Le nombre de slots de structure est l
 | Torse | 4 |
 | Bras | 2 |
 | Main | 1 |
-| Taille | 1 |
+| Bassin | 1 |
 | Jambe | 2 |
 | Pied | 1 |
 
