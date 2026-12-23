@@ -1,101 +1,66 @@
-/* Catalogue indépendant de la Boutique historique. Les données sont dans
-   data/owd-nouvelle-boutique.json ; changer le fond d'un item ne touche pas
-   à son PNG transparent. Compatible avec la navigation instantanée MkDocs. */
 (function () {
   "use strict";
   const base = new URL("../", document.currentScript.src);
   const catalogueURL = new URL("data/owd-nouvelle-boutique.json", base);
-
-  function el(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
+  const fmt = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 3});
+  const fold = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function el(tag, cls, text) { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; }
+  function button(cls,text){const n=el("button",cls,text);n.type="button";return n;}
+  function img(path,cls) {
+    if(typeof path!=="string"||!path.startsWith("assets/")||path.split("/").includes(".."))throw Error("Image invalide");
+    const n=el("img",cls);n.src=new URL(path,base).href;n.width=84;n.height=128;n.alt="";n.draggable=false;n.decoding="async";return n;
   }
-
-  function image(path, className) {
-    if (typeof path !== "string" || !path.startsWith("assets/") ||
-        path.split("/").includes("..")) throw Error("Image invalide.");
-    const node = el("img", className);
-    node.src = new URL(path, base).href;
-    node.width = 84;
-    node.height = 128;
-    node.alt = "";
-    node.draggable = false;
-    node.decoding = "async";
-    return node;
+  function portrait(item,fonds,large=false) {
+    const p=el("div","nb-portrait"+(large?" nb-portrait-large":""));
+    const bg=fonds[item.fond];if(!bg)throw Error("Fond invalide");
+    p.append(img(large?(bg.hd||bg.img):bg.img,"nb-background"),img(item.img,"nb-foreground"));return p;
   }
-
-  function itemTile(item, fonds) {
-    const fondo = fonds[item.fond];
-    if (!fondo || !item.nom || !item.id) throw Error("Objet incomplet.");
-    const slot = el("li", "nb-item");
-    slot.dataset.id = item.id;
-    const naturalLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Perte PE",perte_pm:"Perte PM"};
-    if(item.sousCategorieBoutique==="Tissus"){
-      const property=naturalLabels[item.proprieteNaturelle];
-      slot.title=property?`${item.nom} — +10 points en ${property}`:item.pointsSpecifiques===0?`${item.nom} — neutre`:`${item.nom} — propriété naturelle à définir`;
-      slot.setAttribute("aria-label",slot.title);
+  function render(mount,data) {
+    if(!data||!Array.isArray(data.equipements)||!data.fonds)throw Error("Catalogue invalide");
+    const ids=new Set(),categories=new Map();
+    for(const item of data.equipements){if(!item.nom||!item.id||!item.categorieBoutique||!item.sousCategorieBoutique||ids.has(item.id))throw Error("Objet invalide");ids.add(item.id);if(!categories.has(item.categorieBoutique))categories.set(item.categorieBoutique,new Map());const group=categories.get(item.categorieBoutique);if(!group.has(item.sousCategorieBoutique))group.set(item.sousCategorieBoutique,[]);group.get(item.sousCategorieBoutique).push(item);}
+    let category=null,subcategory=null,selected=null,hideUndefined=false;
+    const layout=el("div","nb-layout"),filters=el("aside","nb-panel nb-filters"),collection=el("section","nb-panel nb-collection"),detail=el("aside","nb-panel nb-detail");
+    filters.setAttribute("aria-label","Filtres");collection.setAttribute("aria-label","Catalogue");detail.setAttribute("aria-label","Objet sélectionné");
+    filters.append(el("h2","nb-heading","Filtres"));
+    const filterBody=el("div","nb-panel-body nb-filter-body"),search=el("input","nb-search");search.type="search";search.placeholder="Rechercher…";search.setAttribute("aria-label","Rechercher un objet");
+    const hide=button("nb-toggle","Masquer les objets non définis");hide.setAttribute("aria-pressed","false");
+    const categoryList=el("nav","nb-filter-list");categoryList.setAttribute("aria-label","Catégories");
+    filterBody.append(search,hide,categoryList);filters.append(filterBody);
+    const title=el("h2","nb-heading","Tous les objets"),grid=el("ul","nb-gallery");collection.append(title,grid);
+    const detailTitle=el("h2","nb-heading","Objet"),detailBody=el("div","nb-panel-body nb-detail-body");detail.append(detailTitle,detailBody);
+    layout.append(filters,collection,detail);mount.replaceChildren(layout);
+    const filterButtons=[];let tileButtons=new Map();
+    function addFilter(label,cat,sub,cls,parent){const b=button("nb-filter "+cls,label);b.addEventListener("click",()=>{category=cat;subcategory=sub;refresh();});parent.append(b);filterButtons.push({b,cat,sub});return b;}
+    addFilter("Tous",null,null,"nb-all",categoryList);
+    for(const [cat,subs] of categories){const section=el("div","nb-filter-group");addFilter(cat,cat,null,"nb-filter-category",section);const children=el("div","nb-filter-children");for(const [sub]of subs)addFilter(sub,cat,sub,"nb-filter-subcategory",children);section.append(children);categoryList.append(section);}
+    function visible(item){return (!category||item.categorieBoutique===category)&&(!subcategory||item.sousCategorieBoutique===subcategory)&&(!hideUndefined||item.defini!==false)&&fold(item.nom).includes(fold(search.value.trim()));}
+    function addInfo(dl,label,value,unit="") {if(value===null||value===undefined||value===""||(typeof value==="number"&&!Number.isFinite(value)))return;const row=el("div","nb-stat");row.append(el("dt","",label),el("dd","",(typeof value==="number"?fmt.format(value):String(value))+unit));dl.append(row);}
+    function safeURL(x){try{const u=new URL(x);return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}}
+    function drawDetail(){
+      detailBody.replaceChildren();if(!selected){detailTitle.textContent="Objet";detailBody.append(el("p","nb-empty","Sélectionner un objet"));return;}
+      detailTitle.textContent=selected.nom;
+      const p=portrait(selected,data.fonds,true),figure=el("figure","nb-detail-figure");figure.append(p);
+      const src=selected.source||{},credit=src.auteur||src.jeu,destination=safeURL(src.page||src.url);
+      if(credit&&destination){const a=el("a","nb-credit",credit);a.href=destination;a.target="_blank";a.rel="noopener noreferrer";a.title="Source de l’illustration";figure.append(a);}detailBody.append(figure);
+      const dl=el("dl","nb-stats");
+      addInfo(dl,"Poids",selected.poids," kg");addInfo(dl,"Volume",selected.volume," L");addInfo(dl,"Taille",selected.taille);addInfo(dl,"Mains",selected.mains);addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);if(dl.childElementCount)detailBody.append(dl);
+      const naturalLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Perte PE",perte_pm:"Perte PM"};
+      if(selected.sousCategorieBoutique==="Tissus"&&selected.proprieteNaturelle&&Number.isFinite(selected.pointsSpecifiques)){const props=el("dl","nb-stats");addInfo(props,naturalLabels[selected.proprieteNaturelle]||selected.proprieteNaturelle,selected.pointsSpecifiques," pts");detailBody.append(props);}
+      if(typeof selected.description==="string"&&selected.description.trim()){const box=el("section","nb-description");box.append(el("h3","nb-section-label","Description"),el("p","",selected.description));detailBody.append(box);}
     }
-    const figure = el("figure", "nb-figure");
-    const portrait = el("div", "nb-portrait");
-    // Deux fichiers superposés à la même dimension. Jamais de fusion.
-    portrait.append(image(fondo.img, "nb-background"), image(item.img, "nb-foreground"));
-    figure.append(portrait, el("figcaption", "nb-name", item.nom));
-    slot.append(figure);
-    return slot;
-  }
-
-  function render(mount, data) {
-    if (!data || !Array.isArray(data.equipements) || !data.fonds)
-      throw Error("Catalogue invalide.");
-    // Les Map conservent l'ordre défini dans le JSON. Aucun tri automatique.
-    const categories = new Map(), ids = new Set();
-    for (const item of data.equipements) {
-      if (!item.categorieBoutique || !item.sousCategorieBoutique || ids.has(item.id))
-        throw Error("Catégorie ou identifiant invalide.");
-      ids.add(item.id);
-      if (!categories.has(item.categorieBoutique)) categories.set(item.categorieBoutique, new Map());
-      const sub = categories.get(item.categorieBoutique);
-      if (!sub.has(item.sousCategorieBoutique)) sub.set(item.sousCategorieBoutique, []);
-      sub.get(item.sousCategorieBoutique).push(item);
+    function choose(item){selected=item;for(const [id,b]of tileButtons)b.setAttribute("aria-pressed",String(id===selected.id));drawDetail();if(window.matchMedia("(max-width: 720px)").matches)detail.scrollIntoView({block:"nearest",behavior:"instant"});}
+    function refresh(){
+      const items=data.equipements.filter(visible);title.textContent=subcategory||category||"Tous les objets";
+      hide.setAttribute("aria-pressed",String(hideUndefined));hide.textContent=hideUndefined?"Afficher les objets non définis":"Masquer les objets non définis";
+      for(const {b,cat,sub}of filterButtons)b.setAttribute("aria-pressed",String(category===cat&&subcategory===sub));
+      if(selected&&!items.includes(selected))selected=null;
+      tileButtons=new Map();const frag=document.createDocumentFragment();
+      for(const item of items){const li=el("li","nb-item"),b=button("nb-item-button");li.dataset.id=item.id;b.setAttribute("aria-pressed",String(selected===item));b.append(portrait(item,data.fonds),el("span","nb-name",item.nom));b.addEventListener("click",()=>choose(item));tileButtons.set(item.id,b);li.append(b);frag.append(li);}
+      grid.replaceChildren(frag);if(!items.length){const empty=el("li","nb-empty","Aucun objet");grid.append(empty);}drawDetail();
     }
-    const fragment = document.createDocumentFragment();
-    for (const [category, subcategories] of categories) {
-      const section = el("section", "nb-category");
-      section.append(el("h2", "nb-category-title", category));
-      for (const [subcategory, items] of subcategories) {
-        const group = el("section", "nb-subcategory");
-        group.append(el("h3", "nb-subcategory-title", subcategory));
-        const list = el("ul", "nb-gallery");
-        for (const item of items) list.append(itemTile(item, data.fonds));
-        group.append(list);
-        section.append(group);
-      }
-      fragment.append(section);
-    }
-    mount.replaceChildren(fragment);
+    search.addEventListener("input",refresh);hide.addEventListener("click",()=>{hideUndefined=!hideUndefined;refresh();});refresh();
   }
-
-  async function init() {
-    const mount = document.getElementById("owd-nouvelle-boutique");
-    if (!mount || mount.dataset.nbMounted) return;
-    mount.dataset.nbMounted = "1";
-    try {
-      const response = await fetch(catalogueURL, { cache: "no-cache" });
-      if (!response.ok) throw Error("HTTP " + response.status);
-      const data = await response.json();
-      if (mount.isConnected) render(mount, data);
-    } catch (error) {
-      if (mount.isConnected) {
-        delete mount.dataset.nbMounted;
-        mount.replaceChildren(el("p", "nb-error", "Impossible de charger la Nouvelle Boutique."));
-        console.error("[Nouvelle Boutique]", error);
-      }
-    }
-  }
-
-  if (typeof document$ !== "undefined") document$.subscribe(init);
-  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  async function init(){const mount=document.getElementById("owd-nouvelle-boutique");if(!mount||mount.dataset.nbMounted)return;mount.dataset.nbMounted="1";try{const r=await fetch(catalogueURL,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(mount.isConnected)render(mount,data);}catch(e){if(mount.isConnected){delete mount.dataset.nbMounted;mount.replaceChildren(el("p","nb-error","Impossible de charger la Nouvelle Boutique."));console.error("[Nouvelle Boutique]",e);}}}
+  if(typeof document$!=="undefined")document$.subscribe(init);else if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

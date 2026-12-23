@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -11,6 +11,210 @@
     }
   },
   "equipements": [
+    {
+      "id": "owd:raw:cotton",
+      "nom": "Coton brut",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "poids": 0.1,
+      "volume": 1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/matieres-premieres/cotton.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "auteur": "Square Enix",
+        "nomOriginal": "Cotton Boll",
+        "itemId": 5343,
+        "page": "https://ffxiv.gamerescape.com/wiki/Cotton_Boll",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021652_hr1.tex&format=png",
+        "icone": "ui/icon/021000/021652_hr1.tex"
+      }
+    },
+    {
+      "id": "owd:raw:hemp",
+      "nom": "Chanvre brut",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "poids": 0.1,
+      "volume": 1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/matieres-premieres/hemp.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Chanvre",
+        "itemId": "E4-3",
+        "url": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism"
+      }
+    },
+    {
+      "id": "owd:raw:flax",
+      "nom": "Lin brut",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "poids": 0.1,
+      "volume": 1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/matieres-premieres/flax.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Windrose",
+        "auteur": "Kraken Express",
+        "nomOriginal": "Flax Fiber",
+        "page": "https://thegameswiki.com/windrose/wiki/flax-fiber",
+        "url": "https://1cb6tlwvfkhv5nag.public.blob.vercel-storage.com/wiki-images/460597b1-d83b-4b21-86ad-c3f8225aca29/vSaCDdiTeSxfjGkr_Xze0.webp"
+      }
+    },
+    {
+      "id": "owd:raw:wool",
+      "nom": "Laine brute",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "poids": 0.1,
+      "volume": 1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/matieres-premieres/wool.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "auteur": "Square Enix",
+        "nomOriginal": "Fleece",
+        "itemId": 5347,
+        "page": "https://ffxiv.gamerescape.com/wiki/Fleece",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021655_hr1.tex&format=png",
+        "icone": "ui/icon/021000/021655_hr1.tex"
+      }
+    },
+    {
+      "id": "owd:raw:silk",
+      "nom": "Cocons de vers à soie",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "poids": 0.1,
+      "volume": 1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/matieres-premieres/silk.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Cocons de vers à soie",
+        "itemId": "C6-6",
+        "url": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism"
+      }
+    },
+    {
+      "id": "owd:fiber:cotton",
+      "nom": "Fibre de coton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fibres",
+      "poids": 0.1,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/fibres/cotton.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Eco",
+        "auteur": "Strange Loop Games",
+        "nomOriginal": "Cotton Lint",
+        "page": "https://wiki.play.eco/en/Cotton_Lint",
+        "url": "https://wiki.play.eco/images/8/8b/CottonLintItem_Icon.png"
+      }
+    },
+    {
+      "id": "owd:fiber:hemp",
+      "nom": "Fibre de chanvre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fibres",
+      "poids": 0.1,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/fibres/hemp.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Fibres végétales sèches",
+        "itemId": "C6-10",
+        "url": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism"
+      }
+    },
+    {
+      "id": "owd:fiber:flax",
+      "nom": "Fibre de lin",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fibres",
+      "poids": 0.1,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/fibres/flax.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Life is Feudal",
+        "auteur": "Bitbox",
+        "nomOriginal": "Flax Fibers",
+        "page": "https://lifeisfeudal.co.uk/index.php?pages=objects",
+        "url": "https://lifeisfeudal.co.uk/pages/art/2D/Items/flax_fibers.png"
+      }
+    },
+    {
+      "id": "owd:fiber:wool",
+      "nom": "Fibre de laine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fibres",
+      "poids": 0.1,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/fibres/wool.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Laine brute",
+        "itemId": "C7-10",
+        "url": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism"
+      }
+    },
+    {
+      "id": "owd:fiber:silk",
+      "nom": "Fibre de soie",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fibres",
+      "poids": 0.1,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/fibres/silk.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Black Myth: Wukong",
+        "auteur": "Game Science",
+        "nomOriginal": "Silk",
+        "page": "https://www.gamerguides.com/black-myth-wukong/database/items/materials/silk",
+        "url": "https://www.gamerguides.com/assets/media/15/96522/item_icon_3951_t-ac7efe4a.png"
+      }
+    },
     {
       "id": "ffxiv:textile:5324",
       "nom": "Étoffe de chanvre",
@@ -26,10 +230,13 @@
         "itemId": 5324,
         "nomOriginal": "Undyed Hempen Cloth",
         "icone": "ui/icon/021000/021601_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021601_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021601_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": 0
+      "pointsSpecifiques": 0,
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:textile:5325",
@@ -46,10 +253,13 @@
         "itemId": 5325,
         "nomOriginal": "Undyed Cotton Cloth",
         "icone": "ui/icon/021000/021602_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021602_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021602_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": "perte_pm",
-      "pointsSpecifiques": 10
+      "pointsSpecifiques": 10,
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:textile:5326",
@@ -66,10 +276,13 @@
         "itemId": 5326,
         "nomOriginal": "Undyed Velveteen",
         "icone": "ui/icon/021000/021604_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021604_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021604_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:5327",
@@ -86,10 +299,13 @@
         "itemId": 5327,
         "nomOriginal": "Undyed Linen",
         "icone": "ui/icon/021000/021605_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021605_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021605_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": "defense_chaud",
-      "pointsSpecifiques": 10
+      "pointsSpecifiques": 10,
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:textile:5328",
@@ -106,10 +322,13 @@
         "itemId": 5328,
         "nomOriginal": "Undyed Woolen Cloth",
         "icone": "ui/icon/021000/021606_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021606_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021606_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": "defense_froid",
-      "pointsSpecifiques": 10
+      "pointsSpecifiques": 10,
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:textile:5329",
@@ -126,10 +345,13 @@
         "itemId": 5329,
         "nomOriginal": "Undyed Felt",
         "icone": "ui/icon/021000/021607_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021607_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021607_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:19987",
@@ -146,10 +368,13 @@
         "itemId": 19987,
         "nomOriginal": "Twinsilk",
         "icone": "ui/icon/021000/021608_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021608_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021608_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": "perte_pe",
-      "pointsSpecifiques": 10
+      "pointsSpecifiques": 10,
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:textile:7771",
@@ -166,10 +391,13 @@
         "itemId": 7771,
         "nomOriginal": "Dress Material",
         "icone": "ui/icon/023000/023253_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023253_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023253_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:7772",
@@ -186,10 +414,13 @@
         "itemId": 7772,
         "nomOriginal": "Mariner Cotton Cloth",
         "icone": "ui/icon/023000/023153_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023153_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023153_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:10105",
@@ -206,10 +437,13 @@
         "itemId": 10105,
         "nomOriginal": "Camlet",
         "icone": "ui/icon/023000/023152_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023152_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023152_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:39720",
@@ -226,10 +460,13 @@
         "itemId": 39720,
         "nomOriginal": "Garnet Cotton",
         "icone": "ui/icon/021000/021615_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021615_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021615_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:12588",
@@ -246,10 +483,13 @@
         "itemId": 12588,
         "nomOriginal": "Rainbow Cloth",
         "icone": "ui/icon/021000/021617_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021617_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021617_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:12589",
@@ -266,10 +506,13 @@
         "itemId": 12589,
         "nomOriginal": "Holy Rainbow Cloth",
         "icone": "ui/icon/021000/021618_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021618_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021618_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:12592",
@@ -286,10 +529,13 @@
         "itemId": 12592,
         "nomOriginal": "Chimerical Felt",
         "icone": "ui/icon/021000/021619_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021619_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021619_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:12593",
@@ -306,10 +552,13 @@
         "itemId": 12593,
         "nomOriginal": "Astral Silk",
         "icone": "ui/icon/021000/021620_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021620_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021620_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:14152",
@@ -326,10 +575,13 @@
         "itemId": 14152,
         "nomOriginal": "Eikon Cloth",
         "icone": "ui/icon/021000/021621_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021621_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021621_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:17568",
@@ -346,10 +598,13 @@
         "itemId": 17568,
         "nomOriginal": "Stormcloud Cotton Cloth",
         "icone": "ui/icon/021000/021611_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021611_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021611_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:17574",
@@ -366,10 +621,13 @@
         "itemId": 17574,
         "nomOriginal": "Flannel",
         "icone": "ui/icon/021000/021614_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021614_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021614_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:24816",
@@ -386,10 +644,13 @@
         "itemId": 24816,
         "nomOriginal": "Damascene Cloth",
         "icone": "ui/icon/021000/021622_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021622_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021622_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:44150",
@@ -406,10 +667,13 @@
         "itemId": 44150,
         "nomOriginal": "Blackseed Cotton Cloth",
         "icone": "ui/icon/023000/023252_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023252_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023252_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:36628",
@@ -426,10 +690,13 @@
         "itemId": 36628,
         "nomOriginal": "Cloth of Happiness",
         "icone": "ui/icon/021000/021610_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021610_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021610_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:21206",
@@ -446,10 +713,13 @@
         "itemId": 21206,
         "nomOriginal": "Thavnairian Wool",
         "icone": "ui/icon/021000/021613_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021613_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021613_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:36208",
@@ -466,10 +736,13 @@
         "itemId": 36208,
         "nomOriginal": "Dark Hempen Cloth",
         "icone": "ui/icon/021000/021609_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021609_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021609_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:23371",
@@ -486,10 +759,13 @@
         "itemId": 23371,
         "nomOriginal": "Oroniri Cloth",
         "icone": "ui/icon/023000/023155_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023155_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023155_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:52631",
@@ -506,10 +782,13 @@
         "itemId": 52631,
         "nomOriginal": "Indigo Twill Cloth",
         "icone": "ui/icon/023000/023154_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023154_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023154_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:31091",
@@ -526,10 +805,13 @@
         "itemId": 31091,
         "nomOriginal": "Seacloth",
         "icone": "ui/icon/021000/021612_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021612_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021612_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:36213",
@@ -546,10 +828,13 @@
         "itemId": 36213,
         "nomOriginal": "Golden Silk",
         "icone": "ui/icon/021000/021623_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021623_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021623_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:36211",
@@ -566,10 +851,13 @@
         "itemId": 36211,
         "nomOriginal": "Scarlet Moko Cloth",
         "icone": "ui/icon/021000/021680_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021680_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021680_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:37834",
@@ -586,10 +874,13 @@
         "itemId": 37834,
         "nomOriginal": "Bayberry Cloth",
         "icone": "ui/icon/021000/021684_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021684_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021684_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:38684",
@@ -606,10 +897,13 @@
         "itemId": 38684,
         "nomOriginal": "Weatherproof Cloth",
         "icone": "ui/icon/023000/023158_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023158_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023158_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:45072",
@@ -626,10 +920,13 @@
         "itemId": 45072,
         "nomOriginal": "Corduroy Felt",
         "icone": "ui/icon/023000/023151_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023151_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023151_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:textile:52630",
@@ -646,10 +943,13 @@
         "itemId": 52630,
         "nomOriginal": "Sweatcloth",
         "icone": "ui/icon/023000/023251_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023251_hr1.tex&format=png"
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023251_hr1.tex&format=png",
+        "auteur": "Square Enix"
       },
       "proprieteNaturelle": null,
-      "pointsSpecifiques": null
+      "pointsSpecifiques": null,
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:fils:5333",
@@ -667,8 +967,11 @@
         "nomOriginal": "Hempen Yarn",
         "nomOriginalFr": "Fil de chanvre",
         "icone": "ui/icon/021000/021658_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021658_hr1.tex&format=png"
-      }
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021658_hr1.tex&format=png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:fils:5334",
@@ -686,8 +989,11 @@
         "nomOriginal": "Cotton Yarn",
         "nomOriginalFr": "Fil de coton",
         "icone": "ui/icon/021000/021656_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021656_hr1.tex&format=png"
-      }
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021656_hr1.tex&format=png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:fils:5336",
@@ -705,8 +1011,11 @@
         "nomOriginal": "Linen Yarn",
         "nomOriginalFr": "Fil de lin",
         "icone": "ui/icon/021000/021659_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021659_hr1.tex&format=png"
-      }
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021659_hr1.tex&format=png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:fils:5337",
@@ -724,8 +1033,11 @@
         "nomOriginal": "Woolen Yarn",
         "nomOriginalFr": "Fil de laine",
         "icone": "ui/icon/021000/021660_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021660_hr1.tex&format=png"
-      }
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021660_hr1.tex&format=png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:fils:5338",
@@ -743,8 +1055,11 @@
         "nomOriginal": "Silk Thread",
         "nomOriginalFr": "Fil de soie",
         "icone": "ui/icon/021000/021657_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021657_hr1.tex&format=png"
-      }
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021657_hr1.tex&format=png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:fils:12594",
@@ -762,8 +1077,11 @@
         "nomOriginal": "Rainbow Thread",
         "nomOriginalFr": "Fil arc-en-ciel",
         "icone": "ui/icon/021000/021668_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021668_hr1.tex&format=png"
-      }
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021668_hr1.tex&format=png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:fils:12934",
@@ -781,8 +1099,11 @@
         "nomOriginal": "Moonbeam Silk",
         "nomOriginalFr": "Fil de soie du clair de lune",
         "icone": "ui/icon/021000/021669_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021669_hr1.tex&format=png"
-      }
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021669_hr1.tex&format=png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": false
     },
     {
       "id": "ffxiv:lacets:19981",
@@ -800,8 +1121,11 @@
         "nomOriginal": "Kudzu Thread",
         "nomOriginalFr": "Fibre de kudzu",
         "icone": "ui/icon/021000/021667_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021667_hr1.tex&format=png"
-      }
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021667_hr1.tex&format=png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "witcher-twine",
@@ -817,8 +1141,11 @@
         "jeu": "The Witcher 3",
         "nomOriginal": "Twine",
         "url": "https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/junk/twine_64x64.webp",
-        "fichierOriginal": "witcher-twine.webp"
-      }
+        "fichierOriginal": "witcher-twine.webp",
+        "auteur": "CD Projekt Red"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "witcher-string",
@@ -834,8 +1161,11 @@
         "jeu": "The Witcher 3",
         "nomOriginal": "String",
         "url": "https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/junk/string_64x64.webp",
-        "fichierOriginal": "witcher-string.webp"
-      }
+        "fichierOriginal": "witcher-string.webp",
+        "auteur": "CD Projekt Red"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "witcher-leather-straps",
@@ -851,8 +1181,11 @@
         "jeu": "The Witcher 3",
         "nomOriginal": "Leather Straps",
         "url": "https://witcher3.gameslantern.com/storage/sites/witcher3/inventory/ingredients/leather_straps_64x64.webp",
-        "fichierOriginal": "witcher-leather-straps.webp"
-      }
+        "fichierOriginal": "witcher-leather-straps.webp",
+        "auteur": "CD Projekt Red"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "paxdei-cotton-cord",
@@ -868,8 +1201,11 @@
         "jeu": "Pax Dei",
         "nomOriginal": "Cotton Cord",
         "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/cotton-cord-icon.png",
-        "fichierOriginal": "paxdei-cotton-cord.png"
-      }
+        "fichierOriginal": "paxdei-cotton-cord.png",
+        "auteur": "Mainframe Industries"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "paxdei-coarse-leather-string",
@@ -885,8 +1221,11 @@
         "jeu": "Pax Dei",
         "nomOriginal": "Coarse Leather String",
         "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/coarse-leather-string-icon.png",
-        "fichierOriginal": "paxdei-coarse-leather-string.png"
-      }
+        "fichierOriginal": "paxdei-coarse-leather-string.png",
+        "auteur": "Mainframe Industries"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "paxdei-leather-string",
@@ -902,8 +1241,11 @@
         "jeu": "Pax Dei",
         "nomOriginal": "Leather String",
         "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/leather-string-icon.png",
-        "fichierOriginal": "paxdei-leather-string.png"
-      }
+        "fichierOriginal": "paxdei-leather-string.png",
+        "auteur": "Mainframe Industries"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "paxdei-linen-string",
@@ -919,8 +1261,11 @@
         "jeu": "Pax Dei",
         "nomOriginal": "Linen String",
         "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/linen-string-icon.png",
-        "fichierOriginal": "paxdei-linen-string.png"
-      }
+        "fichierOriginal": "paxdei-linen-string.png",
+        "auteur": "Mainframe Industries"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5086",
@@ -939,8 +1284,11 @@
         "nomOriginalFr": "Anneaux en cuivre",
         "icone": "ui/icon/020000/020912_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png",
-        "fichierOriginal": "5086-copper-rings.png"
-      }
+        "fichierOriginal": "5086-copper-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5081",
@@ -959,8 +1307,11 @@
         "nomOriginalFr": "Anneaux en bronze",
         "icone": "ui/icon/020000/020912_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png",
-        "fichierOriginal": "5081-bronze-rings.png"
-      }
+        "fichierOriginal": "5081-bronze-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5087",
@@ -979,8 +1330,11 @@
         "nomOriginalFr": "Anneaux en laiton",
         "icone": "ui/icon/020000/020914_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020914_hr1.tex&format=png",
-        "fichierOriginal": "5087-brass-rings.png"
-      }
+        "fichierOriginal": "5087-brass-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5082",
@@ -999,8 +1353,11 @@
         "nomOriginalFr": "Anneaux en fer",
         "icone": "ui/icon/020000/020910_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020910_hr1.tex&format=png",
-        "fichierOriginal": "5082-iron-rings.png"
-      }
+        "fichierOriginal": "5082-iron-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5083",
@@ -1019,8 +1376,11 @@
         "nomOriginalFr": "Anneaux en acier",
         "icone": "ui/icon/020000/020911_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
-        "fichierOriginal": "5083-steel-rings.png"
-      }
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5088",
@@ -1039,8 +1399,11 @@
         "nomOriginalFr": "Anneaux en argent",
         "icone": "ui/icon/020000/020911_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
-        "fichierOriginal": "5088-silver-rings.png"
-      }
+        "fichierOriginal": "5088-silver-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5084",
@@ -1059,8 +1422,11 @@
         "nomOriginalFr": "Anneaux en cobalt",
         "icone": "ui/icon/020000/020911_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
-        "fichierOriginal": "5084-cobalt-rings.png"
-      }
+        "fichierOriginal": "5084-cobalt-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5090",
@@ -1079,8 +1445,11 @@
         "nomOriginalFr": "Anneaux en électrum",
         "icone": "ui/icon/020000/020915_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020915_hr1.tex&format=png",
-        "fichierOriginal": "5090-electrum-rings.png"
-      }
+        "fichierOriginal": "5090-electrum-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5089",
@@ -1099,8 +1468,11 @@
         "nomOriginalFr": "Anneaux en mithril",
         "icone": "ui/icon/020000/020913_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020913_hr1.tex&format=png",
-        "fichierOriginal": "5089-mythril-rings.png"
-      }
+        "fichierOriginal": "5089-mythril-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     },
     {
       "id": "ffxiv:oeillets:5085",
@@ -1119,8 +1491,11 @@
         "nomOriginalFr": "Anneaux en sombracier",
         "icone": "ui/icon/020000/020910_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020910_hr1.tex&format=png",
-        "fichierOriginal": "5085-darksteel-rings.png"
-      }
+        "fichierOriginal": "5085-darksteel-rings.png",
+        "auteur": "Square Enix"
+      },
+      "mains": 1,
+      "defini": true
     }
   ],
   "patrons": {
