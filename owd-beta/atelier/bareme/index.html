@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/cartes.css?v=24">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=7">
+      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=8">
     
       <link rel="stylesheet" href="../../stylesheets/owd-nouvelle-boutique.css?v=1">
     
@@ -629,6 +629,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#proprietes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propriétés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Propriétés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proprietes-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propriétés disponibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fabrication" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -786,6 +814,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#proprietes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propriétés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Propriétés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proprietes-disponibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propriétés disponibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fabrication" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -864,9 +920,245 @@
 
 
 <h1 id="bareme-des-vetements">Barème des vêtements</h1>
-<p>Les quantités et compatibilités ci-dessous concernent les vêtements. Les propriétés des matériaux et des vêtements seront définies ultérieurement.</p>
+<p>Les quantités et compatibilités ci-dessous concernent les vêtements. Les propriétés sont calculées indépendamment sur chaque emplacement.</p>
+<h2 id="proprietes">Propriétés</h2>
+<ul>
+<li>Chaque tissu de qualité 0 à 10 apporte <strong>5 points génériques par niveau de qualité</strong>. Chaque emplacement reçoit aussi <strong>2 × le résultat du jet de crafting</strong> en points génériques, indépendamment du nombre de tissus.</li>
+<li>Les points naturels restent réservés à leur propriété. Lin : +10 en défense chaud ; laine : +10 en défense froid ; soie : +10 en Perte PE ; coton : +10 en Perte PM. Le chanvre est neutre. Les autres textiles restent à définir.</li>
+<li>Pour un emplacement de N tissus, les niveaux 1 à N coûtent 10 points chacun, N+1 à 2N coûtent 20, puis 30, etc. Le même coût s'applique à toutes les propriétés. Les points verrouillés sont utilisés en priorité ; leur reliquat réduit le coût du prochain niveau de cette propriété. Les génériques ne sont pas transférables entre emplacements.</li>
+<li>Les valeurs des propriétés sont additionnées sur l'objet. Perte signifie réduction de la perte ; Gain signifie augmentation du gain. Aucun malus ni bonus des fils, lacets ou autres familles n'est défini pour l'instant.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Emplacement (nombre de tissus)</th>
+<th>10 points par niveau</th>
+<th>20 points par niveau</th>
+<th>30 points par niveau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1–2</td>
+<td>3–4</td>
+<td>5–6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1–4</td>
+<td>5–8</td>
+<td>9–12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proprietes-disponibles">Propriétés disponibles</h3>
+<table>
+<thead>
+<tr>
+<th>Propriété</th>
+<th>Unité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protection physique</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Protection feu</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Protection froid</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Protection éclair</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Protection décomposition</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Protection éthéré</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Protection brut</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Résistance physique</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Résistance feu</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Résistance froid</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Résistance éclair</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Résistance décomposition</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Résistance éthéré</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Résistance brut</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Puissance physique</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Puissance feu</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Puissance froid</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Puissance éclair</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Puissance décomposition</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Puissance éthéré</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Puissance brut</td>
+<td>pt</td>
+</tr>
+<tr>
+<td>Amplification physique</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Amplification feu</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Amplification froid</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Amplification éclair</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Amplification décomposition</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Amplification éthéré</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Amplification brut</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Perte PV</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Perte PE</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Perte PM</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Perte PI</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Perte PS</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Perte PH</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Perte PR</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Gain PV</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Gain PE</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Gain PM</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Gain PI</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Gain PS</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Gain PH</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Gain PR</td>
+<td>%</td>
+</tr>
+<tr>
+<td>Défense chaud</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>Défense froid</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>Vitesse</td>
+<td>pas</td>
+</tr>
+<tr>
+<td>Récupération d'action</td>
+<td>DA</td>
+</tr>
+<tr>
+<td>Poches</td>
+<td>L</td>
+</tr>
+</tbody>
+</table>
 <h2 id="fabrication">Fabrication</h2>
-<p>Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts. Chaque slot textile accepte un tissu de la Nouvelle Boutique ; les autres familles gardent leurs données provisoires.</p>
+<p>Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts (20 pour le corps entier). Chaque emplacement dispose de ses propres cases de tissu. Chaque slot textile accepte un tissu de la Nouvelle Boutique ; les autres familles gardent leurs données provisoires.</p>
 <h3 id="quantites-de-structure">Quantités de structure</h3>
 <table>
 <thead>
@@ -878,7 +1170,7 @@
 <tbody>
 <tr>
 <td>Crâne</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Visage</td>
@@ -890,11 +1182,11 @@
 </tr>
 <tr>
 <td>Torse</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
 <td>Bras</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
 <td>Main</td>
@@ -902,11 +1194,11 @@
 </tr>
 <tr>
 <td>Taille</td>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Jambe</td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
 <td>Pied</td>
@@ -1132,7 +1424,7 @@
 </table>
 <p>La couture utilise le nombre de fils fixé pour le type de vêtement, lorsque la technique choisie est la couture. Pour une paire de pièces latéralisées, doubler la quantité par pièce. Les autres quantités et masses de composants restent provisoires ; un composant obligatoire ne peut pas être nul, sauf le métal d’apport facultatif. Un calcul incomplet peut être exporté comme brouillon.</p>
 <p>Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.</p>
-<p>Les affinités futures appartiendront aux matériaux individuels, pas aux familles : une technique privilégiée pourra apporter un avantage, sans pénaliser les autres techniques compatibles. Aucune valeur d'affinité, règle de volume ou quantité d'assemblage non validée n'est encore fixée.</p>
+<p>Les affinités des autres familles et les quantités d'assemblage non validées restent à définir.</p>
 
 
 
@@ -1250,9 +1542,9 @@
       
         <script src="../../javascripts/owd-fiche.js?v=380"></script>
       
-        <script src="../../javascripts/owd-atelier.js?v=9"></script>
+        <script src="../../javascripts/owd-atelier.js?v=10"></script>
       
-        <script src="../../javascripts/owd-nouvelle-boutique.js?v=2"></script>
+        <script src="../../javascripts/owd-nouvelle-boutique.js?v=3"></script>
       
         <script src="../../javascripts/copybtn.js"></script>
       
