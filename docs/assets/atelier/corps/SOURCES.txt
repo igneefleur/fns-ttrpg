@@ -1,29 +1,46 @@
-Bassin — jozlixart — https://tips.clip-studio.com/fr-fr/articles/6714
-Image originale : https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/8fce/1748897/34f98be959aaa758fac84d903da4108b
-Pied gauche et pied droit — Clip Studio TIPS, auteur non identifié — https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/1976/1764501/b415a22116830dc0bdb543fab7e55ff1
-Trait blanc sur transparent ; recadrage, suppression des flèches colorées et vectorisation sans génération de nouvelles lignes. Autorisation de republication à vérifier.
+Croquis anatomiques — sources des références
 
-Pied gauche : symetrie horizontale du premier croquis pour corriger la lateralite.
+Tete — crane.png
+OUKO Digital Art — https://ouko.artstation.com/
 
-crane.svg — OUKO Digital Art — https://ouko.artstation.com/
-Image originale : https://i.pinimg.com/originals/14/21/3b/14213b78f13697a6c9e2876e4f3e0c96.jpg
+Visage — visage.png
+Auteur non identifié avec certitude — https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgte_b7vZcbvus1-wUFFgKtIavmT0owP5XxsTSSYUKjQ&s=10
 
-visage.svg — Kevinhernandezr — https://tips.clip-studio.com/en-us/articles/3878
-Image originale : https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/a55c/969024/211f5d54c8935683009569485df0fa78
+Cou — cou.png
+Auteur non identifié avec certitude — https://i.pinimg.com/236x/8c/bf/5b/8cbf5b7541bc529b9628c5da24c96acc.jpg
 
-cou.svg — Eridey — https://www.clipstudio.net/how-to-draw/archives/161109
-Image originale : https://www.clipstudio.net/wp-content/uploads/2020/06/0114_003.jpg
+BrasG — bras-gauche.png
+Auteur non identifié avec certitude — https://i.pinimg.com/736x/32/fa/50/32fa503b01560b934d87e0663fc6aad8.jpg
 
-main-gauche.svg — Miyuli — https://www.clipstudio.net/how-to-draw/archives/156318
-Image originale : https://www.clipstudio.net/wp-content/uploads/2019/10/0046_005_en-us.jpg
+Torse / plate — torse-homme.png
+Auteur non identifié avec certitude — https://www.auxcouleursdalix.com/wp-content/uploads/2019/07/torse-15-768x890.jpg
 
-main-droite.svg — Miyuli — https://www.clipstudio.net/how-to-draw/archives/156318
-Image originale : https://www.clipstudio.net/wp-content/uploads/2019/10/0046_005_en-us.jpg
+Torse / developpee — torse-femme.png
+Auteur non identifié avec certitude — https://idrawfashion.com/wp-content/uploads/2011/07/How-To-Draw-Torso-step-by-step-tutorial-_cover_.webp
 
-jambe-gauche.svg — Sellenin — https://www.deviantart.com/sellenin/art/Legs-sitting-poses-554310670
-Image originale : https://i.pinimg.com/originals/11/af/1a/11af1a06f20263ca2276b1ffab77a186.jpg
+BrasD — bras-droit.png
+Auteur non identifié avec certitude — https://www.instagram.com/p/DdQ1T4zDhk5/
 
-jambe-droite.svg — Sellenin — https://www.deviantart.com/sellenin/art/Legs-sitting-poses-554310670
-Image originale : https://i.pinimg.com/originals/11/af/1a/11af1a06f20263ca2276b1ffab77a186.jpg
+MainG — main-gauche.png
+Auteur non identifié avec certitude — https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyMwrmNxBLEZaNljoPg1IyS4PV-jlZrAjGBv0bW_clMp5cJJqTRN9P_dI&s=10
 
-Croquis recadrés, annotations colorées supprimées, traits blancs transparents convertis en SVG. Main gauche : miroir de la main droite. J3 : deux poses distinctes. Autorisation de republication et d’adaptation non vérifiée.
+Taille — bassin.png
+Auteur non identifié avec certitude — https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1s_J0sNrQBIFZ7dzRVUOp0_B7q04kqJpDun1Bd6Ma3En1sU9qBix0xap2&s=10
+
+MainD — main-droite.png
+Auteur non identifié avec certitude — https://www.shutterstock.com/image-vector/sketch-touching-hands-260nw-281421434.jpg
+
+JambeG — jambe-gauche.png
+Auteur non identifié avec certitude — https://i.pinimg.com/736x/3b/16/bc/3b16bcc63b9f7cf6069af178e0cec438.jpg
+
+JambeD — jambe-droite.png
+Auteur non identifié avec certitude — https://i.pinimg.com/736x/95/57/5d/95575dec3c316f48c93d1bd962a7b065.jpg
+
+PiedG — pied-gauche.svg
+Auteur non identifié avec certitude — https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/1976/1764501/b415a22116830dc0bdb543fab7e55ff1
+
+PiedD — pied-droit.svg
+Auteur non identifié avec certitude — https://celcliptipsprod.s3-ap-northeast-1.amazonaws.com/tips_article_body/1976/1764501/b415a22116830dc0bdb543fab7e55ff1
+
+Crâne, référence originale : https://i.pinimg.com/originals/14/21/3b/14213b78f13697a6c9e2876e4f3e0c96.jpg
+Les croquis PNG sont des adaptations harmonisées validées et téléchargées par l’utilisateur, puis recadrées et détourées en préservant les traits et ombres. Les pieds SVG précédemment validés sont conservés ; premier pied retourné horizontalement. Les liens ne constituent pas une autorisation de republication.

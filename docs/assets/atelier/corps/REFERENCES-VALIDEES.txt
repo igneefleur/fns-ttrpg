@@ -1,4 +1,14 @@
-Croquis validés : C2, V1, C1, M2, J3, bassin et pieds. Voir SOURCES.txt.
-Crâne : deux études (construction et forme), pas deux sexes certifiés.
-Restent à valider : torse et bras.
-Catégories : voir ../categories/SOURCES.txt.
+Tete : crane.png
+Visage : visage.png
+Cou : cou.png
+BrasG : bras-gauche.png
+Torse / plate : torse-homme.png
+Torse / developpee : torse-femme.png
+BrasD : bras-droit.png
+MainG : main-gauche.png
+Taille : bassin.png
+MainD : main-droite.png
+JambeG : jambe-gauche.png
+JambeD : jambe-droite.png
+PiedG : pied-gauche.svg
+PiedD : pied-droit.svg

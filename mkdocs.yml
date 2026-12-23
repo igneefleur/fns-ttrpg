@@ -95,7 +95,7 @@ extra_javascript:
   - javascripts/owd-monde-data.js?v=380
   - javascripts/owd-inventaire-data.js?v=380
   - javascripts/owd-fiche.js?v=381
-  - javascripts/owd-atelier.js?v=16
+  - javascripts/owd-atelier.js?v=17
   - javascripts/owd-nouvelle-boutique.js?v=5
   - javascripts/copybtn.js
 hooks:
