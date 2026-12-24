@@ -385,17 +385,104 @@ html.night .oa .oa-anatomical-row .oa-zone>.oa-body-background,html:not(.night) 
 .oa .oa-anatomical-row .oa-zone-fabrication>.oa-roll-field{background:color-mix(in srgb,var(--card) 78%,transparent);border-radius:4px;padding-right:.08rem}
 .oa .oa-anatomical-row .oa-zone[data-zone=PiedG]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=PiedD]>.oa-body-background{object-position:left center}
 
-/* En-tête compact du patron : titre, puis outil / temps / jet. */
-.oa .oa-anatomical-row>.oa-zone,.oa .oa-anatomical-row[data-columns="3"]>.oa-zone,.oa .oa-anatomical-row>.oa-zone+.oa-zone,.oa .oa-anatomical-row[data-columns="3"]>.oa-zone+.oa-zone,.oa .oa-anatomical-row[data-columns="2"]>.oa-zone+.oa-zone{height:17.25rem;grid-template-rows:1.55rem 2.4rem minmax(0,1fr) 4.65rem}
+/* Patron : barre de fabrication avec trois compartiments et grille de matériaux commune. */
+.oa .oa-anatomical-row>.oa-zone,
+.oa .oa-anatomical-row[data-columns="3"]>.oa-zone,
+.oa .oa-anatomical-row>.oa-zone+.oa-zone,
+.oa .oa-anatomical-row[data-columns="3"]>.oa-zone+.oa-zone,
+.oa .oa-anatomical-row[data-columns="2"]>.oa-zone+.oa-zone{
+  container:oa-zone / inline-size;
+  height:19.65rem;
+  grid-template-rows:1.55rem 4.12rem minmax(0,1fr) 4.65rem;
+  --oa-item-width:min(2.16rem,20cqw);
+  --oa-item-height:calc(var(--oa-item-width) * 108 / 84);
+  --oa-item-gap:.15rem;
+}
 .oa .oa-anatomical-row .oa-zone-header{display:flex;align-items:center;justify-content:center;min-width:0;gap:.18rem;border-bottom:1px solid var(--line-2);background:color-mix(in srgb,var(--card) 76%,transparent)}
 .oa .oa-anatomical-row .oa-zone-header>.oa-zone-title{flex:1;min-width:0;height:100%;border:0;background:transparent;padding:0!important}
 .oa .oa-zone-header>.oa-morphology-choices{flex:none;flex-wrap:nowrap;gap:.12rem;margin:0}
 .oa .oa-zone-header .oa-morphology-choice{min-height:1.18rem;min-width:1.18rem;padding:.06rem}
 .oa .oa-zone-header .oa-morphology-icon{width:.95rem;height:.95rem}
 .oa .oa-zone-header .oa-morphology-label{display:none}
-.oa .oa-anatomical-row .oa-zone-fabrication{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.25rem;padding:.05rem .1rem;border-radius:4px;background:color-mix(in srgb,var(--card) 82%,transparent)}
-.oa .oa-anatomical-row .oa-zone-fabrication>.oa-fabrication-field{display:grid;grid-template-rows:.65rem 1.45rem;justify-items:center;align-items:center;gap:.15rem;min-width:0;width:100%;padding:0;margin:0;background:transparent;border-radius:0}
-.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-label{font-size:.52rem!important;line-height:1.1;letter-spacing:.045em;font-weight:700;color:var(--ink-2);text-transform:uppercase;white-space:nowrap}
-.oa .oa-anatomical-row .oa-zone-duration{display:flex;align-items:center;justify-content:center;min-height:1.45rem;font-size:var(--fs-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.oa .oa-anatomical-row .oa-tool-slot{display:grid;place-items:center;box-sizing:border-box;width:1.45rem;height:1.45rem;padding:0;border:1px dashed var(--line-2);border-radius:4px;background:var(--paper);color:var(--ink-3);font-size:.85rem;line-height:1;opacity:.65;cursor:default}
-.oa .oa-anatomical-row .oa-zone-fabrication>.oa-roll-field>input{width:2.55rem;max-width:100%;min-width:0;height:1.45rem}
+
+/* Bordures communes : trois colonnes distinctes, ligne sous les libellés et sous la barre. */
+.oa .oa-anatomical-row .oa-zone-fabrication{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;
+  gap:0;padding:0;margin:0;overflow:hidden;
+  border:1px solid var(--line-2);border-radius:5px;
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-fabrication-field{
+  display:grid;grid-template-rows:.95rem minmax(0,1fr);justify-items:center;align-items:center;gap:0;
+  min-width:0;width:100%;max-width:none;height:100%;padding:0;margin:0;background:transparent;border-radius:0;
+}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-fabrication-field+.oa-fabrication-field{border-left:1px solid var(--line-2)}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-label{
+  display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;box-sizing:border-box;
+  font-size:.52rem!important;line-height:1.1;letter-spacing:.045em;font-weight:700;color:var(--ink-2);
+  text-align:center;text-transform:uppercase;white-space:nowrap;
+  border-bottom:1px solid var(--line-2);background:var(--paper);
+}
+.oa .oa-anatomical-row .oa-zone-duration{
+  display:flex;align-items:center;justify-content:center;min-height:0;
+  font-size:var(--fs-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.oa .oa-anatomical-row .oa-tool-slot{
+  display:grid;place-items:center;box-sizing:border-box;
+  width:var(--oa-item-width);height:var(--oa-item-height);min-width:0;min-height:0;
+  padding:0;border:1px dashed rgba(230,213,181,.55);border-radius:5px;
+  background:rgba(0,0,0,.32);color:var(--ink-2);font-size:.9rem;line-height:1;opacity:1;cursor:default;
+}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-roll-field>input{
+  width:2.55rem;max-width:calc(100% - .35rem);min-width:0;height:1.45rem;
+}
+
+/* Toutes les cases (outil compris) emploient exactement la même largeur et le même ratio.
+   Les groupes de matières ont une ligne de libellés de hauteur fixe, suivie de la
+   première rangée de cases : un fil ne peut plus descendre par rapport au tissu. */
+.oa .oa-anatomical-row .oa-zone-material-area{
+  padding:.48rem 0 0;
+  align-content:start;justify-items:center;min-height:0;
+}
+.oa .oa-anatomical-row .oa-material-strip{
+  display:flex;align-items:flex-start;justify-content:center;gap:.23rem;
+  flex-wrap:nowrap;width:100%;max-width:100%;
+}
+.oa .oa-anatomical-row[data-columns="3"] .oa-material-strip{gap:.23rem}
+.oa .oa-anatomical-row .oa-zone-assembly{
+  display:flex;align-items:flex-start;justify-content:center;gap:.23rem;
+  flex-wrap:nowrap;flex:0 0 auto;
+}
+.oa .oa-anatomical-row .oa-zone .oa-slot-group{
+  display:grid;grid-template-rows:.72rem auto;align-content:start;align-items:start;
+  justify-items:center;gap:.16rem;flex:0 0 auto;min-width:0;max-width:none;
+  width:max-content;padding:0;
+  --oa-group-cols:var(--oa-slot-cols);
+}
+.oa .oa-anatomical-row .oa-zone .oa-material-group-label{
+  display:block;box-sizing:border-box;height:.72rem;max-width:none;line-height:.72rem!important;
+  font-size:var(--fs-meta)!important;font-weight:600;color:var(--ink-3);
+  white-space:nowrap;text-transform:none;text-align:center;margin:0!important;
+}
+.oa .oa-anatomical-row .oa-zone .oa-slot-group .oa-material-slots{
+  --oa-cell-width:var(--oa-item-width);
+  grid-template-columns:repeat(var(--oa-group-cols),var(--oa-item-width));
+  grid-auto-rows:var(--oa-item-height);align-items:start;gap:var(--oa-item-gap);
+  width:calc(var(--oa-group-cols)*var(--oa-item-width) + (var(--oa-group-cols) - 1)*var(--oa-item-gap));max-width:none;
+}
+.oa .oa-anatomical-row .oa-zone .oa-material-cell{
+  width:var(--oa-item-width);height:var(--oa-item-height);
+  min-width:0;min-height:0;max-width:none;aspect-ratio:84/108;
+}
+.oa .oa-anatomical-row .oa-zone-material-area .oa-material-slot{
+  width:100%;height:100%;max-height:none;min-height:0;box-sizing:border-box;
+}
+/* Quatre unités de torse : une rangée si les six cases du laçage tiennent,
+   deux rangées sur les cartes étroites. Jamais de taille de case différente. */
+@container oa-zone (min-width:14rem){
+  .oa .oa-anatomical-row .oa-zone .oa-fabric-group[data-slot-count="4"]{--oa-group-cols:4}
+}
+@container oa-zone (max-width:9.75rem){
+  .oa .oa-anatomical-row .oa-zone .oa-material-group-label{font-size:.49rem!important}
+  .oa .oa-anatomical-row .oa-material-strip,.oa .oa-anatomical-row .oa-zone-assembly{gap:.13rem}
+}

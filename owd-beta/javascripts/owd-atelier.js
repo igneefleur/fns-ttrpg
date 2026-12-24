@@ -355,7 +355,8 @@
     renderShop();
     function slotGroup(parent,values,category,qualities){
       var structural=["Structure","Pelotes"].includes(category);var group=add(parent,"div","oa-slot-group "+(structural?"oa-fabric-group":"oa-assembly-group"));
-      if(!structural)add(group,"span","oa-assembly-slots-label",assemblyLabels[category]);
+      group.dataset.slotCount=String(values.length);
+      add(group,"span","oa-material-group-label "+(structural?"oa-structure-slots-label":"oa-assembly-slots-label"),structural?(category==="Pelotes"?"Pelote":"Tissu / peau"):assemblyLabels[category]);
       var grid=add(group,"div","oa-material-slots");grid.setAttribute("aria-label","Emplacements de "+category.toLowerCase());grid.dataset.category=category;
       var cols=category==="Fils"?Math.min(values.length,6):values.length<=3?values.length:values.length<=8?Math.ceil(values.length/2):values.length<=20?Math.ceil(Math.sqrt(values.length*1.35)):6;
       grid.style.setProperty("--oa-slot-cols",String(Math.max(1,cols)));group.style.setProperty("--oa-slot-cols",String(Math.max(1,cols)));
