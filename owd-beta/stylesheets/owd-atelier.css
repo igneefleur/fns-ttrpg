@@ -492,3 +492,28 @@ html.night .oa .oa-anatomical-row .oa-zone>.oa-body-background,html:not(.night) 
 .oa .oa-anatomical-row .oa-tool-slot.filled{border-style:solid}
 .oa .oa-tool-slot.oa-tool-compatible,.oa .oa-tool-slot.oa-drop-over{outline:2px solid var(--ink-2);outline-offset:1px}
 .oa .oa-tool-cell .oa-material-remove[hidden]{display:none!important}
+
+/* Domaines, sélection continue des types et patron personnalisé. */
+.oa .oa-setup-grid{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--gut)}
+.oa .oa-setup-grid>.oa-card[hidden]{display:none!important}
+.oa .oa-domain-choices{display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:stretch;gap:.22rem;overflow-x:auto;scrollbar-width:thin;padding:.07rem .04rem .14rem;max-width:100%}
+.oa .oa-domain-choices>.oa-garment-choice{flex:0 1 4.65rem;min-width:3.85rem;height:3.55rem;padding:.18rem .12rem}
+.oa .oa-domain-choices>.oa-garment-choice:disabled{opacity:.5}
+.oa .oa-domain-choices .oa-garment-name{font-size:.52rem}
+.oa .oa-category-choices{display:flex;justify-content:center;align-items:stretch;flex-wrap:nowrap;gap:.22rem}
+.oa .oa-category-choices>.oa-garment-choice{width:5.2rem;max-width:calc((100% - .44rem)/3);min-height:3.1rem}
+.oa .oa-type-groups{display:flex;flex-direction:column;align-items:stretch;gap:.5rem;--oa-type-width:4.7rem;--oa-type-gap:.18rem}
+.oa .oa-type-row{display:flex;justify-content:center;align-items:flex-start;gap:.55rem;flex-wrap:wrap;padding:.08rem 0 .45rem;border-bottom:1px solid var(--line-2)}
+.oa .oa-type-row:last-child{padding-bottom:.05rem;border-bottom:0}
+.oa .oa-type-group{flex:0 1 auto;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:.12rem}
+.oa .oa-type-group-title{text-align:center!important;margin:0 0 .17rem!important}
+.oa .oa-type-options{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:var(--oa-type-gap);max-width:100%}
+.oa .oa-type-options>.oa-garment-choice{flex:0 0 var(--oa-type-width);width:var(--oa-type-width);height:3.4rem;min-height:3.4rem;padding:.17rem .13rem}
+.oa .oa-type-options .oa-garment-icon{width:1.75rem;height:1.75rem}
+.oa .oa-type-options .oa-garment-name{font-size:.52rem;line-height:1.1}
+.oa .oa-custom-zones{display:flex;flex-direction:column;align-items:center;gap:.21rem;--oa-zone-pick-width:min(6rem,calc((100cqw - .8rem)/3))}
+.oa .oa-custom-module .oa-card-body{container-type:inline-size}
+.oa .oa-custom-row{display:flex;justify-content:center;gap:.21rem;max-width:100%;width:100%}
+.oa .oa-custom-zone{flex:0 1 var(--oa-zone-pick-width);min-width:0;min-height:1.55rem;padding:.22rem .2rem;text-align:center;line-height:1.15;font-size:var(--fs-meta)}
+@media(max-width:760px){.oa .oa-type-groups{--oa-type-width:4.3rem}.oa .oa-domain-choices>.oa-garment-choice{flex:0 0 3.95rem}.oa .oa-type-row{gap:.42rem}}
+@media(max-width:420px){.oa .oa-type-groups{--oa-type-width:4.1rem}.oa .oa-type-options>.oa-garment-choice{height:3.4rem}.oa .oa-category-choices>.oa-garment-choice{min-height:3.1rem}}
