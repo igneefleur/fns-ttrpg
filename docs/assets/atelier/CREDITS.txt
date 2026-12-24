@@ -29,3 +29,15 @@ fil.svg - Wire coil - Delapouite - https://game-icons.net/1x1/delapouite/wire-co
 peau.png - Leather - KMG Design / Icons8 - https://img.icons8.com/external-kmg-design-glyph-kmg-design/1200/external-leather-sewing-kmg-design-glyph-kmg-design-2.jpg (traits de mesure et pointillés retirés).
 tricotage.svg - Maralingstad / 123RF, illustration 45910896 : https://previews.123rf.com/images/maralingstad/maralingstad1510/maralingstad151000254/45910896-vector-flat-black-tailor-ravel-ball-of-yarn-for-knitting-icon-on-white-background.jpg (pictogramme issu de la référence fournie ; licence de republication à vérifier).
 Sous-vêtement : Lingerie 775325 — Smashicons / Flaticon — https://www.flaticon.com/free-icon/lingerie_775325 (attribution requise).
+
+Domaines de fabrication — Game-icons.net, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+domaines/materiaux.svg - Delapouite - https://game-icons.net/1x1/delapouite/wood-pile.html (tracé vectoriel de l’aperçu officiel, fond transparent)
+categories/vetement.svg - Lucas - https://game-icons.net/1x1/lucasms/shirt.html (SVG existant)
+domaines/accessoires.svg - Lorc - https://game-icons.net/1x1/lorc/gem-necklace.html (tracé vectoriel de l’aperçu officiel, fond transparent)
+domaines/armes.svg - Lorc - https://game-icons.net/1x1/lorc/crossed-swords.html (tracé vectoriel de l’aperçu officiel, fond transparent)
+domaines/outils.svg - Delapouite - https://game-icons.net/1x1/delapouite/toolbox.html (tracé vectoriel de l’aperçu officiel, fond transparent)
+domaines/equipement.svg - Delapouite - https://game-icons.net/1x1/delapouite/light-backpack.html (tracé vectoriel de l’aperçu officiel, fond transparent)
+domaines/alchimie.svg - Lorc - https://game-icons.net/1x1/lorc/fizzing-flask.html (tracé vectoriel de l’aperçu officiel, fond transparent)
+domaines/cuisine.svg - Delapouite - https://game-icons.net/1x1/delapouite/camp-cooking-pot.html (tracé vectoriel de l’aperçu officiel, fond transparent)
+domaines/construction.svg - Delapouite - https://game-icons.net/1x1/delapouite/brick-wall.html (tracé vectoriel de l’aperçu officiel, fond transparent)
+domaines/personnalise.svg - OWD (icône originale du sélecteur d’emplacements)
