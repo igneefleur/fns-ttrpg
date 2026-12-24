@@ -486,3 +486,9 @@ html.night .oa .oa-anatomical-row .oa-zone>.oa-body-background,html:not(.night) 
   .oa .oa-anatomical-row .oa-zone .oa-material-group-label{font-size:.49rem!important}
   .oa .oa-anatomical-row .oa-material-strip,.oa .oa-anatomical-row .oa-zone-assembly{gap:.13rem}
 }
+
+.oa .oa-tool-cell{position:relative;width:var(--oa-item-width);height:var(--oa-item-height);align-self:center;justify-self:center}
+.oa .oa-anatomical-row .oa-tool-slot{cursor:pointer;position:relative;overflow:hidden}
+.oa .oa-anatomical-row .oa-tool-slot.filled{border-style:solid}
+.oa .oa-tool-slot.oa-tool-compatible,.oa .oa-tool-slot.oa-drop-over{outline:2px solid var(--ink-2);outline-offset:1px}
+.oa .oa-tool-cell .oa-material-remove[hidden]{display:none!important}

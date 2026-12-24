@@ -116,6 +116,6 @@ Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids 
 | Laçage | 2 |
 | Tricotage | 6 |
 
-La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les fils, lacets, œillets et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Les outils ne sont pas encore définis et n'altèrent ni la durée ni les propriétés.
+La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les fils, lacets, œillets et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Outils : trousse de couture pour la couture ; trousse de laçage pour le laçage ; aiguilles à tricoter ou crochet pour le tricotage. Les outils sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés.
 
 Les propriétés, masses et volumes des pelotes et des peaux restent à définir. Les points génériques de qualité et de jet suivent le même barème.

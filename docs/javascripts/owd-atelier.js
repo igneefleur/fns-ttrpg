@@ -81,6 +81,8 @@
   }
   var assemblyCategories={couture:['Fils'],lacage:['Lacets','Œillets'],tricotage:[]};
   var enabledTechniques=Object.keys(assemblyCategories);
+  var toolCategories={couture:['Couture'],lacage:['Laçage'],tricotage:['Tricotage','Crochet']};
+  function toolRecord(craft,value,technique){var r=craft.catalogue[value];return r&&r.categorieBoutique==='Outils'&&(toolCategories[technique]||[]).includes(r.sousCategorieBoutique)?r:null;}
   function materialMode(technique){return technique==='tricotage'?'Pelotes':'Structure';}
   function accepts(category,actual){if(category==='Écheveaux')category='Pelotes';if(actual==='Écheveaux')actual='Pelotes';return category==='Structure'?['Tissus','Peaux'].includes(actual):category===actual;}
   function modeLabel(mode){return mode==='Structure'?'Tissu ou peau':'Pelote';}
@@ -98,7 +100,7 @@
     layer.technique=technique;layer.materials=Object.values(layer.bySlot).flatMap(function(z){return z.materials;});return true;
   }
   var assemblyLabels={Fils:'Fil',Lacets:'Lacet','Œillets':'Œillets'};
-  var anatomicalRows=[['Tete','Visage','Cou'],['BrasG','Torse','BrasD'],['MainG','Taille','MainD'],['JambeG','JambeD'],['PiedG','PiedD']];
+  var anatomicalRows=[['Tete','Visage','Cou'],['BrasD','Torse','BrasG'],['MainD','Taille','MainG'],['JambeD','JambeG'],['PiedD','PiedG']];
   var morphologyOptions={Torse:{id:'poitrine',label:'Poitrine',choices:[{id:'plate',label:'Plate',icon:'poitrine-plate.svg'},{id:'developpee',label:'Développée',icon:'poitrine-developpee.svg'}]},Taille:{id:'entrejambe',label:'Entrejambe',choices:[{id:'avec-penis',label:'Avec pénis',icon:'bassin-avec-penis.svg'},{id:'sans-penis',label:'Sans pénis',icon:'bassin-sans-penis.svg'}]}};
   function bodyReference(craft,key,morphology){var ref=craft.corps[key];if(key==="Torse"&&ref&&ref.variants)return ref.variants[(morphology||{}).poitrine]||ref.variants.plate||ref;return ref;}
   function normalizeMorphology(slots,source){var out={};source=source||{};slots.forEach(function(key){var spec=morphologyOptions[key];if(spec)out[spec.id]=spec.choices.some(function(choice){return choice.id===source[spec.id];})?source[spec.id]:null;});return out;}
@@ -132,6 +134,7 @@
     var oldThread=source.components&&source.components.couture;
     slots.forEach(function(key){var n=craft.quantities[zoneOf(key)],prior=old.bySlot&&old.bySlot[key],arr=prior?prior.materials:(old.bySlot?[]:(old.materials||[]).slice(cursor,cursor+oldQty[zoneOf(key)]));cursor+=oldQty[zoneOf(key)];
       var z={jet:integer(prior&&Object.hasOwn(prior,"jet")?prior.jet:source.jet,1e7),materials:Array.from({length:n},function(_,i){return materialRecord(craft,(arr||[])[i],materialMode(layer.technique));}),qualities:Array.from({length:n},function(_,i){return integer(prior&&prior.qualities&&prior.qualities[i],10);}),allocations:prior&&prior.allocations||{}};
+      z.tools={};enabledTechniques.forEach(function(t){var r=toolRecord(craft,prior&&prior.tools&&prior.tools[t],t);z.tools[t]=r?r.id:null;});
       if(prior&&prior.alternate)z.alternate=prior.alternate;
       z.qualities=z.qualities.map(function(q,i){return z.materials[i]?q:0;});
       z.assembly={};z.assemblyQualities={};
@@ -222,7 +225,7 @@
     // disposent de deux figures si une paire est sélectionnée.
     l.pair=pair;l.mirror=side==="G"&&["manche","gant","gant_montant","jambiere","chaussure","cuissarde"].includes(type);if(l.mirror)l.points=l.points.map(function(p){return [l.w-p[0],p[1]];});return l;
   }
-  var api = {properties:properties,propertyCost:propertyCost,slotBudget:slotBudget,totalsProperties:totalsProperties,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,craftDuration:craftDuration,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,accepts:accepts,silhouette:silhouette,garmentGroups:garmentGroups};
+  var api = {properties:properties,propertyCost:propertyCost,slotBudget:slotBudget,totalsProperties:totalsProperties,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,craftDuration:craftDuration,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,silhouette:silhouette,garmentGroups:garmentGroups};
   if (typeof module === "object" && module.exports) module.exports=api;
   if (typeof document === "undefined") return;
   var scriptUrl=document.currentScript && document.currentScript.src;
@@ -257,8 +260,8 @@
   function fmt(n) { return Number(n).toLocaleString("fr-FR"); }
   function durationText(n){return n===null?"—":fmt(n)+" h";}
   function mass(n) { return n===null?"À définir":Number(n).toLocaleString("fr-FR",{maximumFractionDigits:6})+" kg"; }
-  function mountCraft(panel,shop,craft,state,getSlots,onChange,inv,activateCraft) {
-    var selectedId="",activeCategory=state.techniqueChosen&&state.craft&&state.craft.structure.technique==="tricotage"?"Pelotes":"Tissus",dragState=null,slotGroups=[],propertyViews=[],catalogueQuality=Object.create(null);
+  function mountCraft(panel,shop,craft,state,getSlots,onChange,inv,activateCraft,showShop) {
+    var selectedId="",activeCategory=state.techniqueChosen&&state.craft&&state.craft.structure.technique==="tricotage"?"Pelotes":"Tissus",dragState=null,slotGroups=[],propertyViews=[],toolViews=[],catalogueQuality=Object.create(null);
     var dragMime="application/x-owd-material";
     var baseUrl=new URL("../",scriptUrl||location.href);
     function choose(parent,items,current,fn,icons,enabled) {
@@ -288,28 +291,29 @@
     }
     var shopModule=uiModule(shop,"Nouvelle Boutique",undefined,"oa-shop-module");
     var shopBody=shopModule.body,shopTabs=add(shopBody,"div","pc-tabs oa-shop-tabs");
-    shopTabs.setAttribute("aria-label","Catégories de matériaux");
-    var categoryNames={Tissus:"Tissus",Peaux:"Peaux","Pelotes":"Pelotes",Fils:"Fils",Lacets:"Lacets","Œillets":"Œillets"},tabViews={};
-    var shopControls=add(shopBody,"div","oa-shop-controls"),search=add(shopControls,"input","oa-shop-search pc-field");search.type="search";search.placeholder="Rechercher un matériau";search.setAttribute("aria-label","Rechercher un matériau");
+    shopTabs.setAttribute("aria-label","Catégories de la boutique");
+    var categoryNames={Outils:"Outils",Tissus:"Tissus",Peaux:"Peaux","Pelotes":"Pelotes",Fils:"Fils",Lacets:"Lacets","Œillets":"Œillets"},tabViews={};
+    var shopControls=add(shopBody,"div","oa-shop-controls"),search=add(shopControls,"input","oa-shop-search pc-field");search.type="search";search.placeholder="Rechercher un objet";search.setAttribute("aria-label","Rechercher un objet");
     var qwrap=add(shopControls,"label","oa-shop-quality"),qlabel=add(qwrap,"span","","Qualité"),qualityPicker=add(qwrap,"select");qualityPicker.setAttribute("aria-label","Qualité du matériau sélectionné");for(var q=0;q<=10;q++)option(qualityPicker,String(q),String(q));qualityPicker.disabled=true;
     function qualityFor(id){return integer(catalogueQuality[id],10);}
     qualityPicker.addEventListener("change",function(){if(selectedId)catalogueQuality[selectedId]=integer(qualityPicker.value,10);updateSelection();});
     var gallery=add(shopBody,"div","oa-shop-gallery");
-    gallery.setAttribute("aria-label","Matériaux de la boutique");
-    function canUse(category){if(!state.techniqueChosen||!state.craft)return ["Tissus","Peaux","Pelotes"].includes(category)||Object.hasOwn(assemblyLabels,category);var t=state.craft.structure.technique;return accepts(materialMode(t),category)||(assemblyCategories[t]||[]).includes(category); }
+    gallery.setAttribute("aria-label","Objets de la boutique");
+    function canUse(category){if(Object.values(toolCategories).some(function(a){return a.includes(category);}))return !state.techniqueChosen||!state.craft||(toolCategories[state.craft.structure.technique]||[]).includes(category);if(!state.techniqueChosen||!state.craft)return ["Tissus","Peaux","Pelotes"].includes(category)||Object.hasOwn(assemblyLabels,category);var t=state.craft.structure.technique;return accepts(materialMode(t),category)||(assemblyCategories[t]||[]).includes(category); }
+    function categoryMatches(rec,category){return category==="Outils"?rec.categorieBoutique==="Outils":rec.sousCategorieBoutique===category;}
     function selectedFor(category){var r=craft.catalogue[selectedId];return r&&accepts(category,r.sousCategorieBoutique)?r:null;}
     function updateSelection(){
-      var selected=craft.catalogue[selectedId];qualityPicker.disabled=!selected||selected.sousCategorieBoutique!==activeCategory||!canUse(activeCategory);qualityPicker.value=String(selected?qualityFor(selectedId):0);
+      var selected=craft.catalogue[selectedId];qualityPicker.disabled=!selected||selected.categorieBoutique==="Outils"||!categoryMatches(selected,activeCategory)||!canUse(selected.sousCategorieBoutique);qualityPicker.value=String(selected?qualityFor(selectedId):0);
       gallery.querySelectorAll("[data-material-id]").forEach(function(b){
         if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",String(b.dataset.materialId===selectedId));
       });
-      slotGroups.forEach(function(g){g.refresh();});
+      slotGroups.forEach(function(g){g.refresh();});toolViews.forEach(function(v){v.refresh();});
     }
     function selectMaterial(rec){
       selectedId=rec.id;activateCraft();updateSelection();
     }
     function stopDrag(){
-      dragState=null;panel.classList.remove("oa-dragging");slotGroups.forEach(function(g){g.grid.classList.remove("oa-valid-target");g.grid.querySelectorAll(".oa-drop-over").forEach(function(e){e.classList.remove("oa-drop-over");});});
+      dragState=null;panel.classList.remove("oa-dragging");toolViews.forEach(function(v){v.button.classList.remove("oa-drop-over");});slotGroups.forEach(function(g){g.grid.classList.remove("oa-valid-target");g.grid.querySelectorAll(".oa-drop-over").forEach(function(e){e.classList.remove("oa-drop-over");});});
     }
     function startDrag(ev,rec,origin,index){
       if(!ev.dataTransfer||!canUse(rec.sousCategorieBoutique))return;
@@ -326,14 +330,14 @@
       if(focus&&!shop.hidden){search.focus();if(root.matchMedia&&root.matchMedia("(max-width: 760px)").matches)shop.scrollIntoView({block:"start"});}
     }
     Object.keys(categoryNames).forEach(function(category){
-      if(category!=="Peaux"&&!Object.values(craft.catalogue).some(function(r){return r.sousCategorieBoutique===category;}))return;
+      if(category!=="Peaux"&&!Object.values(craft.catalogue).some(function(r){return categoryMatches(r,category);}))return;
       var b=button(shopTabs,categoryNames[category],function(){chooseCategory(category,false);},"pc-tab");
       tabViews[category]=b;
     });
     function renderShop(){
       Object.keys(tabViews).forEach(function(category){var b=tabViews[category];b.classList.toggle("on",category===activeCategory);b.setAttribute("aria-pressed",String(category===activeCategory));});
       var query=slug(search.value.trim());
-      var matches=Object.values(craft.catalogue).filter(function(rec){return rec.sousCategorieBoutique===activeCategory&&(!query||slug(rec.nom).includes(query));});
+      var matches=Object.values(craft.catalogue).filter(function(rec){return categoryMatches(rec,activeCategory)&&(!query||slug(rec.nom).includes(query));});
       gallery.replaceChildren();
       matches.forEach(function(rec){
         var usable=canUse(rec.sousCategorieBoutique);
@@ -422,7 +426,16 @@
           var fabrication=add(zone,"div","oa-zone-fabrication");
           var tool=add(fabrication,"div","oa-fabrication-field oa-tool-field");
           add(tool,"span","oa-fabrication-label","Outil");
-          var toolSlot=add(tool,"button","oa-tool-slot","+");toolSlot.type="button";toolSlot.disabled=true;toolSlot.title="Outils non définis";toolSlot.setAttribute("aria-label","Outil non défini : "+labels[key]);
+          var toolCell=add(tool,"div","oa-tool-cell");
+          var toolSlot=button(toolCell,"",function(){var r=toolRecord(craft,selectedId,layer.technique);if(r){z.tools[layer.technique]=r.id;drawTool();onChange();}else{showShop();chooseCategory("Outils",true);}},"oa-tool-slot");
+          var removeTool=button(toolCell,"×",function(){z.tools[layer.technique]=null;drawTool();onChange();},"oa-btn oa-material-remove");
+          removeTool.setAttribute("aria-label","Retirer l'outil : "+labels[key]);
+          function drawTool(){var r=toolRecord(craft,z.tools[layer.technique],layer.technique);toolSlot.replaceChildren();if(r){portrait(toolSlot,r,"oa-material-portrait");toolSlot.title=r.nom;toolSlot.dataset.toolId=r.id;}else{toolSlot.textContent="+";toolSlot.title="Choisir un outil";delete toolSlot.dataset.toolId;}toolSlot.setAttribute("aria-label","Outil : "+labels[key]+(r?" - "+r.nom:""));removeTool.hidden=!r;toolSlot.classList.toggle("filled",!!r);refreshTool();}
+          function refreshTool(){toolSlot.classList.toggle("oa-tool-compatible",!!toolRecord(craft,selectedId,layer.technique));}
+          toolSlot.addEventListener("dragover",function(ev){if(!dragState||!toolRecord(craft,dragState.id,layer.technique))return;ev.preventDefault();ev.dataTransfer.dropEffect="copy";toolSlot.classList.add("oa-drop-over");});
+          toolSlot.addEventListener("dragleave",function(){toolSlot.classList.remove("oa-drop-over");});
+          toolSlot.addEventListener("drop",function(ev){var r=dragState&&toolRecord(craft,dragState.id,layer.technique);if(!r||ev.dataTransfer.getData(dragMime)!==r.id)return;ev.preventDefault();ev.stopPropagation();z.tools[layer.technique]=r.id;stopDrag();drawTool();onChange();});
+          toolViews.push({button:toolSlot,refresh:refreshTool});drawTool();
           var time=add(fabrication,"div","oa-fabrication-field oa-time-field");add(time,"span","oa-fabrication-label","Temps");var dur=add(time,"strong","oa-zone-duration",durationText(slotDuration(craft,key,layer.technique)));dur.setAttribute("aria-label","Temps de fabrication : "+labels[key]+" — "+dur.textContent);
           var roll=input(fabrication,"number","Jet",z.jet);roll.parentElement.classList.add("oa-roll-field","oa-fabrication-field");roll.parentElement.firstElementChild.classList.add("oa-fabrication-label");
           roll.min="0";roll.step="1";roll.max="10000000";roll.setAttribute("aria-label","Jet de fabrication : "+labels[key]);
@@ -438,7 +451,7 @@
       });
     }
     function render(){
-      stopDrag();slotGroups=[];propertyViews=[];panel.replaceChildren();if(!state.type||!state.craft)return;
+      stopDrag();slotGroups=[];propertyViews=[];toolViews=[];panel.replaceChildren();if(!state.type||!state.craft)return;
       var slots=getSlots();
       var layer=state.craft.structure;
       var method=uiModule(panel,"Technique de fabrication",undefined,"oa-method-module").body;
@@ -464,7 +477,7 @@
   function mount(node,data,inv) {
     var state={name:"",category:"",type:"",side:"",techniqueChosen:false,craft:null};
     try{stored=JSON.parse(localStorage.getItem(storeKey));}catch(_){}
-    function meaningful(old){if(!old)return false;if(old.name)return true;var c=old.craft;if(!c)return false;var z=c.structure||{};return !!(c.jet||z.family&&z.family!=="textile"||z.technique&&z.technique!=="couture"||z.materials&&z.materials.some(Boolean)||c.threads&&c.threads.some(Boolean)||Object.values(z.bySlot||{}).some(function(v){return v.jet||(v.materials||[]).some(Boolean)||Object.values(v.assembly||{}).some(function(a){return a.some(Boolean);})||Object.keys(v.allocations||{}).length;}));}
+    function meaningful(old){if(!old)return false;if(old.name)return true;var c=old.craft;if(!c)return false;var z=c.structure||{};return !!(c.jet||z.family&&z.family!=="textile"||z.technique&&z.technique!=="couture"||z.materials&&z.materials.some(Boolean)||c.threads&&c.threads.some(Boolean)||Object.values(z.bySlot||{}).some(function(v){return v.jet||(v.materials||[]).some(Boolean)||Object.values(v.assembly||{}).some(function(a){return a.some(Boolean);})||Object.values(v.tools||{}).some(Boolean)||Object.keys(v.allocations||{}).length;}));}
     if(stored&&[1,2,3,4,5,6,7,8].includes(stored.schema)){
       if(stored.schema<8){try{var backupKey=storeKey+"-schema"+stored.schema+"-backup";if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(stored));}catch(_){} }
       var restore=stored.schema>=6?stored.category==="vetement":meaningful(stored);
@@ -526,7 +539,7 @@
       exportBtn.textContent=ct.complete?"Exporter le vêtement (JSON)":"Exporter le brouillon (JSON)";
       save();
     }
-    var craftUI=mountCraft(fabrication,shop,data.craft,state,slots,update,inv,function(){});
+    var craftUI=mountCraft(fabrication,shop,data.craft,state,slots,update,inv,function(){},function(){setShop(true);});
     var close=button(shop.querySelector(".oa-shop-module .oa-module-title"),"×",function(){setShop(false);shopToggle.focus();},"oa-btn oa-shop-close");close.setAttribute("aria-label","Masquer Boutique");
     var categoryDefs=[{id:"sousvetement",label:"Sous-vêtement",icon:"assets/atelier/categories/lingerie.png"},{id:"vetement",label:"Vêtement",icon:"assets/atelier/categories/vetement.svg"},{id:"survetement",label:"Survêtement",icon:"assets/atelier/categories/survetement.svg"}];
     var fallbackIcons={masque:"casque",masque_col:"col",cache_face:"passe_montagne",haut_montant_sans_manches:"haut_sans_manches",gant_montant:"gant",bas_integral:"bas"};

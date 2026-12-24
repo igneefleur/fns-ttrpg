@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -1643,6 +1643,91 @@
       },
       "mains": 1,
       "defini": true
+    },
+    {
+      "id": "owd:outil:couture",
+      "nom": "Trousse de couture",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Couture",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/outils/couture.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Pax Dei",
+        "auteur": "Mainframe Industries",
+        "nomOriginal": "Tailoring Tools",
+        "page": "https://gamingwithdaopa.ellatha.com/paxdei/items/tailoring-tools/",
+        "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/tailoring-tools-icon.png"
+      }
+    },
+    {
+      "id": "owd:outil:lacage",
+      "nom": "Trousse de laçage",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Laçage",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/outils/lacage-provisoire.svg",
+      "fond": "rouge",
+      "source": {
+        "auteur": "Delapouite",
+        "nomOriginal": "Knot (visuel provisoire)",
+        "page": "https://game-icons.net/1x1/delapouite/knot.html",
+        "url": "https://game-icons.net/1x1/delapouite/knot.html",
+        "referenceApprouvee": {
+          "jeu": "Pax Dei",
+          "auteur": "Mainframe Industries",
+          "nomOriginal": "Leatherworking Tools",
+          "page": "https://gamingwithdaopa.ellatha.com/paxdei/items/leatherworking-tools/",
+          "url": "https://gamingwithdaopa.ellatha.com/paxdei/wp-content/uploads/sites/28/2026/11/leatherworking-tools-icon.png"
+        }
+      },
+      "imageProvisoire": true
+    },
+    {
+      "id": "owd:outil:aiguilles",
+      "nom": "Aiguilles à tricoter",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Tricotage",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/outils/aiguilles.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "3d_molier International",
+        "nomOriginal": "Knitting Needles Collection",
+        "page": "https://www.turbosquid.com/3d-models/3d-knitting-needles-collection-1979460",
+        "url": "https://p.turbosquid.com/ts-thumb/6z/gIwoTu/dg/knittingneedlescollection3dsmodel005/jpg/1666958209/1920x1080/fit_q87/6821029f2bd3d1e6272a8512114e8672f6a89746/knittingneedlescollection3dsmodel005.jpg"
+      }
+    },
+    {
+      "id": "owd:outil:crochet",
+      "nom": "Crochet",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Crochet",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/outils/crochet.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "3d_molier International",
+        "nomOriginal": "Wooden Crochet Hook",
+        "page": "https://www.turbosquid.com/es/3d-models/3d-wooden-crochet-hook-1980645",
+        "url": "https://p.turbosquid.com/ts-thumb/Vr/g0HRCf/lD/woodencrochethookmb3dmodel000/jpg/1666982968/600x600/fit_q87/88e7f402213100663ce1c0dd3520320a4d823582/woodencrochethookmb3dmodel000.jpg"
+      }
     }
   ],
   "patrons": {
