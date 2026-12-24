@@ -1,0 +1,12 @@
+OWD — 8 minerais (24/12/2026)
+
+Cuivre : Minerai vert, origine David Baumgart ; recoloration partielle avec vert-de-gris préservé.
+Fer : Minerai rouge strié, David Baumgart ; inchangé.
+Argent : Minerai métallique argenté, David Baumgart ; inchangé.
+Étain : Roche métallique grise, David Baumgart ; teinte gris neutre claire, correction des petits interstices blancs sur le master.
+Zinc : Minerai gris verdâtre, David Baumgart ; recoloration gris bleuté.
+Or : Minerai jaune doré, David Baumgart ; inchangé.
+Électrum : Minerai jaune doré, David Baumgart ; recoloration or pâle argenté.
+Palladium : icône Palladium Scrap originale, Outward, fichier du projet docs/assets/objets/wiki/e89c3f89e67b7ff8.png ; détourage uniquement, résolution native 84 x 128.
+
+Les couleurs des quatre variantes sont dérivées des lingots validés. Aucune génération d’image, aucune modification des silhouettes. Les trois alliages manufacturés (acier, bronze, laiton) ne sont pas inclus ; l’électrum est naturellement présent. Le minerai blanc veiné reste disponible dans la bibliothèque générale mais n’est pas utilisé dans cette série.

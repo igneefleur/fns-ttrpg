@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -1415,73 +1415,415 @@
       "defini": true
     },
     {
-      "id": "ffxiv:oeillets:5086",
-      "nom": "Œillets en cuivre",
+      "id": "owd:minerai:zinc",
+      "nom": "Minerai de zinc",
       "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Œillets",
-      "poids": 0.1,
-      "volume": 0.1,
+      "sousCategorieBoutique": "Minerais",
+      "poids": 1.8,
+      "volume": 0.5,
       "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5086-copper-rings.png",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-zinc.png",
       "fond": "rouge",
       "source": {
-        "jeu": "FINAL FANTASY XIV",
-        "itemId": 5086,
-        "nomOriginal": "Copper Rings",
-        "nomOriginalFr": "Anneaux en cuivre",
-        "icone": "ui/icon/020000/020912_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png",
-        "fichierOriginal": "5086-copper-rings.png",
-        "auteur": "Square Enix"
-      },
-      "mains": 1,
-      "defini": true
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai gris verdâtre",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
     },
     {
-      "id": "ffxiv:oeillets:5081",
-      "nom": "Œillets en bronze",
+      "id": "owd:minerai:etain",
+      "nom": "Minerai d’étain",
       "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Œillets",
-      "poids": 0.1,
-      "volume": 0.1,
+      "sousCategorieBoutique": "Minerais",
+      "poids": 1.8,
+      "volume": 0.5,
       "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5081-bronze-rings.png",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-etain.png",
       "fond": "rouge",
       "source": {
-        "jeu": "FINAL FANTASY XIV",
-        "itemId": 5081,
-        "nomOriginal": "Bronze Rings",
-        "nomOriginalFr": "Anneaux en bronze",
-        "icone": "ui/icon/020000/020912_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png",
-        "fichierOriginal": "5081-bronze-rings.png",
-        "auteur": "Square Enix"
-      },
-      "mains": 1,
-      "defini": true
+        "auteur": "David Baumgart",
+        "nomOriginal": "Roche métallique grise",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
     },
     {
-      "id": "ffxiv:oeillets:5087",
-      "nom": "Œillets en laiton",
+      "id": "owd:minerai:fer",
+      "nom": "Minerai de fer",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 2,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-fer.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai rouge strié",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:minerai:cuivre",
+      "nom": "Minerai de cuivre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 2.2,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-cuivre.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai vert",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:minerai:argent",
+      "nom": "Minerai d’argent",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 2.6,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-argent.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai métallique argenté",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:minerai:palladium",
+      "nom": "Minerai de palladium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 3,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-palladium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "Nine Dots Studio",
+        "jeu": "Outward",
+        "nomOriginal": "Palladium Scrap",
+        "page": "https://outward.fandom.com/wiki/Palladium_Scrap",
+        "fichierOriginal": "e89c3f89e67b7ff8.png",
+        "adaptation": "Détourage uniquement"
+      }
+    },
+    {
+      "id": "owd:minerai:electrum",
+      "nom": "Minerai d’électrum",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 3.4,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-electrum.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai jaune doré",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:minerai:or",
+      "nom": "Minerai d’or",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 5,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-or.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai jaune doré",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:zinc",
+      "nom": "Lingot de zinc",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 0.9,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-zinc.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots brun clair",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:etain",
+      "nom": "Lingot d’étain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 0.9,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-etain.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots argentés",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:fer",
+      "nom": "Lingot de fer",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-fer.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots gris foncé",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:acier",
+      "nom": "Lingot d’acier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-acier.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots gris foncé",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:cuivre",
+      "nom": "Lingot de cuivre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-cuivre.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots cuivrés",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:bronze",
+      "nom": "Lingot de bronze",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-bronze.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots cuivrés",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:laiton",
+      "nom": "Lingot de laiton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-laiton.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots brun clair",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:argent",
+      "nom": "Lingot d’argent",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.3,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-argent.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots argentés",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:palladium",
+      "nom": "Lingot de palladium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.5,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-palladium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots gris verdâtre",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:electrum",
+      "nom": "Lingot d’électrum",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.7,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-electrum.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots d’or",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:lingot:or",
+      "nom": "Lingot d’or",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 2.5,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-or.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots d’or",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Détourage OWD et recoloration lorsque nécessaire"
+      }
+    },
+    {
+      "id": "owd:oeillets:zinc",
+      "nom": "Œillets en zinc",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Œillets",
       "poids": 0.1,
       "volume": 0.1,
       "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5087-brass-rings.png",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/oeillets/Oeillets-zinc.png",
       "fond": "rouge",
       "source": {
         "jeu": "FINAL FANTASY XIV",
-        "itemId": 5087,
-        "nomOriginal": "Brass Rings",
-        "nomOriginalFr": "Anneaux en laiton",
-        "icone": "ui/icon/020000/020914_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020914_hr1.tex&format=png",
-        "fichierOriginal": "5087-brass-rings.png",
-        "auteur": "Square Enix"
-      },
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
+      }
+    },
+    {
+      "id": "owd:oeillets:etain",
+      "nom": "Œillets en étain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
       "mains": 1,
-      "defini": true
+      "defini": true,
+      "img": "assets/objets/oeillets/Oeillets-etain.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
+      }
     },
     {
       "id": "ffxiv:oeillets:5082",
@@ -1491,7 +1833,7 @@
       "poids": 0.1,
       "volume": 0.1,
       "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5082-iron-rings.png",
+      "img": "assets/objets/oeillets/Oeillets-fer.png",
       "fond": "rouge",
       "source": {
         "jeu": "FINAL FANTASY XIV",
@@ -1501,7 +1843,8 @@
         "icone": "ui/icon/020000/020910_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020910_hr1.tex&format=png",
         "fichierOriginal": "5082-iron-rings.png",
-        "auteur": "Square Enix"
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
       },
       "mains": 1,
       "defini": true
@@ -1514,7 +1857,7 @@
       "poids": 0.1,
       "volume": 0.1,
       "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5083-steel-rings.png",
+      "img": "assets/objets/oeillets/Oeillets-acier.png",
       "fond": "rouge",
       "source": {
         "jeu": "FINAL FANTASY XIV",
@@ -1524,7 +1867,80 @@
         "icone": "ui/icon/020000/020911_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
         "fichierOriginal": "5083-steel-rings.png",
-        "auteur": "Square Enix"
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
+      },
+      "mains": 1,
+      "defini": true
+    },
+    {
+      "id": "ffxiv:oeillets:5086",
+      "nom": "Œillets en cuivre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/Oeillets-cuivre.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5081,
+        "nomOriginal": "Bronze Rings",
+        "nomOriginalFr": "Anneaux en bronze",
+        "icone": "ui/icon/020000/020912_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png",
+        "fichierOriginal": "5081-bronze-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
+      },
+      "mains": 1,
+      "defini": true
+    },
+    {
+      "id": "ffxiv:oeillets:5081",
+      "nom": "Œillets en bronze",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/Oeillets-bronze.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5081,
+        "nomOriginal": "Bronze Rings",
+        "nomOriginalFr": "Anneaux en bronze",
+        "icone": "ui/icon/020000/020912_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020912_hr1.tex&format=png",
+        "fichierOriginal": "5081-bronze-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
+      },
+      "mains": 1,
+      "defini": true
+    },
+    {
+      "id": "ffxiv:oeillets:5087",
+      "nom": "Œillets en laiton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "img": "assets/objets/oeillets/Oeillets-laiton.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5087,
+        "nomOriginal": "Brass Rings",
+        "nomOriginalFr": "Anneaux en laiton",
+        "icone": "ui/icon/020000/020914_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020914_hr1.tex&format=png",
+        "fichierOriginal": "5087-brass-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
       },
       "mains": 1,
       "defini": true
@@ -1537,63 +1953,18 @@
       "poids": 0.1,
       "volume": 0.1,
       "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5088-silver-rings.png",
+      "img": "assets/objets/oeillets/Oeillets-argent.png",
       "fond": "rouge",
       "source": {
         "jeu": "FINAL FANTASY XIV",
-        "itemId": 5088,
-        "nomOriginal": "Silver Rings",
-        "nomOriginalFr": "Anneaux en argent",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
         "icone": "ui/icon/020000/020911_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
-        "fichierOriginal": "5088-silver-rings.png",
-        "auteur": "Square Enix"
-      },
-      "mains": 1,
-      "defini": true
-    },
-    {
-      "id": "ffxiv:oeillets:5084",
-      "nom": "Œillets en cobalt",
-      "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Œillets",
-      "poids": 0.1,
-      "volume": 0.1,
-      "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5084-cobalt-rings.png",
-      "fond": "rouge",
-      "source": {
-        "jeu": "FINAL FANTASY XIV",
-        "itemId": 5084,
-        "nomOriginal": "Cobalt Rings",
-        "nomOriginalFr": "Anneaux en cobalt",
-        "icone": "ui/icon/020000/020911_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
-        "fichierOriginal": "5084-cobalt-rings.png",
-        "auteur": "Square Enix"
-      },
-      "mains": 1,
-      "defini": true
-    },
-    {
-      "id": "ffxiv:oeillets:5090",
-      "nom": "Œillets en électrum",
-      "categorieBoutique": "Matériaux",
-      "sousCategorieBoutique": "Œillets",
-      "poids": 0.1,
-      "volume": 0.1,
-      "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5090-electrum-rings.png",
-      "fond": "rouge",
-      "source": {
-        "jeu": "FINAL FANTASY XIV",
-        "itemId": 5090,
-        "nomOriginal": "Electrum Rings",
-        "nomOriginalFr": "Anneaux en électrum",
-        "icone": "ui/icon/020000/020915_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020915_hr1.tex&format=png",
-        "fichierOriginal": "5090-electrum-rings.png",
-        "auteur": "Square Enix"
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
       },
       "mains": 1,
       "defini": true
@@ -1606,7 +1977,7 @@
       "poids": 0.1,
       "volume": 0.1,
       "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5089-palladium.png",
+      "img": "assets/objets/oeillets/Oeillets-palladium.png",
       "fond": "rouge",
       "source": {
         "jeu": "FINAL FANTASY XIV",
@@ -1616,33 +1987,59 @@
         "icone": "ui/icon/020000/020913_hr1.tex",
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020913_hr1.tex&format=png",
         "fichierOriginal": "5089-mythril-rings.png",
-        "auteur": "Square Enix"
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
       },
       "mains": 1,
       "defini": true
     },
     {
-      "id": "ffxiv:oeillets:5085",
-      "nom": "Œillets en acier sombre",
+      "id": "ffxiv:oeillets:5090",
+      "nom": "Œillets en électrum",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Œillets",
       "poids": 0.1,
       "volume": 0.1,
       "taille": "Minuscule",
-      "img": "assets/objets/oeillets/5085-darksteel-rings.png",
+      "img": "assets/objets/oeillets/Oeillets-electrum.png",
       "fond": "rouge",
       "source": {
         "jeu": "FINAL FANTASY XIV",
-        "itemId": 5085,
-        "nomOriginal": "Darksteel Rings",
-        "nomOriginalFr": "Anneaux en sombracier",
-        "icone": "ui/icon/020000/020910_hr1.tex",
-        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020910_hr1.tex&format=png",
-        "fichierOriginal": "5085-darksteel-rings.png",
-        "auteur": "Square Enix"
+        "itemId": 5090,
+        "nomOriginal": "Electrum Rings",
+        "nomOriginalFr": "Anneaux en électrum",
+        "icone": "ui/icon/020000/020915_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020915_hr1.tex&format=png",
+        "fichierOriginal": "5090-electrum-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
       },
       "mains": 1,
       "defini": true
+    },
+    {
+      "id": "owd:oeillets:or",
+      "nom": "Œillets en or",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Œillets",
+      "poids": 0.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/oeillets/Oeillets-or.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5090,
+        "nomOriginal": "Electrum Rings",
+        "nomOriginalFr": "Anneaux en électrum",
+        "icone": "ui/icon/020000/020915_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020915_hr1.tex&format=png",
+        "fichierOriginal": "5090-electrum-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Détourage OWD et finition du métal"
+      }
     },
     {
       "id": "owd:outil:couture",
