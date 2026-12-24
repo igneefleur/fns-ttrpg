@@ -384,3 +384,18 @@ html.night .oa .oa-anatomical-row .oa-zone>.oa-body-background,html:not(.night) 
 .oa .oa-anatomical-row .oa-zone-title{background:color-mix(in srgb,var(--card) 76%,transparent)}
 .oa .oa-anatomical-row .oa-zone-fabrication>.oa-roll-field{background:color-mix(in srgb,var(--card) 78%,transparent);border-radius:4px;padding-right:.08rem}
 .oa .oa-anatomical-row .oa-zone[data-zone=PiedG]>.oa-body-background,.oa .oa-anatomical-row .oa-zone[data-zone=PiedD]>.oa-body-background{object-position:left center}
+
+/* En-tête compact du patron : titre, puis outil / temps / jet. */
+.oa .oa-anatomical-row>.oa-zone,.oa .oa-anatomical-row[data-columns="3"]>.oa-zone,.oa .oa-anatomical-row>.oa-zone+.oa-zone,.oa .oa-anatomical-row[data-columns="3"]>.oa-zone+.oa-zone,.oa .oa-anatomical-row[data-columns="2"]>.oa-zone+.oa-zone{height:17.25rem;grid-template-rows:1.55rem 2.4rem minmax(0,1fr) 4.65rem}
+.oa .oa-anatomical-row .oa-zone-header{display:flex;align-items:center;justify-content:center;min-width:0;gap:.18rem;border-bottom:1px solid var(--line-2);background:color-mix(in srgb,var(--card) 76%,transparent)}
+.oa .oa-anatomical-row .oa-zone-header>.oa-zone-title{flex:1;min-width:0;height:100%;border:0;background:transparent;padding:0!important}
+.oa .oa-zone-header>.oa-morphology-choices{flex:none;flex-wrap:nowrap;gap:.12rem;margin:0}
+.oa .oa-zone-header .oa-morphology-choice{min-height:1.18rem;min-width:1.18rem;padding:.06rem}
+.oa .oa-zone-header .oa-morphology-icon{width:.95rem;height:.95rem}
+.oa .oa-zone-header .oa-morphology-label{display:none}
+.oa .oa-anatomical-row .oa-zone-fabrication{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.25rem;padding:.05rem .1rem;border-radius:4px;background:color-mix(in srgb,var(--card) 82%,transparent)}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-fabrication-field{display:grid;grid-template-rows:.65rem 1.45rem;justify-items:center;align-items:center;gap:.15rem;min-width:0;width:100%;padding:0;margin:0;background:transparent;border-radius:0}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-label{font-size:.52rem!important;line-height:1.1;letter-spacing:.045em;font-weight:700;color:var(--ink-2);text-transform:uppercase;white-space:nowrap}
+.oa .oa-anatomical-row .oa-zone-duration{display:flex;align-items:center;justify-content:center;min-height:1.45rem;font-size:var(--fs-body);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.oa .oa-anatomical-row .oa-tool-slot{display:grid;place-items:center;box-sizing:border-box;width:1.45rem;height:1.45rem;padding:0;border:1px dashed var(--line-2);border-radius:4px;background:var(--paper);color:var(--ink-3);font-size:.85rem;line-height:1;opacity:.65;cursor:default}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-roll-field>input{width:2.55rem;max-width:100%;min-width:0;height:1.45rem}

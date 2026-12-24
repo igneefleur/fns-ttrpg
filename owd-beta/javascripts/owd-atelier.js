@@ -30,6 +30,12 @@
     find("Technique|Composant|Règle de quantité").forEach(function(r){
       var id=slug(r[0]);techniques[id]={id:id,label:r[0],component:r[1],rule:r[2]};
     });
+    find("Technique|Heures par unité").forEach(function(r){
+      var id=slug(r[0]),hours=Number(r[1]);
+      if(!techniques[id]||!Number.isSafeInteger(hours)||hours<=0)throw Error("Durée unitaire invalide.");
+      techniques[id].hoursPerUnit=hours;
+    });
+    if(!["couture","lacage","tricotage"].every(function(id){return techniques[id]&&techniques[id].hoursPerUnit>0;}))throw Error("Barème des durées incomplet.");
     if(Object.keys(quantities).length!==9||Object.keys(techniques).length!==8)throw Error("Barème de fabrication incomplet.");
     return {quantities:quantities,techniques:techniques,catalogue:{},fonds:{},patrons:{},corps:{},creditsPatrons:{}};
 
@@ -65,6 +71,14 @@
     return slots.reduce(function(n,s){return n+craft.quantities[zoneOf(s)];},0);
   }
   function sewingUnits(craft,type,slots){return slots.length;}
+  function slotDuration(craft,slot,technique){
+    var t=craft.techniques[technique];
+    return t&&Number.isFinite(t.hoursPerUnit)?craft.quantities[zoneOf(slot)]*t.hoursPerUnit:null;
+  }
+  function craftDuration(craft,slots,technique){
+    var entries=slots.map(function(slot){return [slot,slotDuration(craft,slot,technique)];});
+    return {hours:entries.some(function(e){return e[1]===null;})?null:entries.reduce(function(n,e){return n+e[1];},0),bySlot:Object.fromEntries(entries)};
+  }
   var assemblyCategories={couture:['Fils'],lacage:['Lacets','Œillets'],tricotage:[]};
   var enabledTechniques=Object.keys(assemblyCategories);
   function materialMode(technique){return technique==='tricotage'?'Pelotes':'Structure';}
@@ -164,7 +178,8 @@
     slots.forEach(function(slot){var s=state.soles[slot];if(s){rigidity=Math.max(rigidity,rigidityNames.indexOf(s.rigidity));item(JSON.stringify(["sole",s.material,s.weight,s.rigidity]),s.material||"Semelle",1,s.weight,"semelle");}});
     items.forEach(function(r){if(r.quantity===null||r.weight===null)complete=false;else knownWeight+=r.quantity*r.weight;});
     knownWeight=Math.round(knownWeight*1e6)/1e6;
-    return {items:items,used:used,structure:structure,rigidity:rigidityNames[rigidity],
+    var duration=craftDuration(craft,slots,state.structure.technique);
+    return {items:items,used:used,structure:structure,rigidity:rigidityNames[rigidity],durationHours:duration.hours,durationBySlot:duration.bySlot,
       knownWeight:knownWeight,weight:complete?knownWeight:null,complete:complete,missing:missing};
   }
   function zoneOf(slot) { return slot.replace(/[GD]$/, ""); }
@@ -207,7 +222,7 @@
     // disposent de deux figures si une paire est sélectionnée.
     l.pair=pair;l.mirror=side==="G"&&["manche","gant","gant_montant","jambiere","chaussure","cuissarde"].includes(type);if(l.mirror)l.points=l.points.map(function(p){return [l.w-p[0],p[1]];});return l;
   }
-  var api = {properties:properties,propertyCost:propertyCost,slotBudget:slotBudget,totalsProperties:totalsProperties,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,accepts:accepts,silhouette:silhouette,garmentGroups:garmentGroups};
+  var api = {properties:properties,propertyCost:propertyCost,slotBudget:slotBudget,totalsProperties:totalsProperties,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,craftDuration:craftDuration,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,accepts:accepts,silhouette:silhouette,garmentGroups:garmentGroups};
   if (typeof module === "object" && module.exports) module.exports=api;
   if (typeof document === "undefined") return;
   var scriptUrl=document.currentScript && document.currentScript.src;
@@ -240,6 +255,7 @@
   }
   function option(s,key,name) { var o=add(s,"option","",name); o.value=key; return o; }
   function fmt(n) { return Number(n).toLocaleString("fr-FR"); }
+  function durationText(n){return n===null?"—":fmt(n)+" h";}
   function mass(n) { return n===null?"À définir":Number(n).toLocaleString("fr-FR",{maximumFractionDigits:6})+" kg"; }
   function mountCraft(panel,shop,craft,state,getSlots,onChange,inv,activateCraft) {
     var selectedId="",activeCategory=state.techniqueChosen&&state.craft&&state.craft.structure.technique==="tricotage"?"Pelotes":"Tissus",dragState=null,slotGroups=[],propertyViews=[],catalogueQuality=Object.create(null);
@@ -401,13 +417,18 @@
         var row=add(layout,"div","oa-anatomical-row");row.dataset.columns=String(keys.length);row.style.setProperty("--oa-zone-count",String(keys.length));
         keys.forEach(function(key){
           var z=layer.bySlot[key],n=craft.quantities[zoneOf(key)],zone=add(row,"section","oa-zone");zone.dataset.zone=key;
-          add(zone,"h3","oa-zone-title",labels[key]);
-          var fabrication=add(zone,"div","oa-zone-fabrication"),roll=input(fabrication,"number","Jet de fabrication",z.jet);roll.parentElement.classList.add("oa-roll-field");
+          var title=add(zone,"div","oa-zone-header");add(title,"h3","oa-zone-title",labels[key]);
+          var fabrication=add(zone,"div","oa-zone-fabrication");
+          var tool=add(fabrication,"div","oa-fabrication-field oa-tool-field");
+          add(tool,"span","oa-fabrication-label","Outil");
+          var toolSlot=add(tool,"button","oa-tool-slot","+");toolSlot.type="button";toolSlot.disabled=true;toolSlot.title="Outils non définis";toolSlot.setAttribute("aria-label","Outil non défini : "+labels[key]);
+          var time=add(fabrication,"div","oa-fabrication-field oa-time-field");add(time,"span","oa-fabrication-label","Temps");var dur=add(time,"strong","oa-zone-duration",durationText(slotDuration(craft,key,layer.technique)));dur.setAttribute("aria-label","Temps de fabrication : "+labels[key]+" — "+dur.textContent);
+          var roll=input(fabrication,"number","Jet",z.jet);roll.parentElement.classList.add("oa-roll-field","oa-fabrication-field");roll.parentElement.firstElementChild.classList.add("oa-fabrication-label");
           roll.min="0";roll.step="1";roll.max="10000000";roll.setAttribute("aria-label","Jet de fabrication : "+labels[key]);
           roll.addEventListener("change",function(){z.jet=integer(roll.value,1e7);roll.value=z.jet;refreshProperties();onChange();});
           var materialArea;
           function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);zone.querySelectorAll(":scope > .oa-body-background,:scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;zone.prepend(img);illustrationCredit(zone,ref);}}
-          morphologyPicker(fabrication,key,refreshIllustration);materialArea=add(zone,"div","oa-zone-material-area");refreshIllustration();
+          morphologyPicker(title,key,refreshIllustration);materialArea=add(zone,"div","oa-zone-material-area");refreshIllustration();
           var strip=add(materialArea,"div","oa-material-strip");
           slotGroup(strip,z.materials,materialMode(layer.technique),z.qualities);
           if(categories.length){var assembly=add(strip,"div","oa-zone-assembly");categories.forEach(function(category){slotGroup(assembly,z.assembly[category],category,z.assemblyQualities[category]);});}
@@ -474,7 +495,7 @@
       var ct=craftTotals(data.craft,slots(),state.craft);
       var text=[state.name||inv.clothingTypes[state.type].label,inv.clothingTypes[state.type].label];var pt=totalsProperties(data.craft,slots(),state.craft);Object.entries(pt.values).forEach(function(e){var p=propertyMap[e[0]];text.push(p.label+" : "+e[1]+" "+p.unit);});
       Object.entries(morphologyOptions).forEach(function(entry){var spec=entry[1],choice=spec.choices.find(function(c){return c.id===state.craft.morphologie[spec.id];});if(choice)text.push(spec.label+" : "+choice.label);});
-      text.push("Rigidité : "+ct.rigidity,"Poids : "+(ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus (incomplet)"));
+      text.push("Durée de fabrication : "+durationText(ct.durationHours),"Rigidité : "+ct.rigidity,"Poids : "+(ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus (incomplet)"));
       ct.items.forEach(function(r){text.push((r.quantity===null?"?":r.quantity)+" × "+r.name+(r.qualite!==undefined?" (Q"+r.qualite+")":""));});
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text.join("\n")).then(function(){copy.textContent="Copié";},function(){root.prompt("Copier le récapitulatif",text.join("\n"));});
       else root.prompt("Copier le récapitulatif",text.join("\n"));
@@ -483,7 +504,7 @@
       var ct=craftTotals(data.craft,slots(),state.craft);
       var payload={format:"owd-atelier-v5",nom:state.name,type:state.type,cote:state.side,
         emplacements:slots(),fabrication:state.craft,materiaux:ct.items,rigidite:ct.rigidity,poids:ct.weight,poidsConnu:ct.knownWeight,
-        fabricationComplete:ct.complete,proprietes:totalsProperties(data.craft,slots(),state.craft).values};
+        dureeFabricationHeures:ct.durationHours,dureeParEmplacementHeures:ct.durationBySlot,fabricationComplete:ct.complete,proprietes:totalsProperties(data.craft,slots(),state.craft).values};
       var u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       var a=el("a");a.href=u;a.download="vetement-owd.json";a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);
     });
@@ -492,7 +513,7 @@
       var ct=craftTotals(data.craft,slots(),state.craft);
       var pp=totalsProperties(data.craft,slots(),state.craft);state.craft.structure.materials=slots().flatMap(function(k){return state.craft.structure.bySlot[k].materials;});
       craftFigures.replaceChildren();
-      [["Rigidité",ct.rigidity],["Structure",fmt(ct.structure)+" unités"],["Poids",ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus"]].forEach(function(v){
+      [["Durée totale",durationText(ct.durationHours)],["Rigidité",ct.rigidity],["Structure",fmt(ct.structure)+" unités"],["Poids",ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus"]].forEach(function(v){
         var r=add(craftFigures,"div","oa-craft-summary-row");add(r,"span","",v[0]);add(r,"strong","",v[1]);
       });
       if(!ct.complete)add(craftFigures,"small","oa-muted","Poids incomplet : masses ou quantités à renseigner.");
