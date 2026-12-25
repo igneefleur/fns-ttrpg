@@ -1,5 +1,5 @@
 {
-  "version": 27,
+  "version": 28,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -136,6 +136,25 @@
       }
     },
     {
+      "id": "owd:raw:charcoal",
+      "nom": "Charbon de bois",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "defini": false,
+      "img": "assets/objets/matieres-premieres/charbon-de-bois.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Charbon noir",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Icône de la bibliothèque OWD nettoyée, cadrée sur un canevas transparent de 168 × 256 px"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
       "id": "owd:fiber:cotton",
       "nom": "Fibre de coton",
       "categorieBoutique": "Matériaux",
@@ -158,9 +177,13 @@
         "materiaux": [
           {
             "id": "owd:raw:cotton",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:fiber:cotton",
+          "quantite": 1
+        }
       }
     },
     {
@@ -186,9 +209,13 @@
         "materiaux": [
           {
             "id": "owd:raw:hemp",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:fiber:hemp",
+          "quantite": 1
+        }
       }
     },
     {
@@ -214,9 +241,13 @@
         "materiaux": [
           {
             "id": "owd:raw:flax",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:fiber:flax",
+          "quantite": 1
+        }
       }
     },
     {
@@ -242,9 +273,13 @@
         "materiaux": [
           {
             "id": "owd:raw:wool",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:fiber:wool",
+          "quantite": 1
+        }
       }
     },
     {
@@ -270,9 +305,13 @@
         "materiaux": [
           {
             "id": "owd:raw:silk",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:fiber:silk",
+          "quantite": 1
+        }
       }
     },
     {
@@ -301,9 +340,13 @@
         "materiaux": [
           {
             "id": "ffxiv:fils:5333",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:textile:5324",
+          "quantite": 1
+        }
       }
     },
     {
@@ -332,9 +375,13 @@
         "materiaux": [
           {
             "id": "ffxiv:fils:5334",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:textile:5325",
+          "quantite": 1
+        }
       }
     },
     {
@@ -390,9 +437,13 @@
         "materiaux": [
           {
             "id": "ffxiv:fils:5336",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:textile:5327",
+          "quantite": 1
+        }
       }
     },
     {
@@ -421,9 +472,13 @@
         "materiaux": [
           {
             "id": "ffxiv:fils:5337",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:textile:5328",
+          "quantite": 1
+        }
       }
     },
     {
@@ -483,9 +538,13 @@
         "materiaux": [
           {
             "id": "ffxiv:fils:5338",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:textile:19987",
+          "quantite": 1
+        }
       }
     },
     {
@@ -1192,9 +1251,13 @@
         "materiaux": [
           {
             "id": "owd:fiber:hemp",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:fils:5333",
+          "quantite": 4
+        }
       },
       "pointsSpecifiques": null
     },
@@ -1223,9 +1286,13 @@
         "materiaux": [
           {
             "id": "owd:fiber:cotton",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:fils:5334",
+          "quantite": 4
+        }
       },
       "pointsSpecifiques": null
     },
@@ -1254,9 +1321,13 @@
         "materiaux": [
           {
             "id": "owd:fiber:flax",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:fils:5336",
+          "quantite": 4
+        }
       },
       "pointsSpecifiques": null
     },
@@ -1285,9 +1356,13 @@
         "materiaux": [
           {
             "id": "owd:fiber:wool",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:fils:5337",
+          "quantite": 4
+        }
       },
       "pointsSpecifiques": null
     },
@@ -1316,9 +1391,13 @@
         "materiaux": [
           {
             "id": "owd:fiber:silk",
-            "quantite": null
+            "quantite": 5
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:fils:5338",
+          "quantite": 4
+        }
       },
       "pointsSpecifiques": null
     },
@@ -1788,6 +1867,24 @@
             "id": "owd:minerai:zinc",
             "quantite": 1
           }
+        ],
+        "resultat": {
+          "id": "owd:lingot:zinc",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:zinc",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:zinc",
+              "quantite": 1
+            }
+          }
         ]
       }
     },
@@ -1814,6 +1911,24 @@
           {
             "id": "owd:minerai:etain",
             "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:etain",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:etain",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:etain",
+              "quantite": 1
+            }
           }
         ]
       }
@@ -1842,6 +1957,24 @@
             "id": "owd:minerai:fer",
             "quantite": 1
           }
+        ],
+        "resultat": {
+          "id": "owd:lingot:fer",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:fer",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:fer",
+              "quantite": 1
+            }
+          }
         ]
       }
     },
@@ -1867,11 +2000,29 @@
         "materiaux": [
           {
             "id": "owd:lingot:fer",
-            "quantite": null
+            "quantite": 1
           },
           {
-            "nom": "Source de carbone (à définir)",
-            "quantite": null
+            "id": "owd:raw:charcoal",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:acier",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:acier",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:acier",
+              "quantite": 1
+            }
           }
         ]
       }
@@ -1900,6 +2051,24 @@
             "id": "owd:minerai:cuivre",
             "quantite": 1
           }
+        ],
+        "resultat": {
+          "id": "owd:lingot:cuivre",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:cuivre",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:cuivre",
+              "quantite": 1
+            }
+          }
         ]
       }
     },
@@ -1925,11 +2094,29 @@
         "materiaux": [
           {
             "id": "owd:lingot:cuivre",
-            "quantite": null
+            "quantite": 2
           },
           {
             "id": "owd:lingot:etain",
-            "quantite": null
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:bronze",
+          "quantite": 3
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:bronze",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:bronze",
+              "quantite": 1
+            }
           }
         ]
       }
@@ -1956,11 +2143,29 @@
         "materiaux": [
           {
             "id": "owd:lingot:cuivre",
-            "quantite": null
+            "quantite": 2
           },
           {
             "id": "owd:lingot:zinc",
-            "quantite": null
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:laiton",
+          "quantite": 3
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:laiton",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:laiton",
+              "quantite": 1
+            }
           }
         ]
       }
@@ -1989,6 +2194,24 @@
             "id": "owd:minerai:argent",
             "quantite": 1
           }
+        ],
+        "resultat": {
+          "id": "owd:lingot:argent",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:argent",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:argent",
+              "quantite": 1
+            }
+          }
         ]
       }
     },
@@ -2015,6 +2238,24 @@
           {
             "id": "owd:minerai:palladium",
             "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:palladium",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:palladium",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:palladium",
+              "quantite": 1
+            }
           }
         ]
       }
@@ -2043,6 +2284,24 @@
             "id": "owd:minerai:electrum",
             "quantite": 1
           }
+        ],
+        "resultat": {
+          "id": "owd:lingot:electrum",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:electrum",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:electrum",
+              "quantite": 1
+            }
+          }
         ]
       }
     },
@@ -2070,6 +2329,24 @@
             "id": "owd:minerai:or",
             "quantite": 1
           }
+        ],
+        "resultat": {
+          "id": "owd:lingot:or",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:or",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:or",
+              "quantite": 1
+            }
+          }
         ]
       }
     },
@@ -2078,8 +2355,8 @@
       "nom": "Anneaux en zinc",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 0.9,
+      "volume": 0.2,
       "taille": "Minuscule",
       "mains": 1,
       "defini": true,
@@ -2100,9 +2377,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:zinc",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:oeillets:zinc",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2110,8 +2391,8 @@
       "nom": "Anneaux en étain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 0.9,
+      "volume": 0.2,
       "taille": "Minuscule",
       "mains": 1,
       "defini": true,
@@ -2132,9 +2413,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:etain",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:oeillets:etain",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2142,8 +2427,8 @@
       "nom": "Anneaux en fer",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 1,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/anneaux/Anneaux-fer.png",
       "fond": "rouge",
@@ -2164,9 +2449,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:fer",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:oeillets:5082",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2174,8 +2463,8 @@
       "nom": "Anneaux en acier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 1,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/anneaux/Anneaux-acier.png",
       "fond": "rouge",
@@ -2196,9 +2485,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:acier",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:oeillets:5083",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2206,8 +2499,8 @@
       "nom": "Anneaux en cuivre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 1.1,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/anneaux/Anneaux-cuivre.png",
       "fond": "rouge",
@@ -2228,9 +2521,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:cuivre",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:oeillets:5086",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2238,8 +2535,8 @@
       "nom": "Anneaux en bronze",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 1.1,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/anneaux/Anneaux-bronze.png",
       "fond": "rouge",
@@ -2260,9 +2557,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:bronze",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:oeillets:5081",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2270,8 +2571,8 @@
       "nom": "Anneaux en laiton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 1.1,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/anneaux/Anneaux-laiton.png",
       "fond": "rouge",
@@ -2292,9 +2593,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:laiton",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:oeillets:5087",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2302,8 +2607,8 @@
       "nom": "Anneaux en argent",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 1.3,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/anneaux/Anneaux-argent.png",
       "fond": "rouge",
@@ -2324,9 +2629,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:argent",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:oeillets:5088",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2334,8 +2643,8 @@
       "nom": "Anneaux en palladium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 1.5,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/anneaux/Anneaux-palladium.png",
       "fond": "rouge",
@@ -2356,9 +2665,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:palladium",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:oeillets:5089",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2366,8 +2679,8 @@
       "nom": "Anneaux en électrum",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 1.7,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/anneaux/Anneaux-electrum.png",
       "fond": "rouge",
@@ -2388,9 +2701,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:electrum",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "ffxiv:oeillets:5090",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2398,8 +2715,8 @@
       "nom": "Anneaux en or",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
-      "poids": 0.1,
-      "volume": 0.1,
+      "poids": 2.5,
+      "volume": 0.2,
       "taille": "Minuscule",
       "mains": 1,
       "defini": true,
@@ -2420,9 +2737,13 @@
         "materiaux": [
           {
             "id": "owd:lingot:or",
-            "quantite": null
+            "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:oeillets:or",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2453,7 +2774,11 @@
             "id": "owd:lingot:zinc",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:zinc",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2484,7 +2809,11 @@
             "id": "owd:lingot:etain",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:etain",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2515,7 +2844,11 @@
             "id": "owd:lingot:fer",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:fer",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2546,7 +2879,11 @@
             "id": "owd:lingot:acier",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:acier",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2577,7 +2914,11 @@
             "id": "owd:lingot:cuivre",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:cuivre",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2608,7 +2949,11 @@
             "id": "owd:lingot:bronze",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:bronze",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2639,7 +2984,11 @@
             "id": "owd:lingot:laiton",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:laiton",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2670,7 +3019,11 @@
             "id": "owd:lingot:argent",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:argent",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2701,7 +3054,11 @@
             "id": "owd:lingot:palladium",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:palladium",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2732,7 +3089,11 @@
             "id": "owd:lingot:electrum",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:electrum",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2763,7 +3124,11 @@
             "id": "owd:lingot:or",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:plaques:or",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2790,7 +3155,11 @@
             "id": "owd:lingot:zinc",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:zinc",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2817,7 +3186,11 @@
             "id": "owd:lingot:etain",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:etain",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2844,7 +3217,11 @@
             "id": "owd:lingot:fer",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:fer",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2871,7 +3248,11 @@
             "id": "owd:lingot:acier",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:acier",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2898,7 +3279,11 @@
             "id": "owd:lingot:cuivre",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:cuivre",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2925,7 +3310,11 @@
             "id": "owd:lingot:bronze",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:bronze",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2952,7 +3341,11 @@
             "id": "owd:lingot:laiton",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:laiton",
+          "quantite": 1
+        }
       }
     },
     {
@@ -2979,7 +3372,11 @@
             "id": "owd:lingot:argent",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:argent",
+          "quantite": 1
+        }
       }
     },
     {
@@ -3006,7 +3403,11 @@
             "id": "owd:lingot:palladium",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:palladium",
+          "quantite": 1
+        }
       }
     },
     {
@@ -3033,7 +3434,11 @@
             "id": "owd:lingot:electrum",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:electrum",
+          "quantite": 1
+        }
       }
     },
     {
@@ -3060,7 +3465,264 @@
             "id": "owd:lingot:or",
             "quantite": 1
           }
-        ]
+        ],
+        "resultat": {
+          "id": "owd:clous:or",
+          "quantite": 1
+        }
+      }
+    },
+    {
+      "id": "owd:debris:zinc",
+      "nom": "Débris de zinc",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 0.9,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-zinc.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:etain",
+      "nom": "Débris d’étain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 0.9,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-etain.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:fer",
+      "nom": "Débris de fer",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-fer.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:acier",
+      "nom": "Débris d’acier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-acier.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:cuivre",
+      "nom": "Débris de cuivre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-cuivre.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:bronze",
+      "nom": "Débris de bronze",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-bronze.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:laiton",
+      "nom": "Débris de laiton",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-laiton.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:argent",
+      "nom": "Débris d’argent",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.3,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-argent.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:palladium",
+      "nom": "Débris de palladium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.5,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-palladium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:electrum",
+      "nom": "Débris d’électrum",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.7,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-electrum.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:debris:or",
+      "nom": "Débris d’or",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 2.5,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-or.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage OWD contrôlé et recoloration selon les lingots"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
       }
     },
     {

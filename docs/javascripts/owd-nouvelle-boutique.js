@@ -49,19 +49,22 @@
       const naturalLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Perte PE",perte_pm:"Perte PM"};
       function section(title,cls){const box=el("section","nb-fabrication-section "+cls);box.append(el("h3","nb-section-label",title));detailBody.append(box);return box;}
       function rows(box,values){const list=el("ul","nb-fabrication-list");for(const value of values)list.append(el("li","",value));box.append(list);}
-      const propertySection=section("Propriété de Fabrication","nb-fabrication-properties");
       const effects=[];
       if(selected.proprieteNaturelle&&Number.isFinite(selected.pointsSpecifiques)&&selected.pointsSpecifiques!==0){
         effects.push((naturalLabels[selected.proprieteNaturelle]||selected.proprieteNaturelle)+" : "+(selected.pointsSpecifiques>0?"+":"")+fmt.format(selected.pointsSpecifiques)+" pts");
       }
       if(Array.isArray(selected.proprietesFabrication))for(const p of selected.proprietesFabrication){if(typeof p==="string"&&p.trim())effects.push(p);}
-      if(effects.length)rows(propertySection,effects);
-      else propertySection.append(el("p","nb-fabrication-note",selected.pointsSpecifiques===0?"Neutre":"À définir"));
-      const recipeSection=section("Fabrication","nb-fabrication-recipe"),recipe=selected.fabrication||{},materials=Array.isArray(recipe.materiaux)?recipe.materiaux:[];
-      if(materials.length){
-        rows(recipeSection,materials.map(m=>{const rec=itemsById.get(m.id),name=rec?rec.nom:m.nom||"Matériau à définir";return Number.isFinite(m.quantite)?fmt.format(m.quantite)+" × "+name:name;}));
-        if(materials.some(m=>!Number.isFinite(m.quantite)))recipeSection.append(el("p","nb-fabrication-note","Quantités à définir"));
-      }else recipeSection.append(el("p","nb-fabrication-note",recipe.statut==="matiere-premiere"?"Matière première":"Matériaux à définir"));
+      if(effects.length)rows(section("Propriété de Fabrication","nb-fabrication-properties"),effects);
+      const recipe=selected.fabrication||{};
+      function describeRecipe(r){
+        if(!Array.isArray(r.materiaux)||!r.materiaux.length||!r.resultat)return null;
+        const validQuantity=n=>Number.isFinite(n)&&n>0;
+        const describe=p=>{const name=itemsById.get(p.id)?.nom||p.nom;return name&&validQuantity(p.quantite)?fmt.format(p.quantite)+" × "+name:null;};
+        const inputs=r.materiaux.map(describe),output=describe(r.resultat);
+        return inputs.every(Boolean)&&output?inputs.join(" + ")+" → "+output:null;
+      }
+      const recipes=[recipe,...(Array.isArray(recipe.alternatives)?recipe.alternatives:[])].map(describeRecipe).filter(Boolean);
+      if(recipes.length)rows(section("Fabrication","nb-fabrication-recipe"),recipes);
       if(typeof selected.description==="string"&&selected.description.trim()){const box=el("section","nb-description");box.append(el("h3","nb-section-label","Description"),el("p","",selected.description));detailBody.append(box);}
     }
     function choose(item){selected=item;for(const [id,b]of tileButtons)b.setAttribute("aria-pressed",String(id===selected.id));drawDetail();if(window.matchMedia("(max-width: 720px)").matches)detail.scrollIntoView({block:"nearest",behavior:"instant"});}
