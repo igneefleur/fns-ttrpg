@@ -44,27 +44,39 @@
       const src=selected.source||{},credit=src.auteur||src.jeu,destination=safeURL(src.page||src.url);
       if(credit&&destination){const a=el("a","nb-credit",credit);a.href=destination;a.target="_blank";a.rel="noopener noreferrer";a.title="Source de l’illustration";figure.append(a);}detailBody.append(figure);
       const dl=el("dl","nb-stats");
-      addInfo(dl,"Poids",selected.poids," kg");addInfo(dl,"Volume",selected.volume," L");addInfo(dl,"Taille",selected.taille);addInfo(dl,"Mains",selected.mains);addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);if(dl.childElementCount)detailBody.append(dl);
+      addInfo(dl,"Poids",selected.poids," kg");addInfo(dl,"Volume",selected.volume," L");addInfo(dl,"Taille",selected.taille);addInfo(dl,"Mains",selected.mains);addInfo(dl,"Rareté",selected.rarete,selected.rarete==null?"":" / 10");addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);if(dl.childElementCount)detailBody.append(dl);
       // Keep fabrication effects separate from physical characteristics and recipe ingredients.
-      const naturalLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Perte PE",perte_pm:"Perte PM"};
+      const affinityLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Réduction perte PE",perte_pm:"Réduction perte PM",resistance_physique:"Résistance physique",resistance_feu:"Résistance feu",resistance_froid:"Résistance froid",resistance_eclair:"Résistance éclair",resistance_decomposition:"Résistance décomposition",resistance_ethere:"Résistance éthéré",protection_physique:"Protection physique"};
       function section(title,cls){const box=el("section","nb-fabrication-section "+cls);box.append(el("h3","nb-section-label",title));detailBody.append(box);return box;}
       function rows(box,values){const list=el("ul","nb-fabrication-list");for(const value of values)list.append(el("li","",value));box.append(list);}
-      const effects=[];
-      if(selected.proprieteNaturelle&&Number.isFinite(selected.pointsSpecifiques)&&selected.pointsSpecifiques!==0){
-        effects.push((naturalLabels[selected.proprieteNaturelle]||selected.proprieteNaturelle)+" : "+(selected.pointsSpecifiques>0?"+":"")+fmt.format(selected.pointsSpecifiques)+" pts");
-      }
-      if(Array.isArray(selected.proprietesFabrication))for(const p of selected.proprietesFabrication){if(typeof p==="string"&&p.trim())effects.push(p);}
-      if(effects.length)rows(section("Propriété de Fabrication","nb-fabrication-properties"),effects);
+      const affinities=Object.entries(selected.affinites||{}).filter(([id,value])=>Number.isFinite(value)&&value>0).map(([id,value])=>(affinityLabels[id]||id)+" : +"+fmt.format(value));
+      if(Number.isFinite(selected.affinitePierreIncrustee)&&selected.affinitePierreIncrustee>0)affinities.push("Pierre incrustée : +"+fmt.format(selected.affinitePierreIncrustee));
+      if(affinities.length)rows(section("Affinités de fabrication","nb-fabrication-properties"),affinities);
+      const effects=(Array.isArray(selected.proprietesFabrication)?selected.proprietesFabrication:[]).filter(p=>typeof p==="string"&&p.trim());
+      if(effects.length)rows(section("Propriétés de fabrication","nb-fabrication-effects"),effects);
       const recipe=selected.fabrication||{};
       function describeRecipe(r){
         if(!Array.isArray(r.materiaux)||!r.materiaux.length||!r.resultat)return null;
         const validQuantity=n=>Number.isFinite(n)&&n>0;
-        const describe=p=>{const name=itemsById.get(p.id)?.nom||p.nom;return name&&validQuantity(p.quantite)?fmt.format(p.quantite)+" × "+name:null;};
+        const describe=p=>{const item=itemsById.get(p.id);return item&&validQuantity(p.quantite)?{item,quantity:p.quantite}:null;};
         const inputs=r.materiaux.map(describe),output=describe(r.resultat);
-        return inputs.every(Boolean)&&output?inputs.join(" + ")+" → "+output:null;
+        return inputs.every(Boolean)&&output?{inputs,output}:null;
       }
       const recipes=[recipe,...(Array.isArray(recipe.alternatives)?recipe.alternatives:[])].map(describeRecipe).filter(Boolean);
-      if(recipes.length)rows(section("Fabrication","nb-fabrication-recipe"),recipes);
+      if(recipes.length){
+        const box=section("Fabrication","nb-fabrication-recipe"),list=el("div","nb-recipe-list");box.append(list);
+        function term(entry){
+          const card=portrait(entry.item,data.fonds);card.classList.add("nb-recipe-portrait");
+          card.title=entry.item.nom+" — x"+fmt.format(entry.quantity);
+          card.setAttribute("role","img");card.setAttribute("aria-label",card.title);
+          card.append(el("span","nb-recipe-quantity","x"+fmt.format(entry.quantity)));return card;
+        }
+        for(const {inputs,output} of recipes){
+          const line=el("div","nb-recipe-line");line.setAttribute("role","group");line.setAttribute("aria-label","Recette de fabrication");
+          function part(entry,operator,result=false){const group=el("div","nb-recipe-part"+(result?" nb-recipe-result":""));if(operator)group.append(el("span","nb-recipe-operator",operator));group.append(term(entry));line.append(group);}
+          inputs.forEach((entry,index)=>part(entry,index?"+":""));part(output,"→",true);list.append(line);
+        }
+      }
       if(typeof selected.description==="string"&&selected.description.trim()){const box=el("section","nb-description");box.append(el("h3","nb-section-label","Description"),el("p","",selected.description));detailBody.append(box);}
     }
     function choose(item){selected=item;for(const [id,b]of tileButtons)b.setAttribute("aria-pressed",String(id===selected.id));drawDetail();if(window.matchMedia("(max-width: 720px)").matches)detail.scrollIntoView({block:"nearest",behavior:"instant"});}
