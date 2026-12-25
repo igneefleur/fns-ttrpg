@@ -1,0 +1,5 @@
+Débris métalliques : collection de 11 variantes OWD, destinée au démontage et au recyclage.
+Illustration de base : David Baumgart, Icons: Crafting, Tools, Foraging, Herbalism (https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism), master « Lingots et morceaux métalliques » de la bibliothèque OWD.
+Retouche non générative : suppression des résidus de fond dans les interstices et au bord des fragments, détourage contrôlé sur fond clair et foncé. Géométrie, composition et texture d'origine conservées.
+Palette issue des lingots validés de la boutique v27. Remappage de la luminance, redimensionnement uniforme en alpha prémultiplié.
+11 PNG transparents de 168 × 256 px (2 × 84 × 128 px), alpha strictement identique entre toutes les variantes.
