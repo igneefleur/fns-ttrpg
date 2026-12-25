@@ -1,0 +1,4 @@
+Anneaux : collection validée de 11 métaux, reprise des PNG OWD-Anneaux-11-metaux-v2.
+Sources des formes : FFXIV 5081 (bronze/cuivre), 5082 (fer), 5083 (acier/argent/étain/zinc), 5087 (laiton), 5089 (palladium), 5090 (électrum/or).
+Le détourage extérieur est corrigé sans recolorer le bois ni les anneaux internes.
+Les anciennes variantes cobalt et acier sombre sont écartées.

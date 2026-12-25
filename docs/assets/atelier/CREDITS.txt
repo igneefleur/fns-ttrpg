@@ -24,7 +24,6 @@ categories/sous-vetement.svg - Underwear shorts - Delapouite - https://game-icon
 categories/vetement.svg - Shirt - Lucas - https://game-icons.net/1x1/lucasms/shirt.html
 categories/survetement.svg - Pirate coat - Delapouite - https://game-icons.net/1x1/delapouite/pirate-coat.html
 
-pelote.svg - Yarn icon - Delapouite - https://game-icons.net/1x1/delapouite/yarn.html (CC BY 3.0).
 fil.svg - Wire coil - Delapouite - https://game-icons.net/1x1/delapouite/wire-coil.html (CC BY 3.0).
 peau.png - Leather - KMG Design / Icons8 - https://img.icons8.com/external-kmg-design-glyph-kmg-design/1200/external-leather-sewing-kmg-design-glyph-kmg-design-2.jpg (traits de mesure et pointillés retirés).
 tricotage.svg - Maralingstad / 123RF, illustration 45910896 : https://previews.123rf.com/images/maralingstad/maralingstad1510/maralingstad151000254/45910896-vector-flat-black-tailor-ravel-ball-of-yarn-for-knitting-icon-on-white-background.jpg (pictogramme issu de la référence fournie ; licence de republication à vérifier).
