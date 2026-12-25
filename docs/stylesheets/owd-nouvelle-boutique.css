@@ -61,3 +61,13 @@ body:has(#owd-nouvelle-boutique) .md-sidebar--secondary {display:none!important;
 #owd-nouvelle-boutique .nb-fabrication-list li {margin:0 0 .13rem;padding:0;}
 #owd-nouvelle-boutique .nb-fabrication-list li::marker {color:var(--or-titre);}
 #owd-nouvelle-boutique .nb-fabrication-note {font-size:.64rem;line-height:1.4;margin:.1rem 0 0;opacity:.72;}
+
+/* Recettes : mêmes portraits que le catalogue, avec la quantité sur l'image. */
+#owd-nouvelle-boutique .nb-recipe-list {display:grid;gap:.32rem;}
+#owd-nouvelle-boutique .nb-recipe-line {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15rem;min-width:0;padding:.24rem 0;}
+#owd-nouvelle-boutique .nb-recipe-line+.nb-recipe-line {border-top:1px solid var(--trait);}
+#owd-nouvelle-boutique .nb-recipe-part {display:inline-flex;flex:none;align-items:center;gap:.15rem;}
+#owd-nouvelle-boutique .nb-recipe-portrait {width:clamp(28px,2rem,42px);height:auto;aspect-ratio:84/128;}
+#owd-nouvelle-boutique .nb-recipe-operator {font-size:.73rem;font-weight:800;line-height:1;color:var(--or-titre);}
+#owd-nouvelle-boutique .nb-recipe-result .nb-recipe-portrait {box-shadow:0 0 0 1px var(--trait-or);}
+#owd-nouvelle-boutique .nb-recipe-quantity {position:absolute;z-index:2;right:1px;bottom:1px;min-width:1em;padding:1px 3px;border-radius:3px;background:#171410;color:#fff4db;font-size:.57rem;line-height:1.15;font-weight:750;font-variant-numeric:tabular-nums;}

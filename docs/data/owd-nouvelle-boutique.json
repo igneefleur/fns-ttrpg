@@ -1,5 +1,5 @@
 {
-  "version": 28,
+  "version": 30,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -140,7 +140,7 @@
       "nom": "Charbon de bois",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
-      "defini": false,
+      "defini": true,
       "img": "assets/objets/matieres-premieres/charbon-de-bois.png",
       "fond": "rouge",
       "source": {
@@ -152,7 +152,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "poids": 0.1,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "mains": 1
     },
     {
       "id": "owd:fiber:cotton",
@@ -332,8 +336,6 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021601_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": 0,
       "mains": 1,
       "defini": true,
       "fabrication": {
@@ -347,7 +349,8 @@
           "id": "ffxiv:textile:5324",
           "quantite": 1
         }
-      }
+      },
+      "affinites": {}
     },
     {
       "id": "ffxiv:textile:5325",
@@ -367,8 +370,6 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021602_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": "perte_pm",
-      "pointsSpecifiques": 10,
       "mains": 1,
       "defini": true,
       "fabrication": {
@@ -382,6 +383,10 @@
           "id": "ffxiv:textile:5325",
           "quantite": 1
         }
+      },
+      "affinites": {
+        "perte_pm": 10,
+        "defense_chaud": 5
       }
     },
     {
@@ -402,14 +407,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021604_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:5327",
@@ -429,8 +433,6 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021605_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": "defense_chaud",
-      "pointsSpecifiques": 10,
       "mains": 1,
       "defini": true,
       "fabrication": {
@@ -444,6 +446,10 @@
           "id": "ffxiv:textile:5327",
           "quantite": 1
         }
+      },
+      "affinites": {
+        "defense_chaud": 10,
+        "perte_pe": 5
       }
     },
     {
@@ -464,8 +470,6 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021606_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": "defense_froid",
-      "pointsSpecifiques": 10,
       "mains": 1,
       "defini": true,
       "fabrication": {
@@ -479,6 +483,10 @@
           "id": "ffxiv:textile:5328",
           "quantite": 1
         }
+      },
+      "affinites": {
+        "defense_froid": 10,
+        "perte_pm": 5
       }
     },
     {
@@ -499,8 +507,6 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021607_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
@@ -510,7 +516,8 @@
             "quantite": null
           }
         ]
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:19987",
@@ -530,8 +537,6 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021608_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": "perte_pe",
-      "pointsSpecifiques": 10,
       "mains": 1,
       "defini": true,
       "fabrication": {
@@ -545,6 +550,10 @@
           "id": "ffxiv:textile:19987",
           "quantite": 1
         }
+      },
+      "affinites": {
+        "perte_pe": 10,
+        "defense_chaud": 5
       }
     },
     {
@@ -565,14 +574,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023253_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:7772",
@@ -592,14 +600,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023153_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:10105",
@@ -619,14 +626,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023152_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:39720",
@@ -646,14 +652,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021615_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:12588",
@@ -673,8 +678,6 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021617_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
@@ -684,7 +687,8 @@
             "quantite": null
           }
         ]
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:12589",
@@ -704,14 +708,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021618_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:12592",
@@ -731,14 +734,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021619_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:12593",
@@ -758,14 +760,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021620_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:14152",
@@ -785,14 +786,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021621_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:17568",
@@ -812,14 +812,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021611_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:17574",
@@ -839,14 +838,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021614_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:24816",
@@ -866,14 +864,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021622_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:44150",
@@ -893,14 +890,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023252_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:36628",
@@ -920,14 +916,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021610_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:21206",
@@ -947,14 +942,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021613_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:36208",
@@ -974,14 +968,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021609_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:23371",
@@ -1001,14 +994,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023155_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:52631",
@@ -1028,14 +1020,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023154_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:31091",
@@ -1055,14 +1046,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021612_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:36213",
@@ -1082,14 +1072,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021623_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:36211",
@@ -1109,14 +1098,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021680_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:37834",
@@ -1136,14 +1124,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F021000%2F021684_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:38684",
@@ -1163,14 +1150,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023158_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:45072",
@@ -1190,14 +1176,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023151_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:textile:52630",
@@ -1217,14 +1202,13 @@
         "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F023000%2F023251_hr1.tex&format=png",
         "auteur": "Square Enix"
       },
-      "proprieteNaturelle": null,
-      "pointsSpecifiques": null,
       "mains": 1,
       "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "affinites": null
     },
     {
       "id": "ffxiv:fils:5333",
@@ -1259,7 +1243,7 @@
           "quantite": 4
         }
       },
-      "pointsSpecifiques": null
+      "affinites": {}
     },
     {
       "id": "ffxiv:fils:5334",
@@ -1294,7 +1278,10 @@
           "quantite": 4
         }
       },
-      "pointsSpecifiques": null
+      "affinites": {
+        "perte_pm": 10,
+        "defense_chaud": 5
+      }
     },
     {
       "id": "ffxiv:fils:5336",
@@ -1329,7 +1316,10 @@
           "quantite": 4
         }
       },
-      "pointsSpecifiques": null
+      "affinites": {
+        "defense_chaud": 10,
+        "perte_pe": 5
+      }
     },
     {
       "id": "ffxiv:fils:5337",
@@ -1364,7 +1354,10 @@
           "quantite": 4
         }
       },
-      "pointsSpecifiques": null
+      "affinites": {
+        "defense_froid": 10,
+        "perte_pm": 5
+      }
     },
     {
       "id": "ffxiv:fils:5338",
@@ -1399,7 +1392,10 @@
           "quantite": 4
         }
       },
-      "pointsSpecifiques": null
+      "affinites": {
+        "perte_pe": 10,
+        "defense_chaud": 5
+      }
     },
     {
       "id": "ffxiv:fils:12594",
@@ -1426,7 +1422,7 @@
         "materiaux": [],
         "statut": "a-definir"
       },
-      "pointsSpecifiques": null
+      "affinites": null
     },
     {
       "id": "ffxiv:fils:12934",
@@ -1453,7 +1449,7 @@
         "materiaux": [],
         "statut": "a-definir"
       },
-      "pointsSpecifiques": null
+      "affinites": null
     },
     {
       "id": "ffxiv:lacets:19981",
@@ -1678,6 +1674,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_physique": 10,
+        "resistance_decomposition": 5
       }
     },
     {
@@ -1701,6 +1702,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
+      },
+      "rarete": 6,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -1724,6 +1730,10 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
+      },
+      "rarete": 1,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -1747,6 +1757,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -1770,6 +1785,40 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
+      },
+      "rarete": 8,
+      "affinites": {
+        "resistance_froid": 10,
+        "resistance_physique": 5
+      }
+    },
+    {
+      "id": "owd:minerai:plomb",
+      "nom": "Minerai de plomb",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 2.8,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-plomb.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai gris verdâtre",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Variante OWD du modèle Minerai de zinc : recoloration non générative, canal alpha conservé."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -1795,6 +1844,12 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -1818,7 +1873,13 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
-      }
+      },
+      "rarete": 10,
+      "affinites": {
+        "resistance_physique": 5,
+        "resistance_ethere": 5
+      },
+      "affinitePierreIncrustee": 10
     },
     {
       "id": "owd:minerai:or",
@@ -1841,6 +1902,12 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -1886,6 +1953,11 @@
             }
           }
         ]
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_physique": 10,
+        "resistance_decomposition": 5
       }
     },
     {
@@ -1931,6 +2003,11 @@
             }
           }
         ]
+      },
+      "rarete": 6,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -1976,6 +2053,10 @@
             }
           }
         ]
+      },
+      "rarete": 1,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -2025,6 +2106,10 @@
             }
           }
         ]
+      },
+      "rarete": 2,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -2070,6 +2155,11 @@
             }
           }
         ]
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2119,6 +2209,11 @@
             }
           }
         ]
+      },
+      "rarete": 7,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2168,6 +2263,11 @@
             }
           }
         ]
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2213,6 +2313,62 @@
             }
           }
         ]
+      },
+      "rarete": 8,
+      "affinites": {
+        "resistance_froid": 10,
+        "resistance_physique": 5
+      }
+    },
+    {
+      "id": "owd:lingot:plomb",
+      "nom": "Lingot de plomb",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.4,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-plomb.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots brun clair",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Variante OWD du modèle Lingot de zinc : recoloration non générative, canal alpha conservé."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:minerai:plomb",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:plomb",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:plomb",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:plomb",
+              "quantite": 1
+            }
+          }
+        ]
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -2258,6 +2414,12 @@
             }
           }
         ]
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -2303,7 +2465,13 @@
             }
           }
         ]
-      }
+      },
+      "rarete": 10,
+      "affinites": {
+        "resistance_physique": 5,
+        "resistance_ethere": 5
+      },
+      "affinitePierreIncrustee": 10
     },
     {
       "id": "owd:lingot:or",
@@ -2348,6 +2516,12 @@
             }
           }
         ]
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -2384,6 +2558,11 @@
           "id": "owd:oeillets:zinc",
           "quantite": 1
         }
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_physique": 10,
+        "resistance_decomposition": 5
       }
     },
     {
@@ -2420,6 +2599,11 @@
           "id": "owd:oeillets:etain",
           "quantite": 1
         }
+      },
+      "rarete": 6,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2456,6 +2640,10 @@
           "id": "ffxiv:oeillets:5082",
           "quantite": 1
         }
+      },
+      "rarete": 1,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -2492,6 +2680,10 @@
           "id": "ffxiv:oeillets:5083",
           "quantite": 1
         }
+      },
+      "rarete": 2,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -2528,6 +2720,11 @@
           "id": "ffxiv:oeillets:5086",
           "quantite": 1
         }
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2564,6 +2761,11 @@
           "id": "ffxiv:oeillets:5081",
           "quantite": 1
         }
+      },
+      "rarete": 7,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2600,6 +2802,11 @@
           "id": "ffxiv:oeillets:5087",
           "quantite": 1
         }
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2636,6 +2843,53 @@
           "id": "ffxiv:oeillets:5088",
           "quantite": 1
         }
+      },
+      "rarete": 8,
+      "affinites": {
+        "resistance_froid": 10,
+        "resistance_physique": 5
+      }
+    },
+    {
+      "id": "owd:anneaux:plomb",
+      "nom": "Anneaux en plomb",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Anneaux",
+      "poids": 1.4,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/anneaux/Anneaux-plomb.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Variante OWD du modèle Anneaux en zinc : recoloration non générative, canal alpha conservé, boîte inchangée hors contenu métallique."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:plomb",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:anneaux:plomb",
+          "quantite": 1
+        }
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -2672,6 +2926,12 @@
           "id": "ffxiv:oeillets:5089",
           "quantite": 1
         }
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -2708,7 +2968,13 @@
           "id": "ffxiv:oeillets:5090",
           "quantite": 1
         }
-      }
+      },
+      "rarete": 10,
+      "affinites": {
+        "resistance_physique": 5,
+        "resistance_ethere": 5
+      },
+      "affinitePierreIncrustee": 10
     },
     {
       "id": "owd:oeillets:or",
@@ -2744,6 +3010,12 @@
           "id": "owd:oeillets:or",
           "quantite": 1
         }
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -2779,6 +3051,11 @@
           "id": "owd:plaques:zinc",
           "quantite": 1
         }
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_physique": 10,
+        "resistance_decomposition": 5
       }
     },
     {
@@ -2814,6 +3091,11 @@
           "id": "owd:plaques:etain",
           "quantite": 1
         }
+      },
+      "rarete": 6,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2849,6 +3131,10 @@
           "id": "owd:plaques:fer",
           "quantite": 1
         }
+      },
+      "rarete": 1,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -2884,6 +3170,10 @@
           "id": "owd:plaques:acier",
           "quantite": 1
         }
+      },
+      "rarete": 2,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -2919,6 +3209,11 @@
           "id": "owd:plaques:cuivre",
           "quantite": 1
         }
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2954,6 +3249,11 @@
           "id": "owd:plaques:bronze",
           "quantite": 1
         }
+      },
+      "rarete": 7,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -2989,6 +3289,11 @@
           "id": "owd:plaques:laiton",
           "quantite": 1
         }
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3024,6 +3329,52 @@
           "id": "owd:plaques:argent",
           "quantite": 1
         }
+      },
+      "rarete": 8,
+      "affinites": {
+        "resistance_froid": 10,
+        "resistance_physique": 5
+      }
+    },
+    {
+      "id": "owd:plaques:plomb",
+      "nom": "Plaque de plomb",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Plaques",
+      "poids": 1.4,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/plaques/Plaque-plomb.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "auteur": "Square Enix",
+        "nomOriginal": "Steel Plate",
+        "itemId": 5073,
+        "icone": "020952",
+        "page": "https://www.xiv-codex.com/en/item/steel-plate",
+        "url": "https://cdn.xiv-codex.com/icons/020000/020952.png",
+        "adaptation": "Variante OWD du modèle Plaque de zinc : recoloration non générative, canal alpha conservé."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:plomb",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:plaques:plomb",
+          "quantite": 1
+        }
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -3059,6 +3410,12 @@
           "id": "owd:plaques:palladium",
           "quantite": 1
         }
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -3094,7 +3451,13 @@
           "id": "owd:plaques:electrum",
           "quantite": 1
         }
-      }
+      },
+      "rarete": 10,
+      "affinites": {
+        "resistance_physique": 5,
+        "resistance_ethere": 5
+      },
+      "affinitePierreIncrustee": 10
     },
     {
       "id": "owd:plaques:or",
@@ -3129,6 +3492,12 @@
           "id": "owd:plaques:or",
           "quantite": 1
         }
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -3160,6 +3529,11 @@
           "id": "owd:clous:zinc",
           "quantite": 1
         }
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_physique": 10,
+        "resistance_decomposition": 5
       }
     },
     {
@@ -3191,6 +3565,11 @@
           "id": "owd:clous:etain",
           "quantite": 1
         }
+      },
+      "rarete": 6,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3222,6 +3601,10 @@
           "id": "owd:clous:fer",
           "quantite": 1
         }
+      },
+      "rarete": 1,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -3253,6 +3636,10 @@
           "id": "owd:clous:acier",
           "quantite": 1
         }
+      },
+      "rarete": 2,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -3284,6 +3671,11 @@
           "id": "owd:clous:cuivre",
           "quantite": 1
         }
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3315,6 +3707,11 @@
           "id": "owd:clous:bronze",
           "quantite": 1
         }
+      },
+      "rarete": 7,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3346,6 +3743,11 @@
           "id": "owd:clous:laiton",
           "quantite": 1
         }
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3377,6 +3779,48 @@
           "id": "owd:clous:argent",
           "quantite": 1
         }
+      },
+      "rarete": 8,
+      "affinites": {
+        "resistance_froid": 10,
+        "resistance_physique": 5
+      }
+    },
+    {
+      "id": "owd:clous:plomb",
+      "nom": "Clous en plomb",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Clous",
+      "poids": 1.4,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/clous/Clous-plomb.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Clous",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Variante OWD du modèle Clous en zinc : recoloration non générative, canal alpha conservé."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:plomb",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:clous:plomb",
+          "quantite": 1
+        }
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -3408,6 +3852,12 @@
           "id": "owd:clous:palladium",
           "quantite": 1
         }
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -3439,7 +3889,13 @@
           "id": "owd:clous:electrum",
           "quantite": 1
         }
-      }
+      },
+      "rarete": 10,
+      "affinites": {
+        "resistance_physique": 5,
+        "resistance_ethere": 5
+      },
+      "affinitePierreIncrustee": 10
     },
     {
       "id": "owd:clous:or",
@@ -3470,6 +3926,12 @@
           "id": "owd:clous:or",
           "quantite": 1
         }
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -3493,6 +3955,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_physique": 10,
+        "resistance_decomposition": 5
       }
     },
     {
@@ -3516,6 +3983,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 6,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3539,6 +4011,10 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 1,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -3562,6 +4038,10 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 2,
+      "affinites": {
+        "resistance_physique": 10
       }
     },
     {
@@ -3585,6 +4065,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 3,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3608,6 +4093,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 7,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3631,6 +4121,11 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5
       }
     },
     {
@@ -3654,6 +4149,40 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 8,
+      "affinites": {
+        "resistance_froid": 10,
+        "resistance_physique": 5
+      }
+    },
+    {
+      "id": "owd:debris:plomb",
+      "nom": "Débris de plomb",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.4,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-plomb.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Variante OWD du modèle Débris de zinc : recoloration non générative, canal alpha conservé."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      },
+      "rarete": 4,
+      "affinites": {
+        "resistance_decomposition": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -3677,6 +4206,12 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_eclair": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
@@ -3700,7 +4235,13 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "rarete": 10,
+      "affinites": {
+        "resistance_physique": 5,
+        "resistance_ethere": 5
+      },
+      "affinitePierreIncrustee": 10
     },
     {
       "id": "owd:debris:or",
@@ -3723,6 +4264,12 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      },
+      "rarete": 9,
+      "affinites": {
+        "resistance_feu": 10,
+        "resistance_physique": 5,
+        "resistance_ethere": 5
       }
     },
     {
