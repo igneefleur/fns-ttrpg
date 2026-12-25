@@ -1,0 +1,4 @@
+Plaques OWD : 11 variantes, couleur harmonisee sur les PNG de lingots de la boutique v26.
+Source de la texture : Final Fantasy XIV, Steel Plate (item 5073, icone 020952), Square Enix. Source : https://www.xiv-codex.com/en/item/steel-plate / https://cdn.xiv-codex.com/icons/020000/020952.png
+Fichier source : 80 x 80 px. Retouche non generative par calcul du masque de transparence et remappage des couleurs selon la luminance de la plaque originale. Tous les PNG ont un masque identique et mesurent 168 x 256 px (ratio 84:128).
+Les illustrations ne sont pas des assets originaux OWD ; les droits de la source restent ceux de son editeur.

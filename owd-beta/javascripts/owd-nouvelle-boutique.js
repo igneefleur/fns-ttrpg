@@ -17,7 +17,7 @@
   }
   function render(mount,data) {
     if(!data||!Array.isArray(data.equipements)||!data.fonds)throw Error("Catalogue invalide");
-    const ids=new Set(),categories=new Map();
+    const ids=new Set(),categories=new Map(),itemsById=new Map(data.equipements.map(item=>[item.id,item]));
     for(const item of data.equipements){if(!item.nom||!item.id||!item.categorieBoutique||!item.sousCategorieBoutique||ids.has(item.id))throw Error("Objet invalide");ids.add(item.id);if(!categories.has(item.categorieBoutique))categories.set(item.categorieBoutique,new Map());const group=categories.get(item.categorieBoutique);if(!group.has(item.sousCategorieBoutique))group.set(item.sousCategorieBoutique,[]);group.get(item.sousCategorieBoutique).push(item);}
     let category=null,subcategory=null,selected=null,hideUndefined=false;
     const layout=el("div","nb-layout"),filters=el("aside","nb-panel nb-filters"),collection=el("section","nb-panel nb-collection"),detail=el("aside","nb-panel nb-detail");
@@ -45,8 +45,23 @@
       if(credit&&destination){const a=el("a","nb-credit",credit);a.href=destination;a.target="_blank";a.rel="noopener noreferrer";a.title="Source de l’illustration";figure.append(a);}detailBody.append(figure);
       const dl=el("dl","nb-stats");
       addInfo(dl,"Poids",selected.poids," kg");addInfo(dl,"Volume",selected.volume," L");addInfo(dl,"Taille",selected.taille);addInfo(dl,"Mains",selected.mains);addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);if(dl.childElementCount)detailBody.append(dl);
+      // Keep fabrication effects separate from physical characteristics and recipe ingredients.
       const naturalLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Perte PE",perte_pm:"Perte PM"};
-      if(selected.sousCategorieBoutique==="Tissus"&&selected.proprieteNaturelle&&Number.isFinite(selected.pointsSpecifiques)){const props=el("dl","nb-stats");addInfo(props,naturalLabels[selected.proprieteNaturelle]||selected.proprieteNaturelle,selected.pointsSpecifiques," pts");detailBody.append(props);}
+      function section(title,cls){const box=el("section","nb-fabrication-section "+cls);box.append(el("h3","nb-section-label",title));detailBody.append(box);return box;}
+      function rows(box,values){const list=el("ul","nb-fabrication-list");for(const value of values)list.append(el("li","",value));box.append(list);}
+      const propertySection=section("Propriété de Fabrication","nb-fabrication-properties");
+      const effects=[];
+      if(selected.proprieteNaturelle&&Number.isFinite(selected.pointsSpecifiques)&&selected.pointsSpecifiques!==0){
+        effects.push((naturalLabels[selected.proprieteNaturelle]||selected.proprieteNaturelle)+" : "+(selected.pointsSpecifiques>0?"+":"")+fmt.format(selected.pointsSpecifiques)+" pts");
+      }
+      if(Array.isArray(selected.proprietesFabrication))for(const p of selected.proprietesFabrication){if(typeof p==="string"&&p.trim())effects.push(p);}
+      if(effects.length)rows(propertySection,effects);
+      else propertySection.append(el("p","nb-fabrication-note",selected.pointsSpecifiques===0?"Neutre":"À définir"));
+      const recipeSection=section("Fabrication","nb-fabrication-recipe"),recipe=selected.fabrication||{},materials=Array.isArray(recipe.materiaux)?recipe.materiaux:[];
+      if(materials.length){
+        rows(recipeSection,materials.map(m=>{const rec=itemsById.get(m.id),name=rec?rec.nom:m.nom||"Matériau à définir";return Number.isFinite(m.quantite)?fmt.format(m.quantite)+" × "+name:name;}));
+        if(materials.some(m=>!Number.isFinite(m.quantite)))recipeSection.append(el("p","nb-fabrication-note","Quantités à définir"));
+      }else recipeSection.append(el("p","nb-fabrication-note",recipe.statut==="matiere-premiere"?"Matière première":"Matériaux à définir"));
       if(typeof selected.description==="string"&&selected.description.trim()){const box=el("section","nb-description");box.append(el("h3","nb-section-label","Description"),el("p","",selected.description));detailBody.append(box);}
     }
     function choose(item){selected=item;for(const [id,b]of tileButtons)b.setAttribute("aria-pressed",String(id===selected.id));drawDetail();if(window.matchMedia("(max-width: 720px)").matches)detail.scrollIntoView({block:"nearest",behavior:"instant"});}

@@ -1,0 +1,5 @@
+Clous (incluant les rivets) : collection unique de 11 variantes de métal pour OWD.
+Source de l'illustration : David Baumgart, Icons: Crafting, Tools, Foraging, Herbalism (https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism).
+Détourage corrigé sur la planche originale : suppression des résidus de fond clair en périphérie et dans les interstices. Retouche non générative, sans IA ; géométrie et composition conservées.
+Couleurs dérivées des lingots validés de la boutique v26. Palette appliquée à la luminance de la texture originale, puis redimensionnement uniforme en alpha prémultiplié.
+11 PNG transparents, 168 x 256 px (2 x 84 x 128 px). Le masque alpha est strictement identique entre toutes les variantes.
