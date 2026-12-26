@@ -119,7 +119,7 @@
   }
   var assemblyLabels={Fils:'Fil',Lacets:'Lacet',Anneaux:'Anneaux'};
   var anatomicalRows=[['Tete','Visage','Cou'],['BrasD','Torse','BrasG'],['MainD','Taille','MainG'],['JambeD','JambeG'],['PiedD','PiedG']];
-  var morphologyOptions={Torse:{id:'poitrine',label:'Poitrine',choices:[{id:'plate',label:'Plate',icon:'poitrine-plate.svg'},{id:'developpee',label:'Développée',icon:'poitrine-developpee.svg'}]},Taille:{id:'entrejambe',label:'Entrejambe',choices:[{id:'avec-penis',label:'Avec pénis',icon:'bassin-avec-penis.svg'},{id:'sans-penis',label:'Sans pénis',icon:'bassin-sans-penis.svg'}]}};
+  var morphologyOptions={Torse:{id:'poitrine',label:'Poitrine',choices:[{id:'plate',label:'Plate',symbol:'♂'},{id:'developpee',label:'Développée',symbol:'♀'}]},Taille:{id:'entrejambe',label:'Entrejambe',choices:[{id:'avec-penis',label:'Avec pénis',symbol:'♂'},{id:'sans-penis',label:'Sans pénis',symbol:'♀'}]}};
   function bodyReference(craft,key,morphology){var ref=craft.corps[key];if(key==="Torse"&&ref&&ref.variants)return ref.variants[(morphology||{}).poitrine]||ref.variants.plate||ref;return ref;}
   function normalizeMorphology(slots,source){var out={};source=source||{};slots.forEach(function(key){var spec=morphologyOptions[key];if(spec)out[spec.id]=spec.choices.some(function(choice){return choice.id===source[spec.id];})?source[spec.id]:null;});return out;}
   function normalizeCustomSlots(value){return anatomicalRows.flat().filter(function(k){return Array.isArray(value)&&value.includes(k);});}
@@ -439,7 +439,7 @@
       var spec=morphologyOptions[key];if(!spec)return;
       var group=add(parent,"div","oa-morphology-choices");group.dataset.morphology=spec.id;group.setAttribute("role","group");group.setAttribute("aria-label",spec.label);
       spec.choices.forEach(function(choice){var b=button(group,"",function(){state.craft.morphologie[spec.id]=choice.id;Array.from(group.querySelectorAll('button')).forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.morphologyChoice===choice.id));});if(onMorphologyChange)onMorphologyChange();onChange();},"oa-btn oa-morphology-choice");b.dataset.morphologyChoice=choice.id;b.setAttribute('aria-pressed',String(state.craft.morphologie[spec.id]===choice.id));b.setAttribute('aria-label',spec.label+' '+choice.label.toLowerCase());b.title=spec.label+' : '+choice.label;
-        var icon=add(b,"span","oa-morphology-icon");icon.style.maskImage="url("+new URL('morphologie/'+choice.icon,iconUrl).href+")";icon.setAttribute('aria-hidden','true');add(b,"span","oa-morphology-label",choice.label);
+        var symbol=add(b,"span","oa-morphology-symbol",choice.symbol);symbol.setAttribute('aria-hidden','true');
       });
     }
     function patronStage(parent,layer,slots){
@@ -447,6 +447,8 @@
       var layout=add(parent,"div","oa-zones oa-anatomical-layout");
       anatomicalLayout(slots).forEach(function(keys){
         var row=add(layout,"div","oa-anatomical-row");row.dataset.columns=String(keys.length);row.style.setProperty("--oa-zone-count",String(keys.length));
+        // Une hauteur de matières commune par rangée anatomique aligne aussi le début des propriétés.
+        row.style.setProperty("--oa-material-rows",String(Math.max(1,...keys.map(function(key){var c=slotCounts(craft.quantities[zoneOf(key)],layer.technique);return Math.ceil(Math.max(c.materials,c.technique,c.accessories)/2);}))));
         keys.forEach(function(key){
           var z=layer.bySlot[key],n=craft.quantities[zoneOf(key)],zone=add(row,"section","oa-zone");zone.dataset.zone=key;
           var title=add(zone,"div","oa-zone-header");add(title,"h3","oa-zone-title",labels[key]);
@@ -468,7 +470,7 @@
           roll.min="0";roll.step="1";roll.max="10000000";roll.setAttribute("aria-label","Jet de fabrication : "+labels[key]);
           roll.addEventListener("change",function(){z.jet=integer(roll.value,1e7);roll.value=z.jet;refreshProperties();onChange();});
           var materialArea;
-          function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);zone.querySelectorAll(":scope > .oa-body-background,:scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;zone.prepend(img);illustrationCredit(zone,ref);}}
+          function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);materialArea.querySelectorAll(":scope > .oa-body-background").forEach(function(e){e.remove();});zone.querySelectorAll(":scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;materialArea.prepend(img);illustrationCredit(zone,ref);}}
           morphologyPicker(title,key,refreshIllustration);materialArea=add(zone,"div","oa-zone-material-area");refreshIllustration();
           var strip=add(materialArea,"div","oa-material-strip"),counts=slotCounts(n,layer.technique);
           var materials=materialColumn(strip,"Matière première",counts.materials,"materials");slotGroup(materials,z.materials,materialMode(layer.technique),z.qualities,true);
