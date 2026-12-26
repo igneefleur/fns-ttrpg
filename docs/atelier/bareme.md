@@ -5,10 +5,10 @@ Les quantités et compatibilités ci-dessous concernent les vêtements. Les prop
 ## Propriétés
 
 - Chaque unité de structure apporte **5 points génériques**, quelle que soit sa qualité. Chaque emplacement reçoit en plus **la valeur de son propre jet de fabrication** (×1).
-- Les affinités ne donnent aucun bonus de propriété automatique. Elles réduisent le coût de chaque niveau choisi, avec un minimum de zéro point. Une affinité de 10 rend donc les premiers niveaux gratuits mais il faut les sélectionner.
-- Pour un emplacement de N matériaux de structure, les niveaux 1 à N coûtent 10 points chacun, N+1 à 2N coûtent 20, puis 30, etc. Le prix d'un niveau est ce coût moins l'affinité, au minimum zéro. Les points ne sont pas transférables entre emplacements.
+- Les affinités ne donnent aucun bonus de propriété automatique. L'affinité cumulée d'une propriété réduit **le coût marginal de chaque niveau choisi**, avec un minimum de zéro point. Une affinité de 10 rend le premier niveau gratuit, mais il faut le sélectionner.
+- Le niveau 1 coûte 10 points, le niveau 2 coûte 30 points au total, le niveau 3 coûte 60, et ainsi de suite, indépendamment du nombre de matériaux. Le passage au niveau N coûte `max(0, 10 × N − affinité cumulée)`. Le coût total est la somme de ces passages. Les points ne sont pas transférables entre emplacements.
 - Chaque niveau négatif d'une propriété apporte provisoirement **10 points génériques**, sans réduction liée aux affinités ni augmentation par palier. Remonter d'un niveau négatif vers zéro coûte 10 points. Une même propriété utilise une valeur signée unique, positive, nulle ou négative ; les niveaux de chaque emplacement se compensent dans le résultat final.
-- Pour une structure mixte, l'affinité utilisée est provisoirement la moyenne des affinités des unités de structure requises, arrondie à l'entier inférieur. Les cases vides et les matériaux neutres valent zéro. Les composants d'assemblage n'ajoutent pas de points ni d'affinités.
+- Les affinités des unités de structure **s'additionnent**, propriété par propriété et emplacement par emplacement. Deux matériaux à +10 donnent +20 ; un à +10 et un à +5 donnent +15. Les cases vides et les matériaux neutres ne modifient pas cette somme. Les composants secondaires n'ajoutent pas de points ni d'affinités.
 - Les valeurs d'affinité actuelles sont fixes, sans distinction principale/secondaire. La qualité reste renseignée mais sa progression d'affinité est à définir.
 - Les valeurs des propriétés sont additionnées sur l'objet. Perte signifie réduction de la perte ; Gain signifie augmentation du gain.
 
@@ -48,11 +48,14 @@ Les cuirs suivants sont prévus ; leurs caractéristiques, images et disponibili
 | Cru | Animal +10 ; Protection physique +5 | Rigide |
 | Fourrure | Animal +10 ; Défense froid +5 | Souple |
 
-| Emplacement (nombre de matériaux) | 10 points par niveau | 20 points par niveau | 30 points par niveau |
-| --- | --- | --- | --- |
-| 1 | 1 | 2 | 3 |
-| 2 | 1–2 | 3–4 | 5–6 |
-| 4 | 1–4 | 5–8 | 9–12 |
+| Niveau positif | Coût marginal de base | Coût total de base |
+| ---: | ---: | ---: |
+| 1 | 10 | 10 |
+| 2 | 20 | 30 |
+| 3 | 30 | 60 |
+| 4 | 40 | 100 |
+| 5 | 50 | 150 |
+| N | 10 × N | 5 × N × (N + 1) |
 
 ### Propriétés disponibles
 
@@ -108,7 +111,7 @@ Les cuirs suivants sont prévus ; leurs caractéristiques, images et disponibili
 
 ## Fabrication
 
-Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts (20 pour le corps entier). Chaque emplacement dispose de ses propres cases de structure. En couture et laçage, chaque case accepte au choix du tissu ou de la peau ; les deux peuvent être mélangés. En tricotage, elle accepte un fil de la boutique, identique à celui utilisé en couture. Les quantités de structure du tableau restent identiques à titre provisoire.
+Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts (20 pour le corps entier). Chaque emplacement dispose de ses propres cases de structure. Chaque case de structure accepte les matériaux compatibles avec la technique choisie. On peut mélanger les catégories compatibles et différentes qualités. En tricotage, la structure utilise les mêmes fils que la couture. Les quantités de structure du tableau restent identiques à titre provisoire.
 
 ### Quantités de structure
 
@@ -132,20 +135,25 @@ Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraite
 
 ### Techniques de fabrication
 
-| Technique | Composant | Règle de quantité |
+| Technique | Matériaux compatibles | Composants secondaires |
 | --- | --- | --- |
-| Couture | Fil | 1 par emplacement |
-| Laçage | Lacet et lot d’anneaux | 1 de chaque par emplacement |
-| Tricotage | - | Aucun |
-| Fixation | Clous (incluant les rivets), vis ou agrafe | À définir |
-| Collage | Colle | À définir |
-| Soudage | Métal d'apport (facultatif) | À définir |
-| Emboîtement | — | Aucun |
-| Façonnage | — | Aucun |
+| Couture | Tissus, Peaux | Fils |
+| Laçage | Tissus, Peaux, Plaques | Lacets |
+| Tricotage | Fils | — |
+| Feutrage | Fibres | — |
+| Tressage | Tiges végétales, Lacets, Fils | — |
+| Fixation | Peaux, Plaques | Clous |
+| Maillage | Anneaux | — |
+| Façonnage | Peaux, Plaques, Lingots, Blocs, Os, Cornes | — |
+| Moulage | Lingots, Argiles, Résines | Moules |
+| Soudage | Plaques métalliques | — |
+| Collage | Tissus, Peaux, Plaques | Colles |
 
-Chaque emplacement corporel couvert nécessite un fil pour la couture, ou un lacet et un lot d’anneaux pour le laçage. Le tricotage utilise directement les fils, sans fil de couture ni lacet supplémentaire. Les autres techniques restent indisponibles.
+Onze techniques, dont cinq nécessitent un composant secondaire. Le laçage ne demande plus d'anneau ; le soudage n'utilise aucun composant secondaire. Une case de technique par emplacement est réservée à chaque type de composant requis, à titre provisoire pour la fixation, le moulage et le collage.
 
-Les cases de chaque emplacement sont organisées en **Matière première**, **Technique** et **Accessoires**. Les cases de technique correspondent aux composants requis (couture : 1, laçage : 2, tricotage : 0). Le nombre de cases d'accessoires est `matières premières − technique + 1`, au minimum zéro. Les accessoires sont facultatifs et leurs objets et effets restent à définir ; les cases vides ne comptent ni dans le poids ni dans l'état de fabrication.
+Les cases de chaque emplacement sont organisées en **Structure**, **Technique** et **Accessoires**. Le nombre de cases de technique est celui des types de composants secondaires requis (0 ou 1). Le nombre de cases d'accessoires est **structure - technique + 1**, au minimum zéro. Les accessoires sont facultatifs et leurs objets et effets restent à définir ; les cases vides ne comptent ni dans le poids ni dans l'état de fabrication.
+
+Les onze techniques sont sélectionnables, mais certaines familles de matériaux, certains composants et la plupart des outils n'existent pas encore dans la boutique. Leur absence ne crée pas d'article fictif.
 
 Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.
 
@@ -157,6 +165,6 @@ Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids 
 | Laçage | 2 |
 | Tricotage | 6 |
 
-La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les fils, lacets, anneaux et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Outils : trousse de couture pour la couture ; trousse de laçage pour le laçage ; aiguilles à tricoter ou crochet pour le tricotage. Les outils sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés.
+La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les composants secondaires et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Les durées des huit autres techniques ne sont pas définies. Outils définis : trousse de couture pour la couture ; trousse de laçage pour le laçage ; aiguilles à tricoter ou crochet pour le tricotage. Les outils sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés. Les outils des autres techniques restent à définir.
 
-Les fils de base utilisés comme structure en tricotage héritent des affinités de leur textile. Les composants d'assemblage ne donnent pas de points ni d'affinités. Les autres textiles et les caractéristiques manquantes des peaux restent à définir.
+Les fils de base utilisés comme structure en tricotage héritent des affinités de leur textile. Les composants secondaires ne donnent pas de points ni d'affinités. Les autres textiles et les caractéristiques manquantes des peaux restent à définir.

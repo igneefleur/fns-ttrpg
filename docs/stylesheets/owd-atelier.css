@@ -591,3 +591,8 @@ html.night .oa .oa-anatomical-row .oa-zone-material-area>.oa-body-background,htm
 .oa .oa-custom-zone{flex:0 1 var(--oa-zone-pick-width);min-width:0;min-height:1.55rem;padding:.22rem .2rem;text-align:center;line-height:1.15;font-size:var(--fs-meta)}
 @media(max-width:760px){.oa .oa-type-groups{--oa-type-width:4.3rem}.oa .oa-domain-choices>.oa-garment-choice{flex:0 0 3.95rem}.oa .oa-type-row{gap:.42rem}}
 @media(max-width:420px){.oa .oa-type-groups{--oa-type-width:4.1rem}.oa .oa-type-options>.oa-garment-choice{height:3.4rem}.oa .oa-category-choices>.oa-garment-choice{min-height:3.1rem}}
+
+/* v32 : catégories de structure et de composants secondaires de l’atelier. */
+.oa .oa-shop-tabs .pc-tab[hidden]{display:none!important}
+.oa .oa-shop-tabs .pc-tab{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.oa .oa-tool-slot:disabled{cursor:default}
