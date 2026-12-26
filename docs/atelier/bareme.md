@@ -175,25 +175,26 @@ Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraite
 
 ### Techniques de fabrication
 
-| Technique | Matériaux compatibles | Composants secondaires |
-| --- | --- | --- |
-| Couture | Tissus, Peaux | Fils |
-| Laçage | Tissus, Peaux, Plaques | Lacets |
-| Tricotage | Fils | — |
-| Feutrage | Fibres | — |
-| Tressage | Tiges végétales, Lacets, Fils | — |
-| Fixation | Peaux, Plaques | Clous |
-| Maillage | Anneaux | — |
-| Façonnage | Peaux, Plaques, Lingots, Blocs, Os, Cornes | — |
-| Moulage | Lingots, Argiles, Résines | Moules |
-| Soudage | Plaques métalliques | — |
-| Collage | Tissus, Peaux, Plaques | Colles |
+| Technique | Structure | Composant secondaire | Outil | Lieu |
+| --- | --- | --- | --- | --- |
+| Couture | Tissus, Peaux | Fils | Aiguille |  |
+| Laçage | Tissus, Peaux, Plaques | Lacets | Passe-lacet |  |
+| Tricotage | Fils |  | Broches |  |
+| Feutrage | Fibres |  | Natte |  |
+| Tressage | Tiges, Lacets, Fils |  |  |  |
+| Rivetage | Peaux, Plaques | Clous | Bouterolle |  |
+| Maillage | Anneaux |  | Pince |  |
+| Sculpture | Blocs, Os, Cornes |  | Ciseau |  |
+| Forgeage | Plaques |  | Marteau | Forge |
+| Coulage | Lingots | Moules | Creuset | Fonderie |
+| Moulage | Argiles, Résines, Peaux | Matrices | Spatule |  |
+| Collage | Tissus, Peaux, Plaques | Colles |  |  |
 
-Onze techniques, dont cinq nécessitent un composant secondaire. Le laçage ne demande plus d'anneau ; le soudage n'utilise aucun composant secondaire. Une case de technique par emplacement est réservée à chaque type de composant requis, à titre provisoire pour la fixation, le moulage et le collage.
+Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Une case de technique par emplacement est réservée à chaque type de composant secondaire requis.
 
 Les cases de chaque emplacement sont organisées en **Structure**, **Technique** et **Accessoires**. Le nombre de cases de technique est celui des types de composants secondaires requis (0 ou 1). Le nombre de cases d'accessoires est **structure - technique + 1**, au minimum zéro. Les accessoires sont facultatifs et leurs objets et effets restent à définir ; les cases vides ne comptent ni dans le poids ni dans l'état de fabrication.
 
-Les onze techniques sont sélectionnables, mais certaines familles de matériaux, certains composants et la plupart des outils n'existent pas encore dans la boutique. Leur absence ne crée pas d'article fictif.
+Les douze techniques sont sélectionnables. Les outils nommés sont référencés dans la boutique ; leurs caractéristiques, leur fabrication et leurs visuels restent à définir lorsqu'ils ne sont pas encore validés. Les familles de structure et de composants secondaires sans article restent accessibles mais vides.
 
 Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.
 
@@ -205,6 +206,6 @@ Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids 
 | Laçage | 2 |
 | Tricotage | 6 |
 
-La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les composants secondaires et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Les durées des huit autres techniques ne sont pas définies. Outils définis : trousse de couture pour la couture ; trousse de laçage pour le laçage ; aiguilles à tricoter ou crochet pour le tricotage. Les outils sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés. Les outils des autres techniques restent à définir.
+La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les composants secondaires et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Les durées des neuf autres techniques ne sont pas définies. Les outils indiqués dans le tableau des techniques sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés. Les lieux spécialisés sont indiqués comme exigences de la technique ; aucune validation de disponibilité du lieu n'est encore définie.
 
 Les fils de base utilisés comme structure en tricotage conservent provisoirement leurs anciennes affinités naturelles, qui seront redéfinies ultérieurement. Les composants secondaires ne donnent pas de points ni d'affinités. Les autres textiles et les caractéristiques manquantes des peaux restent à définir.
