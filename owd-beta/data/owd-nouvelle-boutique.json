@@ -1,5 +1,5 @@
 {
-  "version": 33,
+  "version": 34,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -4377,7 +4377,7 @@
     },
     {
       "id": "owd:outil:couture",
-      "nom": "Trousse de couture",
+      "nom": "Aiguille",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Couture",
       "poids": null,
@@ -4397,11 +4397,12 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
-      }
+      },
+      "imageProvisoire": true
     },
     {
       "id": "owd:outil:lacage",
-      "nom": "Trousse de laçage",
+      "nom": "Passe-lacet",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Laçage",
       "poids": null,
@@ -4432,7 +4433,7 @@
     },
     {
       "id": "owd:outil:aiguilles",
-      "nom": "Aiguilles à tricoter",
+      "nom": "Broches",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Tricotage",
       "poids": null,
@@ -4470,6 +4471,167 @@
         "nomOriginal": "Wooden Crochet Hook",
         "page": "https://www.turbosquid.com/es/3d-models/3d-wooden-crochet-hook-1980645",
         "url": "https://p.turbosquid.com/ts-thumb/Vr/g0HRCf/lD/woodencrochethookmb3dmodel000/jpg/1666982968/600x600/fit_q87/88e7f402213100663ce1c0dd3520320a4d823582/woodencrochethookmb3dmodel000.jpg"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:outil:feutrage",
+      "nom": "Natte",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Feutrage",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": null,
+      "defini": false,
+      "img": "assets/objets/outils/outil-provisoire.svg",
+      "fond": "rouge",
+      "imageProvisoire": true,
+      "source": {
+        "auteur": "Delapouite",
+        "nomOriginal": "Toolbox (visuel provisoire)",
+        "page": "https://game-icons.net/1x1/delapouite/toolbox.html"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:outil:rivetage",
+      "nom": "Bouterolle",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Rivetage",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": null,
+      "defini": false,
+      "img": "assets/objets/outils/outil-provisoire.svg",
+      "fond": "rouge",
+      "imageProvisoire": true,
+      "source": {
+        "auteur": "Delapouite",
+        "nomOriginal": "Toolbox (visuel provisoire)",
+        "page": "https://game-icons.net/1x1/delapouite/toolbox.html"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:outil:maillage",
+      "nom": "Pince",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Maillage",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": null,
+      "defini": false,
+      "img": "assets/objets/outils/outil-provisoire.svg",
+      "fond": "rouge",
+      "imageProvisoire": true,
+      "source": {
+        "auteur": "Delapouite",
+        "nomOriginal": "Toolbox (visuel provisoire)",
+        "page": "https://game-icons.net/1x1/delapouite/toolbox.html"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:outil:sculpture",
+      "nom": "Ciseau",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Sculpture",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": null,
+      "defini": false,
+      "img": "assets/objets/outils/outil-provisoire.svg",
+      "fond": "rouge",
+      "imageProvisoire": true,
+      "source": {
+        "auteur": "Delapouite",
+        "nomOriginal": "Toolbox (visuel provisoire)",
+        "page": "https://game-icons.net/1x1/delapouite/toolbox.html"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:outil:forgeage",
+      "nom": "Marteau",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Forgeage",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": null,
+      "defini": false,
+      "img": "assets/objets/outils/outil-provisoire.svg",
+      "fond": "rouge",
+      "imageProvisoire": true,
+      "source": {
+        "auteur": "Delapouite",
+        "nomOriginal": "Toolbox (visuel provisoire)",
+        "page": "https://game-icons.net/1x1/delapouite/toolbox.html"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:outil:coulage",
+      "nom": "Creuset",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Coulage",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": null,
+      "defini": false,
+      "img": "assets/objets/outils/outil-provisoire.svg",
+      "fond": "rouge",
+      "imageProvisoire": true,
+      "source": {
+        "auteur": "Delapouite",
+        "nomOriginal": "Toolbox (visuel provisoire)",
+        "page": "https://game-icons.net/1x1/delapouite/toolbox.html"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:outil:moulage",
+      "nom": "Spatule",
+      "categorieBoutique": "Outils",
+      "sousCategorieBoutique": "Moulage",
+      "poids": null,
+      "volume": null,
+      "taille": null,
+      "mains": null,
+      "defini": false,
+      "img": "assets/objets/outils/outil-provisoire.svg",
+      "fond": "rouge",
+      "imageProvisoire": true,
+      "source": {
+        "auteur": "Delapouite",
+        "nomOriginal": "Toolbox (visuel provisoire)",
+        "page": "https://game-icons.net/1x1/delapouite/toolbox.html"
       },
       "fabrication": {
         "materiaux": [],

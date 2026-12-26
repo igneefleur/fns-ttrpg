@@ -1601,8 +1601,10 @@
 <thead>
 <tr>
 <th>Technique</th>
-<th>Matériaux compatibles</th>
-<th>Composants secondaires</th>
+<th>Structure</th>
+<th>Composant secondaire</th>
+<th>Outil</th>
+<th>Lieu</th>
 </tr>
 </thead>
 <tbody>
@@ -1610,62 +1612,91 @@
 <td>Couture</td>
 <td>Tissus, Peaux</td>
 <td>Fils</td>
+<td>Aiguille</td>
+<td></td>
 </tr>
 <tr>
 <td>Laçage</td>
 <td>Tissus, Peaux, Plaques</td>
 <td>Lacets</td>
+<td>Passe-lacet</td>
+<td></td>
 </tr>
 <tr>
 <td>Tricotage</td>
 <td>Fils</td>
-<td>—</td>
+<td></td>
+<td>Broches</td>
+<td></td>
 </tr>
 <tr>
 <td>Feutrage</td>
 <td>Fibres</td>
-<td>—</td>
+<td></td>
+<td>Natte</td>
+<td></td>
 </tr>
 <tr>
 <td>Tressage</td>
-<td>Tiges végétales, Lacets, Fils</td>
-<td>—</td>
+<td>Tiges, Lacets, Fils</td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 <tr>
-<td>Fixation</td>
+<td>Rivetage</td>
 <td>Peaux, Plaques</td>
 <td>Clous</td>
+<td>Bouterolle</td>
+<td></td>
 </tr>
 <tr>
 <td>Maillage</td>
 <td>Anneaux</td>
-<td>—</td>
+<td></td>
+<td>Pince</td>
+<td></td>
 </tr>
 <tr>
-<td>Façonnage</td>
-<td>Peaux, Plaques, Lingots, Blocs, Os, Cornes</td>
-<td>—</td>
+<td>Sculpture</td>
+<td>Blocs, Os, Cornes</td>
+<td></td>
+<td>Ciseau</td>
+<td></td>
+</tr>
+<tr>
+<td>Forgeage</td>
+<td>Plaques</td>
+<td></td>
+<td>Marteau</td>
+<td>Forge</td>
+</tr>
+<tr>
+<td>Coulage</td>
+<td>Lingots</td>
+<td>Moules</td>
+<td>Creuset</td>
+<td>Fonderie</td>
 </tr>
 <tr>
 <td>Moulage</td>
-<td>Lingots, Argiles, Résines</td>
-<td>Moules</td>
-</tr>
-<tr>
-<td>Soudage</td>
-<td>Plaques métalliques</td>
-<td>—</td>
+<td>Argiles, Résines, Peaux</td>
+<td>Matrices</td>
+<td>Spatule</td>
+<td></td>
 </tr>
 <tr>
 <td>Collage</td>
 <td>Tissus, Peaux, Plaques</td>
 <td>Colles</td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<p>Onze techniques, dont cinq nécessitent un composant secondaire. Le laçage ne demande plus d'anneau ; le soudage n'utilise aucun composant secondaire. Une case de technique par emplacement est réservée à chaque type de composant requis, à titre provisoire pour la fixation, le moulage et le collage.</p>
+<p>Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Une case de technique par emplacement est réservée à chaque type de composant secondaire requis.</p>
 <p>Les cases de chaque emplacement sont organisées en <strong>Structure</strong>, <strong>Technique</strong> et <strong>Accessoires</strong>. Le nombre de cases de technique est celui des types de composants secondaires requis (0 ou 1). Le nombre de cases d'accessoires est <strong>structure - technique + 1</strong>, au minimum zéro. Les accessoires sont facultatifs et leurs objets et effets restent à définir ; les cases vides ne comptent ni dans le poids ni dans l'état de fabrication.</p>
-<p>Les onze techniques sont sélectionnables, mais certaines familles de matériaux, certains composants et la plupart des outils n'existent pas encore dans la boutique. Leur absence ne crée pas d'article fictif.</p>
+<p>Les douze techniques sont sélectionnables. Les outils nommés sont référencés dans la boutique ; leurs caractéristiques, leur fabrication et leurs visuels restent à définir lorsqu'ils ne sont pas encore validés. Les familles de structure et de composants secondaires sans article restent accessibles mais vides.</p>
 <p>Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.</p>
 <h3 id="duree-de-fabrication">Durée de fabrication</h3>
 <table>
@@ -1690,7 +1721,7 @@
 </tr>
 </tbody>
 </table>
-<p>La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les composants secondaires et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Les durées des huit autres techniques ne sont pas définies. Outils définis : trousse de couture pour la couture ; trousse de laçage pour le laçage ; aiguilles à tricoter ou crochet pour le tricotage. Les outils sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés. Les outils des autres techniques restent à définir.</p>
+<p>La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les composants secondaires et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Les durées des neuf autres techniques ne sont pas définies. Les outils indiqués dans le tableau des techniques sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés. Les lieux spécialisés sont indiqués comme exigences de la technique ; aucune validation de disponibilité du lieu n'est encore définie.</p>
 <p>Les fils de base utilisés comme structure en tricotage conservent provisoirement leurs anciennes affinités naturelles, qui seront redéfinies ultérieurement. Les composants secondaires ne donnent pas de points ni d'affinités. Les autres textiles et les caractéristiques manquantes des peaux restent à définir.</p>
 
 
@@ -1809,9 +1840,9 @@
       
         <script src="../../javascripts/owd-fiche.js?v=381"></script>
       
-        <script src="../../javascripts/owd-atelier.js?v=33"></script>
+        <script src="../../javascripts/owd-atelier.js?v=34"></script>
       
-        <script src="../../javascripts/owd-nouvelle-boutique.js?v=33"></script>
+        <script src="../../javascripts/owd-nouvelle-boutique.js?v=34"></script>
       
         <script src="../../javascripts/copybtn.js"></script>
       
