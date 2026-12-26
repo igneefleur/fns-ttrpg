@@ -1,5 +1,5 @@
 {
-  "version": 31,
+  "version": 33,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -35,7 +35,8 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
-      }
+      },
+      "rang": 2
     },
     {
       "id": "owd:raw:hemp",
@@ -59,7 +60,8 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
-      }
+      },
+      "rang": 0
     },
     {
       "id": "owd:raw:flax",
@@ -83,7 +85,8 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
-      }
+      },
+      "rang": 1
     },
     {
       "id": "owd:raw:wool",
@@ -109,7 +112,8 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
-      }
+      },
+      "rang": 1
     },
     {
       "id": "owd:raw:silk",
@@ -133,7 +137,8 @@
       "fabrication": {
         "materiaux": [],
         "statut": "matiere-premiere"
-      }
+      },
+      "rang": 2
     },
     {
       "id": "owd:raw:charcoal",
@@ -156,7 +161,8 @@
       "poids": 0.1,
       "volume": 0.4,
       "taille": "Minuscule",
-      "mains": 1
+      "mains": 1,
+      "rang": 2
     },
     {
       "id": "owd:fiber:cotton",
@@ -188,7 +194,8 @@
           "id": "owd:fiber:cotton",
           "quantite": 1
         }
-      }
+      },
+      "rang": 3
     },
     {
       "id": "owd:fiber:hemp",
@@ -220,7 +227,8 @@
           "id": "owd:fiber:hemp",
           "quantite": 1
         }
-      }
+      },
+      "rang": 1
     },
     {
       "id": "owd:fiber:flax",
@@ -252,7 +260,8 @@
           "id": "owd:fiber:flax",
           "quantite": 1
         }
-      }
+      },
+      "rang": 2
     },
     {
       "id": "owd:fiber:wool",
@@ -284,7 +293,8 @@
           "id": "owd:fiber:wool",
           "quantite": 1
         }
-      }
+      },
+      "rang": 2
     },
     {
       "id": "owd:fiber:silk",
@@ -316,7 +326,8 @@
           "id": "owd:fiber:silk",
           "quantite": 1
         }
-      }
+      },
+      "rang": 3
     },
     {
       "id": "ffxiv:textile:5324",
@@ -350,7 +361,12 @@
           "quantite": 1
         }
       },
-      "affinites": {}
+      "affinites": {
+        "resistance_physique": 1,
+        "defense_chaud": 1,
+        "defense_froid": 1
+      },
+      "rang": 3
     },
     {
       "id": "ffxiv:textile:5325",
@@ -385,9 +401,12 @@
         }
       },
       "affinites": {
-        "perte_pm": 10,
-        "defense_chaud": 5
-      }
+        "perte_pm": 2,
+        "resistance_physique": 1,
+        "resistance_froid": 1,
+        "defense_froid": 1
+      },
+      "rang": 5
     },
     {
       "id": "ffxiv:textile:5326",
@@ -448,9 +467,11 @@
         }
       },
       "affinites": {
-        "defense_chaud": 10,
-        "perte_pe": 5
-      }
+        "resistance_physique": 1,
+        "resistance_feu": 1,
+        "defense_chaud": 2
+      },
+      "rang": 4
     },
     {
       "id": "ffxiv:textile:5328",
@@ -485,9 +506,11 @@
         }
       },
       "affinites": {
-        "defense_froid": 10,
-        "perte_pm": 5
-      }
+        "resistance_physique": 1,
+        "resistance_froid": 1,
+        "defense_froid": 2
+      },
+      "rang": 4
     },
     {
       "id": "ffxiv:textile:5329",
@@ -517,7 +540,8 @@
           }
         ]
       },
-      "affinites": null
+      "affinites": null,
+      "rang": 3
     },
     {
       "id": "ffxiv:textile:19987",
@@ -552,9 +576,12 @@
         }
       },
       "affinites": {
-        "perte_pe": 10,
-        "defense_chaud": 5
-      }
+        "perte_pe": 2,
+        "resistance_physique": 1,
+        "resistance_feu": 1,
+        "defense_chaud": 1
+      },
+      "rang": 5
     },
     {
       "id": "ffxiv:textile:7771",
@@ -1243,7 +1270,8 @@
           "quantite": 4
         }
       },
-      "affinites": {}
+      "affinites": {},
+      "rang": 2
     },
     {
       "id": "ffxiv:fils:5334",
@@ -1281,7 +1309,8 @@
       "affinites": {
         "perte_pm": 10,
         "defense_chaud": 5
-      }
+      },
+      "rang": 4
     },
     {
       "id": "ffxiv:fils:5336",
@@ -1319,7 +1348,8 @@
       "affinites": {
         "defense_chaud": 10,
         "perte_pe": 5
-      }
+      },
+      "rang": 3
     },
     {
       "id": "ffxiv:fils:5337",
@@ -1357,7 +1387,8 @@
       "affinites": {
         "defense_froid": 10,
         "perte_pm": 5
-      }
+      },
+      "rang": 3
     },
     {
       "id": "ffxiv:fils:5338",
@@ -1395,7 +1426,8 @@
       "affinites": {
         "perte_pe": 10,
         "defense_chaud": 5
-      }
+      },
+      "rang": 4
     },
     {
       "id": "ffxiv:fils:12594",
@@ -1575,7 +1607,8 @@
             "quantite": null
           }
         ]
-      }
+      },
+      "rang": 5
     },
     {
       "id": "paxdei-coarse-leather-string",
@@ -1651,7 +1684,8 @@
             "quantite": null
           }
         ]
-      }
+      },
+      "rang": 4
     },
     {
       "id": "owd:minerai:zinc",
@@ -1679,7 +1713,8 @@
       "affinites": {
         "resistance_physique": 10,
         "resistance_decomposition": 5
-      }
+      },
+      "rang": 3
     },
     {
       "id": "owd:minerai:etain",
@@ -1707,7 +1742,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 6
     },
     {
       "id": "owd:minerai:fer",
@@ -1734,7 +1770,8 @@
       "rarete": 1,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 1
     },
     {
       "id": "owd:minerai:cuivre",
@@ -1762,7 +1799,8 @@
       "affinites": {
         "resistance_decomposition": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 3
     },
     {
       "id": "owd:minerai:argent",
@@ -1790,7 +1828,8 @@
       "affinites": {
         "resistance_froid": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 8
     },
     {
       "id": "owd:minerai:plomb",
@@ -1819,7 +1858,8 @@
         "resistance_decomposition": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 4
     },
     {
       "id": "owd:minerai:palladium",
@@ -1850,7 +1890,8 @@
         "resistance_eclair": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 9
     },
     {
       "id": "owd:minerai:electrum",
@@ -1879,7 +1920,8 @@
         "resistance_physique": 5,
         "resistance_ethere": 5
       },
-      "affinitePierreIncrustee": 10
+      "affinitePierreIncrustee": 10,
+      "rang": 10
     },
     {
       "id": "owd:minerai:or",
@@ -1908,7 +1950,8 @@
         "resistance_feu": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 9
     },
     {
       "id": "owd:lingot:zinc",
@@ -1958,7 +2001,8 @@
       "affinites": {
         "resistance_physique": 10,
         "resistance_decomposition": 5
-      }
+      },
+      "rang": 4
     },
     {
       "id": "owd:lingot:etain",
@@ -2008,7 +2052,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 7
     },
     {
       "id": "owd:lingot:fer",
@@ -2057,7 +2102,8 @@
       "rarete": 1,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 2
     },
     {
       "id": "owd:lingot:acier",
@@ -2110,7 +2156,8 @@
       "rarete": 2,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 3
     },
     {
       "id": "owd:lingot:cuivre",
@@ -2160,7 +2207,8 @@
       "affinites": {
         "resistance_decomposition": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 4
     },
     {
       "id": "owd:lingot:bronze",
@@ -2214,7 +2262,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 8
     },
     {
       "id": "owd:lingot:laiton",
@@ -2268,7 +2317,8 @@
       "affinites": {
         "resistance_feu": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 5
     },
     {
       "id": "owd:lingot:argent",
@@ -2318,7 +2368,8 @@
       "affinites": {
         "resistance_froid": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 9
     },
     {
       "id": "owd:lingot:plomb",
@@ -2369,7 +2420,8 @@
         "resistance_decomposition": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 5
     },
     {
       "id": "owd:lingot:palladium",
@@ -2420,7 +2472,8 @@
         "resistance_eclair": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 10
     },
     {
       "id": "owd:lingot:electrum",
@@ -2471,7 +2524,8 @@
         "resistance_physique": 5,
         "resistance_ethere": 5
       },
-      "affinitePierreIncrustee": 10
+      "affinitePierreIncrustee": 10,
+      "rang": 11
     },
     {
       "id": "owd:lingot:or",
@@ -2522,7 +2576,8 @@
         "resistance_feu": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 10
     },
     {
       "id": "owd:oeillets:zinc",
@@ -2563,7 +2618,8 @@
       "affinites": {
         "resistance_physique": 10,
         "resistance_decomposition": 5
-      }
+      },
+      "rang": 5
     },
     {
       "id": "owd:oeillets:etain",
@@ -2604,7 +2660,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 8
     },
     {
       "id": "ffxiv:oeillets:5082",
@@ -2644,7 +2701,8 @@
       "rarete": 1,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 3
     },
     {
       "id": "ffxiv:oeillets:5083",
@@ -2684,7 +2742,8 @@
       "rarete": 2,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 4
     },
     {
       "id": "ffxiv:oeillets:5086",
@@ -2725,7 +2784,8 @@
       "affinites": {
         "resistance_decomposition": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 5
     },
     {
       "id": "ffxiv:oeillets:5081",
@@ -2766,7 +2826,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 9
     },
     {
       "id": "ffxiv:oeillets:5087",
@@ -2807,7 +2868,8 @@
       "affinites": {
         "resistance_feu": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 6
     },
     {
       "id": "ffxiv:oeillets:5088",
@@ -2848,7 +2910,8 @@
       "affinites": {
         "resistance_froid": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 10
     },
     {
       "id": "owd:anneaux:plomb",
@@ -2890,7 +2953,8 @@
         "resistance_decomposition": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 6
     },
     {
       "id": "ffxiv:oeillets:5089",
@@ -2932,7 +2996,8 @@
         "resistance_eclair": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 11
     },
     {
       "id": "ffxiv:oeillets:5090",
@@ -2974,7 +3039,8 @@
         "resistance_physique": 5,
         "resistance_ethere": 5
       },
-      "affinitePierreIncrustee": 10
+      "affinitePierreIncrustee": 10,
+      "rang": 12
     },
     {
       "id": "owd:oeillets:or",
@@ -3016,7 +3082,8 @@
         "resistance_feu": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 11
     },
     {
       "id": "owd:plaques:zinc",
@@ -3056,7 +3123,8 @@
       "affinites": {
         "resistance_physique": 10,
         "resistance_decomposition": 5
-      }
+      },
+      "rang": 5
     },
     {
       "id": "owd:plaques:etain",
@@ -3096,7 +3164,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 8
     },
     {
       "id": "owd:plaques:fer",
@@ -3135,7 +3204,8 @@
       "rarete": 1,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 3
     },
     {
       "id": "owd:plaques:acier",
@@ -3174,7 +3244,8 @@
       "rarete": 2,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 4
     },
     {
       "id": "owd:plaques:cuivre",
@@ -3214,7 +3285,8 @@
       "affinites": {
         "resistance_decomposition": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 5
     },
     {
       "id": "owd:plaques:bronze",
@@ -3254,7 +3326,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 9
     },
     {
       "id": "owd:plaques:laiton",
@@ -3294,7 +3367,8 @@
       "affinites": {
         "resistance_feu": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 6
     },
     {
       "id": "owd:plaques:argent",
@@ -3334,7 +3408,8 @@
       "affinites": {
         "resistance_froid": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 10
     },
     {
       "id": "owd:plaques:plomb",
@@ -3375,7 +3450,8 @@
         "resistance_decomposition": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 6
     },
     {
       "id": "owd:plaques:palladium",
@@ -3416,7 +3492,8 @@
         "resistance_eclair": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 11
     },
     {
       "id": "owd:plaques:electrum",
@@ -3457,7 +3534,8 @@
         "resistance_physique": 5,
         "resistance_ethere": 5
       },
-      "affinitePierreIncrustee": 10
+      "affinitePierreIncrustee": 10,
+      "rang": 12
     },
     {
       "id": "owd:plaques:or",
@@ -3498,7 +3576,8 @@
         "resistance_feu": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 11
     },
     {
       "id": "owd:clous:zinc",
@@ -3534,7 +3613,8 @@
       "affinites": {
         "resistance_physique": 10,
         "resistance_decomposition": 5
-      }
+      },
+      "rang": 5
     },
     {
       "id": "owd:clous:etain",
@@ -3570,7 +3650,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 8
     },
     {
       "id": "owd:clous:fer",
@@ -3605,7 +3686,8 @@
       "rarete": 1,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 3
     },
     {
       "id": "owd:clous:acier",
@@ -3640,7 +3722,8 @@
       "rarete": 2,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 4
     },
     {
       "id": "owd:clous:cuivre",
@@ -3676,7 +3759,8 @@
       "affinites": {
         "resistance_decomposition": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 5
     },
     {
       "id": "owd:clous:bronze",
@@ -3712,7 +3796,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 9
     },
     {
       "id": "owd:clous:laiton",
@@ -3748,7 +3833,8 @@
       "affinites": {
         "resistance_feu": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 6
     },
     {
       "id": "owd:clous:argent",
@@ -3784,7 +3870,8 @@
       "affinites": {
         "resistance_froid": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 10
     },
     {
       "id": "owd:clous:plomb",
@@ -3821,7 +3908,8 @@
         "resistance_decomposition": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 6
     },
     {
       "id": "owd:clous:palladium",
@@ -3858,7 +3946,8 @@
         "resistance_eclair": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 11
     },
     {
       "id": "owd:clous:electrum",
@@ -3895,7 +3984,8 @@
         "resistance_physique": 5,
         "resistance_ethere": 5
       },
-      "affinitePierreIncrustee": 10
+      "affinitePierreIncrustee": 10,
+      "rang": 12
     },
     {
       "id": "owd:clous:or",
@@ -3932,7 +4022,8 @@
         "resistance_feu": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 11
     },
     {
       "id": "owd:debris:zinc",
@@ -3960,7 +4051,8 @@
       "affinites": {
         "resistance_physique": 10,
         "resistance_decomposition": 5
-      }
+      },
+      "rang": 3
     },
     {
       "id": "owd:debris:etain",
@@ -3988,7 +4080,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 6
     },
     {
       "id": "owd:debris:fer",
@@ -4015,7 +4108,8 @@
       "rarete": 1,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 1
     },
     {
       "id": "owd:debris:acier",
@@ -4042,7 +4136,8 @@
       "rarete": 2,
       "affinites": {
         "resistance_physique": 10
-      }
+      },
+      "rang": 2
     },
     {
       "id": "owd:debris:cuivre",
@@ -4070,7 +4165,8 @@
       "affinites": {
         "resistance_decomposition": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 3
     },
     {
       "id": "owd:debris:bronze",
@@ -4098,7 +4194,8 @@
       "affinites": {
         "resistance_eclair": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 7
     },
     {
       "id": "owd:debris:laiton",
@@ -4126,7 +4223,8 @@
       "affinites": {
         "resistance_feu": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 4
     },
     {
       "id": "owd:debris:argent",
@@ -4154,7 +4252,8 @@
       "affinites": {
         "resistance_froid": 10,
         "resistance_physique": 5
-      }
+      },
+      "rang": 8
     },
     {
       "id": "owd:debris:plomb",
@@ -4183,7 +4282,8 @@
         "resistance_decomposition": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 4
     },
     {
       "id": "owd:debris:palladium",
@@ -4212,7 +4312,8 @@
         "resistance_eclair": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 9
     },
     {
       "id": "owd:debris:electrum",
@@ -4241,7 +4342,8 @@
         "resistance_physique": 5,
         "resistance_ethere": 5
       },
-      "affinitePierreIncrustee": 10
+      "affinitePierreIncrustee": 10,
+      "rang": 10
     },
     {
       "id": "owd:debris:or",
@@ -4270,7 +4372,8 @@
         "resistance_feu": 10,
         "resistance_physique": 5,
         "resistance_ethere": 5
-      }
+      },
+      "rang": 9
     },
     {
       "id": "owd:outil:couture",

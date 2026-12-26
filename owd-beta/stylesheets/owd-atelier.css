@@ -596,3 +596,4 @@ html.night .oa .oa-anatomical-row .oa-zone-material-area>.oa-body-background,htm
 .oa .oa-shop-tabs .pc-tab[hidden]{display:none!important}
 .oa .oa-shop-tabs .pc-tab{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
 .oa .oa-tool-slot:disabled{cursor:default}
+.oa .oa-shop-rank{font-size:var(--fs-meta);font-weight:600;line-height:1.13;color:var(--ink-2)}

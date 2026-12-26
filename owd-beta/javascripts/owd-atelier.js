@@ -46,24 +46,30 @@
   var properties=[{"id":"protection_physique","label":"Protection physique","unit":"pt","group":"Protection"},{"id":"protection_feu","label":"Protection feu","unit":"pt","group":"Protection"},{"id":"protection_froid","label":"Protection froid","unit":"pt","group":"Protection"},{"id":"protection_eclair","label":"Protection éclair","unit":"pt","group":"Protection"},{"id":"protection_decomposition","label":"Protection décomposition","unit":"pt","group":"Protection"},{"id":"protection_ethere","label":"Protection éthéré","unit":"pt","group":"Protection"},{"id":"protection_brut","label":"Protection brut","unit":"pt","group":"Protection"},{"id":"resistance_physique","label":"Résistance physique","unit":"%","group":"Résistance"},{"id":"resistance_feu","label":"Résistance feu","unit":"%","group":"Résistance"},{"id":"resistance_froid","label":"Résistance froid","unit":"%","group":"Résistance"},{"id":"resistance_eclair","label":"Résistance éclair","unit":"%","group":"Résistance"},{"id":"resistance_decomposition","label":"Résistance décomposition","unit":"%","group":"Résistance"},{"id":"resistance_ethere","label":"Résistance éthéré","unit":"%","group":"Résistance"},{"id":"resistance_brut","label":"Résistance brut","unit":"%","group":"Résistance"},{"id":"puissance_physique","label":"Puissance physique","unit":"pt","group":"Puissance"},{"id":"puissance_feu","label":"Puissance feu","unit":"pt","group":"Puissance"},{"id":"puissance_froid","label":"Puissance froid","unit":"pt","group":"Puissance"},{"id":"puissance_eclair","label":"Puissance éclair","unit":"pt","group":"Puissance"},{"id":"puissance_decomposition","label":"Puissance décomposition","unit":"pt","group":"Puissance"},{"id":"puissance_ethere","label":"Puissance éthéré","unit":"pt","group":"Puissance"},{"id":"puissance_brut","label":"Puissance brut","unit":"pt","group":"Puissance"},{"id":"amplification_physique","label":"Amplification physique","unit":"%","group":"Amplification"},{"id":"amplification_feu","label":"Amplification feu","unit":"%","group":"Amplification"},{"id":"amplification_froid","label":"Amplification froid","unit":"%","group":"Amplification"},{"id":"amplification_eclair","label":"Amplification éclair","unit":"%","group":"Amplification"},{"id":"amplification_decomposition","label":"Amplification décomposition","unit":"%","group":"Amplification"},{"id":"amplification_ethere","label":"Amplification éthéré","unit":"%","group":"Amplification"},{"id":"amplification_brut","label":"Amplification brut","unit":"%","group":"Amplification"},{"id":"perte_pv","label":"Perte PV","unit":"%","group":"Perte"},{"id":"perte_pe","label":"Perte PE","unit":"%","group":"Perte"},{"id":"perte_pm","label":"Perte PM","unit":"%","group":"Perte"},{"id":"perte_pi","label":"Perte PI","unit":"%","group":"Perte"},{"id":"perte_ps","label":"Perte PS","unit":"%","group":"Perte"},{"id":"perte_ph","label":"Perte PH","unit":"%","group":"Perte"},{"id":"perte_pr","label":"Perte PR","unit":"%","group":"Perte"},{"id":"gain_pv","label":"Gain PV","unit":"%","group":"Gain"},{"id":"gain_pe","label":"Gain PE","unit":"%","group":"Gain"},{"id":"gain_pm","label":"Gain PM","unit":"%","group":"Gain"},{"id":"gain_pi","label":"Gain PI","unit":"%","group":"Gain"},{"id":"gain_ps","label":"Gain PS","unit":"%","group":"Gain"},{"id":"gain_ph","label":"Gain PH","unit":"%","group":"Gain"},{"id":"gain_pr","label":"Gain PR","unit":"%","group":"Gain"},{"id":"defense_chaud","label":"Défense chaud","unit":"°C","group":"Défense"},{"id":"defense_froid","label":"Défense froid","unit":"°C","group":"Défense"},{"id":"vitesse","label":"Vitesse","unit":"pas","group":"Vitesse"},{"id":"recuperation_d_action","label":"Récupération d'action","unit":"DA","group":"Récupération"},{"id":"poches","label":"Poches","unit":"L","group":"Poches"}];
   var propertyMap=Object.fromEntries(properties.map(function(p){return [p.id,p];}));
   function integer(v,max){return Math.max(0,Math.min(max,Math.floor(Number(v)||0)));}
-  var maximumPropertyLevel=1e7,negativeLevelPoints=10;
+  var maximumPropertyLevel=1e7,negativeLevelPoints=100;
+  function qualityLevel(v){return Math.max(-10,Math.min(10,Math.trunc(Number(v)||0)));}
+  // Les affinités naturelles sont stockées sans facteur d'échelle : 1 point = 10 en Q0.
+  function effectiveAffinity(base,quality){return integer(base,1e7)*(10+qualityLevel(quality));}
+  function effectiveAffinities(mat,quality){return Object.fromEntries(Object.entries(mat.affinites||{}).filter(function(e){return propertyMap[e[0]]&&integer(e[1],1e7)>0;}).map(function(e){return [e[0],effectiveAffinity(e[1],quality)];}));}
   function signedLevel(v){return Math.max(-maximumPropertyLevel,Math.min(maximumPropertyLevel,Math.trunc(Number(v)||0)));}
   // Discount each individual level; cumulative price remains monotonic even
   // when the first levels are free. All allocations are explicit.
   function propertyCost(level,n,affinity){
-    level=signedLevel(level);affinity=integer(affinity,1e7);
+    level=signedLevel(level);affinity=integer(affinity,1e9);
     if(level<0)return level*negativeLevelPoints;
-    // Le nombre de cases n’influe plus sur le prix de base : 10, 30, 60, 100…
+    // Le nombre de cases n’influe plus sur le prix de base : 100, 300, 600, 1000…
     // On retire l’affinité cumulée de chaque niveau marginal, sans prix négatif.
-    var zero=Math.min(level,Math.floor(affinity/10));
-    return 5*(level*(level+1)-zero*(zero+1))-affinity*(level-zero);
+    var zero=Math.min(level,Math.floor(affinity/100));
+    return 50*(level*(level+1)-zero*(zero+1))-affinity*(level-zero);
   }
   function affordableLevel(points,n,affinity){var low=0,high=1;while(high<1e7&&propertyCost(high,n,affinity)<=points)high=Math.min(high*2,1e7);if(propertyCost(high,n,affinity)<=points)return high;while(low+1<high){var mid=Math.floor((low+high)/2);if(propertyCost(mid,n,affinity)<=points)low=mid;else high=mid;}return low;}
   function slotBudget(craft,zone,n,jet){
-    var base=integer(jet===undefined?zone.jet:jet,1e7),affinities={},rows={},used=0,unknown=0,earned=0,requested={};
-    // Chaque unité de structure apporte ses points et toutes ses affinités.
-    // Deux unités à +10 donnent +20, même si d'autres unités sont neutres.
-    (zone.materials||[]).slice(0,n).forEach(function(id){var mat=craft.catalogue[id];if(!mat)return;base+=5;if(mat.affinites===null)unknown++;Object.entries(mat.affinites||{}).forEach(function(e){if(propertyMap[e[0]]&&integer(e[1],1e7)>0)affinities[e[0]]=integer((affinities[e[0]]||0)+integer(e[1],1e7),1e7);});});
+    var base=10*integer(jet===undefined?zone.jet:jet,1e7),affinities={},rows={},used=0,unknown=0,earned=0,requested={};
+    // Le jet fournit les points ; la structure fournit uniquement les affinités.
+    (zone.materials||[]).slice(0,n).forEach(function(id,i){
+      var mat=craft.catalogue[id];if(!mat)return;if(mat.affinites===null||mat.affinites===undefined)unknown++;
+      Object.entries(effectiveAffinities(mat,(zone.qualities||[])[i])).forEach(function(e){if(e[1]>0)affinities[e[0]]=integer((affinities[e[0]]||0)+e[1],1e9);});
+    });
     // Tous les malus alimentent le budget avant l'achat des bonus, quel que soit leur ordre.
     properties.forEach(function(prop){var lvl=signedLevel((zone.allocations||{})[prop.id]);requested[prop.id]=lvl;if(lvl<0)earned-=propertyCost(lvl,n,0);});
     var free=base+earned;
@@ -128,7 +134,7 @@
       // Les autres brouillons sont conservés par mode, au lieu de s'écraser en alternance.
       if(!target||!(target.materials||[]).some(Boolean)&&!Object.values(target.allocations||{}).some(Boolean))target=current;
       z.materials=Array.from({length:n},function(_,i){return materialRecord(craft,(target.materials||[])[i],after);});
-      z.qualities=z.materials.map(function(v,i){return v?integer((target.qualities||[])[i],10):0;});
+      z.qualities=z.materials.map(function(v,i){return v?qualityLevel((target.qualities||[])[i]):0;});
       z.allocations=target===current&&!z.materials.some(Boolean)?{}:Object.assign({},target.allocations);
       z.alternates=previous;
       normalizeAllocations(craft,z,n);
@@ -171,7 +177,7 @@
     var previousOrder=old.bySlot?Object.keys(old.bySlot):slots;
     var oldThread=source.components&&source.components.couture;
     slots.forEach(function(key){var n=craft.quantities[zoneOf(key)],prior=old.bySlot&&old.bySlot[key],arr=prior?prior.materials:(old.bySlot?[]:(old.materials||[]).slice(cursor,cursor+oldQty[zoneOf(key)]));cursor+=oldQty[zoneOf(key)];
-      var z={jet:integer(prior&&Object.hasOwn(prior,"jet")?prior.jet:source.jet,1e7),materials:Array.from({length:n},function(_,i){return materialRecord(craft,(arr||[])[i],materialMode(layer.technique));}),qualities:Array.from({length:n},function(_,i){return integer(prior&&prior.qualities&&prior.qualities[i],10);}),allocations:prior&&prior.allocations||{}};
+      var z={jet:integer(prior&&Object.hasOwn(prior,"jet")?prior.jet:source.jet,1e7),materials:Array.from({length:n},function(_,i){return materialRecord(craft,(arr||[])[i],materialMode(layer.technique));}),qualities:Array.from({length:n},function(_,i){return qualityLevel(prior&&prior.qualities&&prior.qualities[i]);}),allocations:prior&&prior.allocations||{}};
       z.tools={};enabledTechniques.forEach(function(t){var r=toolRecord(craft,prior&&prior.tools&&prior.tools[t],t);z.tools[t]=r?r.id:null;});
       z.alternates=prior&&prior.alternates&&typeof prior.alternates==="object"?prior.alternates:{};
       // Les schémas 11 et antérieurs alternaient uniquement tissu/peau et fil.
@@ -184,7 +190,7 @@
         var legacyValue=category==='Fils'&&index>=0&&!(prior&&prior.assembly)?(Array.isArray(source.threads)?source.threads[index]:(index===0?oldThread:null)):null;
         var value=materialRecord(craft,previous?previous[0]:legacyValue,category);
         var q=previous?prior.assemblyQualities&&prior.assemblyQualities[previousKey]&&prior.assemblyQualities[previousKey][0]:category==='Fils'&&source.threadQualities&&source.threadQualities[index];
-        z.assembly[category]=[value];z.assemblyQualities[category]=[value?integer(q,10):0];
+        z.assembly[category]=[value];z.assemblyQualities[category]=[value?qualityLevel(q):0];
       });
       normalizeAllocations(craft,z,n);layer.bySlot[key]=z;
     });layer.materials=slots.flatMap(function(key){return layer.bySlot[key].materials;});
@@ -208,7 +214,7 @@
     }
     function material(v,category,kind,quality){
       var rec=typeof v==="string"?craft.catalogue[v]:null;
-      if(rec){var q=integer(quality,10);item("catalogue:"+rec.id+":Q"+q,rec.nom,1,optionalNumber(rec.poids),kind,rec.id,false,q);}
+      if(rec){var q=qualityLevel(quality);item("catalogue:"+rec.id+":Q"+q,rec.nom,1,optionalNumber(rec.poids),kind,rec.id,false,q);}
       else if(v&&typeof v==="object")item(JSON.stringify([kind,v.name,v.weight]),v.name,1,v.weight,kind,null,false);
       else item("missing:"+category,category+" à choisir",1,null,kind,null,true);
     }
@@ -221,9 +227,11 @@
     (assemblyCategories[state.structure.technique]||[]).forEach(function(category){slots.forEach(function(key){var z=state.structure.bySlot[key];material(z.assembly[category][0],assemblyLabels[category],"assemblage",z.assemblyQualities[category][0]);});});
     slots.forEach(function(slot){var s=state.soles[slot];if(s){rigidity=Math.max(rigidity,rigidityNames.indexOf(s.rigidity));item(JSON.stringify(["sole",s.material,s.weight,s.rigidity]),s.material||"Semelle",1,s.weight,"semelle");}});
     items.forEach(function(r){if(r.quantity===null||r.weight===null)complete=false;else knownWeight+=r.quantity*r.weight;});
+    var rankValues=items.map(function(r){var m=craft.catalogue[r.id];return m&&Number.isInteger(m.rang)&&m.rang>=0?m.rang:null;});
+    var rang=items.length&&rankValues.every(Number.isInteger)?Math.max(...rankValues)+1:null;
     knownWeight=Math.round(knownWeight*1e6)/1e6;
     var duration=craftDuration(craft,slots,state.structure.technique);
-    return {items:items,used:used,structure:structure,rigidity:rigidityNames[rigidity],durationHours:duration.hours,durationBySlot:duration.bySlot,
+    return {items:items,used:used,structure:structure,rang:rang,rigidity:rigidityNames[rigidity],durationHours:duration.hours,durationBySlot:duration.bySlot,
       knownWeight:knownWeight,weight:complete?knownWeight:null,complete:complete,missing:missing};
   }
   function zoneOf(slot) { return slot.replace(/[GD]$/, ""); }
@@ -268,7 +276,7 @@
     // disposent de deux figures si une paire est sélectionnée.
     l.pair=pair;l.mirror=side==="G"&&["manche","gant","gant_montant","jambiere","chaussure","cuissarde"].includes(type);if(l.mirror)l.points=l.points.map(function(p){return [l.w-p[0],p[1]];});return l;
   }
-  var api = {properties:properties,propertyCost:propertyCost,slotBudget:slotBudget,totalsProperties:totalsProperties,slotCounts:slotCounts,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,craftDuration:craftDuration,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeCustomSlots:normalizeCustomSlots,domainDefs:domainDefs,garmentGroupRows:garmentGroupRows,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,acceptsRecord:acceptsRecord,materialMode:materialMode,techniqueRules:techniqueRules,silhouette:silhouette,garmentGroups:garmentGroups};
+  var api = {properties:properties,propertyCost:propertyCost,qualityLevel:qualityLevel,effectiveAffinity:effectiveAffinity,effectiveAffinities:effectiveAffinities,slotBudget:slotBudget,totalsProperties:totalsProperties,slotCounts:slotCounts,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,craftDuration:craftDuration,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeCustomSlots:normalizeCustomSlots,domainDefs:domainDefs,garmentGroupRows:garmentGroupRows,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,acceptsRecord:acceptsRecord,materialMode:materialMode,techniqueRules:techniqueRules,silhouette:silhouette,garmentGroups:garmentGroups};
   if (typeof module === "object" && module.exports) module.exports=api;
   if (typeof document === "undefined") return;
   var scriptUrl=document.currentScript && document.currentScript.src;
@@ -339,9 +347,9 @@
     shopTabs.setAttribute("aria-label","Catégories de la boutique");
     var categoryNames={Outils:"Outils",Tissus:"Tissus",Peaux:"Peaux",Fils:"Fils",Fibres:"Fibres",Lacets:"Lacets",Anneaux:"Anneaux",Plaques:"Plaques",Lingots:"Lingots",Clous:"Clous","Tiges végétales":"Tiges végétales",Blocs:"Blocs",Os:"Os",Cornes:"Cornes",Argiles:"Argiles","Résines":"Résines",Moules:"Moules",Colles:"Colles"},tabViews={};
     var shopControls=add(shopBody,"div","oa-shop-controls"),search=add(shopControls,"input","oa-shop-search pc-field");search.type="search";search.placeholder="Rechercher un objet";search.setAttribute("aria-label","Rechercher un objet");
-    var qwrap=add(shopControls,"label","oa-shop-quality"),qlabel=add(qwrap,"span","","Qualité"),qualityPicker=add(qwrap,"select");qualityPicker.setAttribute("aria-label","Qualité du matériau sélectionné");for(var q=0;q<=10;q++)option(qualityPicker,String(q),String(q));qualityPicker.disabled=true;
-    function qualityFor(id){return integer(catalogueQuality[id],10);}
-    qualityPicker.addEventListener("change",function(){if(selectedId)catalogueQuality[selectedId]=integer(qualityPicker.value,10);updateSelection();});
+    var qwrap=add(shopControls,"label","oa-shop-quality"),qlabel=add(qwrap,"span","","Qualité"),qualityPicker=add(qwrap,"select");qualityPicker.setAttribute("aria-label","Qualité du matériau sélectionné");for(var q=-10;q<=10;q++)option(qualityPicker,String(q),q>0?"+"+q:String(q));qualityPicker.value="0";qualityPicker.disabled=true;
+    function qualityFor(id){return qualityLevel(catalogueQuality[id]);}
+    qualityPicker.addEventListener("change",function(){if(selectedId)catalogueQuality[selectedId]=qualityLevel(qualityPicker.value);updateSelection();});
     var gallery=add(shopBody,"div","oa-shop-gallery");
     gallery.setAttribute("aria-label","Objets de la boutique");
     function canUse(rec){if(!rec)return false;if(!state.techniqueChosen||!state.craft)return true;var t=state.craft.structure.technique;if(rec.categorieBoutique==="Outils")return !!toolRecord(craft,rec.id,t);return acceptsRecord(materialMode(t),rec)||(assemblyCategories[t]||[]).some(function(c){return acceptsRecord(c,rec);});}
@@ -350,7 +358,7 @@
     function updateSelection(){
       var selected=craft.catalogue[selectedId];qualityPicker.disabled=!selected||selected.categorieBoutique==="Outils"||!categoryMatches(selected,activeCategory)||!canUse(selected);qualityPicker.value=String(selected?qualityFor(selectedId):0);
       gallery.querySelectorAll("[data-material-id]").forEach(function(b){
-        if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",String(b.dataset.materialId===selectedId));
+        if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",String(b.dataset.materialId===selectedId));var rec=craft.catalogue[b.dataset.materialId];if(rec)drawShopAffinities(b,rec);
       });
       slotGroups.forEach(function(g){g.refresh();});toolViews.forEach(function(v){v.refresh();});
     }
@@ -379,6 +387,14 @@
       var b=button(shopTabs,categoryNames[category],function(){chooseCategory(category,false);},"pc-tab");
       tabViews[category]=b;
     });
+    function drawShopAffinities(card,rec){
+      var q=qualityFor(rec.id);if(card.dataset.affinityQuality===String(q))return;card.dataset.affinityQuality=String(q);
+      card.querySelectorAll(".oa-shop-affinity").forEach(function(el){el.remove();});
+      var description=Object.entries(effectiveAffinities(rec,q)).map(function(e){return propertyMap[e[0]].label+" +"+fmt(e[1]);});
+      description.forEach(function(label){add(card,"span","oa-shop-affinity",label);});
+      var title=rec.nom+(Number.isInteger(rec.rang)?" - Rang "+rec.rang:"")+(rec.categorieBoutique==="Outils"?"":" - Q"+(q>0?"+":"")+q);
+      card.title=title+(description.length?" - "+description.join(" · "):rec.affinites===null?" - affinités à définir":rec.affinites?" - aucune affinité":"");
+    }
     function renderShop(){
       Object.keys(tabViews).forEach(function(category){var b=tabViews[category];var hasItems=Object.values(craft.catalogue).some(function(r){return categoryMatches(r,category);}),active=state.techniqueChosen&&state.craft?state.craft.structure.technique:null;var relevant=active&&(categoriesFor(materialMode(active)).includes(category)||(assemblyCategories[active]||[]).includes(category));b.hidden=category!=="Peaux"&&!hasItems&&!relevant&&category!==activeCategory;b.classList.toggle("on",category===activeCategory);b.setAttribute("aria-pressed",String(category===activeCategory));});
       var query=slug(search.value.trim());
@@ -390,10 +406,8 @@
         card.dataset.materialId=rec.id;card.title=rec.nom;
         if(usable){card.draggable=true;card.setAttribute("aria-pressed",String(rec.id===selectedId));card.addEventListener("dragstart",function(ev){startDrag(ev,rec,null,null);});card.addEventListener("dragend",stopDrag);}
         portrait(card,rec,"oa-shop-portrait");add(card,"span","oa-shop-name",rec.nom);
-        var knownAffinities=Object.entries(rec.affinites||{}).filter(function(e){return propertyMap[e[0]]&&e[1]>0;});
-        if(knownAffinities.length){var description=knownAffinities.map(function(e){return propertyMap[e[0]].label+" +"+e[1];});description.forEach(function(label){add(card,"span","oa-shop-affinity",label);});card.title=rec.nom+" — "+description.join(" · ");}
-        else if(rec.affinites===null)card.title=rec.nom+" — affinités à définir";
-        else if(rec.affinites)card.title=rec.nom+" — aucune affinité";
+        if(Number.isInteger(rec.rang))add(card,"span","oa-shop-rank","Rang "+rec.rang);
+        drawShopAffinities(card,rec);
       });
       if(!matches.length)add(gallery,"p","oa-shop-empty","Aucun article.");
       gallery.scrollTop=0;updateSelection();
@@ -424,7 +438,7 @@
         if(rec){portrait(b,rec,"oa-material-portrait");b.draggable=true;b.addEventListener("dragstart",function(ev){startDrag(ev,rec,values,i);});b.addEventListener("dragend",stopDrag);}
         else if(v)add(b,"span","oa-legacy-material",label);
         else{var files=iconsFor(category);var holder=files.length===2?add(b,"span","oa-mixed-icons"):b;files.forEach(function(file){var icon=add(holder,"span","oa-empty-icon");icon.setAttribute("aria-hidden","true");icon.style.maskImage="url("+new URL(file+"?v=15",iconUrl).href+")";});add(b,"span","oa-slot-plus","+");}
-        if(v){add(b,"span","oa-material-q","Q"+qualities[i]);var x=button(cell,"×",function(){values[i]=null;qualities[i]=0;changed();},"oa-btn oa-material-remove");x.setAttribute("aria-label","Retirer "+label);}
+        if(v){add(b,"span","oa-material-q","Q"+(qualities[i]>0?"+":"")+qualities[i]);var x=button(cell,"×",function(){values[i]=null;qualities[i]=0;changed();},"oa-btn oa-material-remove");x.setAttribute("aria-label","Retirer "+label);}
         cell.addEventListener("dragover",function(ev){if(!accepted(ev)){if(ev.dataTransfer)ev.dataTransfer.dropEffect="none";return;}ev.preventDefault();ev.dataTransfer.dropEffect=dragState.origin?"move":"copy";cell.classList.add("oa-drop-over");});
         cell.addEventListener("dragleave",function(ev){if(!cell.contains(ev.relatedTarget))cell.classList.remove("oa-drop-over");});cell.addEventListener("drop",function(ev){drop(ev,i);});
       });refresh();}
@@ -527,8 +541,8 @@
     var state={name:"",domain:"",category:"",type:"",side:"",customSlots:[],techniqueChosen:false,craft:null};
     try{stored=JSON.parse(localStorage.getItem(storeKey));}catch(_){}
     function meaningful(old){if(!old)return false;if(old.name)return true;var c=old.craft;if(!c)return false;var z=c.structure||{};return !!(c.jet||z.family&&z.family!=="textile"||z.technique&&z.technique!=="couture"||z.materials&&z.materials.some(Boolean)||c.threads&&c.threads.some(Boolean)||Object.values(z.bySlot||{}).some(function(v){return v.jet||(v.materials||[]).some(Boolean)||Object.values(v.assembly||{}).some(function(a){return a.some(Boolean);})||Object.values(v.tools||{}).some(Boolean)||Object.keys(v.allocations||{}).length;}));}
-    if(stored&&[1,2,3,4,5,6,7,8,9,10,11,12].includes(stored.schema)){
-      if(stored.schema<12){try{var backupKey=storeKey+"-schema"+stored.schema+"-backup";if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(stored));}catch(_){} }
+    if(stored&&[1,2,3,4,5,6,7,8,9,10,11,12,13].includes(stored.schema)){
+      if(stored.schema<13){try{var backupKey=storeKey+"-schema"+stored.schema+"-backup";if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(stored));}catch(_){} }
       var restore=stored.schema>=6?stored.category==="vetement":meaningful(stored);
       if(stored.schema>=9&&stored.domain==="vetements")state.domain="vetements";
       if(restore){state.domain="vetements";state.category="vetement";state.name=typeof stored.name==="string"?stored.name.slice(0,200):"";
@@ -539,7 +553,7 @@
     }
     function slots(){if(state.type==="personnalise")return normalizeCustomSlots(state.customSlots);var spec=inv.clothingTypes[state.type];return spec&&(!spec.side||state.side)?slotsFor(inv,state.type,state.side):[];}
     function typeLabel(){return state.type==="personnalise"?"Patron personnalisé":(inv.clothingTypes[state.type]||{}).label||"Vêtement";}
-    function save(){try{localStorage.setItem(storeKey,JSON.stringify(Object.assign({schema:12},state)));}catch(_){} }
+    function save(){try{localStorage.setItem(storeKey,JSON.stringify(Object.assign({schema:13},state)));}catch(_){} }
     node.replaceChildren();node.classList.add("oa","perso-fiche");
     var sheet=add(node,"div","pc-sheet oa-sheet"),top=add(sheet,"div","oa-top");add(top,"h1","pc-top-title oa-title","Atelier");var tools=add(top,"div","oa-top-actions");
     var shopToggle=button(tools,"Afficher Boutique",function(){setShop(!shopOpen);},"oa-btn");shopToggle.setAttribute("aria-expanded","false");shopToggle.setAttribute("aria-controls","oa-shop-panel");
@@ -558,17 +572,17 @@
     var actions=add(summary,"div","oa-result-actions");
     var copy=button(actions,"Copier le récapitulatif",function(){
       var ct=craftTotals(data.craft,slots(),state.craft);
-      var text=[state.name||typeLabel(),typeLabel()];var pt=totalsProperties(data.craft,slots(),state.craft);Object.entries(pt.values).forEach(function(e){var p=propertyMap[e[0]];text.push(p.label+" : "+propertyValue(p,e[1]));});
+      var text=[state.name||typeLabel(),typeLabel(),"Rang : "+(ct.rang===null?"À définir":ct.rang)];var pt=totalsProperties(data.craft,slots(),state.craft);Object.entries(pt.values).forEach(function(e){var p=propertyMap[e[0]];text.push(p.label+" : "+propertyValue(p,e[1]));});
       Object.entries(morphologyOptions).forEach(function(entry){var spec=entry[1],choice=spec.choices.find(function(c){return c.id===state.craft.morphologie[spec.id];});if(choice)text.push(spec.label+" : "+choice.label);});
       text.push("Durée de fabrication : "+durationText(ct.durationHours),"Rigidité : "+ct.rigidity,"Poids : "+(ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus (incomplet)"));
-      ct.items.forEach(function(r){text.push((r.quantity===null?"?":r.quantity)+" × "+r.name+(r.qualite!==undefined?" (Q"+r.qualite+")":""));});
+      ct.items.forEach(function(r){text.push((r.quantity===null?"?":r.quantity)+" × "+r.name+(r.qualite!==undefined?" (Q"+(r.qualite>0?"+":"")+r.qualite+")":""));});
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text.join("\n")).then(function(){copy.textContent="Copié";},function(){root.prompt("Copier le récapitulatif",text.join("\n"));});
       else root.prompt("Copier le récapitulatif",text.join("\n"));
     },"oa-btn oa-primary");
     var exportBtn=button(actions,"Exporter le vêtement (JSON)",function(){
       var ct=craftTotals(data.craft,slots(),state.craft);
       var payload={format:"owd-atelier-v5",nom:state.name,type:state.type,cote:state.side,
-        emplacements:slots(),fabrication:state.craft,materiaux:ct.items,rigidite:ct.rigidity,poids:ct.weight,poidsConnu:ct.knownWeight,
+        emplacements:slots(),fabrication:state.craft,materiaux:ct.items,rang:ct.rang,rigidite:ct.rigidity,poids:ct.weight,poidsConnu:ct.knownWeight,
         dureeFabricationHeures:ct.durationHours,dureeParEmplacementHeures:ct.durationBySlot,fabricationComplete:ct.complete,proprietes:totalsProperties(data.craft,slots(),state.craft).values};
       var u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       var a=el("a");a.href=u;a.download="vetement-owd.json";a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);
@@ -578,14 +592,14 @@
       var ct=craftTotals(data.craft,slots(),state.craft);
       var pp=totalsProperties(data.craft,slots(),state.craft);state.craft.structure.materials=slots().flatMap(function(k){return state.craft.structure.bySlot[k].materials;});
       craftFigures.replaceChildren();
-      [["Durée totale",durationText(ct.durationHours)],["Rigidité",ct.rigidity],["Structure",fmt(ct.structure)+" unités"],["Poids",ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus"]].forEach(function(v){
+      [["Rang",ct.rang===null?"À définir":fmt(ct.rang)],["Durée totale",durationText(ct.durationHours)],["Rigidité",ct.rigidity],["Structure",fmt(ct.structure)+" unités"],["Poids",ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus"]].forEach(function(v){
         var r=add(craftFigures,"div","oa-craft-summary-row");add(r,"span","",v[0]);add(r,"strong","",v[1]);
       });
       if(!ct.complete)add(craftFigures,"small","oa-muted","Poids incomplet : masses ou quantités à renseigner.");
       {var br=add(craftFigures,"div","oa-craft-summary-row");add(br,"span","","Points libres restants");add(br,"strong","",fmt(pp.free-pp.spent));if(pp.earned){var er=add(craftFigures,"div","oa-craft-summary-row oa-recovered-points");add(er,"span","","Points gagnés par les malus");add(er,"strong","","+"+fmt(pp.earned));}Object.entries(pp.values).forEach(function(e){var pr=propertyMap[e[0]],r=add(craftFigures,"div","oa-craft-summary-row "+(e[1]<0?"oa-property-negative":"oa-property-positive"));add(r,"span","",pr.label);add(r,"strong","",propertyValue(pr,e[1]));});}
       stockList.replaceChildren();
       ct.items.forEach(function(r){
-        var line=add(stockList,"div","oa-stock-row"+(r.missing?" oa-unfilled":""));add(line,"span","",r.name+(r.qualite!==undefined?" (Q"+r.qualite+")":""));add(line,"strong","",r.quantity===null?"?":"×"+fmt(r.quantity));
+        var line=add(stockList,"div","oa-stock-row"+(r.missing?" oa-unfilled":""));add(line,"span","",r.name+(r.qualite!==undefined?" (Q"+(r.qualite>0?"+":"")+r.qualite+")":""));add(line,"strong","",r.quantity===null?"?":"×"+fmt(r.quantity));
       });
       exportBtn.textContent=ct.complete?"Exporter le vêtement (JSON)":"Exporter le brouillon (JSON)";
       save();
