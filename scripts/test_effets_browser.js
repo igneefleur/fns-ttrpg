@@ -75,7 +75,7 @@ const server=http.createServer((req,res)=> {
   await advance(60);assert.equal(await frame.evaluate(()=>Owd.__calculs.effetAlerte()),0);
   assert.equal(await frame.evaluate(()=>Owd.__calculs.defenseTotaux('eclair',null,true).reduction),20);
   await add('Réduction du coût en mana');assert.equal(await frame.evaluate(()=>Owd.effets.cout('pm',20)),17);
-  await add('Résistance aux altérations augmentée');assert.equal(await frame.evaluate(()=>Owd.effets.accumulation(9)),3);
+  await add('Résistance aux altérations augmentée');assert.equal(await frame.evaluate(()=>Owd.effets.accumulation(9)),2);assert.equal(await frame.evaluate(()=>Owd.effets.accumulation(5)),0);assert.equal(await frame.evaluate(()=>Owd.effets.resistanceAlterations()),7);
   await replace(s=>{s.capsLeviers.max=s.capsLeviers.max||{};s.capsLeviers.max.force=s.capsLeviers.max.force||{};s.capsLeviers.max.force.pm=100;s.etat.pm=100;});
   await sheet.getByLabel('Coût en ressource avant effets').fill('+20');
   await sheet.getByRole('button',{name:'Consommer PM',exact:true}).click();assert.equal((await state()).etat.pm,83);
