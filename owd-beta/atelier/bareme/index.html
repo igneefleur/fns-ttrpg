@@ -55,13 +55,13 @@
     
       <link rel="stylesheet" href="../../stylesheets/cartes.css?v=24">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=33">
+      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=36">
     
       <link rel="stylesheet" href="../../stylesheets/owd-nouvelle-boutique.css?v=30">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-fiche.css?v=380">
+      <link rel="stylesheet" href="../../stylesheets/owd-fiche.css?v=382">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-des3d.css?v=380">
+      <link rel="stylesheet" href="../../stylesheets/owd-des3d.css?v=382">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -986,7 +986,7 @@
 
 
 <h1 id="bareme-des-vetements">Barème des vêtements</h1>
-<p>Les quantités et compatibilités ci-dessous concernent les vêtements. Les propriétés sont calculées indépendamment sur chaque emplacement.</p>
+<p>Les quantités et compatibilités ci-dessous concernent les vêtements, sous-vêtements et survêtements. Les propriétés sont calculées indépendamment sur chaque emplacement.</p>
 <h2 id="rang">Rang</h2>
 <ul>
 <li>Le rang d'obtention d'une matière première repose sur sa rareté. Son minimum est 0.</li>
@@ -1146,9 +1146,10 @@
 <li><strong>Seul le jet de fabrication</strong> fournit des points de base : points = valeur du jet ×10. Les unités de structure ne donnent plus de points génériques.</li>
 <li>Les affinités ne donnent aucun bonus de propriété automatique. Elles réduisent le coût marginal de chaque niveau choisi, avec un minimum de zéro point : un niveau N coûte au passage max(0, 100 × N − affinité cumulée).</li>
 <li>La qualité va de −10 à +10 ; Q0 est la qualité standard. L'affinité effective d'une unité est <strong>affinité naturelle × (10 + qualité)</strong>. Le facteur 10 évite les décimales ; chaque niveau de qualité vaut 10 % de la valeur naturelle, sans capitalisation.</li>
-<li>Les affinités effectives des unités de structure s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires n'ajoutent pas de points ni d'affinités.</li>
-<li>Chaque niveau négatif d'une propriété apporte provisoirement <strong>100 points</strong>, sans réduction liée aux affinités ni augmentation par palier. Remonter d'un niveau négatif vers zéro coûte 100 points. Une même propriété utilise une valeur signée unique.</li>
-<li>Les points ne sont pas transférables entre emplacements. Les valeurs des propriétés sont additionnées sur l'objet. Perte signifie réduction de la perte ; Gain signifie augmentation du gain.</li>
+<li>Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n'ajoutent pas encore de points ni d'affinités.</li>
+<li>Le barème négatif reste de <strong>100 points</strong> par niveau, sans affinité ni progression du coût. Une propriété conserve une seule allocation signée.</li>
+<li>Les points sont attribués ou retirés exclusivement par tranches de <strong>10</strong>. Le niveau positif est le plus haut niveau dont le coût cumulé est inférieur ou égal aux points investis. L'excédent reste investi : un seuil de 89 coûte au moins 90 points, sans arrondi de l'affinité. Une allocation négative rapporte les points correspondants ; le niveau négatif vaut l'arrondi inférieur de l'allocation divisée par 100 (par exemple −10 points impose déjà un niveau −1).</li>
+<li>Les points ne sont pas transférables entre emplacements. Les niveaux sont additionnés sur l'objet, puis convertis en valeur réelle. Perte signifie réduction de la perte ; Gain signifie augmentation du gain.</li>
 </ul>
 <h3 id="affinites-naturelles-des-etoffes">Affinités naturelles des étoffes</h3>
 <table>
@@ -1351,199 +1352,268 @@
 <tr>
 <th>Propriété</th>
 <th>Unité</th>
+<th style="text-align: right;">Valeur par niveau</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Protection physique</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Protection feu</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Protection froid</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Protection éclair</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Protection décomposition</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Protection éthéré</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Protection brut</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Résistance physique</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Résistance feu</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Résistance froid</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Résistance éclair</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Résistance décomposition</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Résistance éthéré</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Résistance brut</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Puissance physique</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Puissance feu</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Puissance froid</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Puissance éclair</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Puissance décomposition</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Puissance éthéré</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Puissance brut</td>
 <td>pt</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Amplification physique</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Amplification feu</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Amplification froid</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Amplification éclair</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Amplification décomposition</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Amplification éthéré</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Amplification brut</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Perte PV</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Perte PE</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Perte PM</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Perte PI</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Perte PS</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Perte PH</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Perte PR</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Gain PV</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Gain PE</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Gain PM</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Gain PI</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Gain PS</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Gain PH</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Gain PR</td>
 <td>%</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Défense chaud</td>
 <td>°C</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Défense froid</td>
 <td>°C</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Vitesse</td>
 <td>pas</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Récupération d'action</td>
 <td>DA</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Poches</td>
 <td>L</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Accès rapides</td>
+<td>emplacement</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Accroches</td>
+<td>emplacement</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Résistance aux altérations</td>
+<td>pt</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Amplification des altérations</td>
+<td>pt</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>
+<p>La résistance aux altérations retire des points de chaque apport de cumul ; l'amplification en ajoute à l'apport émis. Le cumul reçu est borné à zéro. Un effet est appliqué lorsque son propre seuil est atteint. Aucun de ces deux modificateurs ne s'applique en pourcentage.</p>
 <h2 id="fabrication">Fabrication</h2>
 <p>Le vêtement comporte une seule structure. Le nombre de slots de structure est la somme des unités des emplacements couverts (20 pour le corps entier). Chaque emplacement dispose de ses propres cases de structure. Chaque case de structure accepte les matériaux compatibles avec la technique choisie. On peut mélanger les catégories compatibles et différentes qualités. En tricotage, la structure utilise les mêmes fils que la couture. Les quantités de structure du tableau restent identiques à titre provisoire.</p>
 <h3 id="quantites-de-structure">Quantités de structure</h3>
@@ -1593,6 +1663,46 @@
 </tr>
 </tbody>
 </table>
+<p>Les sous-vêtements reprennent exactement les quantités anatomiques ci-dessus, sans semelle.</p>
+<p>Les survêtements disposent de leurs neuf emplacements d'équipement propres ; chaque emplacement possède un jet, deux cases de technique et ses garnitures, comme pour les vêtements. Le barème provisoire suit les équivalences anatomiques : le corps du manteau regroupe le torse, les deux bras, le bassin et les deux jambes ; le dos utilise la quantité du torse.</p>
+<table>
+<thead>
+<tr>
+<th>Emplacement de survêtement</th>
+<th style="text-align: right;">Unités</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cou</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Corps</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Torse</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Dos</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Bassin</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Bras</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Jambe</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
 <p>Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les masses des peaux restent à définir ; le fil pèse 0,1 kg par unité.</p>
 <h3 id="rigidite">Rigidité</h3>
 <p><strong>Souple</strong> : facilement pliable ; <strong>Ferme</strong> : pliable avec une certaine résistance.</p>
@@ -1603,6 +1713,8 @@
 <th>Technique</th>
 <th>Structure</th>
 <th>Composant secondaire</th>
+<th>Emplacement 1</th>
+<th>Emplacement 2</th>
 <th>Outil</th>
 <th>Lieu</th>
 </tr>
@@ -1612,6 +1724,8 @@
 <td>Couture</td>
 <td>Tissus, Peaux</td>
 <td>Fils</td>
+<td>Fils</td>
+<td>Structure</td>
 <td>Aiguille</td>
 <td></td>
 </tr>
@@ -1619,6 +1733,8 @@
 <td>Laçage</td>
 <td>Tissus, Peaux, Plaques</td>
 <td>Lacets</td>
+<td>Lacets</td>
+<td>Anneaux</td>
 <td>Passe-lacet</td>
 <td></td>
 </tr>
@@ -1626,6 +1742,8 @@
 <td>Tricotage</td>
 <td>Fils</td>
 <td></td>
+<td>Structure</td>
+<td>Structure</td>
 <td>Broches</td>
 <td></td>
 </tr>
@@ -1633,6 +1751,8 @@
 <td>Feutrage</td>
 <td>Fibres</td>
 <td></td>
+<td>Structure</td>
+<td>Structure</td>
 <td>Natte</td>
 <td></td>
 </tr>
@@ -1640,6 +1760,8 @@
 <td>Tressage</td>
 <td>Tiges, Lacets, Fils</td>
 <td></td>
+<td>Structure</td>
+<td>Structure</td>
 <td></td>
 <td></td>
 </tr>
@@ -1647,6 +1769,8 @@
 <td>Rivetage</td>
 <td>Peaux, Plaques</td>
 <td>Clous</td>
+<td>Clous</td>
+<td>Anneaux</td>
 <td>Bouterolle</td>
 <td></td>
 </tr>
@@ -1654,6 +1778,8 @@
 <td>Maillage</td>
 <td>Anneaux</td>
 <td></td>
+<td>Structure</td>
+<td>Structure</td>
 <td>Pince</td>
 <td></td>
 </tr>
@@ -1661,6 +1787,8 @@
 <td>Sculpture</td>
 <td>Blocs, Os, Cornes</td>
 <td></td>
+<td>Structure</td>
+<td>Garnitures</td>
 <td>Ciseau</td>
 <td></td>
 </tr>
@@ -1668,6 +1796,8 @@
 <td>Forgeage</td>
 <td>Plaques</td>
 <td></td>
+<td>Structure</td>
+<td>Structure</td>
 <td>Marteau</td>
 <td>Forge</td>
 </tr>
@@ -1675,6 +1805,8 @@
 <td>Coulage</td>
 <td>Lingots</td>
 <td>Moules</td>
+<td>Moules</td>
+<td>Garnitures</td>
 <td>Creuset</td>
 <td>Fonderie</td>
 </tr>
@@ -1682,6 +1814,8 @@
 <td>Moulage</td>
 <td>Argiles, Résines, Peaux</td>
 <td>Matrices</td>
+<td>Matrices</td>
+<td>Structure</td>
 <td>Spatule</td>
 <td></td>
 </tr>
@@ -1689,15 +1823,17 @@
 <td>Collage</td>
 <td>Tissus, Peaux, Plaques</td>
 <td>Colles</td>
+<td>Colles</td>
+<td>Structure</td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Une case de technique par emplacement est réservée à chaque type de composant secondaire requis.</p>
-<p>Les cases de chaque emplacement sont organisées en <strong>Structure</strong>, <strong>Technique</strong> et <strong>Accessoires</strong>. Le nombre de cases de technique est celui des types de composants secondaires requis (0 ou 1). Le nombre de cases d'accessoires est <strong>structure - technique + 1</strong>, au minimum zéro. Les accessoires sont facultatifs et leurs objets et effets restent à définir ; les cases vides ne comptent ni dans le poids ni dans l'état de fabrication.</p>
+<p>Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Les deux emplacements de technique comprennent les composants secondaires requis et, selon la technique, des emplacements supplémentaires de structure, d’anneaux ou de garniture. Aucun bonus multiplicatif propre à une technique n’est appliqué.</p>
+<p>Les cases de chaque emplacement sont organisées en <strong>Structure</strong>, <strong>Technique</strong> et <strong>Garnitures</strong>. Au nombre de cases de structure de base s'ajoutent exactement deux cases de technique spécifiques. Chaque unité de structure de base donne une case de garniture. Les composants secondaires requis restent nécessaires ; les autres cases de technique et de garniture sont facultatives. Les matériaux de structure supplémentaires occupés ajoutent leur masse et leurs affinités ; les garnitures et autres composants n'ont pas encore d'affinités propres. Aucun emplacement « Poche » n'existe.</p>
 <p>Les douze techniques sont sélectionnables. Les outils nommés sont référencés dans la boutique ; leurs caractéristiques, leur fabrication et leurs visuels restent à définir lorsqu'ils ne sont pas encore validés. Les familles de structure et de composants secondaires sans article restent accessibles mais vides.</p>
-<p>Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.</p>
+<p>Uniquement pour les vêtements (pas les sous-vêtements), chaque pied couvert peut recevoir une semelle facultative, ferme ou rigide, avec toutes les techniques. Sans semelle, un vêtement de pied peut rester souple. Le poids final comprend les matériaux, composants et semelles effectivement utilisés. La rigidité finale est celle de la structure ou de la semelle utilisée la plus rigide.</p>
 <h3 id="duree-de-fabrication">Durée de fabrication</h3>
 <table>
 <thead>
@@ -1824,25 +1960,25 @@
       
         <script src="../../javascripts/night.js"></script>
       
-        <script src="../../javascripts/owd-migrations.js?v=380"></script>
+        <script src="../../javascripts/owd-migrations.js?v=382"></script>
       
-        <script src="../../javascripts/owd-mods.js?v=380"></script>
+        <script src="../../javascripts/owd-mods.js?v=382"></script>
       
-        <script src="../../javascripts/owd-des3d.js?v=380"></script>
+        <script src="../../javascripts/owd-des3d.js?v=382"></script>
       
-        <script src="../../javascripts/owd-sync.js?v=380"></script>
+        <script src="../../javascripts/owd-sync.js?v=382"></script>
       
-        <script src="../../javascripts/owd-meteo.js?v=380"></script>
+        <script src="../../javascripts/owd-meteo.js?v=382"></script>
       
-        <script src="../../javascripts/owd-monde-data.js?v=380"></script>
+        <script src="../../javascripts/owd-monde-data.js?v=382"></script>
       
-        <script src="../../javascripts/owd-inventaire-data.js?v=380"></script>
+        <script src="../../javascripts/owd-inventaire-data.js?v=382"></script>
       
-        <script src="../../javascripts/owd-fiche.js?v=381"></script>
+        <script src="../../javascripts/owd-fiche.js?v=382"></script>
       
-        <script src="../../javascripts/owd-atelier.js?v=34"></script>
+        <script src="../../javascripts/owd-atelier.js?v=36"></script>
       
-        <script src="../../javascripts/owd-nouvelle-boutique.js?v=34"></script>
+        <script src="../../javascripts/owd-nouvelle-boutique.js?v=35"></script>
       
         <script src="../../javascripts/copybtn.js"></script>
       

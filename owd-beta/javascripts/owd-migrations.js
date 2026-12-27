@@ -1727,6 +1727,27 @@
     }
   });
 
+  OwdMigr.ajouter({schema:28,
+    titre:"Altérations par cumul de points",
+    notes:"Les anciennes résistances aux altérations en pourcentage deviennent des points, divisées par dix avec arrondi inférieur. Les anciens nombres sont conservés pour une éventuelle rétrogradation.",
+    monter:function(s,ctx){
+      var origin={},restored=ctx.reprendre("alterations-schema28-retour")||{};
+      (s.inv&&s.inv.objets||[]).forEach(function(o,i){if(!o||!o.stats||!Object.prototype.hasOwnProperty.call(o.stats,"alterations"))return;
+        var k=o.ref||"index:"+i,v=Number(o.stats.alterations);if(!isFinite(v))return;
+        var point=restored[k]&&restored[k].ancien===v?restored[k].points:Math.floor(v/10);
+        if(point*10!==v)origin[k]={ancien:v,points:point};o.stats.alterations=point;
+      });if(Object.keys(origin).length)ctx.grenier("alterations-schema28-origine",origin);return s;
+    },
+    descendre:function(s,ctx){
+      var origin=ctx.reprendre("alterations-schema28-origine")||{},retour={};
+      (s.inv&&s.inv.objets||[]).forEach(function(o,i){if(!o||!o.stats||!Object.prototype.hasOwnProperty.call(o.stats,"alterations"))return;
+        var k=o.ref||"index:"+i,v=Number(o.stats.alterations);if(!isFinite(v))return;
+        var ancien=origin[k]&&origin[k].points===v?origin[k].ancien:v*10;o.stats.alterations=ancien;
+        if(Math.floor(ancien/10)!==v)retour[k]={ancien:ancien,points:v};
+      });if(Object.keys(retour).length)ctx.grenier("alterations-schema28-retour",retour);return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));
