@@ -63,10 +63,10 @@
     add('effondrement',[caps.effondrement,causes,effSpecifiques(),tauxMaximumEffondrement('pv'),tauxMaximumEffondrement('pe')]);
     add('mouvement',[effetBonus('pas'),effetBonus('vitesse'),effSpecifiques().pas]);
     add('recuperation',recupListeModule().map(function(x){return [x,recupEtatVueModule(x)];}));
-    add('desaction',caps.desAction);
+    add('desaction',[caps.desAction,effetBonus('recuperationAction'),effetBonus('recuperationActionDA')]);
     add('comps',(state.comps||[]).map(function(c){return [compBonus(c),compDes(c),compXp(c)];}));
     var weapons=(state.inv.objets||[]).filter(function(o){return o.arme;}),combat=[state.combatOptions,state.combatModifiers,state.combatAffichage];
-    add('attaque',[weapons,combat,caracs,(state.inv.objets||[]).filter(function(o){return o.munition;}),combatTypes().map(function(t){return effetBonus('degats',t);}),effetBonus('attaque'),effetBonus('paradeAdverse'),effetsSources().filter(function(x){return !!x.d.ops.impregnation;})]);
+    add('attaque',[weapons,combat,caracs,(state.inv.objets||[]).filter(function(o){return o.munition;}),combatTypes().map(function(t){return [effetBonus('degats',t),effetBonus('puissance',t)];}),effetBonus('attaque'),effetBonus('paradeAdverse'),effetsSources().filter(function(x){return !!x.d.ops.impregnation;})]);
     add('defense',[weapons,combat,effetBonus('parade'),weapons.map(function(o){return (o.arme.modsParade||[]).map(function(k){return caracs[k];});}),combatTypes().map(function(t){return defenseTotaux(t,null,false);})]);
     add('effets',effetsSources());
     if(window.__owdJournal)add('journal',window.__owdJournal().ops.map(function(o){return o.id;}));

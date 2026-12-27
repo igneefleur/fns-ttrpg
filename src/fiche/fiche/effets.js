@@ -115,8 +115,11 @@
     });
   }
   function recuperationActionFinTour() {
-    return Math.trunc(effetBonus("recuperationAction") / 10) + (effetBonus("finTour") > 0 ? 1 : 0);
+    return Math.trunc(effetBonus("recuperationAction") / 10) + Math.floor(effetBonus("recuperationActionDA")) + (effetBonus("finTour") > 0 ? 1 : 0);
   }
+  // Le cumul est une quantité de points, pas un taux. L'appelant transmet le bonus de la source au destinataire, ou lui transmet directement le cumul émis.
+  function cumulAlterationEmis(points){return Math.max(0,Math.floor(num(points,0)+effetBonus("amplificationAlterations")));}
+  function cumulAlterationRecu(points,amplification){return Math.max(0,Math.floor(num(points,0)+num(amplification,0)-effetBonus("alterations")));}
   function effetFinTour() {
     var n = recuperationActionFinTour();
     for (var i=0;i<desAction() && n;i++) {

@@ -27,10 +27,10 @@
       var n=Number(r[1]);if(!key||!Number.isSafeInteger(n)||n<=0)throw Error("Quantité de structure invalide.");
       quantities[key]=n;
     });
-    find("Technique|Structure|Composant secondaire|Outil|Lieu").forEach(function(r){
-      var id=slug(r[0]),structure=r[1].split(",").map(function(v){return v.trim();}),components=!r[2]||r[2]==="—"?[]:r[2].split(",").map(function(v){return v.trim();}),tool=r[3]||"",place=r[4]||"";
-      if(!techniqueRules[id]||structure.join("|")!==techniqueRules[id].structure.join("|")||components.join("|")!==assemblyCategories[id].join("|")||tool!==techniqueRules[id].tool||place!==techniqueRules[id].place||techniques[id])throw Error("Technique incohérente : "+r[0]);
-      techniques[id]={id:id,label:r[0],structure:structure,components:components,tool:tool,place:place};
+    find("Technique|Structure|Composant secondaire|Emplacement 1|Emplacement 2|Outil|Lieu").forEach(function(r){
+      var id=slug(r[0]),structure=r[1].split(",").map(function(v){return v.trim();}),components=!r[2]||r[2]==="—"?[]:r[2].split(",").map(function(v){return v.trim();}),slots=[r[3],r[4]],tool=r[5]||"",place=r[6]||"";
+      if(!techniqueRules[id]||structure.join("|")!==techniqueRules[id].structure.join("|")||components.join("|")!==assemblyCategories[id].join("|")||slots.join("|")!==techniqueSlots[id].join("|")||tool!==techniqueRules[id].tool||place!==techniqueRules[id].place||techniques[id])throw Error("Technique incohérente : "+r[0]);
+      techniques[id]={id:id,label:r[0],structure:structure,components:components,slots:slots,tool:tool,place:place};
     });
     find("Technique|Heures par unité").forEach(function(r){
       var id=slug(r[0]),hours=Number(r[1]);
@@ -43,7 +43,7 @@
 
   }
   function textValue(s,fallback) { return typeof s==="string"?s.slice(0,120):fallback; }
-  var properties=[{"id":"protection_physique","label":"Protection physique","unit":"pt","group":"Protection"},{"id":"protection_feu","label":"Protection feu","unit":"pt","group":"Protection"},{"id":"protection_froid","label":"Protection froid","unit":"pt","group":"Protection"},{"id":"protection_eclair","label":"Protection éclair","unit":"pt","group":"Protection"},{"id":"protection_decomposition","label":"Protection décomposition","unit":"pt","group":"Protection"},{"id":"protection_ethere","label":"Protection éthéré","unit":"pt","group":"Protection"},{"id":"protection_brut","label":"Protection brut","unit":"pt","group":"Protection"},{"id":"resistance_physique","label":"Résistance physique","unit":"%","group":"Résistance"},{"id":"resistance_feu","label":"Résistance feu","unit":"%","group":"Résistance"},{"id":"resistance_froid","label":"Résistance froid","unit":"%","group":"Résistance"},{"id":"resistance_eclair","label":"Résistance éclair","unit":"%","group":"Résistance"},{"id":"resistance_decomposition","label":"Résistance décomposition","unit":"%","group":"Résistance"},{"id":"resistance_ethere","label":"Résistance éthéré","unit":"%","group":"Résistance"},{"id":"resistance_brut","label":"Résistance brut","unit":"%","group":"Résistance"},{"id":"puissance_physique","label":"Puissance physique","unit":"pt","group":"Puissance"},{"id":"puissance_feu","label":"Puissance feu","unit":"pt","group":"Puissance"},{"id":"puissance_froid","label":"Puissance froid","unit":"pt","group":"Puissance"},{"id":"puissance_eclair","label":"Puissance éclair","unit":"pt","group":"Puissance"},{"id":"puissance_decomposition","label":"Puissance décomposition","unit":"pt","group":"Puissance"},{"id":"puissance_ethere","label":"Puissance éthéré","unit":"pt","group":"Puissance"},{"id":"puissance_brut","label":"Puissance brut","unit":"pt","group":"Puissance"},{"id":"amplification_physique","label":"Amplification physique","unit":"%","group":"Amplification"},{"id":"amplification_feu","label":"Amplification feu","unit":"%","group":"Amplification"},{"id":"amplification_froid","label":"Amplification froid","unit":"%","group":"Amplification"},{"id":"amplification_eclair","label":"Amplification éclair","unit":"%","group":"Amplification"},{"id":"amplification_decomposition","label":"Amplification décomposition","unit":"%","group":"Amplification"},{"id":"amplification_ethere","label":"Amplification éthéré","unit":"%","group":"Amplification"},{"id":"amplification_brut","label":"Amplification brut","unit":"%","group":"Amplification"},{"id":"perte_pv","label":"Perte PV","unit":"%","group":"Perte"},{"id":"perte_pe","label":"Perte PE","unit":"%","group":"Perte"},{"id":"perte_pm","label":"Perte PM","unit":"%","group":"Perte"},{"id":"perte_pi","label":"Perte PI","unit":"%","group":"Perte"},{"id":"perte_ps","label":"Perte PS","unit":"%","group":"Perte"},{"id":"perte_ph","label":"Perte PH","unit":"%","group":"Perte"},{"id":"perte_pr","label":"Perte PR","unit":"%","group":"Perte"},{"id":"gain_pv","label":"Gain PV","unit":"%","group":"Gain"},{"id":"gain_pe","label":"Gain PE","unit":"%","group":"Gain"},{"id":"gain_pm","label":"Gain PM","unit":"%","group":"Gain"},{"id":"gain_pi","label":"Gain PI","unit":"%","group":"Gain"},{"id":"gain_ps","label":"Gain PS","unit":"%","group":"Gain"},{"id":"gain_ph","label":"Gain PH","unit":"%","group":"Gain"},{"id":"gain_pr","label":"Gain PR","unit":"%","group":"Gain"},{"id":"defense_chaud","label":"Défense chaud","unit":"°C","group":"Défense"},{"id":"defense_froid","label":"Défense froid","unit":"°C","group":"Défense"},{"id":"vitesse","label":"Vitesse","unit":"pas","group":"Vitesse"},{"id":"recuperation_d_action","label":"Récupération d'action","unit":"DA","group":"Récupération"},{"id":"poches","label":"Poches","unit":"L","group":"Poches"}];
+  var properties=[{"id":"protection_physique","label":"Protection physique","unit":"pt","group":"Protection","step":5},{"id":"protection_feu","label":"Protection feu","unit":"pt","group":"Protection","step":5},{"id":"protection_froid","label":"Protection froid","unit":"pt","group":"Protection","step":5},{"id":"protection_eclair","label":"Protection éclair","unit":"pt","group":"Protection","step":5},{"id":"protection_decomposition","label":"Protection décomposition","unit":"pt","group":"Protection","step":5},{"id":"protection_ethere","label":"Protection éthéré","unit":"pt","group":"Protection","step":5},{"id":"protection_brut","label":"Protection brut","unit":"pt","group":"Protection","step":5},{"id":"resistance_physique","label":"Résistance physique","unit":"%","group":"Résistance"},{"id":"resistance_feu","label":"Résistance feu","unit":"%","group":"Résistance"},{"id":"resistance_froid","label":"Résistance froid","unit":"%","group":"Résistance"},{"id":"resistance_eclair","label":"Résistance éclair","unit":"%","group":"Résistance"},{"id":"resistance_decomposition","label":"Résistance décomposition","unit":"%","group":"Résistance"},{"id":"resistance_ethere","label":"Résistance éthéré","unit":"%","group":"Résistance"},{"id":"resistance_brut","label":"Résistance brut","unit":"%","group":"Résistance"},{"id":"puissance_physique","label":"Puissance physique","unit":"pt","group":"Puissance","step":5},{"id":"puissance_feu","label":"Puissance feu","unit":"pt","group":"Puissance","step":5},{"id":"puissance_froid","label":"Puissance froid","unit":"pt","group":"Puissance","step":5},{"id":"puissance_eclair","label":"Puissance éclair","unit":"pt","group":"Puissance","step":5},{"id":"puissance_decomposition","label":"Puissance décomposition","unit":"pt","group":"Puissance","step":5},{"id":"puissance_ethere","label":"Puissance éthéré","unit":"pt","group":"Puissance","step":5},{"id":"puissance_brut","label":"Puissance brut","unit":"pt","group":"Puissance","step":5},{"id":"amplification_physique","label":"Amplification physique","unit":"%","group":"Amplification"},{"id":"amplification_feu","label":"Amplification feu","unit":"%","group":"Amplification"},{"id":"amplification_froid","label":"Amplification froid","unit":"%","group":"Amplification"},{"id":"amplification_eclair","label":"Amplification éclair","unit":"%","group":"Amplification"},{"id":"amplification_decomposition","label":"Amplification décomposition","unit":"%","group":"Amplification"},{"id":"amplification_ethere","label":"Amplification éthéré","unit":"%","group":"Amplification"},{"id":"amplification_brut","label":"Amplification brut","unit":"%","group":"Amplification"},{"id":"perte_pv","label":"Perte PV","unit":"%","group":"Perte"},{"id":"perte_pe","label":"Perte PE","unit":"%","group":"Perte"},{"id":"perte_pm","label":"Perte PM","unit":"%","group":"Perte"},{"id":"perte_pi","label":"Perte PI","unit":"%","group":"Perte"},{"id":"perte_ps","label":"Perte PS","unit":"%","group":"Perte"},{"id":"perte_ph","label":"Perte PH","unit":"%","group":"Perte"},{"id":"perte_pr","label":"Perte PR","unit":"%","group":"Perte"},{"id":"gain_pv","label":"Gain PV","unit":"%","group":"Gain"},{"id":"gain_pe","label":"Gain PE","unit":"%","group":"Gain"},{"id":"gain_pm","label":"Gain PM","unit":"%","group":"Gain"},{"id":"gain_pi","label":"Gain PI","unit":"%","group":"Gain"},{"id":"gain_ps","label":"Gain PS","unit":"%","group":"Gain"},{"id":"gain_ph","label":"Gain PH","unit":"%","group":"Gain"},{"id":"gain_pr","label":"Gain PR","unit":"%","group":"Gain"},{"id":"defense_chaud","label":"Défense chaud","unit":"°C","group":"Défense"},{"id":"defense_froid","label":"Défense froid","unit":"°C","group":"Défense"},{"id":"vitesse","label":"Vitesse","unit":"pas","group":"Vitesse"},{"id":"recuperation_d_action","label":"Récupération d'action","unit":"DA","group":"Récupération"},{"id":"poches","label":"Poches","unit":"L","group":"Poches","step":5},{"id":"acces_rapides","label":"Accès rapides","unit":"emplacement","group":"Utilitaire"},{"id":"accroches","label":"Accroches","unit":"emplacement","group":"Utilitaire"},{"id":"resistance_alterations","label":"Résistance aux altérations","unit":"pt","group":"Altérations"},{"id":"amplification_alterations","label":"Amplification des altérations","unit":"pt","group":"Altérations"}];
   var propertyMap=Object.fromEntries(properties.map(function(p){return [p.id,p];}));
   function integer(v,max){return Math.max(0,Math.min(max,Math.floor(Number(v)||0)));}
   var maximumPropertyLevel=1e7,negativeLevelPoints=100;
@@ -63,22 +63,30 @@
     return 50*(level*(level+1)-zero*(zero+1))-affinity*(level-zero);
   }
   function affordableLevel(points,n,affinity){var low=0,high=1;while(high<1e7&&propertyCost(high,n,affinity)<=points)high=Math.min(high*2,1e7);if(propertyCost(high,n,affinity)<=points)return high;while(low+1<high){var mid=Math.floor((low+high)/2);if(propertyCost(mid,n,affinity)<=points)low=mid;else high=mid;}return low;}
-  function slotBudget(craft,zone,n,jet){
-    var base=10*integer(jet===undefined?zone.jet:jet,1e7),affinities={},rows={},used=0,unknown=0,earned=0,requested={};
-    // Le jet fournit les points ; la structure fournit uniquement les affinités.
-    (zone.materials||[]).slice(0,n).forEach(function(id,i){
-      var mat=craft.catalogue[id];if(!mat)return;if(mat.affinites===null||mat.affinites===undefined)unknown++;
-      Object.entries(effectiveAffinities(mat,(zone.qualities||[])[i])).forEach(function(e){if(e[1]>0)affinities[e[0]]=integer((affinities[e[0]]||0)+e[1],1e9);});
-    });
-    // Tous les malus alimentent le budget avant l'achat des bonus, quel que soit leur ordre.
-    properties.forEach(function(prop){var lvl=signedLevel((zone.allocations||{})[prop.id]);requested[prop.id]=lvl;if(lvl<0)earned-=propertyCost(lvl,n,0);});
-    var free=base+earned;
-    properties.forEach(function(prop){var id=prop.id,affinity=affinities[id]||0,wanted=requested[id],lvl=wanted<0?wanted:Math.min(wanted,affordableLevel(free-used,n,affinity)),spent=propertyCost(lvl,n,affinity);if(spent>0)used+=spent;
-      rows[id]={id:id,level:lvl,extra:lvl,affinity:affinity,spent:spent,next:lvl<maximumPropertyLevel?propertyCost(lvl+1,n,affinity)-spent:Infinity,previous:lvl>-maximumPropertyLevel?propertyCost(lvl-1,n,affinity)-spent:Infinity};
-    });return {base:base,earned:earned,free:free,used:used,remaining:free-used,affinities:affinities,rows:rows,unknown:unknown};
+  // Les allocations sont des points signés, toujours par tranches de dix.
+  function allocatedPoints(v){var q=Number(v)||0;return Math.sign(q)*Math.min(maximumPropertyLevel*negativeLevelPoints,Math.floor(Math.abs(q)/10)*10);}
+  function propertyAmount(prop,level){return (prop.group==="Perte"?-level:level)*(prop.step||1);}
+  function structureAffinities(craft,zone,n){var affinities={},unknown=0;
+    function collect(values,qualities){(values||[]).forEach(function(id,i){var mat=craft.catalogue[id];if(!mat)return;if(mat.affinites==null)unknown++;
+      Object.entries(effectiveAffinities(mat,(qualities||[])[i])).forEach(function(e){if(e[1]>0)affinities[e[0]]=integer((affinities[e[0]]||0)+e[1],1e9);});});}
+    collect((zone.materials||[]).slice(0,n),zone.qualities);
+    var t=zone.bonus&&zone.bonus[zone.technique];if(t)collect(t.values.Structure,t.qualities.Structure);
+    return {affinities:affinities,unknown:unknown};
   }
-  function normalizeAllocations(craft,zone,n,jet){var b=slotBudget(craft,zone,n,jet);zone.allocations=Object.fromEntries(Object.values(b.rows).filter(function(r){return r.extra!==0;}).map(function(r){return [r.id,r.extra];}));return b;}
-  function totalsProperties(craft,slots,state){var total={},free=0,spent=0,earned=0,bySlot={};slots.forEach(function(key){var z=state.structure.bySlot[key],b=normalizeAllocations(craft,z,craft.quantities[zoneOf(key)]);bySlot[key]=b;free+=b.free;spent+=b.used;earned+=b.earned;Object.values(b.rows).forEach(function(r){if(r.level)total[r.id]=(total[r.id]||0)+r.level;});});Object.keys(total).forEach(function(id){if(!total[id])delete total[id];});return {values:total,free:free,spent:spent,earned:earned,bySlot:bySlot};}
+  function migratePoints(craft,zone,n){if(zone.allocationUnit==="points")return;var affinities=structureAffinities(craft,zone,n).affinities,old=zone.allocations||{};
+    zone.allocations=Object.fromEntries(properties.filter(function(p){return signedLevel(old[p.id])!==0;}).map(function(p){var lvl=signedLevel(old[p.id]),cost=propertyCost(lvl,n,affinities[p.id]||0);return [p.id,lvl<0?cost:Math.max(10,Math.ceil(cost/10)*10)];}));zone.allocationUnit="points";
+  }
+  function slotBudget(craft,zone,n,jet){
+    var base=10*integer(jet===undefined?zone.jet:jet,1e7),facts=structureAffinities(craft,zone,n),affinities=facts.affinities,rows={},used=0,earned=0,requested={};
+    properties.forEach(function(prop){var points=allocatedPoints((zone.allocations||{})[prop.id]);requested[prop.id]=points;if(points<0)earned-=points;});
+    var free=base+earned;
+    properties.forEach(function(prop){var id=prop.id,affinity=affinities[id]||0,wanted=requested[id],points=wanted<0?wanted:Math.min(wanted,free-used),level=points<0?Math.floor(points/negativeLevelPoints):points>0?affordableLevel(points,n,affinity):0;
+      if(points>0)used+=points;
+      rows[id]={id:id,level:level,extra:points,affinity:affinity,spent:points,threshold:level<0?null:propertyCost(level,n,affinity),nextThreshold:level<0?null:propertyCost(level+1,n,affinity),next:points<maximumPropertyLevel*negativeLevelPoints?10:Infinity,previous:points>-maximumPropertyLevel*negativeLevelPoints?-10:Infinity};
+    });return {base:base,earned:earned,free:free,used:used,remaining:free-used,affinities:affinities,rows:rows,unknown:facts.unknown};
+  }
+  function normalizeAllocations(craft,zone,n,jet){migratePoints(craft,zone,n);var b=slotBudget(craft,zone,n,jet);zone.allocations=Object.fromEntries(Object.values(b.rows).filter(function(r){return r.extra!==0;}).map(function(r){return [r.id,r.extra];}));return b;}
+  function totalsProperties(craft,slots,state){var total={},values={},free=0,spent=0,earned=0,bySlot={};slots.forEach(function(key){var z=state.structure.bySlot[key],b=normalizeAllocations(craft,z,craft.quantities[zoneOf(key)]);bySlot[key]=b;free+=b.free;spent+=b.used;earned+=b.earned;Object.values(b.rows).forEach(function(r){if(r.level)total[r.id]=(total[r.id]||0)+r.level;});});Object.keys(total).forEach(function(id){if(!total[id])delete total[id];else values[id]=propertyAmount(propertyMap[id],total[id]);});return {values:total,effectValues:values,free:free,spent:spent,earned:earned,bySlot:bySlot};}
   function structureUnits(craft,slots){
     return slots.reduce(function(n,s){return n+craft.quantities[zoneOf(s)];},0);
   }
@@ -108,7 +116,11 @@
   };
   var enabledTechniques=Object.keys(techniqueRules);
   var assemblyCategories=Object.fromEntries(enabledTechniques.map(function(id){return [id,techniqueRules[id].components];}));
-  function slotCounts(materials,technique){var n=integer(materials,1e7),t=(assemblyCategories[technique]||[]).length;return {materials:n,technique:t,accessories:Math.max(0,n-t+1)};}
+  var techniqueSlots={"couture":["Fils","Structure"],"lacage":["Lacets","Anneaux"],"tricotage":["Structure","Structure"],"feutrage":["Structure","Structure"],"tressage":["Structure","Structure"],"rivetage":["Clous","Anneaux"],"maillage":["Structure","Structure"],"sculpture":["Structure","Garnitures"],"forgeage":["Structure","Structure"],"coulage":["Moules","Garnitures"],"moulage":["Matrices","Structure"],"collage":["Colles","Structure"]};
+  function bonusCategories(technique){var mandatory=assemblyCategories[technique]||[];return (techniqueSlots[technique]||[]).filter(function(c){return !mandatory.includes(c);});}
+  function bonusMode(technique,category){return category==="Structure"?materialMode(technique):category;}
+  function slotCounts(materials,technique){var n=integer(materials,1e7);return {materials:n,technique:(techniqueSlots[technique]||[]).length,accessories:n};}
+  function normalizeBonus(craft,prior){var out={};enabledTechniques.forEach(function(t){var cats=bonusCategories(t),p=prior&&prior[t]||{},values={},qualities={};Array.from(new Set(cats)).forEach(function(c){var n=cats.filter(function(x){return x===c;}).length;values[c]=Array.from({length:n},function(_,i){return materialRecord(craft,p.values&&p.values[c]&&p.values[c][i],bonusMode(t,c));});qualities[c]=values[c].map(function(v,i){return v?qualityLevel(p.qualities&&p.qualities[c]&&p.qualities[c][i]):0;});});out[t]={values:values,qualities:qualities};});return out;}
   var toolCategories={"couture":["Couture"],"lacage":["Laçage"],"tricotage":["Tricotage","Crochet"],"feutrage":["Feutrage"],"rivetage":["Rivetage"],"maillage":["Maillage"],"sculpture":["Sculpture"],"forgeage":["Forgeage"],"coulage":["Coulage"],"moulage":["Moulage"]};
   function toolRecord(craft,value,technique){var r=craft.catalogue[value];return r&&r.categorieBoutique==='Outils'&&(toolCategories[technique]||[]).includes(r.sousCategorieBoutique)?r:null;}
   function materialMode(technique){return (techniqueRules[technique]||techniqueRules.couture).mode;}
@@ -118,12 +130,12 @@
   function accepts(category,actual){return categoriesFor(category).includes(normalizedCategory(actual));}
   var metalPlateIds=new Set(["fer","acier","zinc","cuivre","plomb","laiton","etain","bronze","argent","or","palladium","electrum"].map(function(m){return "owd:plaques:"+m;}));
   function acceptsRecord(category,record){return !!record&&record.categorieBoutique!=="Outils"&&accepts(category,record.sousCategorieBoutique)&&(category!=="Structure:forgeage"||record.metal===true||metalPlateIds.has(record.id));}
-  var singular={Tissus:"Tissu",Peaux:"Peau",Fils:"Fil",Fibres:"Fibre",Tiges:"Tige",Lacets:"Lacet",Plaques:"Plaque",Anneaux:"Anneaux",Lingots:"Lingot",Blocs:"Bloc",Os:"Os",Cornes:"Corne",Argiles:"Argile","Résines":"Résine",Moules:"Moule",Matrices:"Matrice",Clous:"Clous",Colles:"Colle"};
+  var singular={Tissus:"Tissu",Peaux:"Peau",Fils:"Fil",Fibres:"Fibre",Tiges:"Tige",Lacets:"Lacet",Plaques:"Plaque",Anneaux:"Anneaux",Lingots:"Lingot",Blocs:"Bloc",Os:"Os",Cornes:"Corne",Argiles:"Argile","Résines":"Résine",Moules:"Moule",Matrices:"Matrice",Clous:"Clous",Colles:"Colle",Garnitures:"Garniture"};
   function modeLabel(mode){return categoriesFor(mode).map(function(c){return singular[c]||c;}).join(" / ");}
-  var materialIcons={Tissus:"textile.svg",Peaux:"peau.png",Fils:"fil.svg",Fibres:"pelote.svg",Tiges:"bois.svg",Lacets:"lacage.svg",Plaques:"metal.svg",Anneaux:"anneau.svg",Lingots:"metal.svg",Blocs:"mineral.svg",Os:"os.svg",Cornes:"os.svg",Argiles:"mineral.svg","Résines":"collage.svg",Moules:"emboitement.svg",Matrices:"emboitement.svg",Clous:"fixation.svg",Colles:"collage.svg"};
+  var materialIcons={Tissus:"textile.svg",Peaux:"peau.png",Fils:"fil.svg",Fibres:"pelote.svg",Tiges:"bois.svg",Lacets:"lacage.svg",Plaques:"metal.svg",Anneaux:"anneau.svg",Lingots:"metal.svg",Blocs:"mineral.svg",Os:"os.svg",Cornes:"os.svg",Argiles:"mineral.svg","Résines":"collage.svg",Moules:"emboitement.svg",Matrices:"emboitement.svg",Clous:"fixation.svg",Colles:"collage.svg",Garnitures:"anneau.svg"};
   function iconsFor(mode){var cats=categoriesFor(mode);if(cats.length>2){var t=enabledTechniques.find(function(id){return techniqueRules[id].mode===mode;});return [techniqueRules[t].icon];}return cats.map(function(c){return materialIcons[c]||"mineral.svg";}).filter(function(v,i,a){return a.indexOf(v)===i;});}
   function defaultCategory(craft,mode){var cats=categoriesFor(mode);return cats.find(function(c){return Object.values(craft.catalogue).some(function(r){return normalizedCategory(r.sousCategorieBoutique)===c&&acceptsRecord(mode,r);});})||cats[0];}
-  function snapshot(z){return {materials:z.materials.slice(),qualities:z.qualities.slice(),allocations:Object.assign({},z.allocations)};}
+  function snapshot(z){return {materials:z.materials.slice(),qualities:z.qualities.slice(),allocations:Object.assign({},z.allocations),allocationUnit:z.allocationUnit};}
   function switchTechnique(craft,layer,technique){
     if(!enabledTechniques.includes(technique))return false;
     var before=materialMode(layer.technique),after=materialMode(technique);
@@ -136,13 +148,13 @@
       if(!target||!(target.materials||[]).some(function(v){return materialRecord(craft,v,after);})&&!Object.values(target.allocations||{}).some(Boolean))target=current;
       z.materials=Array.from({length:n},function(_,i){return materialRecord(craft,(target.materials||[])[i],after);});
       z.qualities=z.materials.map(function(v,i){return v?qualityLevel((target.qualities||[])[i]):0;});
-      z.allocations=target===current&&!z.materials.some(Boolean)?{}:Object.assign({},target.allocations);
+      z.allocations=target===current&&!z.materials.some(Boolean)?{}:Object.assign({},target.allocations);z.allocationUnit=target.allocationUnit;
       z.alternates=previous;
-      normalizeAllocations(craft,z,n);
     });
+    Object.values(layer.bySlot).forEach(function(z){z.technique=technique;normalizeAllocations(craft,z,z.materials.length);});
     layer.technique=technique;layer.materials=Object.values(layer.bySlot).flatMap(function(z){return z.materials;});return true;
   }
-  var assemblyLabels={Fils:'Fil',Lacets:'Lacet',Clous:'Clous',Moules:'Moule',Matrices:'Matrice',Colles:'Colle'};
+  var assemblyLabels={Fils:'Fil',Lacets:'Lacet',Clous:'Clous',Moules:'Moule',Matrices:'Matrice',Colles:'Colle',Anneaux:'Anneau',Garnitures:'Garniture'};
   var anatomicalRows=[['Tete','Visage','Cou'],['BrasD','Torse','BrasG'],['MainD','Taille','MainG'],['JambeD','JambeG'],['PiedD','PiedG']];
   var morphologyOptions={Torse:{id:'poitrine',label:'Poitrine',choices:[{id:'plate',label:'Plate',symbol:'♂'},{id:'developpee',label:'Développée',symbol:'♀'}]},Taille:{id:'entrejambe',label:'Entrejambe',choices:[{id:'avec-penis',label:'Avec pénis',symbol:'♂'},{id:'sans-penis',label:'Sans pénis',symbol:'♀'}]}};
   function bodyReference(craft,key,morphology){var ref=craft.corps[key];if(key==="Torse"&&ref&&ref.variants)return ref.variants[(morphology||{}).poitrine]||ref.variants.plate||ref;return ref;}
@@ -182,7 +194,7 @@
     }
     Object.entries(previous).forEach(function(entry){targets(entry[0]).forEach(function(mode){if(!next[mode])next[mode]=entry[1];});});
     if(prior&&(oldId==="faconnage"||(legacy&&oldId==="moulage"))){
-      var current={materials:(prior.materials||[]).slice(),qualities:(prior.qualities||[]).slice(),allocations:Object.assign({},prior.allocations)};
+      var current={materials:(prior.materials||[]).slice(),qualities:(prior.qualities||[]).slice(),allocations:Object.assign({},prior.allocations),allocationUnit:prior.allocationUnit};
       targets("Structure:"+oldId).forEach(function(mode){next[mode]=current;});
     }
     return next;
@@ -204,7 +216,10 @@
     var previousOrder=old.bySlot?Object.keys(old.bySlot):slots;
     var oldThread=source.components&&source.components.couture;
     slots.forEach(function(key){var n=craft.quantities[zoneOf(key)],prior=old.bySlot&&old.bySlot[key],arr=prior?prior.materials:(old.bySlot?[]:(old.materials||[]).slice(cursor,cursor+oldQty[zoneOf(key)]));cursor+=oldQty[zoneOf(key)];
-      var z={jet:integer(prior&&Object.hasOwn(prior,"jet")?prior.jet:source.jet,1e7),materials:Array.from({length:n},function(_,i){return materialRecord(craft,(arr||[])[i],materialMode(layer.technique));}),qualities:Array.from({length:n},function(_,i){return qualityLevel(prior&&prior.qualities&&prior.qualities[i]);}),allocations:prior&&prior.allocations||{}};
+      var z={jet:integer(prior&&Object.hasOwn(prior,"jet")?prior.jet:source.jet,1e7),materials:Array.from({length:n},function(_,i){return materialRecord(craft,(arr||[])[i],materialMode(layer.technique));}),qualities:Array.from({length:n},function(_,i){return qualityLevel(prior&&prior.qualities&&prior.qualities[i]);}),allocations:prior&&prior.allocations||{},allocationUnit:prior&&prior.allocationUnit,technique:layer.technique};
+      z.bonus=normalizeBonus(craft,prior&&prior.bonus);
+      z.garnitures=Array.from({length:n},function(_,i){return materialRecord(craft,prior&&prior.garnitures&&prior.garnitures[i],"Garnitures");});
+      z.garnitureQualities=z.garnitures.map(function(v,i){return v?qualityLevel(prior&&prior.garnitureQualities&&prior.garnitureQualities[i]):0;});
       z.tools={};enabledTechniques.forEach(function(t){var r=toolRecord(craft,prior&&prior.tools&&prior.tools[t],t);z.tools[t]=r?r.id:null;});
       z.alternates=migrateAlternates(prior,old.technique,legacyTechniques);
       // Les schémas 11 et antérieurs alternaient uniquement tissu/peau et fil.
@@ -224,7 +239,7 @@
     out.structure=layer;
     slots.filter(function(s){return zoneOf(s)==="Pied";}).forEach(function(slot){
       var old=source.soles&&source.soles[slot]||{};
-      out.soles[slot]={material:textValue(old.material,"Semelle"),rigidity:old.rigidity==="Rigide"?"Rigide":"Ferme",weight:optionalNumber(old.weight)};
+      out.soles[slot]={enabled:old.enabled===true||(old.enabled===undefined&&(old.weight!=null&&old.weight!==""||!!old.material&&old.material!=="Semelle")),material:textValue(old.material,"Semelle"),rigidity:old.rigidity==="Rigide"?"Rigide":"Ferme",weight:optionalNumber(old.weight)};
     });
     return out;
   }
@@ -252,7 +267,8 @@
       slots.forEach(function(key){l.bySlot[key].materials.forEach(function(v,i){material(v,modeLabel(materialMode(l.technique)),"structure",l.bySlot[key].qualities[i]);});});
     }
     (assemblyCategories[state.structure.technique]||[]).forEach(function(category){slots.forEach(function(key){var z=state.structure.bySlot[key];material(z.assembly[category][0],assemblyLabels[category],"assemblage",z.assemblyQualities[category][0]);});});
-    slots.forEach(function(slot){var s=state.soles[slot];if(s){rigidity=Math.max(rigidity,rigidityNames.indexOf(s.rigidity));item(JSON.stringify(["sole",s.material,s.weight,s.rigidity]),s.material||"Semelle",1,s.weight,"semelle");}});
+    slots.forEach(function(key){var z=state.structure.bySlot[key],t=state.structure.technique,b=z.bonus&&z.bonus[t];if(b)Object.entries(b.values).forEach(function(e){e[1].forEach(function(v,i){if(v){if(e[0]==="Structure")structure++;material(v,modeLabel(bonusMode(t,e[0])),e[0]==="Structure"?"structure supplémentaire":"technique",b.qualities[e[0]][i]);}});});(z.garnitures||[]).forEach(function(v,i){if(v)material(v,"Garniture","garniture",z.garnitureQualities[i]);});});
+    slots.forEach(function(slot){var s=state.soles[slot];if(s&&s.enabled){rigidity=Math.max(rigidity,rigidityNames.indexOf(s.rigidity));item(JSON.stringify(["sole",s.material,s.weight,s.rigidity]),s.material||"Semelle",1,s.weight,"semelle");}});
     items.forEach(function(r){if(r.quantity===null||r.weight===null)complete=false;else knownWeight+=r.quantity*r.weight;});
     var rankValues=items.map(function(r){var m=craft.catalogue[r.id];return m&&Number.isInteger(m.rang)&&m.rang>=0?m.rang:null;});
     var rang=items.length&&rankValues.every(Number.isInteger)?Math.max(...rankValues)+1:null;
@@ -303,7 +319,7 @@
     // disposent de deux figures si une paire est sélectionnée.
     l.pair=pair;l.mirror=side==="G"&&["manche","gant","gant_montant","jambiere","chaussure","cuissarde"].includes(type);if(l.mirror)l.points=l.points.map(function(p){return [l.w-p[0],p[1]];});return l;
   }
-  var api = {properties:properties,propertyCost:propertyCost,qualityLevel:qualityLevel,effectiveAffinity:effectiveAffinity,effectiveAffinities:effectiveAffinities,slotBudget:slotBudget,totalsProperties:totalsProperties,slotCounts:slotCounts,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,craftDuration:craftDuration,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeCustomSlots:normalizeCustomSlots,domainDefs:domainDefs,garmentGroupRows:garmentGroupRows,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,acceptsRecord:acceptsRecord,materialMode:materialMode,techniqueRules:techniqueRules,silhouette:silhouette,garmentGroups:garmentGroups};
+  var api = {properties:properties,propertyAmount:propertyAmount,techniqueSlots:techniqueSlots,normalizeAllocations:normalizeAllocations,propertyCost:propertyCost,qualityLevel:qualityLevel,effectiveAffinity:effectiveAffinity,effectiveAffinities:effectiveAffinities,slotBudget:slotBudget,totalsProperties:totalsProperties,slotCounts:slotCounts,slotsFor:slotsFor,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,craftDuration:craftDuration,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeCustomSlots:normalizeCustomSlots,domainDefs:domainDefs,garmentGroupRows:garmentGroupRows,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,acceptsRecord:acceptsRecord,materialMode:materialMode,techniqueRules:techniqueRules,silhouette:silhouette,garmentGroups:garmentGroups};
   if (typeof module === "object" && module.exports) module.exports=api;
   if (typeof document === "undefined") return;
   var scriptUrl=document.currentScript && document.currentScript.src;
@@ -337,7 +353,7 @@
   function option(s,key,name) { var o=add(s,"option","",name); o.value=key; return o; }
   function fmt(n) { return Number(n).toLocaleString("fr-FR"); }
   function signedText(n){return (n>0?"+":n<0?"−":"")+fmt(Math.abs(n));}
-  function propertyValue(prop,level){return signedText(prop.group==="Perte"?-level:level)+" "+prop.unit;}
+  function propertyValue(prop,level){return signedText(propertyAmount(prop,level))+" "+prop.unit;}
   function durationText(n){return n===null?"—":fmt(n)+" h";}
   function mass(n) { return n===null?"À définir":Number(n).toLocaleString("fr-FR",{maximumFractionDigits:6})+" kg"; }
   function mountCraft(panel,shop,craft,state,getSlots,onChange,inv,activateCraft,showShop) {
@@ -372,14 +388,14 @@
     var shopModule=uiModule(shop,"Nouvelle Boutique",undefined,"oa-shop-module");
     var shopBody=shopModule.body,shopTabs=add(shopBody,"div","pc-tabs oa-shop-tabs");
     shopTabs.setAttribute("aria-label","Catégories de la boutique");
-    var categoryNames={Outils:"Outils",Tissus:"Tissus",Peaux:"Peaux",Fils:"Fils",Fibres:"Fibres",Lacets:"Lacets",Anneaux:"Anneaux",Plaques:"Plaques",Lingots:"Lingots",Clous:"Clous",Tiges:"Tiges",Blocs:"Blocs",Os:"Os",Cornes:"Cornes",Argiles:"Argiles","Résines":"Résines",Moules:"Moules",Matrices:"Matrices",Colles:"Colles"},tabViews={};
+    var categoryNames={Outils:"Outils",Tissus:"Tissus",Peaux:"Peaux",Fils:"Fils",Fibres:"Fibres",Lacets:"Lacets",Anneaux:"Anneaux",Plaques:"Plaques",Lingots:"Lingots",Clous:"Clous",Tiges:"Tiges",Blocs:"Blocs",Os:"Os",Cornes:"Cornes",Argiles:"Argiles","Résines":"Résines",Moules:"Moules",Matrices:"Matrices",Colles:"Colles",Garnitures:"Garnitures"},tabViews={};
     var shopControls=add(shopBody,"div","oa-shop-controls"),search=add(shopControls,"input","oa-shop-search pc-field");search.type="search";search.placeholder="Rechercher un objet";search.setAttribute("aria-label","Rechercher un objet");
     var qwrap=add(shopControls,"label","oa-shop-quality"),qlabel=add(qwrap,"span","","Qualité"),qualityPicker=add(qwrap,"select");qualityPicker.setAttribute("aria-label","Qualité du matériau sélectionné");for(var q=-10;q<=10;q++)option(qualityPicker,String(q),q>0?"+"+q:String(q));qualityPicker.value="0";qualityPicker.disabled=true;
     function qualityFor(id){return qualityLevel(catalogueQuality[id]);}
     qualityPicker.addEventListener("change",function(){if(selectedId)catalogueQuality[selectedId]=qualityLevel(qualityPicker.value);updateSelection();});
     var gallery=add(shopBody,"div","oa-shop-gallery");
     gallery.setAttribute("aria-label","Objets de la boutique");
-    function canUse(rec){if(!rec)return false;if(!state.techniqueChosen||!state.craft)return true;var t=state.craft.structure.technique;if(rec.categorieBoutique==="Outils")return !!toolRecord(craft,rec.id,t);return acceptsRecord(materialMode(t),rec)||(assemblyCategories[t]||[]).some(function(c){return acceptsRecord(c,rec);});}
+    function canUse(rec){if(!rec)return false;if(!state.techniqueChosen||!state.craft)return true;var t=state.craft.structure.technique;if(rec.categorieBoutique==="Outils")return !!toolRecord(craft,rec.id,t);return acceptsRecord(materialMode(t),rec)||(assemblyCategories[t]||[]).some(function(c){return acceptsRecord(c,rec);})||bonusCategories(t).some(function(c){return acceptsRecord(bonusMode(t,c),rec);})||acceptsRecord("Garnitures",rec);}
     function categoryMatches(rec,category){return category==="Outils"?rec.categorieBoutique==="Outils":normalizedCategory(rec.sousCategorieBoutique)===category;}
     function selectedFor(category){var r=craft.catalogue[selectedId];return acceptsRecord(category,r)?r:null;}
     function updateSelection(){
@@ -423,7 +439,7 @@
       card.title=title+(description.length?" - "+description.join(" · "):rec.affinites===null?" - affinités à définir":rec.affinites?" - aucune affinité":"");
     }
     function renderShop(){
-      Object.keys(tabViews).forEach(function(category){var b=tabViews[category];var hasItems=Object.values(craft.catalogue).some(function(r){return categoryMatches(r,category);}),active=state.techniqueChosen&&state.craft?state.craft.structure.technique:null;var relevant=active&&(categoriesFor(materialMode(active)).includes(category)||(assemblyCategories[active]||[]).includes(category));b.hidden=category!=="Peaux"&&!hasItems&&!relevant&&category!==activeCategory;b.classList.toggle("on",category===activeCategory);b.setAttribute("aria-pressed",String(category===activeCategory));});
+      Object.keys(tabViews).forEach(function(category){var b=tabViews[category];var hasItems=Object.values(craft.catalogue).some(function(r){return categoryMatches(r,category);}),active=state.techniqueChosen&&state.craft?state.craft.structure.technique:null;var relevant=active&&(categoriesFor(materialMode(active)).includes(category)||(assemblyCategories[active]||[]).includes(category)||bonusCategories(active).some(function(c){return categoriesFor(bonusMode(active,c)).includes(category);})||category==="Garnitures");b.hidden=category!=="Peaux"&&!hasItems&&!relevant&&category!==activeCategory;b.classList.toggle("on",category===activeCategory);b.setAttribute("aria-pressed",String(category===activeCategory));});
       var query=slug(search.value.trim());
       var matches=Object.values(craft.catalogue).filter(function(rec){return categoryMatches(rec,activeCategory)&&(!query||slug(rec.nom).includes(query));});
       gallery.replaceChildren();
@@ -448,13 +464,13 @@
       grid.style.setProperty("--oa-slot-cols",String(Math.max(1,cols)));group.style.setProperty("--oa-slot-cols",String(Math.max(1,cols)));
       function refresh(){grid.classList.toggle("oa-selection-compatible",!!selectedFor(category));}
       function changed(){slotGroups.forEach(function(g){g.draw();});refreshProperties();onChange();updateSelection();}
-      function assign(i){var rec=selectedFor(category);if(rec){values[i]=rec.id;qualities[i]=qualityFor(rec.id);changed();}else chooseCategory(categoriesFor(category).includes(activeCategory)?activeCategory:defaultCategory(craft,category),true);}
+      function assign(i){var rec=selectedFor(category);if(rec){values[i]=rec.id;qualities[i]=qualityFor(rec.id);changed();}else{showShop();chooseCategory(categoriesFor(category).includes(activeCategory)?activeCategory:defaultCategory(craft,category),true);}}
       function accepted(ev){return !!dragState&&acceptsRecord(category,craft.catalogue[dragState.id]);}
       function drop(ev,i){
         if(!accepted(ev))return;ev.preventDefault();ev.stopPropagation();
         var id=ev.dataTransfer&&ev.dataTransfer.getData(dragMime);if(id!==dragState.id){stopDrag();return;}
         var old=values[i],from=dragState.origin,fromI=dragState.index;
-        if(from&&(from!==values||fromI!==i)){var origin=slotGroups.find(function(g){return g.values===from;});if(!origin){stopDrag();return;}var q=qualities[i];qualities[i]=dragState.quality;origin.qualities[fromI]=q;values[i]=id;from[fromI]=old;}
+        if(from&&(from!==values||fromI!==i)){var origin=slotGroups.find(function(g){return g.values===from;});if(!origin||old&&typeof old==="string"&&!acceptsRecord(origin.category,craft.catalogue[old])){stopDrag();return;}var q=qualities[i];qualities[i]=dragState.quality;origin.qualities[fromI]=q;values[i]=id;from[fromI]=old;}
         else if(!from){values[i]=id;qualities[i]=dragState.quality;}
         stopDrag();changed();
       }
@@ -478,15 +494,15 @@
       var panel=add(parent,"div","oa-properties"),budget=add(panel,"div","oa-zone-budget"),rows=add(panel,"div","oa-property-rows"),controls=add(panel,"div","oa-property-add");rows.tabIndex=0;rows.setAttribute("aria-label","Propriétés de "+labels[key]);
       var picker=add(controls,"select");picker.setAttribute("aria-label","Propriété de "+labels[key]);var groups={};properties.forEach(function(p){if(!groups[p.group]){groups[p.group]=add(picker,"optgroup");groups[p.group].label=p.group;}option(groups[p.group],p.id,p.label);});
       var stepControls=add(controls,"div","oa-property-step-controls"),minus=button(stepControls,"−",function(){adjust(picker.value,-1);},"oa-btn oa-property-decrease"),plus=button(stepControls,"+",function(){adjust(picker.value,1);},"oa-btn oa-property-increase");
-      function adjust(id,delta){var b=normalizeAllocations(craft,zone,n),r=b.rows[id];if(!r||(delta>0?r.next:r.previous)>b.remaining)return;zone.allocations[id]=r.extra+delta;refreshProperties();onChange();}
+      function adjust(id,delta){var b=normalizeAllocations(craft,zone,n),r=b.rows[id];if(!r||(delta>0?r.next:r.previous)>b.remaining)return;zone.allocations[id]=r.extra+delta*10;refreshProperties();onChange();}
       function stepDescription(change){return change<0?"Récupère "+fmt(-change)+" pts":change>0?"Coûte "+fmt(change)+" pts":"Gratuit";}
-      function setupStep(btn,r,delta,remaining,full){var change=delta>0?r.next:r.previous;btn.disabled=!Number.isFinite(change)||change>remaining;var label=delta>0?"+1":"−1";btn.title=Number.isFinite(change)?label+" : "+stepDescription(change):"Limite de niveau";btn.setAttribute("aria-label",propertyMap[r.id].label+" "+btn.title);if(full)btn.textContent=label+" · "+(Number.isFinite(change)?signedText(-change)+" pts":"—");}
+      function setupStep(btn,r,delta,remaining,full){var change=delta>0?r.next:r.previous;btn.disabled=!Number.isFinite(change)||change>remaining;var label=delta>0?"+10":"−10";btn.title=Number.isFinite(change)?label+" : "+stepDescription(change):"Limite de niveau";btn.setAttribute("aria-label",propertyMap[r.id].label+" "+btn.title);if(full)btn.textContent=label+" pts";}
       function refresh(){var b=normalizeAllocations(craft,zone,n);budget.replaceChildren();
         var gen=add(budget,"div","oa-budget-line");add(gen,"span","","Points libres");add(gen,"strong","",fmt(b.remaining)+" / "+fmt(b.free));
         if(b.earned){var gain=add(budget,"div","oa-budget-line oa-recovered-points");add(gain,"span","","Par les malus");add(gain,"strong","","+"+fmt(b.earned)+" pts");}
         if(b.unknown)add(budget,"small","oa-muted",b.unknown+" matériau(x) : affinités non définies");
         Array.from(picker.options).forEach(function(opt){var r=b.rows[opt.value],prop=propertyMap[opt.value];if(r&&prop)opt.textContent=prop.label+(r.affinity?" (+"+r.affinity+")":"");});
-        rows.replaceChildren();Object.values(b.rows).filter(function(r){return r.level;}).forEach(function(r){var prop=propertyMap[r.id],row=add(rows,"div","oa-property-row "+(r.level<0?"oa-property-negative":"oa-property-positive"));var info=add(row,"div","oa-property-info");add(info,"strong","",prop.label);add(info,"small","",r.level<0?"+"+fmt(-r.spent)+" pts gagnés":(r.affinity?"Aff. +"+r.affinity+" · ":"")+fmt(r.spent)+" pts dépensés");add(row,"strong","oa-property-value",propertyValue(prop,r.level));var dec=button(row,"−",function(){adjust(r.id,-1);},"oa-btn");setupStep(dec,r,-1,b.remaining,false);var inc=button(row,"+",function(){adjust(r.id,1);},"oa-btn");setupStep(inc,r,1,b.remaining,false);});
+        rows.replaceChildren();Object.values(b.rows).filter(function(r){return r.extra;}).forEach(function(r){var prop=propertyMap[r.id],row=add(rows,"div","oa-property-row "+(r.level<0?"oa-property-negative":"oa-property-positive"));var info=add(row,"div","oa-property-info");add(info,"strong","",prop.label);add(info,"small","",r.extra<0?"+"+fmt(-r.spent)+" pts gagnés":(r.affinity?"Aff. +"+r.affinity+" · ":"")+fmt(r.spent)+" pts investis · seuil suivant "+fmt(r.nextThreshold));add(row,"strong","oa-property-value",propertyValue(prop,r.level));var dec=button(row,"−",function(){adjust(r.id,-1);},"oa-btn");setupStep(dec,r,-1,b.remaining,false);var inc=button(row,"+",function(){adjust(r.id,1);},"oa-btn");setupStep(inc,r,1,b.remaining,false);});
         var chosen=b.rows[picker.value];setupStep(minus,chosen,-1,b.remaining,true);setupStep(plus,chosen,1,b.remaining,true);
       }picker.addEventListener("change",refresh);propertyViews.push(refresh);refresh();
     }
@@ -534,8 +550,10 @@
           morphologyPicker(title,key,refreshIllustration);materialArea=add(zone,"div","oa-zone-material-area");refreshIllustration();
           var strip=add(materialArea,"div","oa-material-strip"),counts=slotCounts(n,layer.technique);
           var materials=materialColumn(strip,"Structure",counts.materials,"materials");slotGroup(materials,z.materials,materialMode(layer.technique),z.qualities,true);
-          var assembly=materialColumn(strip,"Technique",counts.technique,"technique");if(categories.length){var assemblySlots=add(assembly,"div","oa-zone-assembly");categories.forEach(function(category){slotGroup(assemblySlots,z.assembly[category],category,z.assemblyQualities[category]);});}else add(assembly,"span","oa-no-material-slot","—");
-          accessorySlots(materialColumn(strip,"Accessoires",counts.accessories,"accessories"),counts.accessories);
+          var assembly=materialColumn(strip,"Technique",counts.technique,"technique"),assemblySlots=add(assembly,"div","oa-zone-assembly");
+          categories.forEach(function(category){slotGroup(assemblySlots,z.assembly[category],category,z.assemblyQualities[category]);});
+          var bonus=z.bonus[layer.technique];Object.keys(bonus.values).forEach(function(category){slotGroup(assemblySlots,bonus.values[category],bonusMode(layer.technique,category),bonus.qualities[category],category==="Structure");});
+          slotGroup(materialColumn(strip,"Garnitures",counts.accessories,"accessories"),z.garnitures,"Garnitures",z.garnitureQualities);
           propertyEditor(zone,key,z,n);
         });
       });
@@ -561,6 +579,7 @@
 
       patronStage(editor,layer,slots);
       Object.keys(state.craft.soles).forEach(function(slot){var sole=state.craft.soles[slot],soleBox=uiModule(panel,"Semelle",labels[slot],"oa-sole-module").body;
+        choose(soleBox,[{id:"off",label:"Sans semelle"},{id:"on",label:"Avec semelle"}],sole.enabled?"on":"off",function(v){sole.enabled=v==="on";render();onChange();},false);if(!sole.enabled)return;
         choose(soleBox,["Ferme","Rigide"].map(function(x){return {id:x,label:x};}),sole.rigidity,function(v){sole.rigidity=v;render();onChange();},false);
         var sf=add(soleBox,"div","oa-craft-fields");nameField(sf,"Matériau de semelle",sole.material,function(v){sole.material=v;});number(sf,"Masse de la semelle (kg)",sole.weight,function(v){sole.weight=v;},false);});
     }
@@ -570,8 +589,8 @@
     var state={name:"",domain:"",category:"",type:"",side:"",customSlots:[],techniqueChosen:false,craft:null};
     try{stored=JSON.parse(localStorage.getItem(storeKey));}catch(_){}
     function meaningful(old){if(!old)return false;if(old.name)return true;var c=old.craft;if(!c)return false;var z=c.structure||{};return !!(c.jet||z.family&&z.family!=="textile"||z.technique&&z.technique!=="couture"||z.materials&&z.materials.some(Boolean)||c.threads&&c.threads.some(Boolean)||Object.values(z.bySlot||{}).some(function(v){return v.jet||(v.materials||[]).some(Boolean)||Object.values(v.assembly||{}).some(function(a){return a.some(Boolean);})||Object.values(v.tools||{}).some(Boolean)||Object.keys(v.allocations||{}).length;}));}
-    if(stored&&[1,2,3,4,5,6,7,8,9,10,11,12,13,14].includes(stored.schema)){
-      if(stored.schema<14){try{var backupKey=storeKey+"-schema"+stored.schema+"-backup";if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(stored));}catch(_){} }
+    if(stored&&[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].includes(stored.schema)){
+      if(stored.schema<15){try{var backupKey=storeKey+"-schema"+stored.schema+"-backup";if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(stored));}catch(_){} }
       var restore=stored.schema>=6?stored.category==="vetement":meaningful(stored);
       if(stored.schema>=9&&stored.domain==="vetements")state.domain="vetements";
       if(restore){state.domain="vetements";state.category="vetement";state.name=typeof stored.name==="string"?stored.name.slice(0,200):"";
@@ -582,7 +601,7 @@
     }
     function slots(){if(state.type==="personnalise")return normalizeCustomSlots(state.customSlots);var spec=inv.clothingTypes[state.type];return spec&&(!spec.side||state.side)?slotsFor(inv,state.type,state.side):[];}
     function typeLabel(){return state.type==="personnalise"?"Patron personnalisé":(inv.clothingTypes[state.type]||{}).label||"Vêtement";}
-    function save(){try{localStorage.setItem(storeKey,JSON.stringify(Object.assign({schema:14},state)));}catch(_){} }
+    function save(){try{localStorage.setItem(storeKey,JSON.stringify(Object.assign({schema:15},state)));}catch(_){} }
     node.replaceChildren();node.classList.add("oa","perso-fiche");
     var sheet=add(node,"div","pc-sheet oa-sheet"),top=add(sheet,"div","oa-top");add(top,"h1","pc-top-title oa-title","Atelier");var tools=add(top,"div","oa-top-actions");
     var shopToggle=button(tools,"Afficher Boutique",function(){setShop(!shopOpen);},"oa-btn");shopToggle.setAttribute("aria-expanded","false");shopToggle.setAttribute("aria-controls","oa-shop-panel");
@@ -610,9 +629,9 @@
     },"oa-btn oa-primary");
     var exportBtn=button(actions,"Exporter le vêtement (JSON)",function(){
       var ct=craftTotals(data.craft,slots(),state.craft);
-      var payload={format:"owd-atelier-v5",nom:state.name,type:state.type,cote:state.side,
+      var payload={format:"owd-atelier-v6",nom:state.name,type:state.type,cote:state.side,
         emplacements:slots(),fabrication:state.craft,materiaux:ct.items,rang:ct.rang,rigidite:ct.rigidity,poids:ct.weight,poidsConnu:ct.knownWeight,
-        dureeFabricationHeures:ct.durationHours,dureeParEmplacementHeures:ct.durationBySlot,fabricationComplete:ct.complete,proprietes:totalsProperties(data.craft,slots(),state.craft).values};
+        dureeFabricationHeures:ct.durationHours,dureeParEmplacementHeures:ct.durationBySlot,fabricationComplete:ct.complete,proprietes:totalsProperties(data.craft,slots(),state.craft).effectValues,niveauxProprietes:totalsProperties(data.craft,slots(),state.craft).values};
       var u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       var a=el("a");a.href=u;a.download="vetement-owd.json";a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);
     });

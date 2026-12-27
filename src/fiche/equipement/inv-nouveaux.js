@@ -194,42 +194,39 @@
   // Toutes les propriétés chiffrées d'un vêtement passent par les mêmes
   // accès que l'ancien formulaire, afin que les calculs continuent à fonctionner.
   function invOptionsEquipement() {
-    var out = [];
+    var out=[];
     combatTypes().forEach(function(k){out.push(["prot_"+k,"Protection "+combatLibType(k)+" (points)"]);});
     combatTypes().forEach(function(k){out.push(["res_"+k,"Résistance "+combatLibType(k)+" (%)"]);});
-    out.push(["poches","Poches (L)"],["froid","Défense froid (°)"],["chaud","Défense chaud (°)"]);
-    combatTypes().forEach(function(k){out.push(["degats:"+k,"Dégâts "+combatLibType(k)+" (%)"]);});
-    out.push(["couts:pv","Coût PV (%)"],["couts:pm","Coût PM (%)"],["couts:pe","Coût PE (%)"],
-      ["vitesse","Vitesse"],["innocence","Résistance corruption (%)"],
-      ["alterations","Résistance altérations (%)"],["barriere","Barrière"],
-      ["recuperationAction","Récupération d’Action"],["wolfMedic","Wolf Medic Regeneration (niveau)"],["impact","Bonus d’impact (%)"]);
+    combatTypes().forEach(function(k){out.push(["puissance:"+k,"Puissance "+combatLibType(k)+" (points)"]);});
+    combatTypes().forEach(function(k){out.push(["degats:"+k,"Amplification "+combatLibType(k)+" (%)"]);});
+    ["pv","pe","pm","pi","ps","ph","pr"].forEach(function(k){out.push(["couts:"+k,"Perte "+k.toUpperCase()+" (%)"]);});
+    ["pv","pe","pm","pi","ps","ph","pr"].forEach(function(k){out.push(["gains:"+k,"Gain "+k.toUpperCase()+" (%)"]);});
+    out.push(["froid","Défense froid (°C)"],["chaud","Défense chaud (°C)"],["pas","Vitesse (pas)"],["recuperationActionDA","Récupération d’action (DA)"],["poches","Poches (L)"],["accesRapides","Accès rapides"],["ep","Accroches"],["alterations","Résistance aux altérations (points)"],["amplificationAlterations","Amplification des altérations (points)"]);
+    // Propriétés historiques hors du barème de l'Atelier ; elles restent éditables et actives selon leurs anciennes règles.
+    out.push(["vitesse","Vitesse (ancien barème : 10 / pas)"],["recuperationAction","Récupération d’action (ancien barème : 10 / DA)"],["barriere","Barrière"],["wolfMedic","Wolf Medic Regeneration (niveau)"],["impact","Bonus d’impact (%)"]);
     return out;
   }
+  var statsEqSimples=["pas","vitesse","innocence","alterations","amplificationAlterations","accesRapides","barriere","recuperationAction","recuperationActionDA","wolfMedic","impact"];
   function invValeurEquipement(it,cle) {
-    if (!cle) return 0;
-    if (cle.indexOf("degats:")===0) return snum(it.stats&&it.stats.degats&&it.stats.degats[cle.slice(7)]);
-    if (cle.indexOf("couts:")===0) return snum(it.stats&&it.stats.couts&&it.stats.couts[cle.slice(6)]);
-    if (["vitesse","innocence","alterations","barriere","recuperationAction","wolfMedic","impact"].indexOf(cle)>=0) return snum(it.stats&&it.stats[cle]);
+    if(!cle)return 0;
+    if(cle==="couts:pi")return -snum(it.stats&&it.stats.innocence);
+    if(cle.indexOf(":")>=0){var parts=cle.split(":");return snum(it.stats&&it.stats[parts[0]]&&it.stats[parts[0]][parts[1]]);}
+    if(statsEqSimples.includes(cle))return snum(it.stats&&it.stats[cle]);
     return snum(it[cle]);
   }
   function invPoseValeurEquipement(it,cle,val) {
-    if (!cle) return;
-    if (cle.indexOf("degats:")===0 || cle.indexOf("couts:")===0) {
-      if (!it.stats || typeof it.stats!=="object") it.stats={};
-      var nom=cle.split(":")[0], k=cle.split(":")[1];
-      if(!it.stats[nom] || typeof it.stats[nom]!=="object") it.stats[nom]={};
-      it.stats[nom][k]=val;
-    } else if (["vitesse","innocence","alterations","barriere","recuperationAction","wolfMedic","impact"].indexOf(cle)>=0) {
-      if(!it.stats || typeof it.stats!=="object")it.stats={};
-      it.stats[cle]=val;
-    } else it[cle]=val;
+    if(!cle)return;
+    if(cle==="couts:pi"){if(!it.stats)it.stats={};it.stats.innocence=-val;return;}
+    if(cle.indexOf(":")>=0){if(!it.stats||typeof it.stats!=="object")it.stats={};var parts=cle.split(":");if(!it.stats[parts[0]]||typeof it.stats[parts[0]]!=="object")it.stats[parts[0]]={};it.stats[parts[0]][parts[1]]=val;}
+    else if(statsEqSimples.includes(cle)){if(!it.stats||typeof it.stats!=="object")it.stats={};it.stats[cle]=val;}
+    else it[cle]=val;
   }
   function invLignesEquipement(it) {
     var liste=invOptionsEquipement().map(function(x){return x[0];});
     if(!Array.isArray(it.effetsEquipement))it.effetsEquipement=liste.filter(function(k){return invValeurEquipement(it,k)!==0;}).slice(0,8);
     var present={};
     it.effetsEquipement=Array.from({length:8},function(_,i){
-      var k=it.effetsEquipement[i]||"";
+      var k=it.effetsEquipement[i]||"";if(k==="innocence")k="couts:pi";
       if(!k || liste.indexOf(k)<0 || present[k]) return "";
       present[k]=true;return k;
     });

@@ -82,8 +82,8 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.2.9b";
-  var SCHEMA = 27;
+  var RELEASE = "5.2.10b";
+  var SCHEMA = 28;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
   // caractéristiques est ouverte mais serrée (50 est la moyenne humaine), un
@@ -1170,7 +1170,7 @@
         emp: Math.max(-1, Math.floor(num(o.emp, -1))),
         rapide: !!o.rapide,
         vet: INV_VETEMENTS.indexOf(o.vet) >= 0 || o.vet === "hautbas" ? o.vet : "",
-        poches: pnum(o.poches),
+        poches: snum(o.poches),
         froid: snum(o.froid), chaud: snum(o.chaud),
         res_contondant: snum(o.res_contondant), prot_contondant: snum(o.prot_contondant),
         res_perforant: snum(o.res_perforant), prot_perforant: snum(o.prot_perforant),
@@ -1188,7 +1188,7 @@
         ceint: !!o.ceint,
         // ce qu'une ceinture ou un sac offre d'EMPLACEMENTS, et l'encombrance
         // au plus qu'un emplacement accepte
-        ep: Math.max(0, Math.floor(pnum(o.ep))),
+        ep: Math.floor(snum(o.ep)),
         ebMax: pnum(o.ebMax),
         arme: a ? {
           attaque: String(a.attaque == null ? "" : a.attaque),
@@ -2017,8 +2017,8 @@
   function pcMax() { return pub("pcMax", capMax("pc", pcMaxAuto), {}); }
   function chargeAuto() { return capAuto("charge"); }
   function charge() { return pub("charge", capMax("charge", chargeAuto), {}); }
-  function accesAuto() { return capAuto("acces"); }
-  function accesRapides() { return pub("accesRapides", capMax("acces", accesAuto), {}); }
+  function accesAuto() { return capAuto("acces") + effetBonus("accesRapides"); }
+  function accesRapides() { return Math.max(0,Math.floor(pub("accesRapides", capMax("acces", accesAuto), {}))); }
   function memoireAuto() { return capAuto("memoire"); }
   function memoireMax() { return Math.max(0,Math.floor(pub("memoireMax",capMax("memoire",memoireAuto),{}))); }
   // Le rang acquis est l'unité de mémoire, jamais la technique entière.
@@ -2130,13 +2130,13 @@
   function porteurEp(lieu, objets) {
     var out = null, cas = "ceinture";
     if(lieu==="sacep"||String(lieu).indexOf("sacep:")===0)return window.OwdInventoryData.bagFor(objets||state.inv.objets,lieu);
-    if(String(lieu).indexOf("attache:")===0)return (objets||state.inv.objets).filter(function(o){return o.ref===lieu.slice(8)&&!o.dans&&pnum(o.qte)===1&&o.typeObjet==="survetement"&&o.ou!=="mainG"&&o.ou!=="mainD"&&window.OwdInventoryData.equipmentCases(o).indexOf(o.ou)>=0;})[0]||null;
+    if(String(lieu).indexOf("attache:")===0)return (objets||state.inv.objets).filter(function(o){return o.ref===lieu.slice(8)&&!o.dans&&pnum(o.qte)===1&&o.ou!=="mainG"&&o.ou!=="mainD"&&window.OwdInventoryData.equipmentCases(o).indexOf(o.ou)>=0;})[0]||null;
     (objets || state.inv.objets).forEach(function (o) {
       if (!out && !o.dans && pnum(o.qte)===1 && o.ou === cas && o.ceint) out = o;
     });
     return out;
   }
-  function nbEp(lieu, objets) { var p = porteurEp(lieu, objets); return p ? p.ep : 0; }
+  function nbEp(lieu, objets) { var p = porteurEp(lieu, objets); return p ? Math.max(0,Math.floor(Number(p.ep)||0)) : 0; }
   function ebMaxEp(lieu, objets) { var p = porteurEp(lieu, objets); return p ? (p.tailleAccroche || (p.sac ? "Moyenne" : "")) : ""; }
   function objetEp(lieu, k) {
     var out = null, bagSlot=lieu==="sacep"||String(lieu).indexOf("sacep:")===0, bag=bagSlot?porteurEp(lieu):null;
@@ -2206,7 +2206,7 @@
   function capPoches() {
     var t = 0;
     vetementsPortes().forEach(function (o) { t += pnum(o.poches); });
-    return Math.round(t * 1000) / 1000;
+    return Math.max(0,Math.round(t * 1000) / 1000);
   }
   function capSac(ref) {
     return window.OwdInventoryData.bags(state.inv.objets).filter(function(o){return !ref||o.ref===ref;}).reduce(function(n,o){return n+pnum(o.cap);},0);
@@ -3120,10 +3120,10 @@
     add('effondrement',[caps.effondrement,causes,effSpecifiques(),tauxMaximumEffondrement('pv'),tauxMaximumEffondrement('pe')]);
     add('mouvement',[effetBonus('pas'),effetBonus('vitesse'),effSpecifiques().pas]);
     add('recuperation',recupListeModule().map(function(x){return [x,recupEtatVueModule(x)];}));
-    add('desaction',caps.desAction);
+    add('desaction',[caps.desAction,effetBonus('recuperationAction'),effetBonus('recuperationActionDA')]);
     add('comps',(state.comps||[]).map(function(c){return [compBonus(c),compDes(c),compXp(c)];}));
     var weapons=(state.inv.objets||[]).filter(function(o){return o.arme;}),combat=[state.combatOptions,state.combatModifiers,state.combatAffichage];
-    add('attaque',[weapons,combat,caracs,(state.inv.objets||[]).filter(function(o){return o.munition;}),combatTypes().map(function(t){return effetBonus('degats',t);}),effetBonus('attaque'),effetBonus('paradeAdverse'),effetsSources().filter(function(x){return !!x.d.ops.impregnation;})]);
+    add('attaque',[weapons,combat,caracs,(state.inv.objets||[]).filter(function(o){return o.munition;}),combatTypes().map(function(t){return [effetBonus('degats',t),effetBonus('puissance',t)];}),effetBonus('attaque'),effetBonus('paradeAdverse'),effetsSources().filter(function(x){return !!x.d.ops.impregnation;})]);
     add('defense',[weapons,combat,effetBonus('parade'),weapons.map(function(o){return (o.arme.modsParade||[]).map(function(k){return caracs[k];});}),combatTypes().map(function(t){return defenseTotaux(t,null,false);})]);
     add('effets',effetsSources());
     if(window.__owdJournal)add('journal',window.__owdJournal().ops.map(function(o){return o.id;}));
@@ -5637,8 +5637,11 @@
     });
   }
   function recuperationActionFinTour() {
-    return Math.trunc(effetBonus("recuperationAction") / 10) + (effetBonus("finTour") > 0 ? 1 : 0);
+    return Math.trunc(effetBonus("recuperationAction") / 10) + Math.floor(effetBonus("recuperationActionDA")) + (effetBonus("finTour") > 0 ? 1 : 0);
   }
+  // Le cumul est une quantité de points, pas un taux. L'appelant transmet le bonus de la source au destinataire, ou lui transmet directement le cumul émis.
+  function cumulAlterationEmis(points){return Math.max(0,Math.floor(num(points,0)+effetBonus("amplificationAlterations")));}
+  function cumulAlterationRecu(points,amplification){return Math.max(0,Math.floor(num(points,0)+num(amplification,0)-effetBonus("alterations")));}
   function effetFinTour() {
     var n = recuperationActionFinTour();
     for (var i=0;i<desAction() && n;i++) {
@@ -6852,7 +6855,7 @@
         var proportion = total ? base / total : (t === type ? 1 : 0);
         var primaire = combatMod("attaquesPrimaires", t) + (munitions[t] || 0) +
           nombreDegats(a.primaire) * proportion + nombreDegats(a.primaires && a.primaires[t]);
-        var secondaire = combatMod("attaques", t) +
+        var secondaire = combatMod("attaques", t) + effetBonus("puissance",t) +
           nombreDegats(a.secondaire) * proportion + nombreDegats(a.secondaires && a.secondaires[t]);
         if (impregnation && impregnation.type === t) {
           primaire += total * nombreDegats(impregnation.pct) / 100;
@@ -11051,42 +11054,39 @@
   // Toutes les propriétés chiffrées d'un vêtement passent par les mêmes
   // accès que l'ancien formulaire, afin que les calculs continuent à fonctionner.
   function invOptionsEquipement() {
-    var out = [];
+    var out=[];
     combatTypes().forEach(function(k){out.push(["prot_"+k,"Protection "+combatLibType(k)+" (points)"]);});
     combatTypes().forEach(function(k){out.push(["res_"+k,"Résistance "+combatLibType(k)+" (%)"]);});
-    out.push(["poches","Poches (L)"],["froid","Défense froid (°)"],["chaud","Défense chaud (°)"]);
-    combatTypes().forEach(function(k){out.push(["degats:"+k,"Dégâts "+combatLibType(k)+" (%)"]);});
-    out.push(["couts:pv","Coût PV (%)"],["couts:pm","Coût PM (%)"],["couts:pe","Coût PE (%)"],
-      ["vitesse","Vitesse"],["innocence","Résistance corruption (%)"],
-      ["alterations","Résistance altérations (%)"],["barriere","Barrière"],
-      ["recuperationAction","Récupération d’Action"],["wolfMedic","Wolf Medic Regeneration (niveau)"],["impact","Bonus d’impact (%)"]);
+    combatTypes().forEach(function(k){out.push(["puissance:"+k,"Puissance "+combatLibType(k)+" (points)"]);});
+    combatTypes().forEach(function(k){out.push(["degats:"+k,"Amplification "+combatLibType(k)+" (%)"]);});
+    ["pv","pe","pm","pi","ps","ph","pr"].forEach(function(k){out.push(["couts:"+k,"Perte "+k.toUpperCase()+" (%)"]);});
+    ["pv","pe","pm","pi","ps","ph","pr"].forEach(function(k){out.push(["gains:"+k,"Gain "+k.toUpperCase()+" (%)"]);});
+    out.push(["froid","Défense froid (°C)"],["chaud","Défense chaud (°C)"],["pas","Vitesse (pas)"],["recuperationActionDA","Récupération d’action (DA)"],["poches","Poches (L)"],["accesRapides","Accès rapides"],["ep","Accroches"],["alterations","Résistance aux altérations (points)"],["amplificationAlterations","Amplification des altérations (points)"]);
+    // Propriétés historiques hors du barème de l'Atelier ; elles restent éditables et actives selon leurs anciennes règles.
+    out.push(["vitesse","Vitesse (ancien barème : 10 / pas)"],["recuperationAction","Récupération d’action (ancien barème : 10 / DA)"],["barriere","Barrière"],["wolfMedic","Wolf Medic Regeneration (niveau)"],["impact","Bonus d’impact (%)"]);
     return out;
   }
+  var statsEqSimples=["pas","vitesse","innocence","alterations","amplificationAlterations","accesRapides","barriere","recuperationAction","recuperationActionDA","wolfMedic","impact"];
   function invValeurEquipement(it,cle) {
-    if (!cle) return 0;
-    if (cle.indexOf("degats:")===0) return snum(it.stats&&it.stats.degats&&it.stats.degats[cle.slice(7)]);
-    if (cle.indexOf("couts:")===0) return snum(it.stats&&it.stats.couts&&it.stats.couts[cle.slice(6)]);
-    if (["vitesse","innocence","alterations","barriere","recuperationAction","wolfMedic","impact"].indexOf(cle)>=0) return snum(it.stats&&it.stats[cle]);
+    if(!cle)return 0;
+    if(cle==="couts:pi")return -snum(it.stats&&it.stats.innocence);
+    if(cle.indexOf(":")>=0){var parts=cle.split(":");return snum(it.stats&&it.stats[parts[0]]&&it.stats[parts[0]][parts[1]]);}
+    if(statsEqSimples.includes(cle))return snum(it.stats&&it.stats[cle]);
     return snum(it[cle]);
   }
   function invPoseValeurEquipement(it,cle,val) {
-    if (!cle) return;
-    if (cle.indexOf("degats:")===0 || cle.indexOf("couts:")===0) {
-      if (!it.stats || typeof it.stats!=="object") it.stats={};
-      var nom=cle.split(":")[0], k=cle.split(":")[1];
-      if(!it.stats[nom] || typeof it.stats[nom]!=="object") it.stats[nom]={};
-      it.stats[nom][k]=val;
-    } else if (["vitesse","innocence","alterations","barriere","recuperationAction","wolfMedic","impact"].indexOf(cle)>=0) {
-      if(!it.stats || typeof it.stats!=="object")it.stats={};
-      it.stats[cle]=val;
-    } else it[cle]=val;
+    if(!cle)return;
+    if(cle==="couts:pi"){if(!it.stats)it.stats={};it.stats.innocence=-val;return;}
+    if(cle.indexOf(":")>=0){if(!it.stats||typeof it.stats!=="object")it.stats={};var parts=cle.split(":");if(!it.stats[parts[0]]||typeof it.stats[parts[0]]!=="object")it.stats[parts[0]]={};it.stats[parts[0]][parts[1]]=val;}
+    else if(statsEqSimples.includes(cle)){if(!it.stats||typeof it.stats!=="object")it.stats={};it.stats[cle]=val;}
+    else it[cle]=val;
   }
   function invLignesEquipement(it) {
     var liste=invOptionsEquipement().map(function(x){return x[0];});
     if(!Array.isArray(it.effetsEquipement))it.effetsEquipement=liste.filter(function(k){return invValeurEquipement(it,k)!==0;}).slice(0,8);
     var present={};
     it.effetsEquipement=Array.from({length:8},function(_,i){
-      var k=it.effetsEquipement[i]||"";
+      var k=it.effetsEquipement[i]||"";if(k==="innocence")k="couts:pi";
       if(!k || liste.indexOf(k)<0 || present[k]) return "";
       present[k]=true;return k;
     });
@@ -11293,9 +11293,11 @@
       if(it["res_"+t])add("Résistance "+label,fmtP(it["res_"+t])+" %");if(it["prot_"+t])add("Protection "+label,fmtP(it["prot_"+t]));
     });
     var stats=it.stats||{};
-    ["degats","protections","resistances"].forEach(function(k){Object.keys(stats[k]||{}).forEach(function(t){if(stats[k][t])add(({degats:"Bonus dégâts ",protections:"Protection passive ",resistances:"Résistance passive "})[k]+combatLibType(t),fmtP(stats[k][t])+(k==="protections"?"":" %"));});});
-    Object.keys(stats.couts||{}).forEach(function(k){if(stats.couts[k])add("Coût "+k.toUpperCase(),fmtP(stats.couts[k])+" %");});
-    [["vitesse","Vitesse"],["innocence","Résistance corruption"],["alterations","Résistance altérations"]].forEach(function(x){if(stats[x[0]])add(x[1],fmtP(stats[x[0]])+(x[0]==="vitesse"?"":" %"));});
+    ["degats","puissance","protections","resistances"].forEach(function(k){Object.keys(stats[k]||{}).forEach(function(t){if(stats[k][t])add(({degats:"Amplification ",puissance:"Puissance ",protections:"Protection passive ",resistances:"Résistance passive "})[k]+combatLibType(t),fmtP(stats[k][t])+(k==="protections"||k==="puissance"?" pts":" %"));});});
+    Object.keys(stats.couts||{}).forEach(function(k){if(stats.couts[k])add("Perte "+k.toUpperCase(),fmtP(stats.couts[k])+" %");});
+    Object.keys(stats.gains||{}).forEach(function(k){if(stats.gains[k])add("Gain "+k.toUpperCase(),fmtP(stats.gains[k])+" %");});
+    if(stats.innocence)add("Perte PI",fmtP(-stats.innocence)+" %");
+    [["pas","Vitesse"," pas"],["vitesse","Vitesse (ancien barème)",""],["alterations","Résistance aux altérations"," pts"],["amplificationAlterations","Amplification des altérations"," pts"],["accesRapides","Accès rapides",""],["recuperationActionDA","Récupération d’action"," DA"]].forEach(function(x){if(stats[x[0]])add(x[1],fmtP(stats[x[0]])+x[2]);});
     [["barriere","Barrière"],["recuperationAction","Récupération d’Action"],["wolfMedic","Wolf Medic Regeneration (niveau)"],["impact","Bonus d’impact (%)"]].forEach(function(x){if(stats[x[0]])add(x[1],fmtP(stats[x[0]]));});
     if(it.sac||it.ceint||invType(it)==="survetement"){add("Accroches",it.ep);add("Taille maximale aux accroches",it.tailleAccroche);}
     if(it.sac||it.contenant)add("Capacité (L)",it.cap);
@@ -11924,7 +11926,7 @@
       majGroupes.push(maj);
       return pds;
     }
-    function accrochesSupplementaires(){return items.filter(function(p){return p.typeObjet==="survetement"&&p.ep>0&&p.ou!=="mainG"&&p.ou!=="mainD"&&!(p.ceint&&p.ou==="ceinture")&&!(p.sac&&p.ou==="dos")&&porteurEp("attache:"+p.ref,items);});}
+    function accrochesSupplementaires(){return items.filter(function(p){return p.ep>0&&p.ou!=="mainG"&&p.ou!=="mainD"&&!(p.ceint&&p.ou==="ceinture")&&!(p.sac&&p.ou==="dos")&&porteurEp("attache:"+p.ref,items);});}
     function groupeAccroches(p){var g=el("div","pc-obj-group"),lieu="attache:"+p.ref;g.appendChild(bandeau(p.nom||INV_NOMS[p.ou],compteEp(lieu)));g.appendChild(lignesEp(lieu));return g;}
     // CEINTURE : ses emplacements seuls, une ligne en pointillé sans ceinture
     function groupeCeinture() {
@@ -12234,14 +12236,14 @@
       function champsEp() {
         var pe = el("div", "pc-obj-pair");
         pe.appendChild(champNombre("Accroches", function () { return it.ep; },
-          function (v) { it.ep = Math.floor(pnum(v)); rangeEmplacements(items); }, "Nombre de points d'accroche"));
+          function (v) { it.ep = Math.floor(snum(v)); rangeEmplacements(items); }, "Nombre de points d'accroche"));
         pe.appendChild(invChoix(it.sac?"Taille ACC. max":"Taille maximale",[["","Non renseignée"]].concat(INV_TAILLES.map(function(t){return [t,t];})),it.tailleAccroche || (it.sac?"Moyenne":""),function(v){it.tailleAccroche=v;rangeEmplacements(items);render();}));
         Array.prototype.forEach.call(pe.querySelectorAll("input"), function (i) {
           i.addEventListener("change", function () { render(); });
         });
         return pe;
       }
-      if (it.ceint || (invType(it)==="survetement"&&!it.sac)) {
+      if (it.ceint || (!it.sac && (invType(it)==="survetement" || it.ep>0))) {
         var cc = carteNature();
         cc.appendChild(champsEp());
         specifiquesSous.appendChild(cc);
@@ -14694,7 +14696,10 @@
       coupRecu: function(){effetCoupRecu();refresh();},
       finTour: function(){effetFinTour();refresh();},
       cout: effetCout,
-      accumulation: function(points){return Math.ceil(Math.max(0,num(points,0)) * Math.max(0,1-effetBonus("alterations")/100) - 1e-9);},
+      accumulation: cumulAlterationRecu,
+      accumulationEmise: cumulAlterationEmis,
+      amplificationAlterations: function(){return effetBonus("amplificationAlterations");},
+      resistanceAlterations: function(){return effetBonus("alterations");},
       consomme: function(ref,q,cible){var it=state.inv.objets.filter(function(o){return o.ref===ref;})[0];return it?invConsommer(it,q,cible||""):false;}
     },
     enregistre: enregistre,

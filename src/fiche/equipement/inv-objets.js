@@ -36,7 +36,7 @@
     poignet: "Poignet", bague: "Bague", cheville: "Cheville",
     ceint: "Ceinture", sacep: "Sac à dos", poches: "Poches", sac: "Sac à dos", terre: "Par terre"
   };
-  Object.assign(INV_NOMS,{"ceinture":"Taille","dos":"Dos","ventre":"Ventre","flancD":"Flanc droit","flancG":"Flanc gauche","svTete":"Crâne","svVisage":"Visage","svCou":"Cou","svTaille":"Taille","svTorse":"Torse","svBrasD":"Bras droit","svBrasG":"Bras gauche","svMainD":"Main droite","svMainG":"Main gauche","svJambeD":"Jambe droite","svJambeG":"Jambe gauche","svPiedD":"Pied droit","svPiedG":"Pied gauche","vTete":"Crâne","vVisage":"Visage","vCou":"Cou","vTaille":"Taille","vTorse":"Torse","vBrasD":"Bras droit","vBrasG":"Bras gauche","vMainD":"Main droite","vMainG":"Main gauche","vJambeD":"Jambe droite","vJambeG":"Jambe gauche","vPiedD":"Pied droit","vPiedG":"Pied gauche","surCou":"Cou","surEpauleD":"Épaule droite","surEpauleG":"Épaule gauche","surCorps":"Corps","surTorse":"Torse","surHautDos":"Dos","surVentre":"Ventre","surBrasD":"Bras droit","surBrasG":"Bras gauche","surJambeD":"Jambe droite","surJambeG":"Jambe gauche","aCheveux":"Cheveux","aFront":"Front","aOeilD":"Œil droit","aOeilG":"Œil gauche","aOreilleD":"Oreille droite","aOreilleG":"Oreille gauche","aCou":"Cou","aPoitrine":"Poitrine","aBrasD":"Bras droit","aBrasG":"Bras gauche","aPoignetD":"Poignet droit","aPoignetG":"Poignet gauche","aMainD1":"Main droite I","aMainD2":"Main droite II","aMainG1":"Main gauche I","aMainG2":"Main gauche II","aJambeD":"Jambe droite","aJambeG":"Jambe gauche","aChevilleD":"Cheville droite","aChevilleG":"Cheville gauche"});
+  Object.assign(INV_NOMS,{"ceinture":"Taille","dos":"Dos","ventre":"Ventre","flancD":"Flanc droit","flancG":"Flanc gauche","svTete":"Crâne","svVisage":"Visage","svCou":"Cou","svTaille":"Bassin","svTorse":"Torse","svBrasD":"Bras droit","svBrasG":"Bras gauche","svMainD":"Main droite","svMainG":"Main gauche","svJambeD":"Jambe droite","svJambeG":"Jambe gauche","svPiedD":"Pied droit","svPiedG":"Pied gauche","vTete":"Crâne","vVisage":"Visage","vCou":"Cou","vTaille":"Bassin","vTorse":"Torse","vBrasD":"Bras droit","vBrasG":"Bras gauche","vMainD":"Main droite","vMainG":"Main gauche","vJambeD":"Jambe droite","vJambeG":"Jambe gauche","vPiedD":"Pied droit","vPiedG":"Pied gauche","surCou":"Cou","surEpauleD":"Épaule droite","surEpauleG":"Épaule gauche","surCorps":"Corps","surTorse":"Torse","surHautDos":"Dos","surVentre":"Ventre","surBrasD":"Bras droit","surBrasG":"Bras gauche","surJambeD":"Jambe droite","surJambeG":"Jambe gauche","aCheveux":"Cheveux","aFront":"Front","aOeilD":"Œil droit","aOeilG":"Œil gauche","aOreilleD":"Oreille droite","aOreilleG":"Oreille gauche","aCou":"Cou","aPoitrine":"Poitrine","aBrasD":"Bras droit","aBrasG":"Bras gauche","aPoignetD":"Poignet droit","aPoignetG":"Poignet gauche","aMainD1":"Main droite I","aMainD2":"Main droite II","aMainG1":"Main gauche I","aMainG2":"Main gauche II","aJambeD":"Jambe droite","aJambeG":"Jambe gauche","aChevilleD":"Cheville droite","aChevilleG":"Cheville gauche"});
   var invEquipTab="vetement";
   var INV_EQUIP_POINTS={"mainD":[103,198],"mainG":[426,198],"dos":[290,220],"ceinture":[265,271],"svTete":[265,141],"svVisage":[265,161],"svCou":[265,181],"svTaille":[265,271],"svTorse":[265,220],"svBrasD":[193,195],"svBrasG":[335,195],"svMainD":[103,198],"svMainG":[426,198],"svJambeD":[225,350],"svJambeG":[304,350],"svPiedD":[240,450],"svPiedG":[290,450],"vTete":[265,141],"vVisage":[265,161],"vCou":[265,181],"vTaille":[265,271],"vTorse":[265,220],"vBrasD":[193,195],"vBrasG":[335,195],"vMainD":[103,198],"vMainG":[426,198],"vJambeD":[225,350],"vJambeG":[304,350],"vPiedD":[240,450],"vPiedG":[290,450],"surCou":[265,181],"surEpauleD":[227,190],"surEpauleG":[302,190],"surCorps":[265,254],"surTorse":[265,220],"surHautDos":[265,195],"surVentre":[265,252],"surBrasD":[193,195],"surBrasG":[335,195],"surJambeD":[225,350],"surJambeG":[304,350],"aCheveux":[265,140],"aFront":[265,150],"aOeilD":[258,154],"aOeilG":[272,154],"aOreilleD":[251,161],"aOreilleG":[279,161],"aCou":[265,181],"aPoitrine":[265,218],"aBrasD":[193,195],"aBrasG":[335,195],"aPoignetD":[124,199],"aPoignetG":[405,199],"aMainD1":[103,198],"aMainD2":[103,198],"aMainG1":[426,198],"aMainG2":[426,198],"aJambeD":[225,350],"aJambeG":[304,350],"aChevilleD":[239,450],"aChevilleG":[290,450]};
   var INV_EQUIP_LAYOUT={"sousvetement":[[2,0],[1,0],[3,0],[2,1],[0,1],[4,1],[0,2],[4,2],[2,2],[1,3],[3,3],[1,4],[3,4]],"vetement":[[2,0],[1,0],[3,0],[2,1],[0,1],[4,1],[0,2],[4,2],[2,2],[1,3],[3,3],[1,4],[3,4]],"survetement":[[2,0],[1,2],[2,1],[3,2],[2,2],[0,1],[4,1],[1,3],[3,3]],"accessoire":[[1,0],[3,0],[0,1],[4,1],[0,0],[4,0],[2,1],[2,2],[1,1],[3,1],[0,2],[4,2],[0,3],[1,3],[4,3],[3,3],[1,4],[3,4],[1,5],[3,5]]};
@@ -80,9 +80,11 @@
       if(it["res_"+t])add("Résistance "+label,fmtP(it["res_"+t])+" %");if(it["prot_"+t])add("Protection "+label,fmtP(it["prot_"+t]));
     });
     var stats=it.stats||{};
-    ["degats","protections","resistances"].forEach(function(k){Object.keys(stats[k]||{}).forEach(function(t){if(stats[k][t])add(({degats:"Bonus dégâts ",protections:"Protection passive ",resistances:"Résistance passive "})[k]+combatLibType(t),fmtP(stats[k][t])+(k==="protections"?"":" %"));});});
-    Object.keys(stats.couts||{}).forEach(function(k){if(stats.couts[k])add("Coût "+k.toUpperCase(),fmtP(stats.couts[k])+" %");});
-    [["vitesse","Vitesse"],["innocence","Résistance corruption"],["alterations","Résistance altérations"]].forEach(function(x){if(stats[x[0]])add(x[1],fmtP(stats[x[0]])+(x[0]==="vitesse"?"":" %"));});
+    ["degats","puissance","protections","resistances"].forEach(function(k){Object.keys(stats[k]||{}).forEach(function(t){if(stats[k][t])add(({degats:"Amplification ",puissance:"Puissance ",protections:"Protection passive ",resistances:"Résistance passive "})[k]+combatLibType(t),fmtP(stats[k][t])+(k==="protections"||k==="puissance"?" pts":" %"));});});
+    Object.keys(stats.couts||{}).forEach(function(k){if(stats.couts[k])add("Perte "+k.toUpperCase(),fmtP(stats.couts[k])+" %");});
+    Object.keys(stats.gains||{}).forEach(function(k){if(stats.gains[k])add("Gain "+k.toUpperCase(),fmtP(stats.gains[k])+" %");});
+    if(stats.innocence)add("Perte PI",fmtP(-stats.innocence)+" %");
+    [["pas","Vitesse"," pas"],["vitesse","Vitesse (ancien barème)",""],["alterations","Résistance aux altérations"," pts"],["amplificationAlterations","Amplification des altérations"," pts"],["accesRapides","Accès rapides",""],["recuperationActionDA","Récupération d’action"," DA"]].forEach(function(x){if(stats[x[0]])add(x[1],fmtP(stats[x[0]])+x[2]);});
     [["barriere","Barrière"],["recuperationAction","Récupération d’Action"],["wolfMedic","Wolf Medic Regeneration (niveau)"],["impact","Bonus d’impact (%)"]].forEach(function(x){if(stats[x[0]])add(x[1],fmtP(stats[x[0]]));});
     if(it.sac||it.ceint||invType(it)==="survetement"){add("Accroches",it.ep);add("Taille maximale aux accroches",it.tailleAccroche);}
     if(it.sac||it.contenant)add("Capacité (L)",it.cap);
@@ -711,7 +713,7 @@
       majGroupes.push(maj);
       return pds;
     }
-    function accrochesSupplementaires(){return items.filter(function(p){return p.typeObjet==="survetement"&&p.ep>0&&p.ou!=="mainG"&&p.ou!=="mainD"&&!(p.ceint&&p.ou==="ceinture")&&!(p.sac&&p.ou==="dos")&&porteurEp("attache:"+p.ref,items);});}
+    function accrochesSupplementaires(){return items.filter(function(p){return p.ep>0&&p.ou!=="mainG"&&p.ou!=="mainD"&&!(p.ceint&&p.ou==="ceinture")&&!(p.sac&&p.ou==="dos")&&porteurEp("attache:"+p.ref,items);});}
     function groupeAccroches(p){var g=el("div","pc-obj-group"),lieu="attache:"+p.ref;g.appendChild(bandeau(p.nom||INV_NOMS[p.ou],compteEp(lieu)));g.appendChild(lignesEp(lieu));return g;}
     // CEINTURE : ses emplacements seuls, une ligne en pointillé sans ceinture
     function groupeCeinture() {
@@ -1021,14 +1023,14 @@
       function champsEp() {
         var pe = el("div", "pc-obj-pair");
         pe.appendChild(champNombre("Accroches", function () { return it.ep; },
-          function (v) { it.ep = Math.floor(pnum(v)); rangeEmplacements(items); }, "Nombre de points d'accroche"));
+          function (v) { it.ep = Math.floor(snum(v)); rangeEmplacements(items); }, "Nombre de points d'accroche"));
         pe.appendChild(invChoix(it.sac?"Taille ACC. max":"Taille maximale",[["","Non renseignée"]].concat(INV_TAILLES.map(function(t){return [t,t];})),it.tailleAccroche || (it.sac?"Moyenne":""),function(v){it.tailleAccroche=v;rangeEmplacements(items);render();}));
         Array.prototype.forEach.call(pe.querySelectorAll("input"), function (i) {
           i.addEventListener("change", function () { render(); });
         });
         return pe;
       }
-      if (it.ceint || (invType(it)==="survetement"&&!it.sac)) {
+      if (it.ceint || (!it.sac && (invType(it)==="survetement" || it.ep>0))) {
         var cc = carteNature();
         cc.appendChild(champsEp());
         specifiquesSous.appendChild(cc);

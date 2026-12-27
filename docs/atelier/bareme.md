@@ -40,9 +40,10 @@ Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lace
 - **Seul le jet de fabrication** fournit des points de base : points = valeur du jet ×10. Les unités de structure ne donnent plus de points génériques.
 - Les affinités ne donnent aucun bonus de propriété automatique. Elles réduisent le coût marginal de chaque niveau choisi, avec un minimum de zéro point : un niveau N coûte au passage max(0, 100 × N − affinité cumulée).
 - La qualité va de −10 à +10 ; Q0 est la qualité standard. L'affinité effective d'une unité est **affinité naturelle × (10 + qualité)**. Le facteur 10 évite les décimales ; chaque niveau de qualité vaut 10 % de la valeur naturelle, sans capitalisation.
-- Les affinités effectives des unités de structure s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires n'ajoutent pas de points ni d'affinités.
-- Chaque niveau négatif d'une propriété apporte provisoirement **100 points**, sans réduction liée aux affinités ni augmentation par palier. Remonter d'un niveau négatif vers zéro coûte 100 points. Une même propriété utilise une valeur signée unique.
-- Les points ne sont pas transférables entre emplacements. Les valeurs des propriétés sont additionnées sur l'objet. Perte signifie réduction de la perte ; Gain signifie augmentation du gain.
+- Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n'ajoutent pas encore de points ni d'affinités.
+- Le barème négatif reste de **100 points** par niveau, sans affinité ni progression du coût. Une propriété conserve une seule allocation signée.
+- Les points sont attribués ou retirés exclusivement par tranches de **10**. Le niveau positif est le plus haut niveau dont le coût cumulé est inférieur ou égal aux points investis. L'excédent reste investi : un seuil de 89 coûte au moins 90 points, sans arrondi de l'affinité. Une allocation négative rapporte les points correspondants ; le niveau négatif vaut l'arrondi inférieur de l'allocation divisée par 100 (par exemple −10 points impose déjà un niveau −1).
+- Les points ne sont pas transférables entre emplacements. Les niveaux sont additionnés sur l'objet, puis convertis en valeur réelle. Perte signifie réduction de la perte ; Gain signifie augmentation du gain.
 
 ### Affinités naturelles des étoffes
 
@@ -99,55 +100,61 @@ Les cuirs suivants sont prévus ; leurs caractéristiques, images et disponibili
 
 ### Propriétés disponibles
 
-| Propriété | Unité |
-| --- | --- |
-| Protection physique | pt |
-| Protection feu | pt |
-| Protection froid | pt |
-| Protection éclair | pt |
-| Protection décomposition | pt |
-| Protection éthéré | pt |
-| Protection brut | pt |
-| Résistance physique | % |
-| Résistance feu | % |
-| Résistance froid | % |
-| Résistance éclair | % |
-| Résistance décomposition | % |
-| Résistance éthéré | % |
-| Résistance brut | % |
-| Puissance physique | pt |
-| Puissance feu | pt |
-| Puissance froid | pt |
-| Puissance éclair | pt |
-| Puissance décomposition | pt |
-| Puissance éthéré | pt |
-| Puissance brut | pt |
-| Amplification physique | % |
-| Amplification feu | % |
-| Amplification froid | % |
-| Amplification éclair | % |
-| Amplification décomposition | % |
-| Amplification éthéré | % |
-| Amplification brut | % |
-| Perte PV | % |
-| Perte PE | % |
-| Perte PM | % |
-| Perte PI | % |
-| Perte PS | % |
-| Perte PH | % |
-| Perte PR | % |
-| Gain PV | % |
-| Gain PE | % |
-| Gain PM | % |
-| Gain PI | % |
-| Gain PS | % |
-| Gain PH | % |
-| Gain PR | % |
-| Défense chaud | °C |
-| Défense froid | °C |
-| Vitesse | pas |
-| Récupération d'action | DA |
-| Poches | L |
+| Propriété | Unité | Valeur par niveau |
+| --- | --- | ---: |
+| Protection physique | pt | 5 |
+| Protection feu | pt | 5 |
+| Protection froid | pt | 5 |
+| Protection éclair | pt | 5 |
+| Protection décomposition | pt | 5 |
+| Protection éthéré | pt | 5 |
+| Protection brut | pt | 5 |
+| Résistance physique | % | 1 |
+| Résistance feu | % | 1 |
+| Résistance froid | % | 1 |
+| Résistance éclair | % | 1 |
+| Résistance décomposition | % | 1 |
+| Résistance éthéré | % | 1 |
+| Résistance brut | % | 1 |
+| Puissance physique | pt | 5 |
+| Puissance feu | pt | 5 |
+| Puissance froid | pt | 5 |
+| Puissance éclair | pt | 5 |
+| Puissance décomposition | pt | 5 |
+| Puissance éthéré | pt | 5 |
+| Puissance brut | pt | 5 |
+| Amplification physique | % | 1 |
+| Amplification feu | % | 1 |
+| Amplification froid | % | 1 |
+| Amplification éclair | % | 1 |
+| Amplification décomposition | % | 1 |
+| Amplification éthéré | % | 1 |
+| Amplification brut | % | 1 |
+| Perte PV | % | 1 |
+| Perte PE | % | 1 |
+| Perte PM | % | 1 |
+| Perte PI | % | 1 |
+| Perte PS | % | 1 |
+| Perte PH | % | 1 |
+| Perte PR | % | 1 |
+| Gain PV | % | 1 |
+| Gain PE | % | 1 |
+| Gain PM | % | 1 |
+| Gain PI | % | 1 |
+| Gain PS | % | 1 |
+| Gain PH | % | 1 |
+| Gain PR | % | 1 |
+| Défense chaud | °C | 1 |
+| Défense froid | °C | 1 |
+| Vitesse | pas | 1 |
+| Récupération d'action | DA | 1 |
+| Poches | L | 5 |
+| Accès rapides | emplacement | 1 |
+| Accroches | emplacement | 1 |
+| Résistance aux altérations | pt | 1 |
+| Amplification des altérations | pt | 1 |
+
+La résistance aux altérations retire des points de chaque apport de cumul ; l'amplification en ajoute à l'apport émis. Le cumul reçu est borné à zéro. Un effet est appliqué lorsque son propre seuil est atteint. Aucun de ces deux modificateurs ne s'applique en pourcentage.
 
 ## Fabrication
 
@@ -175,28 +182,28 @@ Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraite
 
 ### Techniques de fabrication
 
-| Technique | Structure | Composant secondaire | Outil | Lieu |
-| --- | --- | --- | --- | --- |
-| Couture | Tissus, Peaux | Fils | Aiguille |  |
-| Laçage | Tissus, Peaux, Plaques | Lacets | Passe-lacet |  |
-| Tricotage | Fils |  | Broches |  |
-| Feutrage | Fibres |  | Natte |  |
-| Tressage | Tiges, Lacets, Fils |  |  |  |
-| Rivetage | Peaux, Plaques | Clous | Bouterolle |  |
-| Maillage | Anneaux |  | Pince |  |
-| Sculpture | Blocs, Os, Cornes |  | Ciseau |  |
-| Forgeage | Plaques |  | Marteau | Forge |
-| Coulage | Lingots | Moules | Creuset | Fonderie |
-| Moulage | Argiles, Résines, Peaux | Matrices | Spatule |  |
-| Collage | Tissus, Peaux, Plaques | Colles |  |  |
+| Technique | Structure | Composant secondaire | Emplacement 1 | Emplacement 2 | Outil | Lieu |
+| --- | --- | --- | --- | --- | --- | --- |
+| Couture | Tissus, Peaux | Fils | Fils | Structure | Aiguille |  |
+| Laçage | Tissus, Peaux, Plaques | Lacets | Lacets | Anneaux | Passe-lacet |  |
+| Tricotage | Fils |  | Structure | Structure | Broches |  |
+| Feutrage | Fibres |  | Structure | Structure | Natte |  |
+| Tressage | Tiges, Lacets, Fils |  | Structure | Structure |  |  |
+| Rivetage | Peaux, Plaques | Clous | Clous | Anneaux | Bouterolle |  |
+| Maillage | Anneaux |  | Structure | Structure | Pince |  |
+| Sculpture | Blocs, Os, Cornes |  | Structure | Garnitures | Ciseau |  |
+| Forgeage | Plaques |  | Structure | Structure | Marteau | Forge |
+| Coulage | Lingots | Moules | Moules | Garnitures | Creuset | Fonderie |
+| Moulage | Argiles, Résines, Peaux | Matrices | Matrices | Structure | Spatule |  |
+| Collage | Tissus, Peaux, Plaques | Colles | Colles | Structure |  |  |
 
-Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Une case de technique par emplacement est réservée à chaque type de composant secondaire requis.
+Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Les deux emplacements de technique comprennent les composants secondaires requis et, selon la technique, des emplacements supplémentaires de structure, d’anneaux ou de garniture. Aucun bonus multiplicatif propre à une technique n’est appliqué.
 
-Les cases de chaque emplacement sont organisées en **Structure**, **Technique** et **Accessoires**. Le nombre de cases de technique est celui des types de composants secondaires requis (0 ou 1). Le nombre de cases d'accessoires est **structure - technique + 1**, au minimum zéro. Les accessoires sont facultatifs et leurs objets et effets restent à définir ; les cases vides ne comptent ni dans le poids ni dans l'état de fabrication.
+Les cases de chaque emplacement sont organisées en **Structure**, **Technique** et **Garnitures**. Au nombre de cases de structure de base s'ajoutent exactement deux cases de technique spécifiques. Chaque unité de structure de base donne une case de garniture. Les composants secondaires requis restent nécessaires ; les autres cases de technique et de garniture sont facultatives. Les matériaux de structure supplémentaires occupés ajoutent leur masse et leurs affinités ; les garnitures et autres composants n'ont pas encore d'affinités propres. Aucun emplacement « Poche » n'existe.
 
 Les douze techniques sont sélectionnables. Les outils nommés sont référencés dans la boutique ; leurs caractéristiques, leur fabrication et leurs visuels restent à définir lorsqu'ils ne sont pas encore validés. Les familles de structure et de composants secondaires sans article restent accessibles mais vides.
 
-Chaque pied couvert nécessite exactement une semelle ferme ou rigide. Le poids final est la somme des masses de tous les matériaux, fils et autres composants, semelles comprises. La rigidité finale est celle de la structure ou de la semelle la plus rigide. Aucun vêtement de pied ne peut donc être entièrement souple.
+Chaque pied couvert peut recevoir une semelle facultative, ferme ou rigide, avec toutes les techniques. Sans semelle, un vêtement de pied peut rester souple. Le poids final comprend les matériaux, composants et semelles effectivement utilisés. La rigidité finale est celle de la structure ou de la semelle utilisée la plus rigide.
 
 ### Durée de fabrication
 

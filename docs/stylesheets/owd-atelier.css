@@ -597,3 +597,7 @@ html.night .oa .oa-anatomical-row .oa-zone-material-area>.oa-body-background,htm
 .oa .oa-shop-tabs .pc-tab{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
 .oa .oa-tool-slot:disabled{cursor:default}
 .oa .oa-shop-rank{font-size:var(--fs-meta);font-weight:600;line-height:1.13;color:var(--ink-2)}
+
+/* Deux cases de technique peuvent partager une catégorie structurelle. */
+.oa .oa-anatomical-row .oa-material-column-technique .oa-zone-assembly .oa-slot-group[data-slot-count="2"]{width:100%;flex:0 0 100%;max-width:100%}
+.oa .oa-anatomical-row .oa-material-column-accessories .oa-material-slots{max-width:100%}

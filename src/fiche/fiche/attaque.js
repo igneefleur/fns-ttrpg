@@ -99,7 +99,7 @@
         var proportion = total ? base / total : (t === type ? 1 : 0);
         var primaire = combatMod("attaquesPrimaires", t) + (munitions[t] || 0) +
           nombreDegats(a.primaire) * proportion + nombreDegats(a.primaires && a.primaires[t]);
-        var secondaire = combatMod("attaques", t) +
+        var secondaire = combatMod("attaques", t) + effetBonus("puissance",t) +
           nombreDegats(a.secondaire) * proportion + nombreDegats(a.secondaires && a.secondaires[t]);
         if (impregnation && impregnation.type === t) {
           primaire += total * nombreDegats(impregnation.pct) / 100;

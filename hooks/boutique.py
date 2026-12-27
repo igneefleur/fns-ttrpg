@@ -140,7 +140,7 @@ def champs(o, effects):
     for typ, val in stats.get('protections', {}).items(): add('Protection passive ' + DAMAGE.get(typ, typ), val)
     for typ, val in stats.get('resistances', {}).items(): add('Résistance passive ' + DAMAGE.get(typ, typ) + ' (%)', val)
     for res, val in stats.get('couts', {}).items(): add('Coût ' + res.upper() + ' (%)', val)
-    for key, label in [('vitesse','Vitesse'), ('innocence','Résistance à la corruption (%)'), ('alterations','Résistance aux altérations (%)'), ('barriere','Barrière'), ('recuperationAction','Récupération d’Action'), ('wolfMedic','Wolf Medic Regeneration (niveau)'), ('impact','Bonus d’impact (%)')]: add(label, stats.get(key))
+    for key, label in [('vitesse','Vitesse'), ('innocence','Résistance à la corruption (%)'), ('alterations','Résistance aux altérations (points)'), ('amplificationAlterations','Amplification des altérations (points)'), ('accesRapides','Accès rapides'), ('pas','Vitesse (pas)'), ('recuperationActionDA','Récupération d’action (DA)'), ('barriere','Barrière'), ('recuperationAction','Récupération d’Action'), ('wolfMedic','Wolf Medic Regeneration (niveau)'), ('impact','Bonus d’impact (%)')]: add(label, stats.get(key))
     if o['typeObjet'] == 'consommable':
         if o.get('nourri'):
             for k, label in [('places','Contenance'), ('ps','PS'), ('ph','PH')]: add(label, o.get(k, 0), True)

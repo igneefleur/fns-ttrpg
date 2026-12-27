@@ -104,7 +104,10 @@
       coupRecu: function(){effetCoupRecu();refresh();},
       finTour: function(){effetFinTour();refresh();},
       cout: effetCout,
-      accumulation: function(points){return Math.ceil(Math.max(0,num(points,0)) * Math.max(0,1-effetBonus("alterations")/100) - 1e-9);},
+      accumulation: cumulAlterationRecu,
+      accumulationEmise: cumulAlterationEmis,
+      amplificationAlterations: function(){return effetBonus("amplificationAlterations");},
+      resistanceAlterations: function(){return effetBonus("alterations");},
       consomme: function(ref,q,cible){var it=state.inv.objets.filter(function(o){return o.ref===ref;})[0];return it?invConsommer(it,q,cible||""):false;}
     },
     enregistre: enregistre,

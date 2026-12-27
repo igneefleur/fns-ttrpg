@@ -565,7 +565,7 @@
         emp: Math.max(-1, Math.floor(num(o.emp, -1))),
         rapide: !!o.rapide,
         vet: INV_VETEMENTS.indexOf(o.vet) >= 0 || o.vet === "hautbas" ? o.vet : "",
-        poches: pnum(o.poches),
+        poches: snum(o.poches),
         froid: snum(o.froid), chaud: snum(o.chaud),
         res_contondant: snum(o.res_contondant), prot_contondant: snum(o.prot_contondant),
         res_perforant: snum(o.res_perforant), prot_perforant: snum(o.prot_perforant),
@@ -583,7 +583,7 @@
         ceint: !!o.ceint,
         // ce qu'une ceinture ou un sac offre d'EMPLACEMENTS, et l'encombrance
         // au plus qu'un emplacement accepte
-        ep: Math.max(0, Math.floor(pnum(o.ep))),
+        ep: Math.floor(snum(o.ep)),
         ebMax: pnum(o.ebMax),
         arme: a ? {
           attaque: String(a.attaque == null ? "" : a.attaque),

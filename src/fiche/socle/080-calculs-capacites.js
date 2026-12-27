@@ -331,8 +331,8 @@
   function pcMax() { return pub("pcMax", capMax("pc", pcMaxAuto), {}); }
   function chargeAuto() { return capAuto("charge"); }
   function charge() { return pub("charge", capMax("charge", chargeAuto), {}); }
-  function accesAuto() { return capAuto("acces"); }
-  function accesRapides() { return pub("accesRapides", capMax("acces", accesAuto), {}); }
+  function accesAuto() { return capAuto("acces") + effetBonus("accesRapides"); }
+  function accesRapides() { return Math.max(0,Math.floor(pub("accesRapides", capMax("acces", accesAuto), {}))); }
   function memoireAuto() { return capAuto("memoire"); }
   function memoireMax() { return Math.max(0,Math.floor(pub("memoireMax",capMax("memoire",memoireAuto),{}))); }
   // Le rang acquis est l'unité de mémoire, jamais la technique entière.
@@ -444,13 +444,13 @@
   function porteurEp(lieu, objets) {
     var out = null, cas = "ceinture";
     if(lieu==="sacep"||String(lieu).indexOf("sacep:")===0)return window.OwdInventoryData.bagFor(objets||state.inv.objets,lieu);
-    if(String(lieu).indexOf("attache:")===0)return (objets||state.inv.objets).filter(function(o){return o.ref===lieu.slice(8)&&!o.dans&&pnum(o.qte)===1&&o.typeObjet==="survetement"&&o.ou!=="mainG"&&o.ou!=="mainD"&&window.OwdInventoryData.equipmentCases(o).indexOf(o.ou)>=0;})[0]||null;
+    if(String(lieu).indexOf("attache:")===0)return (objets||state.inv.objets).filter(function(o){return o.ref===lieu.slice(8)&&!o.dans&&pnum(o.qte)===1&&o.ou!=="mainG"&&o.ou!=="mainD"&&window.OwdInventoryData.equipmentCases(o).indexOf(o.ou)>=0;})[0]||null;
     (objets || state.inv.objets).forEach(function (o) {
       if (!out && !o.dans && pnum(o.qte)===1 && o.ou === cas && o.ceint) out = o;
     });
     return out;
   }
-  function nbEp(lieu, objets) { var p = porteurEp(lieu, objets); return p ? p.ep : 0; }
+  function nbEp(lieu, objets) { var p = porteurEp(lieu, objets); return p ? Math.max(0,Math.floor(Number(p.ep)||0)) : 0; }
   function ebMaxEp(lieu, objets) { var p = porteurEp(lieu, objets); return p ? (p.tailleAccroche || (p.sac ? "Moyenne" : "")) : ""; }
   function objetEp(lieu, k) {
     var out = null, bagSlot=lieu==="sacep"||String(lieu).indexOf("sacep:")===0, bag=bagSlot?porteurEp(lieu):null;
@@ -520,7 +520,7 @@
   function capPoches() {
     var t = 0;
     vetementsPortes().forEach(function (o) { t += pnum(o.poches); });
-    return Math.round(t * 1000) / 1000;
+    return Math.max(0,Math.round(t * 1000) / 1000);
   }
   function capSac(ref) {
     return window.OwdInventoryData.bags(state.inv.objets).filter(function(o){return !ref||o.ref===ref;}).reduce(function(n,o){return n+pnum(o.cap);},0);
