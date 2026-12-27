@@ -72,7 +72,7 @@ extra_css:
   - stylesheets/night.css?v=19
   - stylesheets/armes.css?v=9
   - stylesheets/cartes.css?v=24
-  - stylesheets/owd-atelier.css?v=35
+  - stylesheets/owd-atelier.css?v=36
   - stylesheets/owd-nouvelle-boutique.css?v=30
   # LES ?v= DE LA FICHE SE MONTENT PAR OUTIL, JAMAIS À LA MAIN, et tous
   # ensemble : scripts/release_fiche.py les pose ici ET dans
@@ -95,7 +95,7 @@ extra_javascript:
   - javascripts/owd-monde-data.js?v=382
   - javascripts/owd-inventaire-data.js?v=382
   - javascripts/owd-fiche.js?v=382
-  - javascripts/owd-atelier.js?v=35
+  - javascripts/owd-atelier.js?v=36
   - javascripts/owd-nouvelle-boutique.js?v=35
   - javascripts/copybtn.js
 hooks:

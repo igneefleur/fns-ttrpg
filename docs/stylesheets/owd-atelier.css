@@ -601,3 +601,9 @@ html.night .oa .oa-anatomical-row .oa-zone-material-area>.oa-body-background,htm
 /* Deux cases de technique peuvent partager une catégorie structurelle. */
 .oa .oa-anatomical-row .oa-material-column-technique .oa-zone-assembly .oa-slot-group[data-slot-count="2"]{width:100%;flex:0 0 100%;max-width:100%}
 .oa .oa-anatomical-row .oa-material-column-accessories .oa-material-slots{max-width:100%}
+
+/* Les patrons sans illustration restent des choix lisibles. */
+.oa .oa-type-groups[data-category="sousvetement"],.oa .oa-type-groups[data-category="survetement"]{--oa-type-width:5.2rem}
+.oa .oa-type-groups[data-category="sousvetement"] .oa-garment-choice,.oa .oa-type-groups[data-category="survetement"] .oa-garment-choice{height:4.15rem;min-height:4.15rem}
+.oa .oa-type-groups .oa-garment-no-image{padding:.32rem .25rem}
+.oa .oa-type-groups .oa-garment-no-image .oa-garment-name{font-size:var(--fs-body);overflow-wrap:normal;hyphens:auto}

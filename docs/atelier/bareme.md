@@ -1,6 +1,6 @@
 # Barème des vêtements
 
-Les quantités et compatibilités ci-dessous concernent les vêtements. Les propriétés sont calculées indépendamment sur chaque emplacement.
+Les quantités et compatibilités ci-dessous concernent les vêtements, sous-vêtements et survêtements. Les propriétés sont calculées indépendamment sur chaque emplacement.
 
 ## Rang
 
@@ -174,6 +174,20 @@ Le vêtement comporte une seule structure. Le nombre de slots de structure est l
 | Jambe | 2 |
 | Pied | 1 |
 
+Les sous-vêtements reprennent exactement les quantités anatomiques ci-dessus, sans semelle.
+
+Les survêtements disposent de leurs neuf emplacements d'équipement propres ; chaque emplacement possède un jet, deux cases de technique et ses garnitures, comme pour les vêtements. Le barème provisoire suit les équivalences anatomiques : le corps du manteau regroupe le torse, les deux bras, le bassin et les deux jambes ; le dos utilise la quantité du torse.
+
+| Emplacement de survêtement | Unités |
+| --- | ---: |
+| Cou | 1 |
+| Corps | 13 |
+| Torse | 4 |
+| Dos | 4 |
+| Bassin | 1 |
+| Bras | 2 |
+| Jambe | 2 |
+
 Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les masses des peaux restent à définir ; le fil pèse 0,1 kg par unité.
 
 ### Rigidité
@@ -203,7 +217,7 @@ Les cases de chaque emplacement sont organisées en **Structure**, **Technique**
 
 Les douze techniques sont sélectionnables. Les outils nommés sont référencés dans la boutique ; leurs caractéristiques, leur fabrication et leurs visuels restent à définir lorsqu'ils ne sont pas encore validés. Les familles de structure et de composants secondaires sans article restent accessibles mais vides.
 
-Chaque pied couvert peut recevoir une semelle facultative, ferme ou rigide, avec toutes les techniques. Sans semelle, un vêtement de pied peut rester souple. Le poids final comprend les matériaux, composants et semelles effectivement utilisés. La rigidité finale est celle de la structure ou de la semelle utilisée la plus rigide.
+Uniquement pour les vêtements (pas les sous-vêtements), chaque pied couvert peut recevoir une semelle facultative, ferme ou rigide, avec toutes les techniques. Sans semelle, un vêtement de pied peut rester souple. Le poids final comprend les matériaux, composants et semelles effectivement utilisés. La rigidité finale est celle de la structure ou de la semelle utilisée la plus rigide.
 
 ### Durée de fabrication
 
