@@ -36,6 +36,7 @@ nav:
           # Les groupes et articles sont ajoutés depuis la Boutique par hooks/boutique.py.
           - Catalogue: content/regles/equipement.md
       - Vivre: content/regles/vivre.md
+  - Nouvelles règles: nouvelles-regles/index.md
   # La fiche de personnage, servie par le site et non par l'extension : la même
   # page monte la fiche ici, hors Roll20, et dans l'iframe de la coquille signée.
   - Personnage: personnage/index.md
@@ -68,7 +69,7 @@ extra:
   generator: false   # supprime le « Made with Material for MkDocs »
 extra_css:
   - stylesheets/fonts.css?v=2   # @font-face auto-hébergés : doit être chargée en premier
-  - stylesheets/extra.css?v=19
+  - stylesheets/extra.css?v=20
   - stylesheets/night.css?v=19
   - stylesheets/armes.css?v=9
   - stylesheets/cartes.css?v=24
