@@ -685,6 +685,7 @@ html.night .pc-vital-res.t-pi, html.night .pc-eff-partie.t-pi { --teinte: #fffff
 /* EFFORT / TEMPS / ÉCOULEMENT : sous-sections du même module.
    Le titre réemploie STRICTEMENT .pc-block-title, sans variante de couleur
    ni de filet : même blanc/noir et même trait fin que les autres modules. */
+.pc-mouvement-section,
 .pc-effort-section + .pc-effort-section {
   margin-top: calc(var(--pc-sous-section-gap) + var(--pc-module-top-inset));
 }

@@ -68,3 +68,16 @@ assert.equal(ctx.peMax(),60);
 state.effDesactive=true;
 assert.equal(ctx.pvMax(),100);
 assert.equal(ctx.peMax(),80);
+
+// Les trois modes suivent le même cran, selon leur propre pas de base.
+for (const marche of [0,3,6,9,12,15,18,21]) {
+ const c={pas:marche,minute:marche*15,heure:marche*.9};
+ for(const diviseur of [1,3,3]) {
+  const pas=marche/diviseur;
+  assert.deepEqual({...ctx.mouvementDistance(c,diviseur,0,0,0)}, {pas,minute:pas*15,heure:Math.round(pas*9)/10});
+  const mod=marche?Math.max(0,pas+1+2-1):0;
+  assert.deepEqual({...ctx.mouvementDistance(c,diviseur,1,20,-1)}, {pas:mod,minute:mod*15,heure:Math.round(mod*9)/10});
+  assert.equal(ctx.mouvementDistance(c,diviseur,0,-300,0).pas,0);
+ }
+}
+console.log('OK marche / escalade / nage : huit états, conversions, bonus et borne zéro.');

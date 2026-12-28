@@ -82,7 +82,7 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.2.10b";
+  var RELEASE = "5.2.11b";
   var SCHEMA = 28;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
@@ -7764,6 +7764,16 @@
   function mouvementPas(base, bonus, vitesse, effondrement) {
     return base ? Math.max(0, Math.floor(base + bonus) + Math.trunc(vitesse / 10) + effondrement) : 0;
   }
+  // La marche donne trois pas par cran, l'escalade et la nage un seul.
+  // Les conversions de distance restent celles des tables d'allures.
+  function mouvementDistance(c, diviseur, bonus, vitesse, effondrement) {
+    var pas = mouvementPas(c.pas / diviseur, bonus, vitesse, effondrement);
+    return {
+      pas: pas,
+      minute: Math.round(c.pas ? num0(c.minute) * pas / c.pas : 0),
+      heure: Math.round((c.pas ? num0(c.heure) * pas / c.pas : 0) * 10) / 10
+    };
+  }
   function buildMouvement() {
     var b = block("Mouvement");
 
@@ -7786,27 +7796,28 @@
       b.appendChild(bloc);
     });
 
-    // UN TABLEAU DE BORD, dans l'ordre arrêté par l'auteur :
-    //   [ pas / round | m / minute | km / heure ]   la grande case d'abord
-    //   [ +3 | +6 | +9 | +12 | +15 ]                les crans, en effort lourd
-    //   [ DA | PE ]                                 ce que le cran coûte
-    // Les cases sont soudées, comme le trio de MIA : la valeur en grand,
-    // l'étiquette en petites capitales dessous.
-    function cases(cls, defs) {
+    // Un seul choix d'allure et de cran pour les trois types de mouvement.
+    // Chacun reprend le bandeau des sous-sections Effort / Temps / Écoulement.
+    function cases(parent, cls, defs) {
       var box = el("div", "pc-stat " + cls), out = {};
       defs.forEach(function (d) {
         var valeur = caseStat(box, d[1], d[2]);
-        if (d[0] === "da") valeur.nextElementSibling.title = "Dés d’action";
+        if (d[0] === "da") valeur.nextElementSibling.title = "Dés d'action";
         out[d[0]] = valeur;
       });
-      b.appendChild(box);
+      parent.appendChild(box);
       return { box: box, v: out };
     }
-    var dist = cases("pc-mouv-dist", [["pas", "pas / rnd", "grand"], ["min", "m / min"], ["h", "km / hr"]]);
-    // les crans : foncer, chacun marqué des pas qu'il ajoute à l'allure d'avant
     var crans = el("div", "pc-segs pc-crans");
     b.appendChild(crans);
-    var cout = cases("pc-mouv-cout", [["da", "DA"], ["pe", "PE"]]);
+    var cout = cases(b, "pc-mouv-cout", [["da", "DA"], ["pe", "PE"]]);
+    var distances = [["Marche", 1], ["Escalade", 3], ["Nage", 3]].map(function (mode) {
+      var groupe = el("div", "pc-effort-section pc-mouvement-section");
+      groupe.appendChild(el("div", "pc-block-title", mode[0]));
+      var dist = cases(groupe, "pc-mouv-dist", [["pas", "pas / rnd", "grand"], ["min", "m / min"], ["h", "km / hr"]]);
+      b.appendChild(groupe);
+      return { diviseur: mode[1], dist: dist };
+    });
 
     hooks.push(function () {
       boutons.forEach(function (x) {
@@ -7824,12 +7835,11 @@
         var k = clamp(num(state.allureCran, 1), 1, a.crans.length);
         c = a.crans[k - 1];
         if (lourd) {
-          // les pas de l'allure d'avant : le point de départ des crans
-          var liste = mouvementListe(), avant = liste[liste.indexOf(a) - 1];
-          var base = avant ? avant.crans[avant.crans.length - 1].pas : 0;
+          // Le cran est commun ; son coût en DA identifie le choix sans
+          // présumer du mode de déplacement (les gains de pas diffèrent).
           a.crans.forEach(function (x, i) {
-            var bt = el("button", "c pc-toggle" + (i + 1 === k ? " on" : ""), "+" + (x.pas - base));
-            bt.title = x.des + "DA" + (x.pe ? " · " + x.pe + " PE" : "");
+            var bt = el("button", "c pc-toggle" + (i + 1 === k ? " on" : ""), x.des + " DA");
+            bt.title = x.des + " DA" + (x.pe ? " · " + x.pe + " PE" : "");
             bt.type = "button";
             bt.setAttribute("aria-pressed", i + 1 === k ? "true" : "false");
             bt.addEventListener("click", function () { state.allureCran = i + 1; refresh(); });
@@ -7837,10 +7847,15 @@
           });
         }
       }
-      var pas = mouvementPas(c.pas, effetBonus("pas"), effetBonus("vitesse"), effSpecifiques().pas);
-      dist.v.pas.textContent = String(pas);
-      dist.v.min.textContent = fmtP(Math.round(c.pas ? num0(c.minute) * pas / c.pas : 0));
-      dist.v.h.textContent = fmtP(Math.round((c.pas ? num0(c.heure) * pas / c.pas : 0) * 10) / 10);
+      // Les bonus d'équipement actuels sont encore communs au mouvement.
+      // On conserve leurs seuils et les malus d'effondrement pour les trois.
+      var bonus = effetBonus("pas"), vitesse = effetBonus("vitesse"), eff = effSpecifiques().pas;
+      distances.forEach(function (mode) {
+        var d = mouvementDistance(c, mode.diviseur, bonus, vitesse, eff);
+        mode.dist.v.pas.textContent = String(d.pas);
+        mode.dist.v.min.textContent = fmtP(d.minute);
+        mode.dist.v.h.textContent = fmtP(d.heure);
+      });
       cout.v.da.textContent = String(c.des || 0);
       cout.v.pe.textContent = String(effetCout("pe",c.pe || 0));
     });
