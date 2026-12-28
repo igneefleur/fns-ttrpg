@@ -76,14 +76,14 @@
   var equipGroups={
     sousvetement:clothingZones.map(function(k){return 'sv'+k;}),
     vetement:clothingZones.map(function(k){return 'v'+k;}),
-    survetement:['surCou','surCorps','surTorse','surHautDos','ceinture','surBrasD','surBrasG','surJambeD','surJambeG'],
-    accessoire:['aCheveux','aFront','aOeilD','aOeilG','aOreilleD','aOreilleG','aCou','aPoitrine','aBrasD','aBrasG','aPoignetD','aPoignetG','aMainD1','aMainD2','aMainG1','aMainG2','aJambeD','aJambeG','aChevilleD','aChevilleG']
+    survetement:['surTete','surVisage','surCou','surTorse','surBrasD','surBrasG','surMainD','surMainG','ceinture','surJambeD','surJambeG','surPiedD','surPiedG'],
+    accessoire:['aCheveux','aFront','aOeilD','aOeilG','aOreilleD','aOreilleG','aCou','aPoitrine','aBrasD','aBrasG','aPoignetD','aPoignetG','aMainD1','aMainG1','aJambeD','aJambeG','aChevilleD','aChevilleG']
   };
   var handSlots=['mainD','mainG'],portageSlots=['dos','ventre','flancD','flancG'];
   var independentSlots=handSlots.concat(portageSlots);
   var equipSlots=Object.keys(equipGroups).reduce(function(a,k){return a.concat(equipGroups[k]);},[]).concat(independentSlots);
   function equipmentGroup(type){return type==='sac'?['dos','ventre']:type==='besace'?['flancD','flancG']:equipGroups[type];}
-  var aliases={tete:'vTete',haut:'vTorse',mains:'vMainD',bas:'vJambeD',pieds:'vPiedD',sousvet:'svTorse',oreilles:'aOreilleD',collier:'aCou',poignetG:'aPoignetG',poignetD:'aPoignetD',bagueG:'aMainG1',bagueD:'aMainD1',chevilleG:'aChevilleG',chevilleD:'aChevilleD',cape:'surHautDos'};
+  var aliases={tete:'vTete',haut:'vTorse',mains:'vMainD',bas:'vJambeD',pieds:'vPiedD',sousvet:'svTorse',oreilles:'aOreilleD',collier:'aCou',poignetG:'aPoignetG',poignetD:'aPoignetD',bagueG:'aMainG1',bagueD:'aMainD1',chevilleG:'aChevilleG',chevilleD:'aChevilleD',cape:'surTorse'};
   var garment={tete:['Tete'],haut:['Torse','BrasD','BrasG'],mains:['MainD','MainG'],bas:['JambeD','JambeG'],pieds:['PiedD','PiedG'],hautbas:['Torse','BrasD','BrasG','JambeD','JambeG']};
   // Les 25 types de vêtements : une seule définition partagée par la
   // Boutique, la migration et l'éditeur. vTete reste la clé stable du crâne.
@@ -145,14 +145,18 @@
     combinaison:{label:'Combinaison',zones:['Torse','Taille','BrasD','BrasG','JambeD','JambeG']}
   };
   var outerwearTypes={
+    couvre_casque:{label:'Couvre-casque',zones:['surTete']},
+    voile:{label:'Voile',zones:['surVisage']},
+    sur_gant:{label:'Sur-gant',side:['surMain'],single:true},
+    surchaussure:{label:'Surchaussure',side:['surPied'],single:true},
     echarpe:{label:'Écharpe',zones:['surCou']},
-    manteau:{label:'Manteau',zones:['surCorps']},
+    manteau:{label:'Manteau',zones:['surTorse','surBrasD','surBrasG','ceinture','surJambeD','surJambeG']},
     baudrier:{label:'Baudrier',zones:['surTorse']},
-    cape:{label:'Cape',zones:['surHautDos']},
+    cape:{label:'Cape',zones:['surTorse']},
     ceint:{label:'Ceinture',zones:['ceinture']},
     brassard:{label:'Brassard',side:['surBras']},
     cuissard:{label:'Cuissard',side:['surJambe']},
-    pelerine:{label:'Pèlerine',zones:['surCou','surHautDos']},
+    pelerine:{label:'Pèlerine',zones:['surCou','surTorse']},
     harnais_superieur:{label:'Harnais supérieur',zones:['surTorse','ceinture']},
     harnais_inferieur:{label:'Harnais inférieur',zones:['ceinture','surJambeD','surJambeG']},
     harnais_integral:{label:'Harnais intégral',zones:['surTorse','ceinture','surJambeD','surJambeG']}
@@ -175,6 +179,7 @@
   function inferClothingType(o){
     if(o.equipMode==='un')return 'personnalise';
     var type=o.typeObjet||'vetement',types=equipmentTypes(type)||{},list=o.equipCases||[],keys=Object.keys(types);
+    if(types[o.sousType]&&(types[o.sousType].side?['D','G','DG']:['DG']).some(function(side){return sameCases(list,presetCases(type,o.sousType,side));}))return o.sousType;
     for(var i=0;i<keys.length;i++){
       var key=keys[i],t=types[key];
       if((t.side?['D','G','DG']:['DG']).some(function(side){return sameCases(list,presetCases(type,key,side));}))return key;
@@ -212,10 +217,15 @@
     if(worn&&o.equipCases.indexOf(prev)<0)o.ou=o.equipCases[0]||'terre';
     return o;
   }
-  // Schéma 23 : les anciennes zones d'épaule et de ventre deviennent le
-  // torse. Le dos des capes garde sa clé technique surHautDos ; dos reste
-  // exclusivement la case du sac. Les objets tenus ne perdent pas leur main.
-  var removedOuter={surEpauleD:'surTorse',surEpauleG:'surTorse',surVentre:'surTorse',dos:'surHautDos'};
+  // Les anciennes zones d'épaule, de ventre et de dos deviennent le torse.
+  // Le manteau couvre six zones, et dos reste réservé au sac.
+  var removedOuter={surEpauleD:'surTorse',surEpauleG:'surTorse',surVentre:'surTorse',dos:'surTorse',surHautDos:'surTorse',surCorps:'surTorse'};
+  var removedAccessory={aMainD2:'aMainD1',aMainG2:'aMainG1'};
+  function upgradeAccessory(o){
+    if(o.typeObjet!=='accessoire'||!Array.isArray(o.equipCases))return;
+    if(!o.dans&&removedAccessory[o.ou]&&o.equipCases.indexOf(o.ou)>=0)o.ou=removedAccessory[o.ou];
+    o.equipCases=Array.from(new Set(o.equipCases.map(function(k){return removedAccessory[k]||k;})));
+  }
   function upgradeLayers(o){
     if(!o)return o;
     if(!Array.isArray(o.equipCases)){migrateEquipment(o);return o;}
@@ -237,15 +247,16 @@
         applyClothingType(o,'baudrier');
         if(prev==='ceinture'&&!o.dans)o.ou='surTorse';
       }else{
-        o.equipCases=old.map(function(k){return removedOuter[k]||k;}).filter(function(k,i,a){return equipGroups.survetement.indexOf(k)>=0&&a.indexOf(k)===i;});
+        o.equipCases=old.flatMap(function(k){return k==='surCorps'?['surTorse','surBrasD','surBrasG','ceinture','surJambeD','surJambeG']:[removedOuter[k]||k];}).filter(function(k,i,a){return equipGroups.survetement.indexOf(k)>=0&&a.indexOf(k)===i;});
         if(!o.equipCases.length&&o.ceint)o.equipCases=['ceinture'];
         if(!o.equipCases.length&&old.length&&old.every(function(k){return k==='mainD'||k==='mainG';})){
           o.typeObjet='autre';o.sousType='autre';o.ceint=false;return o;
         }
+        if(o.sousType!=='personnalise'&&old.includes('surHautDos')&&!o.sousType)o.sousType=old.includes('surCou')?'pelerine':'cape';
         if(o.sousType!=='personnalise')o.sousType=inferClothingType(o);
         o.ceint=o.sousType==='ceint'||!!(o.ceint&&o.equipCases.indexOf('ceinture')>=0&&o.sousType==='personnalise');
         if(!o.dans&&old.indexOf(prev)>=0&&independentSlots.indexOf(prev)<0&&o.equipCases.indexOf(prev)<0)o.ou=removedOuter[prev]||o.equipCases[0]||'terre';
-        if(prev==='dos'&&!o.dans&&old.indexOf(prev)>=0)o.ou='surHautDos';
+        if(prev==='dos'&&!o.dans&&old.indexOf(prev)>=0)o.ou='surTorse';
       }
     }
     return o;
@@ -260,9 +271,10 @@
     items.forEach(function(o){
       if(!o)return;
       var wasBelt=!!o.ceint&&o.ou==='ceinture'&&!o.dans,prev=o.ou;
-      upgradeLayers(o);
+      var before=JSON.stringify(o.equipCases||[]);
+      upgradeLayers(o);upgradeAccessory(o);
       if(wasBelt&&!o.ceint)remapAttachments(items,o,true);
-      if(prev!==o.ou&&equipSlots.indexOf(o.ou)>=0&&independentSlots.indexOf(o.ou)<0)moved.push(o);
+      if((prev!==o.ou||(o.typeObjet==='survetement'&&before!==JSON.stringify(o.equipCases||[])))&&equipSlots.indexOf(o.ou)>=0&&independentSlots.indexOf(o.ou)<0)moved.push(o);
     });
     // Un passage direct depuis un schéma antérieur à 21 peut avoir déjà
     // déplacé le baudrier, alors que les accroches gardent l'ancienne clé.
@@ -298,12 +310,13 @@
     move.forEach(function(o){var place=['flancD','flancG'].find(function(k){return !occupied[k];});o.ou=place||'terre';if(place)occupied[place]=true;});
     return items;
   }
-  var accessories={oreilles:['aOreilleD','aOreilleG'],collier:['aCou'],poignet:['aPoignetD','aPoignetG'],bague:['aMainD1','aMainD2','aMainG1','aMainG2'],cheville:['aChevilleD','aChevilleG']};
+  var accessories={oreilles:['aOreilleD','aOreilleG'],collier:['aCou'],poignet:['aPoignetD','aPoignetG'],bague:['aMainD1','aMainG1'],cheville:['aChevilleD','aChevilleG']};
   function migrateEquipment(o){
     var type=o.typeObjet, list=[],mode='tous',legacy=o.ou;
     if(Array.isArray(o.equipCases)){
       if(type==='rangement'){type=o.typeObjet=o.sac?'sac':'survetement';if(!o.equipCases.length)o.equipCases=[o.sac?'dos':'ceinture'];}
       if(type==='sousvetement'||type==='survetement'||type==='sac'||type==='besace'||o.sac)upgradeLayers(o);
+      upgradeAccessory(o);
       type=o.typeObjet;var allowed=equipmentGroup(type);
       if(allowed)o.equipCases=o.equipCases.filter(function(k,i,a){return allowed.indexOf(k)>=0&&a.indexOf(k)===i;});
       else o.equipCases=[];
@@ -318,13 +331,14 @@
     else if(acc==='sousvet'||type==='sousvetement'){
       type='sousvetement';list=['svTorse','svBrasD','svBrasG','svTaille','svJambeD','svJambeG'];
     }else if(o.sac||o.ceint||type==='rangement'||acc==='cape'){
-      type=o.sac?(type==='besace'?'besace':'sac'):'survetement';list=[type==='besace'?'flancD':o.sac?'dos':o.ceint?'ceinture':'surHautDos'];
+      type=o.sac?(type==='besace'?'besace':'sac'):'survetement';list=[type==='besace'?'flancD':o.sac?'dos':o.ceint?'ceinture':'surTorse'];
     }else if(o.vet&&garment[o.vet]){
       type='vetement';o.typeObjet=type;applyClothingType(o,legacyClothingType(o),'DG');list=o.equipCases;
     }else if(accessories[acc]){
       type='accessoire';list=accessories[acc].slice();mode=acc==='oreilles'?'tous':'un';
     }else if(equipmentGroup(type))list=[equipmentGroup(type)[0]];
     if(list.length){o.typeObjet=type;o.equipCases=list;o.equipMode=mode;}
+    if(type==='accessoire'&&removedAccessory[legacy]&&!o.dans&&list.includes(removedAccessory[legacy]))o.ou=removedAccessory[legacy];
     if(aliases[legacy]&&o.ou===legacy)o.ou=list.indexOf(aliases[legacy])>=0?aliases[legacy]:(list[0]||aliases[legacy]);
     if(type==='vetement')o.sousType=inferClothingType(o);
     else if(type==='sousvetement'||type==='survetement'||type==='sac'||type==='besace')upgradeLayers(o);
