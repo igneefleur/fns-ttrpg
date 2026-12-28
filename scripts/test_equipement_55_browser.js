@@ -25,9 +25,9 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  {ref:'robe',nom:'Robe test',typeObjet:'vetement',ou:'terre',equipCases:['vTorse','vTaille','vBrasD','vBrasG','vJambeD','vJambeG'],equipMode:'tous',qte:1,taille:'Petite'},
  {ref:'hat',nom:'Chapeau test',typeObjet:'vetement',sousType:'couvre_chef',ou:'vTete',equipCases:['vTete'],equipMode:'tous',qte:1,taille:'Petite'},
  {ref:'mask',nom:'Masque test',typeObjet:'vetement',sousType:'masque',ou:'vVisage',equipCases:['vVisage'],equipMode:'tous',qte:1,taille:'Petite'},
- {ref:'outerCape',nom:'Cape de test',typeObjet:'survetement',sousType:'cape',ou:'surHautDos',equipCases:['surHautDos'],equipMode:'tous',qte:1,ep:2,tailleAccroche:'Petite'},
+ {ref:'outerCape',nom:'Cape de test',typeObjet:'survetement',sousType:'cape',ou:'surTorse',equipCases:['surTorse'],equipMode:'tous',qte:1,ep:2,tailleAccroche:'Petite'},
  {ref:'belt',nom:'Ceinture de test',typeObjet:'survetement',sousType:'ceint',ceint:true,ou:'ceinture',equipCases:['ceinture'],equipMode:'tous',qte:1,ep:2,tailleAccroche:'Petite'},
- {ref:'ring',nom:'Bague test',typeObjet:'accessoire',ou:'terre',equipCases:['aMainD1','aMainD2','aMainG1','aMainG2'],equipMode:'un',qte:1,taille:'Minuscule'}];
+ {ref:'ring',nom:'Bague test',typeObjet:'accessoire',ou:'terre',equipCases:['aMainD1','aMainG1'],equipMode:'un',qte:1,taille:'Minuscule'}];
  attrs=C.encode(state);const meta=JSON.parse(attrs.owd_storage.current);meta.phase='ready';attrs.owd_storage.current=JSON.stringify(meta);attrs.owd_version={current:String(state.v),max:state.rel};
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
  const errors=[];try{const context=await browser.newContext({viewport:{width:1250,height:1000}});
@@ -46,7 +46,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  const clothesLayout=await stage.locator('.pc-inv-case[data-ou]').evaluateAll(ns=>ns.map(n=>[n.dataset.ou.slice(1),n.style.gridColumn,n.style.gridRow]));
  await tab('Sous-vêtement',13);assert.deepEqual(await stage.locator('.pc-inv-case[data-ou]').evaluateAll(ns=>ns.map(n=>[n.dataset.ou.slice(2),n.style.gridColumn,n.style.gridRow])),clothesLayout);assert.equal(await refs('under').count(),6);assert.equal(await panel.locator('.nm').inputValue(),'Tunique de test','sélection conservée à travers les onglets');
  await equip('robe');await wait(async()=>await refs('robe').count()===6);console.log('OK remplacement de la tunique par la robe sur six zones');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='robe').ou==='vTorse');assert.equal(await refs('top').count(),0);assert.notEqual(C.read(attrs).state.inv.objets.find(o=>o.ref==='top').ou,'vTorse');assert.equal(C.read(attrs).state.inv.objets.find(o=>o.ref==='under').ou,'svTorse');
- await tab('Survêtement',9);assert.equal(await refs('bag').count(),0);assert.equal(await inv.locator('.pc-equip-portage [data-ou="dos"] [data-object-ref="bag"]').count(),1);assert.equal(await inv.locator('.pc-equip-independent .pc-inv-twohand-target').count(),1);assert.equal(await inv.locator('.pc-equip-independent [data-ou]').count(),2);
+ await tab('Survêtement',13);assert.equal(await refs('bag').count(),0);assert.equal(await inv.locator('.pc-equip-portage [data-ou="dos"] [data-object-ref="bag"]').count(),1);assert.equal(await inv.locator('.pc-equip-independent .pc-inv-twohand-target').count(),1);assert.equal(await inv.locator('.pc-equip-independent [data-ou]').count(),2);
  assert.equal(await inv.locator('.pc-equip-portage [data-ou]').count(),4);assert.equal(await inv.locator('[data-bag-ref]').count(),4);
  for(const [ref,ou] of [['front','ventre'],['left','flancG'],['right','flancD']])assert.equal(await inv.locator('.pc-equip-portage [data-ou="'+ou+'"] [data-object-ref="'+ref+'"]').count(),1);
  for(const [ref,name] of [['bag','Sac test (Dos)'],['front','Sac ventre (Ventre)'],['left','Besace gauche (Flanc gauche)'],['right','Besace droite (Flanc droit)']]){
@@ -65,12 +65,12 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  assert.equal(await inv.locator('[data-bag-ref="front"] [data-object-ref="epfront"]').count(),1);
  assert.equal(await inv.locator('[data-bag-ref="bag"] [data-object-ref="epback"]').count(),1);
  console.log('OK portage: quatre sacs avec contenu et accroches distincts.');
- await tab('Accessoire',20);assert.equal(await refs('ring').count(),0);
+ await tab('Accessoire',18);assert.equal(await refs('ring').count(),0);
  await equip('ring');await wait(async()=>await refs('ring').count()===1);await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='ring').ou==='aMainD1');
- await refs('ring').first().dragTo(stage.locator('[data-ou="aMainG2"]'),{timeout:5000});await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='ring').ou==='aMainG2');assert.equal(await stage.locator('[data-ou="aMainG2"] [data-object-ref="ring"]').count(),1);
+ await refs('ring').first().dragTo(stage.locator('[data-ou="aMainG1"]'),{timeout:5000});await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='ring').ou==='aMainG1');assert.equal(await stage.locator('[data-ou="aMainG1"] [data-object-ref="ring"]').count(),1);
  await refs('ring').first().click();assert.equal(await panel.locator('.nm').inputValue(),'Bague test');await panel.locator('.pc-item-gear').click();assert.equal(await panel.locator('.nm').isEditable(),true);
  await panel.locator('.nm').fill('Bague renommée');await panel.locator('.nm').press('Tab');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='ring').nom==='Bague renommée');
- await p.reload();await inv.waitFor();await tab('Accessoire',20);assert.equal(await refs('ring').count(),1);assert.equal(await inv.locator('[data-bag-ref="right"] .pc-inv-ep [data-object-ref="testmove"]').count(),1);await refs('ring').first().click();assert.equal(await panel.locator('.nm').inputValue(),'Bague renommée');assert.equal(C.read(attrs).state.inv.objets.filter(o=>o.ref==='ring').length,1);
+ await p.reload();await inv.waitFor();await tab('Accessoire',18);assert.equal(await refs('ring').count(),1);assert.equal(await inv.locator('[data-bag-ref="right"] .pc-inv-ep [data-object-ref="testmove"]').count(),1);await refs('ring').first().click();assert.equal(await panel.locator('.nm').inputValue(),'Bague renommée');assert.equal(C.read(attrs).state.inv.objets.filter(o=>o.ref==='ring').length,1);
  await tab('Vêtement',13);await refs('robe').first().click();await panel.locator('.pc-item-gear').click();
  const subtype=panel.locator('.pc-obj-subtype-row select');assert.equal(await subtype.locator('option').count(),26);assert.equal(await subtype.inputValue(),'robe');
  await subtype.selectOption('gant_montant');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='robe').sousType==='gant_montant');assert.deepEqual(C.read(attrs).state.inv.objets.find(o=>o.ref==='robe').equipCases,['vMainD','vBrasD','vMainG','vBrasG']);
@@ -84,14 +84,14 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  await underType.selectOption('manchon_bras');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='under').sousType==='manchon_bras');
  assert.equal(C.read(attrs).state.inv.objets.find(o=>o.ref==='under').equipCases.length,1);
  assert.equal(await panel.locator('.pc-obj-subtype-card select option[value="DG"]').count(),0);
- await tab('Survêtement',9);assert.equal(await refs('outerCape').count(),1);assert.equal(await refs('belt').count(),1);
+ await tab('Survêtement',13);assert.equal(await refs('outerCape').count(),1);assert.equal(await refs('belt').count(),1);
  await refs('outerCape').first().click();await panel.locator('.pc-item-gear').click();
- const outerType=panel.locator('.pc-obj-subtype-row select');assert.equal(await outerType.locator('option').count(),12);assert.equal(await outerType.inputValue(),'cape');
+ const outerType=panel.locator('.pc-obj-subtype-row select');assert.equal(await outerType.locator('option').count(),16);assert.equal(await outerType.inputValue(),'cape');
  await outerType.selectOption('pelerine');await wait(()=>C.read(attrs).state.inv.objets.find(o=>o.ref==='outerCape').sousType==='pelerine');
- assert.deepEqual(C.read(attrs).state.inv.objets.find(o=>o.ref==='outerCape').equipCases,['surCou','surHautDos']);assert.equal(await refs('outerCape').count(),2);assert.equal(await refs('belt').count(),1);
+ assert.deepEqual(C.read(attrs).state.inv.objets.find(o=>o.ref==='outerCape').equipCases,['surCou','surTorse']);assert.equal(await refs('outerCape').count(),2);assert.equal(await refs('belt').count(),1);
  assert.equal(await inv.locator('.pc-equip-portage [data-object-ref="bag"]').count(),1);
  if(process.env.OWD_EQUIP_SCREENSHOT)await stage.screenshot({path:process.env.OWD_EQUIP_SCREENSHOT});
- await p.reload();await inv.waitFor();await tab('Survêtement',9);assert.equal(await refs('outerCape').count(),2);assert.equal(await inv.locator('.pc-equip-portage [data-object-ref="bag"]').count(),1);
+ await p.reload();await inv.waitFor();await tab('Survêtement',13);assert.equal(await refs('outerCape').count(),2);assert.equal(await inv.locator('.pc-equip-portage [data-object-ref="bag"]').count(),1);
  assert.deepEqual(errors,[]);console.log('OK navigateur sur le site compilé : quatre onglets, 55 zones anatomiques et six indépendantes, échos des objets multi-zones, panneau à droite, équipement, glisser-déposer, édition, sauvegarde et rechargement.');await context.close();
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});

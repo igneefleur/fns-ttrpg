@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("fs"),vm=require("vm"),D=require("../docs/javascripts/owd-inventaire-data.js"),M=require("../docs/javascripts/owd-attr-map.js"),Migr=require("../docs/javascripts/owd-migrations.js");
 const cat=require("../docs/data/owd-boutique.json").equipements;
-assert.deepEqual(Object.values(D.equipGroups).map(x=>x.length),[13,13,9,20]);assert.equal(new Set(D.equipSlots).size,61);
+assert.deepEqual(Object.values(D.equipGroups).map(x=>x.length),[13,13,13,18]);assert.equal(new Set(D.equipSlots).size,63);
 assert.equal(Object.keys(D.clothingTypes).length,25);
 for(const [key,t] of Object.entries(D.clothingTypes)){
   for(const side of t.side?(t.single?["D","G"]:["D","G","DG"]):["DG"]){
@@ -33,7 +33,7 @@ for(const [key,t] of Object.entries(D.underwearTypes)){
   assert.equal(D.inferClothingType(o),key);
  }
 }
-assert.equal(Object.keys(D.outerwearTypes).length,11);
+assert.equal(Object.keys(D.outerwearTypes).length,15);
 for(const [key,t] of Object.entries(D.outerwearTypes)){
  for(const side of t.side?['D','G','DG']:['DG']){
   const o={typeObjet:'survetement'};D.applyClothingType(o,key,side);
@@ -41,7 +41,7 @@ for(const [key,t] of Object.entries(D.outerwearTypes)){
   assert.equal(D.inferClothingType(o),key);
  }
 }
-assert.deepEqual(D.presetCases('survetement','pelerine'),['surCou','surHautDos']);
+assert.deepEqual(D.presetCases('survetement','pelerine'),['surCou','surTorse']);
 assert.deepEqual(D.presetCases('survetement','harnais_integral'),['surTorse','ceinture','surJambeD','surJambeG']);
 assert.deepEqual(D.presetCases('survetement','cuissard','G'),['surJambeG']);
 assert.equal(cat.filter(o=>o.typeObjet==='sac').length,16);assert.equal(cat.filter(o=>o.typeObjet==='besace').length,2);
@@ -57,7 +57,7 @@ const v22=M.blank();v22.v=22;v22.inv.objets=[
  {ref:'held',typeObjet:'autre',equipCases:[],ou:'mainD',qte:1}];
 const migrated23=Migr.appliquer(v22,22,23);assert.ok(migrated23.ok,migrated23.erreur?.message);
 const n23=migrated23.state.inv.objets;
-assert.equal(n23[0].sousType,'combinaison');assert.equal(n23[1].typeObjet,'sac');assert.equal(n23[1].ou,'dos');assert.equal(n23[2].sousType,'baudrier');assert.equal(n23[2].ou,'surTorse');assert.equal(n23[3].ou,'attache:baldric');assert.equal(n23[3].emp,2);assert.equal(n23[4].ou,'surHautDos');assert.equal(n23[5].ou,'terre');assert.equal(n23[6].ou,'mainD');
+assert.equal(n23[0].sousType,'combinaison');assert.equal(n23[1].typeObjet,'sac');assert.equal(n23[1].ou,'dos');assert.equal(n23[2].sousType,'baudrier');assert.equal(n23[2].ou,'surTorse');assert.equal(n23[3].ou,'attache:baldric');assert.equal(n23[3].emp,2);assert.equal(n23[4].ou,'terre');assert.equal(n23[5].ou,'terre');assert.equal(n23[6].ou,'mainD');
 const mask23={ref:'mask23',qte:1,typeObjet:'sousvetement',sousType:'sous_masque',equipCases:['svVisage'],equipMode:'tous',ou:'svVisage'};
 migrated23.state.inv.objets.push(mask23);const d23=Migr.appliquer(migrated23.state,23,22);assert.ok(d23.ok);assert.equal(d23.state.inv.objets.find(o=>o.ref==='mask23').ou,'terre');const u23=Migr.appliquer(d23.state,22,23);assert.ok(u23.ok);assert.deepEqual(u23.state.inv.objets,migrated23.state.inv.objets);
 const oldestBaldric=M.blank();oldestBaldric.v=20;oldestBaldric.inv.objets=[{ref:'b',nom:'Nomad Baldric',typeObjet:'rangement',ceint:true,ou:'ceinture',qte:1,ep:4},{ref:'a',ou:'ceint',emp:0,qte:1}];
@@ -84,7 +84,7 @@ assert.deepEqual(Array.from(c.casesDe(top)),["vTorse","vBrasD","vBrasG"]);
 assert.equal(c.objetEn("vBrasG"),top);assert.equal(c.objetEn("vTorse"),top);assert.equal(c.objetEn("svTorse"),under);assert.equal(c.objetEn("mainG"),held);
 assert.equal(c.equipementsBonus().filter(o=>o===top).length,1);assert.equal(c.capPoches(),9);
 assert.equal(c.casePermise(top,"vBrasD"),true);assert.equal(c.casePermise(top,"svBrasD"),false);
-assert.equal(c.casesDe(ring).length,1);assert.equal(c.casePermise(ring,"aMainG2"),true);
+assert.equal(c.casesDe(ring).length,1);assert.equal(c.casePermise(ring,"aMainG2"),false);
 const wrist={ref:"strap",typeObjet:"survetement",equipCases:["surBrasD"],equipMode:"tous",ou:"surBrasD",qte:1,ep:2,tailleAccroche:"Petite"};
 const attached={ref:"tool",ou:"attache:strap",qte:1,emp:0};
 state.inv.objets.push(wrist,attached);assert.equal(c.nbEp("attache:strap"),2);assert.equal(c.objetEp("attache:strap",0),attached);assert.equal(c.equipementsBonus().includes(attached),false);
@@ -122,4 +122,31 @@ const down24=Migr.appliquer(migrated24.state,24,23);assert.ok(down24.ok);
 const again24=Migr.appliquer(down24.state,23,24);assert.ok(again24.ok);assert.deepEqual(again24.state.inv.objets,migrated24.state.inv.objets);
 const front=port.find(o=>o.ref==='front');front.ou='terre';D.bind(port);c.rangeEmplacements(port);assert.equal(D.isCarried(port,port.find(o=>o.ref==='in-front')),false);assert.equal(port.find(o=>o.ref==='ep-front').dans,'front');assert.equal(port.find(o=>o.ref==='ep-front').emp,0);
 console.log("OK portage: quatre sacs simultanés, volume, accroches, migration et retour.");
-console.log("OK 55 zones anatomiques et 6 indépendantes, 83 hauts, 69 sous-vêtements, migration des objets portés, sauvegarde, effets uniques et accroches supplémentaires.");
+console.log("OK 57 zones anatomiques et 6 indépendantes, 83 hauts, 69 sous-vêtements, migration des objets portés, sauvegarde, effets uniques et accroches supplémentaires.");
+
+const old28=M.blank();old28.v=28;old28.inv.objets=[
+ {ref:'r2',typeObjet:'accessoire',equipCases:['aMainD1','aMainD2','aMainG1','aMainG2'],equipMode:'un',ou:'aMainD2',qte:1,stats:{pas:3}},
+ {ref:'r1',typeObjet:'accessoire',equipCases:['aMainD1','aMainD2'],equipMode:'un',ou:'aMainD1',qte:1},
+ {ref:'g2',typeObjet:'accessoire',equipCases:['aMainG2'],equipMode:'un',ou:'aMainG2',qte:1},
+ {ref:'coat',typeObjet:'survetement',sousType:'manteau',equipCases:['surCorps'],equipMode:'tous',ou:'surCorps',qte:1,stats:{vitesse:20}},
+ {ref:'cape',typeObjet:'survetement',sousType:'cape',equipCases:['surHautDos'],equipMode:'tous',ou:'surHautDos',qte:1}
+];
+const u29=Migr.appliquer(old28,28,29);assert.ok(u29.ok,u29.erreur?.message);
+const items29=u29.state.inv.objets;
+assert.equal(items29.length,5);assert.equal(items29[0].ou,'terre');assert.equal(items29[0].stats.pas,3);assert.equal(items29[1].ou,'aMainD1');assert.equal(items29[2].ou,'aMainG1');
+assert.deepEqual(items29[3].equipCases,D.presetCases('survetement','manteau'));assert.equal(items29[3].ou,'surTorse');assert.equal(items29[3].stats.vitesse,20);assert.equal(items29[4].ou,'terre');assert.equal(items29[4].sousType,'cape');
+const d29=Migr.appliquer(u29.state,29,28);assert.ok(d29.ok);assert.deepEqual(d29.state.inv.objets,old28.inv.objets);
+const r29=Migr.appliquer(d29.state,28,29);assert.ok(r29.ok);assert.deepEqual(r29.state.inv.objets,items29);
+console.log('OK migration 28 → 29 : manteau, cape, bagues secondaires et retour sans perte.');
+const A=require('../docs/javascripts/owd-atelier.js');
+assert.equal(A.properties.length,56);
+for(const [id,unit] of [['vitesse_marche','pas'],['vitesse_escalade','pas'],['vitesse_nage','pas'],['charge','kg'],['pc_max','pt'],['memoire','pt']]){
+  const prop=A.properties.find(p=>p.id===id);assert.equal(prop.unit,unit);assert.equal(A.propertyAmount(prop,1),1);
+}
+assert.equal(A.rowsForCategory('survetement').flat().length,13);
+const tables=Array.from(fs.readFileSync('docs/atelier/bareme.md','utf8').matchAll(/(?:^\|.*\|\r?\n)+/gm)).map(m=>m[0].trim().split(/\r?\n/).map(line=>line.slice(1,-1).split('|').map(v=>v.trim())).filter(row=>!row.every(cell=>/^:?-+:?$/.test(cell))));
+const craft=A.parseCraftTables(tables);assert.equal(A.structureUnits(craft,D.equipGroups.survetement),20);
+const coatSlots=A.slotsFor(D,'manteau','DG','survetement');assert.equal(A.structureUnits(craft,coatSlots),13);
+const z={jet:60,materials:[],allocations:{vitesse_marche:100,vitesse_escalade:100,vitesse_nage:100,charge:100,pc_max:100,memoire:100},allocationUnit:'points'};
+const budget=A.slotBudget(craft,z,0);assert.equal(budget.remaining,0);for(const id of Object.keys(z.allocations))assert.equal(budget.rows[id].level,1);
+console.log('OK atelier : 56 propriétés, six nouveaux effets, 13 zones et 20 unités.');

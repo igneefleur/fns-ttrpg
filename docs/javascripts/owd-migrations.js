@@ -1748,6 +1748,39 @@
     }
   });
 
+  OwdMigr.ajouter({schema:29,
+    titre:"Treize emplacements et propriétés vestimentaires",
+    notes:"Les survêtements partagent les treize zones anatomiques ; les deux cases de bagues secondaires disparaissent. Les conflits conservent les objets, mais les déséquipent. Les bonus anciens de vitesse générale restent actifs.",
+    monter:function(s,ctx){
+      var data=global.OwdInventoryData||(typeof require==="function"?require("./owd-inventaire-data.js"):null), items=s.inv&&s.inv.objets||[],origin={},retour=ctx.reprendre("equipement-schema29-retour")||{};
+      var fields=["ou","emp","equipCases","equipMode","sousType","ceint","typeObjet","sac"];
+      function snapshot(o){var v={};fields.forEach(function(k){if(Object.hasOwn(o,k))v[k]=o[k];});return JSON.parse(JSON.stringify(v));}
+      function restore(o,v){fields.forEach(function(k){if(Object.hasOwn(v,k))o[k]=v[k];else delete o[k];});}
+      items.forEach(function(o,i){if(!o)return;var k=o.ref||"index:"+i,old=snapshot(o);origin[k]={old:old};if(retour[k]&&JSON.stringify(old)===JSON.stringify(retour[k].old))restore(o,retour[k].new);});
+      if(data)data.upgradeInventory(items);
+      items.forEach(function(o,i){if(!o)return;var k=o.ref||"index:"+i,entry=origin[k];entry.new=snapshot(o);if(JSON.stringify(entry.old)===JSON.stringify(entry.new))delete origin[k];});
+      if(Object.keys(origin).length)ctx.grenier("equipement-schema29-origine",origin);
+      return s;
+    },
+    descendre:function(s,ctx){
+      var origin=ctx.reprendre("equipement-schema29-origine")||{},retour={},fields=["ou","emp","equipCases","equipMode","sousType","ceint","typeObjet","sac"];
+      function snapshot(o){var v={};fields.forEach(function(k){if(Object.hasOwn(o,k))v[k]=o[k];});return JSON.parse(JSON.stringify(v));}
+      function restore(o,v){fields.forEach(function(k){if(Object.hasOwn(v,k))o[k]=v[k];else delete o[k];});}
+      var allowed=["surCou","surTorse","ceinture","surBrasD","surBrasG","surJambeD","surJambeG"];
+      (s.inv&&s.inv.objets||[]).forEach(function(o,i){if(!o)return;var k=o.ref||"index:"+i,now=snapshot(o),e=origin[k];
+        if(e&&JSON.stringify(now)===JSON.stringify(e.new))restore(o,e.old);
+        else if(o.typeObjet==="survetement"&&Array.isArray(o.equipCases)){
+          if(o.sousType==="manteau"){o.equipCases=["surCorps"];if(now.equipCases.includes(o.ou))o.ou="surCorps";}
+          else if(o.sousType==="cape"||o.sousType==="pelerine"){o.equipCases=o.equipCases.map(function(x){return x==="surTorse"?"surHautDos":x;});if(o.ou==="surTorse")o.ou="surHautDos";}
+          else{o.equipCases=o.equipCases.filter(function(x){return allowed.includes(x);});if(now.equipCases.includes(o.ou)&&!o.equipCases.includes(o.ou)){o.ou="terre";o.emp=-1;}}
+        }
+        var old=snapshot(o);if(JSON.stringify(old)!==JSON.stringify(now))retour[k]={old:old,new:now};
+      });
+      if(Object.keys(retour).length)ctx.grenier("equipement-schema29-retour",retour);
+      return s;
+    }
+  });
+
   global.OwdMigr = OwdMigr;
   if (typeof module === "object" && module && module.exports) module.exports = OwdMigr;
 })(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : this));

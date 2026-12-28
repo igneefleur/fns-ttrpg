@@ -327,13 +327,13 @@
   function psMax() { return pub("psMax", capMax("ps", psMaxAuto), {}); }
   function phMaxAuto() { return capAuto("ph"); }
   function phMax() { return pub("phMax", capMax("ph", phMaxAuto), {}); }
-  function pcMaxAuto() { return capAuto("pc"); }
+  function pcMaxAuto() { return Math.max(0, capAuto("pc") + effetBonus("pcMax")); }
   function pcMax() { return pub("pcMax", capMax("pc", pcMaxAuto), {}); }
-  function chargeAuto() { return capAuto("charge"); }
+  function chargeAuto() { return Math.max(0, capAuto("charge") + effetBonus("charge")); }
   function charge() { return pub("charge", capMax("charge", chargeAuto), {}); }
   function accesAuto() { return capAuto("acces") + effetBonus("accesRapides"); }
   function accesRapides() { return Math.max(0,Math.floor(pub("accesRapides", capMax("acces", accesAuto), {}))); }
-  function memoireAuto() { return capAuto("memoire"); }
+  function memoireAuto() { return Math.max(0, capAuto("memoire") + effetBonus("memoire")); }
   function memoireMax() { return Math.max(0,Math.floor(pub("memoireMax",capMax("memoire",memoireAuto),{}))); }
   // Le rang acquis est l'unité de mémoire, jamais la technique entière.
   // Les diviseurs ne possèdent pas de rang ; une perte d'acquisition ne compte

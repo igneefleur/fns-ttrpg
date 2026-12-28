@@ -201,12 +201,12 @@
     combatTypes().forEach(function(k){out.push(["degats:"+k,"Amplification "+combatLibType(k)+" (%)"]);});
     ["pv","pe","pm","pi","ps","ph","pr"].forEach(function(k){out.push(["couts:"+k,"Perte "+k.toUpperCase()+" (%)"]);});
     ["pv","pe","pm","pi","ps","ph","pr"].forEach(function(k){out.push(["gains:"+k,"Gain "+k.toUpperCase()+" (%)"]);});
-    out.push(["froid","Défense froid (°C)"],["chaud","Défense chaud (°C)"],["pas","Vitesse (pas)"],["recuperationActionDA","Récupération d’action (DA)"],["poches","Poches (L)"],["accesRapides","Accès rapides"],["ep","Accroches"],["alterations","Résistance aux altérations (points)"],["amplificationAlterations","Amplification des altérations (points)"]);
+    out.push(["froid","Défense froid (°C)"],["chaud","Défense chaud (°C)"],["pasMarche","Vitesse de marche (pas)"],["pasEscalade","Vitesse d’escalade (pas)"],["pasNage","Vitesse de nage (pas)"],["charge","Charge (kg)"],["pcMax","PC maximum"],["memoire","Mémoire"],["recuperationActionDA","Récupération d’action (DA)"],["poches","Poches (L)"],["accesRapides","Accès rapides"],["ep","Accroches"],["alterations","Résistance aux altérations (points)"],["amplificationAlterations","Amplification des altérations (points)"]);
     // Propriétés historiques hors du barème de l'Atelier ; elles restent éditables et actives selon leurs anciennes règles.
-    out.push(["vitesse","Vitesse (ancien barème : 10 / pas)"],["recuperationAction","Récupération d’action (ancien barème : 10 / DA)"],["barriere","Barrière"],["wolfMedic","Wolf Medic Regeneration (niveau)"],["impact","Bonus d’impact (%)"]);
+    out.push(["pas","Vitesse générale (historique, pas)"],["vitesse","Vitesse (ancien barème : 10 / pas)"],["recuperationAction","Récupération d’action (ancien barème : 10 / DA)"],["barriere","Barrière"],["wolfMedic","Wolf Medic Regeneration (niveau)"],["impact","Bonus d’impact (%)"]);
     return out;
   }
-  var statsEqSimples=["pas","vitesse","innocence","alterations","amplificationAlterations","accesRapides","barriere","recuperationAction","recuperationActionDA","wolfMedic","impact"];
+  var statsEqSimples=["pasMarche","pasEscalade","pasNage","charge","pcMax","memoire","pas","vitesse","innocence","alterations","amplificationAlterations","accesRapides","barriere","recuperationAction","recuperationActionDA","wolfMedic","impact"];
   function invValeurEquipement(it,cle) {
     if(!cle)return 0;
     if(cle==="couts:pi")return -snum(it.stats&&it.stats.innocence);

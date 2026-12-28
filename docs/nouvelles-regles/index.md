@@ -4,7 +4,7 @@ Règles en cours de définition, à compléter avant leur intégration dans le s
 
 ## Fabrication — modificateurs des propriétés
 
-Les 53 propriétés de fabrication reçoivent un modificateur de difficulté en fonction de la difficulté à les obtenir. Le physique sert de référence (0 %).
+Les 56 propriétés de fabrication reçoivent un modificateur de difficulté en fonction de la difficulté à les obtenir. Le physique sert de référence (0 %).
 
 Ces modificateurs portent sur les points attribués, et non sur la valeur finale de la propriété.
 
@@ -34,7 +34,7 @@ Ces modificateurs portent sur les points attribués, et non sur la valeur finale
 
 La propriété Perte réduit une perte existante ; la propriété Gain amplifie un gain existant, sans créer de régénération spontanée.
 
-### Autres propriétés (11)
+### Autres propriétés (14)
 
 | Propriété | Modificateur |
 | --- | ---: |
@@ -47,8 +47,13 @@ La propriété Perte réduit une perte existante ; la propriété Gain amplifie 
 | Poches | 0 % |
 | Accès rapides | -40 % |
 | Accroches | -20 % |
+| Charge | À définir |
+| PC maximum | À définir |
+| Mémoire | À définir |
 | Résistance aux altérations | -120 % |
 | Amplification des altérations | -120 % |
+
+Aucun modificateur de catégorie de vêtement n’est prévu. Les trois couches disposent des mêmes 13 emplacements anatomiques. Les modificateurs d’emplacement restent à définir séparément.
 
 La propriété Vitesse est remplacée par trois propriétés distinctes : vitesse de marche, vitesse de nage et vitesse d'escalade (1 pas par niveau chacune).
 

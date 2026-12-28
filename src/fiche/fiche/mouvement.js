@@ -74,12 +74,12 @@
     var crans = el("div", "pc-segs pc-crans");
     b.appendChild(crans);
     var cout = cases(b, "pc-mouv-cout", [["da", "DA"], ["pe", "PE"]]);
-    var distances = [["Marche", 1], ["Escalade", 3], ["Nage", 3]].map(function (mode) {
+    var distances = [["Marche", 1, "pasMarche"], ["Escalade", 3, "pasEscalade"], ["Nage", 3, "pasNage"]].map(function (mode) {
       var groupe = el("div", "pc-effort-section pc-mouvement-section");
       groupe.appendChild(el("div", "pc-block-title", mode[0]));
       var dist = cases(groupe, "pc-mouv-dist", [["pas", "pas / rnd", "grand"], ["min", "m / min"], ["h", "km / hr"]]);
       b.appendChild(groupe);
-      return { diviseur: mode[1], dist: dist };
+      return { diviseur: mode[1], cle: mode[2], dist: dist };
     });
 
     hooks.push(function () {
@@ -114,7 +114,7 @@
       // On conserve leurs seuils et les malus d'effondrement pour les trois.
       var bonus = effetBonus("pas"), vitesse = effetBonus("vitesse"), eff = effSpecifiques().pas;
       distances.forEach(function (mode) {
-        var d = mouvementDistance(c, mode.diviseur, bonus, vitesse, eff);
+        var d = mouvementDistance(c, mode.diviseur, bonus + effetBonus(mode.cle), vitesse, eff);
         mode.dist.v.pas.textContent = String(d.pas);
         mode.dist.v.min.textContent = fmtP(d.minute);
         mode.dist.v.h.textContent = fmtP(d.heure);

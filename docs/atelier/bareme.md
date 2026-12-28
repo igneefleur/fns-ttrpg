@@ -146,11 +146,16 @@ Les cuirs suivants sont prévus ; leurs caractéristiques, images et disponibili
 | Gain PR | % | 1 |
 | Défense chaud | °C | 1 |
 | Défense froid | °C | 1 |
-| Vitesse | pas | 1 |
+| Vitesse de marche | pas | 1 |
+| Vitesse d’escalade | pas | 1 |
+| Vitesse de nage | pas | 1 |
 | Récupération d'action | DA | 1 |
 | Poches | L | 5 |
 | Accès rapides | emplacement | 1 |
 | Accroches | emplacement | 1 |
+| Charge | kg | 1 |
+| PC maximum | pt | 1 |
+| Mémoire | pt | 1 |
 | Résistance aux altérations | pt | 1 |
 | Amplification des altérations | pt | 1 |
 
@@ -176,17 +181,19 @@ Le vêtement comporte une seule structure. Le nombre de slots de structure est l
 
 Les sous-vêtements reprennent exactement les quantités anatomiques ci-dessus, sans semelle.
 
-Les survêtements disposent de leurs neuf emplacements d'équipement propres ; chaque emplacement possède un jet, deux cases de technique et ses garnitures, comme pour les vêtements. Le barème provisoire suit les équivalences anatomiques : le corps du manteau regroupe le torse, les deux bras, le bassin et les deux jambes ; le dos utilise la quantité du torse.
+Les trois couches partagent les mêmes treize emplacements anatomiques. Le torse comprend aussi le dos ; le bassin remplace la taille. Chaque emplacement dispose de son propre jet, de deux cases de technique et de garnitures. Le manteau occupe le torse, les deux bras, le bassin et les deux jambes.
 
 | Emplacement de survêtement | Unités |
 | --- | ---: |
+| Crâne | 1 |
+| Visage | 1 |
 | Cou | 1 |
-| Corps | 13 |
 | Torse | 4 |
-| Dos | 4 |
-| Bassin | 1 |
 | Bras | 2 |
+| Main | 1 |
+| Bassin | 1 |
 | Jambe | 2 |
+| Pied | 1 |
 
 Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraites et ne représentent pas une épaisseur réelle. Les masses des peaux restent à définir ; le fil pèse 0,1 kg par unité.
 
