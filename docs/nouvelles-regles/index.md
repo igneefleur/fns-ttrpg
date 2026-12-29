@@ -4,54 +4,66 @@ Règles en cours de définition, à compléter avant leur intégration dans le s
 
 ## Fabrication — modificateurs des propriétés
 
-Les 56 propriétés de fabrication reçoivent un modificateur de difficulté en fonction de la difficulté à les obtenir. Le physique sert de référence (0 %).
+Les 56 propriétés de fabrication reçoivent un modificateur global de difficulté compris entre 0 % et −120 %. Le physique sert de référence (0 %), et −120 % constitue le malus global maximal.
 
 Ces modificateurs portent sur les points attribués, et non sur la valeur finale de la propriété.
 
 ### Propriétés élémentaires (28)
 
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="elemental" markdown>
+
 | Type | Protection | Résistance | Puissance | Amplification |
-| --- | ---: | ---: | ---: | ---: |
+| --- | :---: | :---: | :---: | :---: |
 | Physique | 0 % | 0 % | 0 % | 0 % |
-| Feu | -20 % | -20 % | -20 % | -20 % |
-| Froid | -20 % | -20 % | -20 % | -20 % |
-| Éclair | -40 % | -40 % | -40 % | -40 % |
-| Décomposition | -40 % | -40 % | -40 % | -40 % |
-| Éthéré | -60 % | -60 % | -60 % | -60 % |
-| Brut | -240 % | -240 % | -240 % | -240 % |
+| Feu | −20 % | −20 % | −20 % | −20 % |
+| Froid | −20 % | −20 % | −20 % | −20 % |
+| Éclair | −40 % | −40 % | −40 % | −40 % |
+| Décomposition | −40 % | −40 % | −40 % | −40 % |
+| Éthéré | −60 % | −60 % | −60 % | −60 % |
+| Brut | −120 % | −120 % | −120 % | −120 % |
+
+</div>
 
 ### Propriétés de réserves (14)
 
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="reserves" markdown>
+
 | Réserve | Perte | Gain |
-| --- | ---: | ---: |
-| PV | -180 % | -80 % |
-| PE | -20 % | -20 % |
-| PM | -20 % | -20 % |
-| PI | -80 % | -180 % |
-| PS | -60 % | -160 % |
-| PH | -40 % | -140 % |
-| PR | -120 % | -20 % |
+| --- | :---: | :---: |
+| PV | −120 % | −80 % |
+| PE | −20 % | −20 % |
+| PM | −20 % | −20 % |
+| PI | −80 % | −120 % |
+| PS | −60 % | −120 % |
+| PH | −40 % | −120 % |
+| PR | −120 % | −20 % |
+
+</div>
 
 La propriété Perte réduit une perte existante ; la propriété Gain amplifie un gain existant, sans créer de régénération spontanée.
 
 ### Autres propriétés (14)
 
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="other" markdown>
+
 | Propriété | Modificateur |
-| --- | ---: |
+| --- | :---: |
 | Défense au chaud | 0 % |
 | Défense au froid | 0 % |
-| Vitesse de marche | -60 % |
-| Vitesse de nage | -20 % |
-| Vitesse d'escalade | -40 % |
-| Récupération d'action | -180 % |
+| Vitesse de marche | −60 % |
+| Vitesse de nage | −40 % |
+| Vitesse d'escalade | −40 % |
+| Récupération d'action | −120 % |
 | Poches | 0 % |
-| Accès rapides | -40 % |
-| Accroches | -20 % |
-| Charge | À définir |
-| PC maximum | À définir |
-| Mémoire | À définir |
-| Résistance aux altérations | -120 % |
-| Amplification des altérations | -120 % |
+| Accès rapides | −40 % |
+| Accroches | −20 % |
+| Charge | −60 % |
+| PC maximum | −80 % |
+| Mémoire | −80 % |
+| Résistance aux altérations | −120 % |
+| Amplification des altérations | −120 % |
+
+</div>
 
 Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modificateurs d'emplacement et de catégorie figurent dans les tableaux ci-dessous.
 
@@ -69,13 +81,17 @@ Chaque colonne regroupée applique le même modificateur anatomique à chacune d
 
 ### Échelle d'adéquation
 
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="scale" markdown>
+
 | Modificateur | Adéquation de l'emplacement |
-| ---: | --- |
-| 🟢 +40 % | Extrêmement adapté |
-| 🔵 +20 % | Adapté |
-| ⚪ 0 % | Neutre |
-| 🟠 −20 % | Peu adapté |
-| 🔴 −40 % | Pas du tout adapté |
+| :---: | --- |
+| +40 % | Extrêmement adapté |
+| +20 % | Adapté |
+| 0 % | Neutre |
+| −20 % | Peu adapté |
+| −40 % | Pas du tout adapté |
+
+</div>
 
 Le cou possède exceptionnellement un modificateur de −30 % pour la charge. L'emploi de tous les paliers dans une propriété n'est pas obligatoire.
 
@@ -87,18 +103,22 @@ Le cou possède exceptionnellement un modificateur de −30 % pour la charge. L'
 - Esc. / Nage : vitesse d'escalade et vitesse de nage, deux propriétés distinctes.
 - Poches / Accès / Accr. : poches, accès rapides et accroches, trois propriétés distinctes.
 
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="combat" markdown>
+
 | Emplacement | Qté | Prot. / Rés. / Rés. alt. | Pui. / Amp. / Amp. alt. | Déf. chaud | Déf. froid | Marche | Esc. / Nage | Poches / Accès / Accr. |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Crâne | 1 | 🟢 +40 | 🟠 −20 | 🟢 +40 | 🟢 +40 | 🔴 −40 | 🔴 −40 | 🔴 −40 |
-| Visage | 1 | ⚪ 0 | 🔴 −40 | ⚪ 0 | ⚪ 0 | 🔴 −40 | 🔴 −40 | 🔴 −40 |
-| Cou | 1 | 🔵 +20 | 🔴 −40 | 🔵 +20 | 🔵 +20 | 🔴 −40 | 🔴 −40 | 🔴 −40 |
-| Torse | 1 | 🟢 +40 | ⚪ 0 | 🟢 +40 | 🟢 +40 | 🟠 −20 | ⚪ 0 | 🟢 +40 |
-| Bassin | 1 | 🔵 +20 | 🟢 +40 | ⚪ 0 | 🔵 +20 | ⚪ 0 | ⚪ 0 | 🟢 +40 |
-| Bras | 2 | 🔵 +20 | 🔵 +20 | 🔵 +20 | 🔵 +20 | 🔴 −40 | 🔵 +20 | 🔵 +20 |
-| Mains | 2 | 🔵 +20 | 🟢 +40 | 🟠 −20 | 🔵 +20 | 🔴 −40 | 🟢 +40 | 🟠 −20 |
-| Jambes | 2 | 🔵 +20 | 🔵 +20 | 🔵 +20 | 🔵 +20 | 🔵 +20 | 🔵 +20 | 🔵 +20 |
-| Pieds | 2 | 🔵 +20 | 🔵 +20 | ⚪ 0 | 🔵 +20 | 🟢 +40 | 🟢 +40 | 🟠 −20 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Crâne | 1 | +40 | −20 | +40 | +40 | −40 | −40 | −40 |
+| Visage | 1 | 0 | −40 | 0 | 0 | −40 | −40 | −40 |
+| Cou | 1 | +20 | −40 | +20 | +20 | −40 | −40 | −40 |
+| Torse | 1 | +40 | 0 | +40 | +40 | −20 | 0 | +40 |
+| Bassin | 1 | +20 | +40 | 0 | +20 | 0 | 0 | +40 |
+| Bras | 2 | +20 | +20 | +20 | +20 | −40 | +20 | +20 |
+| Mains | 2 | +20 | +40 | −20 | +20 | −40 | +40 | −20 |
+| Jambes | 2 | +20 | +20 | +20 | +20 | +20 | +20 | +20 |
+| Pieds | 2 | +20 | +20 | 0 | +20 | +40 | +40 | −20 |
 | **Total** | **13** | **+280 %** | **+140 %** | **+140 %** | **+280 %** | **−180 %** | **+120 %** | **−40 %** |
+
+</div>
 
 ### Réserves - perte et gain (14 propriétés)
 
@@ -106,33 +126,41 @@ Pour une même réserve, la perte et le gain partagent le même modificateur ana
 
 - PV : vie ; PE : endurance ; PM : mana ; PI : innocence ; PS : satiété ; PH : hydratation ; PR : repos.
 
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="reserve-sites" markdown>
+
 | Emplacement | Qté | PV | PE | PM | PI | PS | PH | PR |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Crâne | 1 | ⚪ 0 | 🟠 −20 | 🟢 +40 | 🔵 +20 | 🔴 −40 | ⚪ 0 | 🟢 +40 |
-| Visage | 1 | ⚪ 0 | 🟠 −20 | 🟢 +40 | 🟢 +40 | 🔴 −40 | ⚪ 0 | 🟢 +40 |
-| Cou | 1 | ⚪ 0 | ⚪ 0 | ⚪ 0 | 🟠 −20 | 🔴 −40 | 🟠 −20 | ⚪ 0 |
-| Torse | 1 | 🔵 +20 | 🟢 +40 | 🟢 +40 | ⚪ 0 | 🟠 −20 | ⚪ 0 | 🟢 +40 |
-| Bassin | 1 | ⚪ 0 | 🟢 +40 | 🟢 +40 | 🟢 +40 | 🟠 −20 | 🟠 −20 | 🟢 +40 |
-| Bras | 2 | 🔵 +20 | 🔵 +20 | 🔵 +20 | 🔴 −40 | 🟠 −20 | ⚪ 0 | 🔵 +20 |
-| Mains | 2 | ⚪ 0 | ⚪ 0 | 🔵 +20 | 🔴 −40 | 🔴 −40 | 🔴 −40 | 🟠 −20 |
-| Jambes | 2 | 🔵 +20 | 🔵 +20 | ⚪ 0 | 🔴 −40 | 🟠 −20 | ⚪ 0 | 🔵 +20 |
-| Pieds | 2 | ⚪ 0 | 🟢 +40 | 🟠 −20 | 🔴 −40 | 🔴 −40 | 🔴 −40 | 🔵 +20 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Crâne | 1 | 0 | −20 | +40 | +20 | −40 | 0 | +40 |
+| Visage | 1 | 0 | −20 | +40 | +40 | −40 | 0 | +40 |
+| Cou | 1 | 0 | 0 | 0 | −20 | −40 | −20 | 0 |
+| Torse | 1 | +20 | +40 | +40 | 0 | −20 | 0 | +40 |
+| Bassin | 1 | 0 | +40 | +40 | +40 | −20 | −20 | +40 |
+| Bras | 2 | +20 | +20 | +20 | −40 | −20 | 0 | +20 |
+| Mains | 2 | 0 | 0 | +20 | −40 | −40 | −40 | −20 |
+| Jambes | 2 | +20 | +20 | 0 | −40 | −20 | 0 | +20 |
+| Pieds | 2 | 0 | +40 | −20 | −40 | −40 | −40 | +20 |
 | **Total** | **13** | **+100 %** | **+200 %** | **+200 %** | **−240 %** | **−400 %** | **−200 %** | **+240 %** |
+
+</div>
 
 ### Capacités et récupération d'action (4 propriétés)
 
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="capacities" markdown>
+
 | Emplacement | Qté | PC maximum | Mémoire | Récup. action | Charge |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Crâne | 1 | ⚪ 0 | 🟢 +40 | 🔴 −40 | 🔴 −40 |
-| Visage | 1 | ⚪ 0 | 🔵 +20 | 🔴 −40 | 🔴 −40 |
-| Cou | 1 | 🔵 +20 | 🟠 −20 | 🔴 −40 | 🟠 −30 |
-| Torse | 1 | ⚪ 0 | 🔴 −40 | ⚪ 0 | 🟢 +40 |
-| Bassin | 1 | 🔵 +20 | 🔴 −40 | ⚪ 0 | 🟢 +40 |
-| Bras | 2 | 🔵 +20 | 🔴 −40 | 🔵 +20 | 🔵 +20 |
-| Mains | 2 | 🟢 +40 | 🔴 −40 | 🟢 +40 | ⚪ 0 |
-| Jambes | 2 | ⚪ 0 | 🔴 −40 | 🔵 +20 | 🟢 +40 |
-| Pieds | 2 | 🟢 +40 | 🔴 −40 | 🟢 +40 | 🟢 +40 |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Crâne | 1 | 0 | +40 | −40 | −40 |
+| Visage | 1 | 0 | +20 | −40 | −40 |
+| Cou | 1 | +20 | −20 | −40 | −30 |
+| Torse | 1 | 0 | −40 | 0 | +40 |
+| Bassin | 1 | +20 | −40 | 0 | +40 |
+| Bras | 2 | +20 | −40 | +20 | +20 |
+| Mains | 2 | +40 | −40 | +40 | 0 |
+| Jambes | 2 | 0 | −40 | +20 | +40 |
+| Pieds | 2 | +40 | −40 | +40 | +40 |
 | **Total** | **13** | **+240 %** | **−360 %** | **+120 %** | **+170 %** |
+
+</div>
 
 Les 56 propriétés disposent ainsi d'un modificateur pour chacun des 13 emplacements.
 
@@ -140,29 +168,33 @@ Les 56 propriétés disposent ainsi d'un modificateur pour chacun des 13 emplace
 
 Chaque catégorie applique un modificateur d'adéquation propre à la propriété : **+20 %** (adaptée), **0 %** (neutre), **-20 %** (peu adaptée). Les trois catégories conservent les mêmes 13 emplacements.
 
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="categories" markdown>
+
 | Propriété | Qté | Sous-vêtements | Vêtements | Survêtements |
-| --- | ---: | ---: | ---: | ---: |
-| Protection (7 types) | 7 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
-| Résistance (7 types) | 7 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
-| Puissance (7 types) | 7 | 🟩 +20 % | 🟩 +20 % | 🟥 -20 % |
-| Amplification (7 types) | 7 | 🟩 +20 % | 🟩 +20 % | 🟥 -20 % |
-| Pertes des réserves (PV, PE, PM, PI, PS, PH, PR) | 7 | ⬜ 0 % | 🟩 +20 % | ⬜ 0 % |
-| Gains des réserves (PV, PE, PM, PI, PS, PH, PR) | 7 | 🟩 +20 % | ⬜ 0 % | 🟥 -20 % |
-| Défense au chaud | 1 | 🟩 +20 % | 🟩 +20 % | 🟩 +20 % |
-| Défense au froid | 1 | 🟩 +20 % | 🟩 +20 % | 🟩 +20 % |
-| Vitesse de marche | 1 | 🟥 -20 % | 🟩 +20 % | ⬜ 0 % |
-| Vitesse d’escalade | 1 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
-| Vitesse de nage | 1 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
-| Récupération d’action | 1 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
-| Poches | 1 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
-| Accès rapides | 1 | 🟥 -20 % | ⬜ 0 % | 🟩 +20 % |
-| Accroches | 1 | 🟥 -20 % | ⬜ 0 % | 🟩 +20 % |
-| Charge | 1 | 🟥 -20 % | ⬜ 0 % | 🟩 +20 % |
-| PC maximum | 1 | 🟩 +20 % | ⬜ 0 % | 🟩 +20 % |
-| Mémoire | 1 | 🟩 +20 % | ⬜ 0 % | ⬜ 0 % |
-| Résistance aux altérations | 1 | 🟥 -20 % | ⬜ 0 % | 🟩 +20 % |
-| Amplification des altérations | 1 | 🟩 +20 % | ⬜ 0 % | 🟥 -20 % |
+| --- | :---: | :---: | :---: | :---: |
+| Protection (7 types) | 7 | −20 % | +20 % | +20 % |
+| Résistance (7 types) | 7 | −20 % | +20 % | +20 % |
+| Puissance (7 types) | 7 | +20 % | +20 % | −20 % |
+| Amplification (7 types) | 7 | +20 % | +20 % | −20 % |
+| Pertes des réserves (PV, PE, PM, PI, PS, PH, PR) | 7 | 0 % | +20 % | 0 % |
+| Gains des réserves (PV, PE, PM, PI, PS, PH, PR) | 7 | +20 % | 0 % | −20 % |
+| Défense au chaud | 1 | +20 % | +20 % | +20 % |
+| Défense au froid | 1 | +20 % | +20 % | +20 % |
+| Vitesse de marche | 1 | −20 % | +20 % | 0 % |
+| Vitesse d’escalade | 1 | −20 % | +20 % | +20 % |
+| Vitesse de nage | 1 | −20 % | +20 % | +20 % |
+| Récupération d’action | 1 | −20 % | +20 % | +20 % |
+| Poches | 1 | −20 % | +20 % | +20 % |
+| Accès rapides | 1 | −20 % | 0 % | +20 % |
+| Accroches | 1 | −20 % | 0 % | +20 % |
+| Charge | 1 | −20 % | 0 % | +20 % |
+| PC maximum | 1 | +20 % | 0 % | +20 % |
+| Mémoire | 1 | +20 % | 0 % | 0 % |
+| Résistance aux altérations | 1 | −20 % | 0 % | +20 % |
+| Amplification des altérations | 1 | +20 % | 0 % | −20 % |
 | **Total** | **56** | **+60 %** | **+840 %** | **+60 %** |
+
+</div>
 
 Le total est la somme des modificateurs des 56 propriétés, en comptant chaque type élémentaire et chaque réserve séparément. Il sert à comparer les catégories ; il ne constitue pas un bonus supplémentaire.
 
@@ -185,7 +217,7 @@ Le total est la somme des modificateurs des 56 propriétés, en comptant chaque 
 
 ## Calcul des modificateurs
 
-Les modificateurs anatomiques et par catégorie de vêtement sont définis. Les modificateurs globaux de difficulté de la charge, du PC maximum et de la mémoire restent à définir.
+Les modificateurs globaux de difficulté, les modificateurs anatomiques et les modificateurs par catégorie de vêtement sont définis.
 
 Les modalités précises de calcul des points, notamment pour les modificateurs globaux inférieurs à −100 % et l'interaction entre la difficulté globale, les affinités des matériaux, les emplacements et les catégories, restent à préciser avant leur intégration dans l'atelier.
 
