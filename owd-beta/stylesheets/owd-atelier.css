@@ -626,3 +626,38 @@ html.night .oa .oa-anatomical-row .oa-zone-material-area>.oa-body-background,htm
 .oa .oa-anatomical-row .oa-material-skill-label{font-size:.5rem;font-weight:700}
 .oa .oa-anatomical-row .oa-material-skill-body{min-width:0;text-align:center;overflow-wrap:anywhere}
 .oa .oa-anatomical-row .oa-material-skill-select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:.57rem;padding:.05rem .1rem;background:var(--paper);color:var(--ink);border:1px solid var(--line-2);border-radius:3px}
+
+
+/* Atelier — fabrication et allocation. Styles indépendants de la fiche. */
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0;align-items:stretch}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-abbr{display:grid;place-items:center;text-align:center;border-left:1px solid var(--line-2);font-size:.6rem}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-zone-duration{display:grid;place-items:center;text-align:center;white-space:nowrap;font-size:.62rem}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-jet-line>input{width:100%;height:100%;padding:0;min-height:1.48rem;border:0;border-radius:0;box-shadow:none;background:var(--paper);text-align:center}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-jet-line>input:focus{outline:1px solid var(--accent);outline-offset:-1px}
+.oa .oa-material-skill[hidden]{display:none!important}
+.oa .oa-anatomical-row .oa-zone>.oa-body-background{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;z-index:-1}
+.oa .oa-anatomical-row .oa-zone.oa-zone-illustrated>.oa-zone-header,.oa .oa-anatomical-row .oa-zone.oa-zone-illustrated>.oa-properties{background:color-mix(in srgb,var(--card) 82%,transparent)}
+.oa .oa-anatomical-row .oa-zone.oa-zone-illustrated .oa-material-column-label{background:color-mix(in srgb,var(--paper) 78%,transparent)}
+.oa .oa-anatomical-row .oa-zone .oa-properties{min-height:0;gap:.28rem;padding:.38rem;overflow:visible}
+.oa .oa-anatomical-row .oa-property-rows{height:auto;max-height:none;min-height:0;overflow:visible;display:grid;gap:.2rem}
+.oa .oa-anatomical-row .oa-property-rows:empty{display:none}
+.oa .oa-anatomical-row .oa-property-row{grid-template-columns:1.1rem minmax(0,1fr) 1.15rem 1.15rem;gap:.18rem;align-items:center;padding:.15rem 0;border-bottom:1px solid var(--line-2)}
+.oa .oa-anatomical-row .oa-property-row button{min-width:0;width:100%;min-height:1.33rem;padding:0;font-size:.8rem}
+.oa .oa-property-info{min-width:0;display:grid;gap:.12rem}
+.oa .oa-property-select{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:.65rem;line-height:1.18;background:var(--paper);color:var(--ink);border:1px solid var(--line-2);border-radius:3px;padding:.13rem .1rem}
+.oa .oa-property-detail{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.12rem;font-size:.58rem;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.oa .oa-property-detail .oa-property-value{font-size:.62rem}
+.oa .oa-property-remove{color:var(--danger,#b84242)}
+.oa .oa-anatomical-row .oa-property-add{display:block;width:100%;margin-top:auto}
+.oa .oa-property-new{width:100%;min-height:1.5rem;font-size:.67rem;font-weight:650}
+/* Copie du compteur de l’en-tête (.pc-id-jauge), avec sélecteurs propres à l’atelier. */
+.oa .oa-points-meter{display:flex;align-items:center;gap:.4rem;font-size:.58rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);min-width:0}
+.oa .oa-points-meter>span{white-space:nowrap}
+.oa .oa-points-gauge{position:relative;flex:1;min-width:0;height:1.35rem;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.oa .oa-points-gauge>i{position:absolute;inset:0 auto 0 0;background:var(--or);border-radius:0;transition:width .15s}
+.oa .oa-points-gauge-value{position:relative;z-index:1;display:flex;flex:0 1 auto;align-items:center;justify-content:center;gap:.16rem;padding:.04rem .25rem;min-width:0;color:var(--ink);background:var(--panel);border-radius:2px;letter-spacing:0;white-space:nowrap}
+.oa .oa-points-gauge-value b{font-size:.66rem;font-variant-numeric:tabular-nums;text-transform:none}
+@container oa-zone (max-width:9rem){.oa .oa-points-meter{flex-wrap:wrap;gap:.12rem}.oa .oa-points-gauge{flex-basis:100%}.oa .oa-anatomical-row .oa-property-row{grid-template-columns:.95rem minmax(0,1fr) 1rem 1rem;gap:.1rem}.oa .oa-property-select{font-size:.6rem}}
+
+.oa .oa-anatomical-row .oa-property-add .oa-property-new{width:100%;min-height:1.55rem;font-size:.67rem;padding:.17rem .3rem}
+.oa .oa-property-neutral .oa-property-value{color:var(--ink-3)}

@@ -711,10 +711,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#affinites-des-autres-materiaux-provisoires" class="md-nav__link">
+  <a href="#affinites-naturelles-des-lingots" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Affinités des autres matériaux (provisoires)
+        Affinités naturelles des lingots
       
     </span>
   </a>
@@ -940,10 +940,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#affinites-des-autres-materiaux-provisoires" class="md-nav__link">
+  <a href="#affinites-naturelles-des-lingots" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Affinités des autres matériaux (provisoires)
+        Affinités naturelles des lingots
       
     </span>
   </a>
@@ -1062,7 +1062,7 @@
 <li>Le rang d'obtention d'une matière première repose sur sa rareté. Son minimum est 0.</li>
 <li>Le rang d'un objet fabriqué correspond au rang maximal de ses composants +1, indépendamment de leur quantité. Les alternatives de recyclage ne rehaussent pas le rang de la chaîne de production.</li>
 <li>Pour l'instant, le charbon est de rang 2 (bois de rang 1) et les débris métalliques ont le rang du lingot correspondant −1. Ces valeurs sont provisoires. Les rangs des articles dont l'origine reste indéfinie ne sont pas inventés.</li>
-<li>Chaque rang apporte <strong>1 point d'affinité naturelle</strong>. Cette répartition est actuellement appliquée aux cinq étoffes de base ; les autres matériaux conservent leurs anciennes affinités naturelles en attendant leur révision.</li>
+<li>Chaque rang apporte <strong>2 points d'affinité naturelle</strong>. Cette règle est appliquée aux cinq étoffes de base et aux métaux transformés (lingots, plaques, anneaux et clous). Les autres matériaux restent provisoires. Les affinités naturelles sont positives ; les désavantages proviennent de l’allocation signée de points, pas du matériau.</li>
 <li>Le rang et la qualité sont indépendants. L'équipement fabriqué affiche son rang lorsque tous ses ingrédients ont un rang connu ; les semelles non définies, composants manquants ou matériaux non classés rendent ce rang indéterminé.</li>
 </ul>
 <table>
@@ -1216,7 +1216,7 @@
 <li><strong>Seuls les deux jets de fabrication</strong> (technique et matériau) fournissent les points de base : points = (jet TEC + jet MAT) ×10. Les unités de structure ne donnent plus de points génériques.</li>
 <li>Les affinités ne donnent aucun bonus de propriété automatique. Elles réduisent le coût marginal de chaque niveau choisi, avec un minimum de zéro point : un niveau N coûte au passage max(0, 100 × N − affinité cumulée).</li>
 <li>La qualité va de −10 à +10 ; Q0 est la qualité standard. L'affinité effective d'une unité est <strong>affinité naturelle × (10 + qualité)</strong>. Le facteur 10 évite les décimales ; chaque niveau de qualité vaut 10 % de la valeur naturelle, sans capitalisation.</li>
-<li>Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n'ajoutent pas encore de points ni d'affinités.</li>
+<li>Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n’ajoutent pas directement de points ni d’affinités. Exception : l’électrum reprend la première affinité naturelle d’une pierre précieuse de garniture liée (voir ci-dessous).</li>
 <li>Le barème négatif reste de <strong>100 points</strong> par niveau, sans affinité ni progression du coût. Une propriété conserve une seule allocation signée.</li>
 <li>Les points sont attribués ou retirés exclusivement par tranches de <strong>10</strong>. Avant de calculer le niveau, la somme des trois modificateurs (difficulté globale, emplacement et catégorie) détermine le facteur <strong>max(0, 100 + somme) / 100</strong> ; consulter les <a href="../../nouvelles-regles/">Nouvelles règles</a> pour les tableaux complets. La valeur absolue de l'allocation est multipliée par ce facteur, arrondie à l'inférieur, puis son signe est rétabli.</li>
 <li>Le niveau positif est le plus haut niveau dont le coût cumulé, réduit par les affinités, est inférieur ou égal aux points effectifs positifs. Les points attribués restent investis, même lorsque le facteur est nul. Le niveau négatif vaut l'arrondi inférieur des points effectifs négatifs divisés par 100. Seule leur valeur absolue effective, arrondie à l'inférieur par tranches de 10, est récupérée dans le budget. Un facteur nul ne donne ni effet ni points récupérés.</li>
@@ -1229,194 +1229,308 @@
 <th>Textile</th>
 <th style="text-align: right;">Rang</th>
 <th>Affinités naturelles</th>
+<th style="text-align: right;">Total</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Chanvre</td>
 <td style="text-align: right;">3</td>
-<td>Résistance physique +1 ; Défense chaud +1 ; Défense froid +1</td>
+<td>Résistance physique +2 ; Défense chaud +1 ; Défense froid +1 ; Poches +2</td>
+<td style="text-align: right;">6</td>
 </tr>
 <tr>
 <td>Lin</td>
 <td style="text-align: right;">4</td>
-<td>Résistance physique +1 ; Résistance feu +1 ; Défense chaud +2</td>
+<td>Résistance physique +2 ; Résistance feu +1 ; Défense chaud +3 ; Poches +2</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
 <td>Laine</td>
 <td style="text-align: right;">4</td>
-<td>Résistance physique +1 ; Résistance froid +1 ; Défense froid +2</td>
+<td>Résistance physique +2 ; Résistance froid +1 ; Défense froid +3 ; Poches +2</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
 <td>Coton</td>
 <td style="text-align: right;">5</td>
-<td>Réduction perte PM +2 ; Résistance physique +1 ; Résistance froid +1 ; Défense froid +1</td>
+<td>Résistance physique +1 ; Résistance froid +1 ; Défense froid +2 ; Réduction perte PM +3 ; Gain PR +1 ; Poches +2</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>Soie</td>
 <td style="text-align: right;">5</td>
-<td>Réduction perte PE +2 ; Résistance physique +1 ; Résistance feu +1 ; Défense chaud +1</td>
+<td>Résistance physique +1 ; Résistance feu +1 ; Défense chaud +2 ; Réduction perte PE +3 ; Gain PR +1 ; Poches +2</td>
+<td style="text-align: right;">10</td>
 </tr>
 </tbody>
 </table>
-<p>Exemple pour une étoffe de laine : les affinités effectives sont respectivement 10, 10 et 20 en Q0 ; 12, 12 et 24 en Q+2 ; 5, 5 et 10 en Q−5 ; 0 en Q−10.</p>
-<h3 id="affinites-des-autres-materiaux-provisoires">Affinités des autres matériaux (provisoires)</h3>
-<p>Les anciennes valeurs naturelles des métaux et des autres matériaux sont conservées. Elles bénéficient du même calcul de qualité et du passage à l'échelle ×10 ; leur répartition par rang reste à faire.</p>
+<h3 id="affinites-naturelles-des-lingots">Affinités naturelles des lingots</h3>
+<p>La protection et la résistance reçoivent chacune la valeur indiquée ; la puissance et l’amplification reçoivent chacune la valeur offensive indiquée. Les affinités élémentaires défensives (hors physique et éther) valent ⌊ rang brut / 2 ⌋ + 1 ; les points restants sont répartis à égalité entre puissance et amplification dans l’élément offensif affilié. Feu et froid, éclair et décomposition, sont opposés.</p>
+<p><strong>Protection et résistance (valeur par propriété)</strong></p>
 <table>
 <thead>
 <tr>
 <th>Métal</th>
-<th style="text-align: right;">Rareté</th>
-<th>Affinités</th>
+<th style="text-align: right;">Rang</th>
+<th style="text-align: right;">Physique</th>
+<th style="text-align: right;">Feu</th>
+<th style="text-align: right;">Froid</th>
+<th style="text-align: right;">Éclair</th>
+<th style="text-align: right;">Décomposition</th>
+<th style="text-align: right;">Éther</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Fer</td>
-<td style="text-align: right;">1</td>
-<td>Résistance physique +10</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Acier</td>
-<td style="text-align: right;">2</td>
-<td>Résistance physique +10</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Zinc</td>
-<td style="text-align: right;">3</td>
-<td>Résistance physique +10 ; Résistance décomposition +5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Cuivre</td>
-<td style="text-align: right;">3</td>
-<td>Résistance décomposition +10 ; Résistance physique +5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Plomb</td>
-<td style="text-align: right;">4</td>
-<td>Résistance décomposition +10 ; Résistance physique +5 ; Résistance éthéré +5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Laiton</td>
-<td style="text-align: right;">4</td>
-<td>Résistance feu +10 ; Résistance physique +5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Étain</td>
-<td style="text-align: right;">6</td>
-<td>Résistance éclair +10 ; Résistance physique +5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Bronze</td>
-<td style="text-align: right;">7</td>
-<td>Résistance éclair +10 ; Résistance physique +5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Argent</td>
-<td style="text-align: right;">8</td>
-<td>Résistance froid +10 ; Résistance physique +5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Or</td>
-<td style="text-align: right;">9</td>
-<td>Résistance feu +10 ; Résistance physique +5 ; Résistance éthéré +5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
 <td>Palladium</td>
-<td style="text-align: right;">9</td>
-<td>Résistance éclair +10 ; Résistance physique +5 ; Résistance éthéré +5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Électrum</td>
-<td style="text-align: right;">10</td>
-<td>Pierre incrustée +10 ; Résistance physique +5 ; Résistance éthéré +5</td>
-</tr>
-</tbody>
-</table>
-<p>La rareté de référence des alliages est celle du métal le plus rare +1, avec un plafond de 10. Le rang de fabrication est distinct de cette rareté et n'est pas plafonné à 10. L'électrum est fixé à 10. Les effets Sommeil, Sapped, la protection physique des métaux et leurs malus restent à définir. Le mécanisme de la pierre incrustée n'est pas encore actif.</p>
-<p>Les cuirs suivants sont prévus ; leurs caractéristiques, images et disponibilités restent à finaliser avant ajout à la boutique.</p>
-<table>
-<thead>
-<tr>
-<th>Cuir</th>
-<th>Affinités prévues</th>
-<th>Rigidité</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tanné</td>
-<td>Résistance physique +10 ; animal +5</td>
-<td>Ferme</td>
-</tr>
-<tr>
-<td>Bouilli</td>
-<td>Protection physique +10 ; animal +5</td>
-<td>Rigide</td>
-</tr>
-<tr>
-<td>Chamoisé</td>
-<td>Réduction perte PM +10 ; animal +5</td>
-<td>Souple</td>
-</tr>
-<tr>
-<td>Mégissé</td>
-<td>Réduction perte PE +10 ; animal +5</td>
-<td>Souple</td>
-</tr>
-<tr>
-<td>Cru</td>
-<td>Animal +10 ; Protection physique +5</td>
-<td>Rigide</td>
-</tr>
-<tr>
-<td>Fourrure</td>
-<td>Animal +10 ; Défense froid +5</td>
-<td>Souple</td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Niveau positif</th>
-<th style="text-align: right;">Coût marginal de base</th>
-<th style="text-align: right;">Coût total de base</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">100</td>
-</tr>
-<tr>
+<td style="text-align: right;">11</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">200</td>
-<td style="text-align: right;">300</td>
-</tr>
-<tr>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">300</td>
-<td style="text-align: right;">600</td>
-</tr>
-<tr>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">400</td>
-<td style="text-align: right;">1 000</td>
-</tr>
-<tr>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">1 500</td>
-</tr>
-<tr>
-<td style="text-align: right;">N</td>
-<td style="text-align: right;">100 × N</td>
-<td style="text-align: right;">50 × N × (N + 1)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Puissance et amplification (valeur par propriété)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Métal</th>
+<th style="text-align: right;">Feu</th>
+<th style="text-align: right;">Froid</th>
+<th style="text-align: right;">Éclair</th>
+<th style="text-align: right;">Décomposition</th>
+<th style="text-align: right;">Pierre liée</th>
+<th style="text-align: right;">Total cumulé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fer</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Acier</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Zinc</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Cuivre</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Plomb</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Laiton</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Étain</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>Bronze</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Argent</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>Or</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Palladium</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Électrum</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plaques, anneaux et clous :</strong> mêmes affinités que le lingot correspondant, avec +1 en protection physique et +1 en résistance physique, soit deux points de plus pour leur rang supplémentaire.</p>
+<p><strong>Électrum :</strong> 6 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite. Le bonus suit la qualité de la structure en électrum (Q0 = 60 points effectifs), pas celle de la garniture. Les structures supplémentaires de technique n’ont pas de garniture liée. Sans pierre précieuse, ces 6 points conditionnels ne s’appliquent pas.</p>
+<p>Les minerais, débris et autres matériaux non révisés conservent provisoirement leurs anciennes valeurs. La rareté de référence des alliages est celle du métal le plus rare +1, plafonnée à 10. Les rangs de fabrication ne sont pas plafonnés à 10. L’électrum est fixé à rareté 10.</p>
 <h3 id="proprietes-disponibles">Propriétés disponibles</h3>
 <table>
 <thead>
@@ -1760,7 +1874,7 @@
 </tbody>
 </table>
 <p>Les sous-vêtements reprennent exactement les quantités anatomiques ci-dessus, sans semelle.</p>
-<p>Les trois couches partagent les mêmes treize emplacements anatomiques. Le torse comprend aussi le dos ; le bassin remplace la taille. Chaque emplacement dispose de son propre jet, de deux cases de technique et de garnitures. Le manteau occupe le torse, les deux bras, le bassin et les deux jambes.</p>
+<p>Les trois couches partagent les mêmes treize emplacements anatomiques. Le torse comprend aussi le dos ; le bassin remplace la taille. Chaque emplacement dispose de ses deux jets, de deux cases de technique et de garnitures. Le manteau occupe le torse, les deux bras, le bassin et les deux jambes.</p>
 <table>
 <thead>
 <tr>
@@ -1935,7 +2049,7 @@
 </tbody>
 </table>
 <p>Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Les deux emplacements de technique comprennent les composants secondaires requis et, selon la technique, des emplacements supplémentaires de structure, d’anneaux ou de garniture. Aucun bonus multiplicatif propre à une technique n’est appliqué.</p>
-<p>Les cases de chaque emplacement sont organisées en <strong>Structure</strong>, <strong>Technique</strong> et <strong>Garnitures</strong>. Au nombre de cases de structure de base s'ajoutent exactement deux cases de technique spécifiques. Chaque unité de structure de base donne une case de garniture. Les composants secondaires requis restent nécessaires ; les autres cases de technique et de garniture sont facultatives. Les matériaux de structure supplémentaires occupés ajoutent leur masse et leurs affinités ; les garnitures et autres composants n'ont pas encore d'affinités propres. Aucun emplacement « Poche » n'existe.</p>
+<p>Les cases de chaque emplacement sont organisées en <strong>Structure</strong>, <strong>Technique</strong> et <strong>Garnitures</strong>. Au nombre de cases de structure de base s'ajoutent exactement deux cases de technique spécifiques. Chaque unité de structure de base donne une case de garniture. Les composants secondaires requis restent nécessaires ; les autres cases de technique et de garniture sont facultatives. Les matériaux de structure supplémentaires occupés ajoutent leur masse et leurs affinités ; les garnitures et autres composants ne transmettent pas d’affinités directement (sauf la copie conditionnelle de l’électrum). Aucun emplacement « Poche » n'existe.</p>
 <p>Les douze techniques sont sélectionnables. Les outils nommés sont référencés dans la boutique ; leurs caractéristiques, leur fabrication et leurs visuels restent à définir lorsqu'ils ne sont pas encore validés. Les familles de structure et de composants secondaires sans article restent accessibles mais vides.</p>
 <p>Uniquement pour les vêtements (pas les sous-vêtements), chaque pied couvert peut recevoir une semelle facultative, ferme ou rigide, avec toutes les techniques. Sans semelle, un vêtement de pied peut rester souple. Le poids final comprend les matériaux, composants et semelles effectivement utilisés. La rigidité finale est celle de la structure ou de la semelle utilisée la plus rigide.</p>
 <h3 id="duree-de-fabrication">Durée de fabrication</h3>
