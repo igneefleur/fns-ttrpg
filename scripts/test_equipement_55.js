@@ -151,15 +151,15 @@ const coatSlots=A.slotsFor(D,'manteau','DG','survetement');assert.equal(A.struct
 // Tester les seuils entiers de 10 points avec les deux modificateurs conservés.
 const fabrication=A.normalizeCraft(craft,['PiedD','Tete'],null,'personnalise',false,'vetement');
 const pied=fabrication.structure.bySlot.PiedD;
-pied.jet=128;
-pied.allocations={vitesse_marche:250,vitesse_escalade:190,vitesse_nage:190,charge:290,pc_max:360};
+pied.jet=154;
+pied.allocations={vitesse_marche:320,vitesse_escalade:250,vitesse_nage:250,charge:360,pc_max:360};
 const budget=A.slotBudget(craft,pied,pied.materials.length);
 assert.equal(budget.remaining,0);
 for(const [id,cost,anatomical,category,total,effective] of [
-  ['vitesse_marche',400,40,20,60,400],
-  ['vitesse_escalade',300,40,20,60,304],
-  ['vitesse_nage',300,40,20,60,304],
-  ['charge',400,40,0,40,406],
+  ['vitesse_marche',500,40,20,60,512],
+  ['vitesse_escalade',400,40,20,60,400],
+  ['vitesse_nage',400,40,20,60,400],
+  ['charge',500,40,0,40,504],
   ['pc_max',500,40,0,40,504]
 ]){
   const row=budget.rows[id];
@@ -197,13 +197,35 @@ torse.jet=32;torse.allocations={protection_physique:320};
 let bonus=A.slotBudget(craft,torse,torse.materials.length);
 assert.deepEqual(bonus.rows.protection_physique.modifier,{cost:500,anatomical:40,category:20,total:60,factor:160});
 assert.equal(bonus.rows.protection_physique.effective,512);assert.equal(bonus.rows.protection_physique.level,1);
+const expectedCosts={"defense_chaud":200,"defense_froid":200,"vitesse_marche":500,"vitesse_escalade":400,"vitesse_nage":400,"recuperation_d_action":1000,"poches":200,"acces_rapides":500,"accroches":200,"charge":500,"pc_max":500,"memoire":500,"resistance_alterations":800,"amplification_alterations":800,"protection_physique":500,"resistance_physique":300,"puissance_physique":1000,"amplification_physique":800,"protection_feu":600,"resistance_feu":400,"puissance_feu":1100,"amplification_feu":900,"protection_froid":600,"resistance_froid":400,"puissance_froid":1100,"amplification_froid":900,"protection_eclair":700,"resistance_eclair":500,"puissance_eclair":1200,"amplification_eclair":1000,"protection_decomposition":700,"resistance_decomposition":500,"puissance_decomposition":1200,"amplification_decomposition":1000,"protection_ethere":800,"resistance_ethere":600,"puissance_ethere":1300,"amplification_ethere":1100,"protection_brut":1200,"resistance_brut":1000,"puissance_brut":1700,"amplification_brut":1500,"perte_pv":800,"gain_pv":600,"perte_pe":300,"gain_pe":300,"perte_pm":300,"gain_pm":300,"perte_pi":600,"gain_pi":800,"perte_ps":500,"gain_ps":800,"perte_ph":400,"gain_ph":800,"perte_pr":800,"gain_pr":300};
 for(const p of A.properties.filter(p=>p.group==='Protection')){
-  assert.equal(bonus.rows[p.id].modifier.cost,500,p.id);
+  assert.equal(bonus.rows[p.id].modifier.cost,expectedCosts[p.id],p.id);
   assert.equal(bonus.rows[p.id].threshold,p.id==='protection_physique'?320:0,p.id);
 }
 torse.jet=0;torse.allocations={protection_physique:-100};
 bonus=A.slotBudget(craft,torse,torse.materials.length);
 assert.equal(bonus.rows.protection_physique.effective,-160);assert.equal(bonus.rows.protection_physique.level,-2);assert.equal(bonus.earned,160);
+// Barème complet et unités : les coûts affichés et ceux de l'atelier doivent coïncider.
+const barème=expectedCosts;
+const shared=require('../docs/javascripts/owd-fabrication-modificateurs.js');
+assert.equal(shared.data.properties.length,56);
+for(const p of shared.data.properties){assert.equal(p.cost,barème[p.id],p.id);assert.equal(shared.neutralProfile(p.id).cost,barème[p.id],p.id);}
+assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='poches'),1),1);
+assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='poches'),-1),-1);
+assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='protection_physique'),1),5);
+assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='puissance_physique'),1),5);
+const pocket=A.normalizeCraft(craft,['Torse'],null,'personnalise',false,'vetement');
+const pocketZone=pocket.structure.bySlot.Torse;pocketZone.jet=100;pocketZone.allocations={poches:380};
+const pocketBudget=A.slotBudget(craft,pocketZone,pocketZone.materials.length);
+assert.equal(pocketBudget.rows.poches.modifier.cost,200);
+assert.equal(pocketBudget.rows.poches.level,2);
+assert.equal(A.totalsProperties(craft,['Torse'],pocket).effectValues.poches,2);
+const rulesMd=fs.readFileSync('docs/nouvelles-regles/index.md','utf8');
+const ruleTables=Object.fromEntries([...rulesMd.matchAll(/data-rules-table="(\w+)" markdown>\s*\n([\s\S]*?)<\/div>/g)].map(m=>[m[1],m[2].trim().split('\n').slice(2).filter(s=>s.startsWith('|')).map(s=>s.split('|').slice(1,-1).map(s=>s.trim()))]));
+assert.deepEqual(ruleTables.elemental.map(row=>row.slice(1).map(Number)),[[500,300,1000,800],[600,400,1100,900],[600,400,1100,900],[700,500,1200,1000],[700,500,1200,1000],[800,600,1300,1100],[1200,1000,1700,1500]]);
+assert.deepEqual(ruleTables.reserves.map(row=>row.slice(1).map(Number)),[[800,600],[300,300],[300,300],[600,800],[500,800],[400,800],[800,300]]);
+assert.deepEqual(ruleTables.other.map(row=>Number(row[1])),[200,200,500,400,400,1000,200,500,200,500,500,500,800,800]);
+
 // Vérifier les affinités et la progression avec le coût de protection de 500.
 assert.equal(A.propertyCost(1,1,225,500),275);
 assert.equal(A.propertyCost(2,1,225,500),1050);

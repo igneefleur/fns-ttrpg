@@ -4,7 +4,7 @@ Règles en cours de définition, à compléter avant leur intégration dans le s
 
 ## Fabrication - coût des propriétés
 
-Les 56 propriétés de fabrication ont chacune un coût de niveau 1, exprimé en points effectifs. Les niveaux suivants coûtent respectivement deux fois, trois fois, quatre fois ce coût, et ainsi de suite. Les anciens malus globaux sont remplacés par des coûts : 0 % → 100, -20 % → 200, -40 % → 300, -60 % → 400, -80 % → 500, -120 % → 700. Toutes les protections coûtent 500 points au premier niveau, quel que soit leur élément.
+Les 56 propriétés de fabrication ont chacune un coût de niveau 1, exprimé en points effectifs. Les niveaux suivants coûtent respectivement deux fois, trois fois, quatre fois ce coût, et ainsi de suite. La puissance coûte 500 points de plus que la protection du même type ; l’amplification coûte 500 points de plus que la résistance correspondante.
 
 ### Propriétés élémentaires (28)
 
@@ -12,13 +12,13 @@ Les 56 propriétés de fabrication ont chacune un coût de niveau 1, exprimé en
 
 | Type | Protection | Résistance | Puissance | Amplification |
 | --- | :---: | :---: | :---: | :---: |
-| Physique | 500 | 100 | 100 | 100 |
-| Feu | 500 | 200 | 200 | 200 |
-| Froid | 500 | 200 | 200 | 200 |
-| Éclair | 500 | 300 | 300 | 300 |
-| Décomposition | 500 | 300 | 300 | 300 |
-| Éthéré | 500 | 400 | 400 | 400 |
-| Brut | 500 | 700 | 700 | 700 |
+| Physique | 500 | 300 | 1000 | 800 |
+| Feu | 600 | 400 | 1100 | 900 |
+| Froid | 600 | 400 | 1100 | 900 |
+| Éclair | 700 | 500 | 1200 | 1000 |
+| Décomposition | 700 | 500 | 1200 | 1000 |
+| Éthéré | 800 | 600 | 1300 | 1100 |
+| Brut | 1200 | 1000 | 1700 | 1500 |
 
 </div>
 
@@ -28,13 +28,13 @@ Les 56 propriétés de fabrication ont chacune un coût de niveau 1, exprimé en
 
 | Réserve | Perte | Gain |
 | --- | :---: | :---: |
-| PV | 700 | 500 |
-| PE | 200 | 200 |
-| PM | 200 | 200 |
-| PI | 500 | 700 |
-| PS | 400 | 700 |
-| PH | 300 | 700 |
-| PR | 700 | 200 |
+| PV | 800 | 600 |
+| PE | 300 | 300 |
+| PM | 300 | 300 |
+| PI | 600 | 800 |
+| PS | 500 | 800 |
+| PH | 400 | 800 |
+| PR | 800 | 300 |
 
 </div>
 
@@ -46,26 +46,26 @@ La propriété Perte réduit une perte existante ; la propriété Gain amplifie 
 
 | Propriété | Coût du niveau 1 |
 | --- | :---: |
-| Défense au chaud | 100 |
-| Défense au froid | 100 |
-| Vitesse de marche | 400 |
-| Vitesse de nage | 300 |
-| Vitesse d’escalade | 300 |
-| Récupération d’action | 700 |
-| Poches | 100 |
-| Accès rapides | 300 |
+| Défense au chaud | 200 |
+| Défense au froid | 200 |
+| Vitesse de marche | 500 |
+| Vitesse de nage | 400 |
+| Vitesse d’escalade | 400 |
+| Récupération d’action | 1000 |
+| Poches | 200 |
+| Accès rapides | 500 |
 | Accroches | 200 |
-| Charge | 400 |
+| Charge | 500 |
 | PC maximum | 500 |
 | Mémoire | 500 |
-| Résistance aux altérations | 700 |
-| Amplification des altérations | 700 |
+| Résistance aux altérations | 800 |
+| Amplification des altérations | 800 |
 
 </div>
 
 Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modificateurs d'emplacement et de catégorie figurent dans les tableaux ci-dessous.
 
-La propriété Vitesse est remplacée par trois propriétés distinctes : vitesse de marche, vitesse de nage et vitesse d'escalade (1 pas par niveau chacune).
+La propriété Vitesse est remplacée par trois propriétés distinctes : vitesse de marche, vitesse de nage et vitesse d'escalade (1 pas par niveau chacune). Les poches augmentent la capacité de rangement de 1 L par niveau.
 
 La résistance aux altérations soustrait des points à chaque apport de cumul reçu, avec un minimum de zéro ; l'amplification ajoute des points à chaque apport de cumul émis. Leur coût de fabrication ne change pas directement le cumul appliqué.
 
