@@ -4845,6 +4845,400 @@
         "materiaux": [],
         "statut": "a-definir"
       }
+    },
+    {
+      "id": "owd:proposition:5",
+      "nom": "Steel Bikini Armor Top",
+      "description": "",
+      "volume": null,
+      "taille": null,
+      "prixAchat": null,
+      "prixVente": null,
+      "defini": true,
+      "img": "assets/objets/propositions/5.png",
+      "fond": "marron",
+      "source": {
+        "auteur": "Etsy",
+        "page": "https://www.etsy.com/fr/market/bikini_armor"
+      },
+      "categorieBoutique": "Vêtements",
+      "sousCategorieBoutique": "Haut sans manches",
+      "equipCases": [
+        "vTorse"
+      ],
+      "rang": 5,
+      "rigidite": "Souple",
+      "poids": 6,
+      "dureeFabricationHeures": 48,
+      "dureeAttenteHeures": 0,
+      "dureeTotaleHeures": 48,
+      "proprietes": {
+        "protection_physique": 5,
+        "resistance_physique": 2,
+        "defense_chaud": 1
+      },
+      "niveauxProprietes": {
+        "protection_physique": 1,
+        "resistance_physique": 2,
+        "defense_chaud": 1
+      },
+      "atelier": {
+        "format": "owd-atelier-v6",
+        "nom": "",
+        "type": "haut_sans_manches",
+        "cote": "",
+        "categorie": "vetement",
+        "typeObjet": "vetement",
+        "sousType": "haut_sans_manches",
+        "equipCases": [
+          "vTorse"
+        ],
+        "equipMode": "tous",
+        "emplacements": [
+          "Torse"
+        ],
+        "fabrication": {
+          "structure": {
+            "technique": "forgeage",
+            "rigidity": "Souple",
+            "materials": [
+              "owd:plaques:acier",
+              "owd:plaques:acier",
+              "owd:plaques:acier",
+              "owd:plaques:acier"
+            ],
+            "bySlot": {
+              "Torse": {
+                "jet": 25,
+                "jetMateriau": 25,
+                "competenceMateriau": "Travail du métal",
+                "materials": [
+                  "owd:plaques:acier",
+                  "owd:plaques:acier",
+                  "owd:plaques:acier",
+                  "owd:plaques:acier"
+                ],
+                "qualities": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "allocations": {
+                  "protection_physique": 50,
+                  "resistance_physique": 250,
+                  "defense_chaud": 130
+                },
+                "allocationUnit": "points",
+                "technique": "forgeage",
+                "bonus": {
+                  "couture": {
+                    "values": {
+                      "Structure": [
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        0
+                      ]
+                    }
+                  },
+                  "lacage": {
+                    "values": {
+                      "Anneaux": [
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Anneaux": [
+                        0
+                      ]
+                    }
+                  },
+                  "tricotage": {
+                    "values": {
+                      "Structure": [
+                        null,
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  "feutrage": {
+                    "values": {
+                      "Structure": [
+                        null,
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  "tressage": {
+                    "values": {
+                      "Structure": [
+                        null,
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  "rivetage": {
+                    "values": {
+                      "Anneaux": [
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Anneaux": [
+                        0
+                      ]
+                    }
+                  },
+                  "maillage": {
+                    "values": {
+                      "Structure": [
+                        null,
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        0,
+                        0
+                      ]
+                    }
+                  },
+                  "sculpture": {
+                    "values": {
+                      "Structure": [
+                        null
+                      ],
+                      "Garnitures": [
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        0
+                      ],
+                      "Garnitures": [
+                        0
+                      ]
+                    }
+                  },
+                  "forgeage": {
+                    "values": {
+                      "Structure": [
+                        "owd:plaques:acier",
+                        "owd:plaques:acier"
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        4,
+                        4
+                      ]
+                    }
+                  },
+                  "coulage": {
+                    "values": {
+                      "Garnitures": [
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Garnitures": [
+                        0
+                      ]
+                    }
+                  },
+                  "moulage": {
+                    "values": {
+                      "Structure": [
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        0
+                      ]
+                    }
+                  },
+                  "collage": {
+                    "values": {
+                      "Structure": [
+                        null
+                      ]
+                    },
+                    "qualities": {
+                      "Structure": [
+                        0
+                      ]
+                    }
+                  }
+                },
+                "garnitures": [
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "garnitureQualities": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "tools": {
+                  "couture": null,
+                  "lacage": null,
+                  "tricotage": null,
+                  "feutrage": null,
+                  "tressage": null,
+                  "rivetage": null,
+                  "maillage": null,
+                  "sculpture": null,
+                  "forgeage": "owd:outil:forgeage",
+                  "coulage": null,
+                  "moulage": null,
+                  "collage": null
+                },
+                "alternates": {
+                  "Structure": {
+                    "materials": [
+                      null,
+                      null,
+                      null,
+                      null
+                    ],
+                    "qualities": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "allocations": {},
+                    "allocationUnit": "points"
+                  }
+                },
+                "assembly": {
+                  "Fils": [
+                    null
+                  ],
+                  "Lacets": [
+                    null
+                  ],
+                  "Clous": [
+                    null
+                  ],
+                  "Moules": [
+                    null
+                  ],
+                  "Matrices": [
+                    null
+                  ],
+                  "Colles": [
+                    null
+                  ],
+                  "Anneaux": [
+                    null
+                  ],
+                  "Garnitures": [
+                    null
+                  ]
+                },
+                "assemblyQualities": {
+                  "Fils": [
+                    0
+                  ],
+                  "Lacets": [
+                    0
+                  ],
+                  "Clous": [
+                    0
+                  ],
+                  "Moules": [
+                    0
+                  ],
+                  "Matrices": [
+                    0
+                  ],
+                  "Colles": [
+                    0
+                  ],
+                  "Anneaux": [
+                    0
+                  ],
+                  "Garnitures": [
+                    0
+                  ]
+                },
+                "propertySelections": [
+                  "resistance_physique",
+                  "protection_physique",
+                  "defense_chaud"
+                ]
+              }
+            }
+          },
+          "soles": {},
+          "morphologie": {
+            "poitrine": "developpee"
+          }
+        },
+        "materiaux": [
+          {
+            "name": "Plaque d’acier",
+            "quantity": 6,
+            "weight": 1,
+            "kind": "structure",
+            "id": "owd:plaques:acier",
+            "qualite": 4
+          }
+        ],
+        "rang": 5,
+        "rigidite": "Souple",
+        "poids": 6,
+        "poidsConnu": 6,
+        "dureeFabricationHeures": 48,
+        "dureeParEmplacementHeures": {
+          "Torse": 48
+        },
+        "dureeAttenteHeures": 0,
+        "dureeAttenteParEmplacementHeures": {
+          "Torse": 0
+        },
+        "dureeTotaleHeures": 48,
+        "fabricationComplete": true,
+        "proprietes": {
+          "protection_physique": 5,
+          "resistance_physique": 2,
+          "defense_chaud": 1
+        },
+        "niveauxProprietes": {
+          "protection_physique": 1,
+          "resistance_physique": 2,
+          "defense_chaud": 1
+        }
+      },
+      "propositionIssue": 5,
+      "propositionHash": "15b71a20cc14d8799025bb1ae362c8288c48f4b9ed06cd22b10b4f9368cec1e8"
     }
   ],
   "patrons": {
