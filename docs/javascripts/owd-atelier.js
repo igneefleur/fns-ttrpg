@@ -77,10 +77,16 @@
   // Les allocations sont des points signés, toujours par tranches de dix.
   function allocatedPoints(v){var q=Number(v)||0;return Math.sign(q)*Math.min(maximumPropertyLevel*negativeLevelPoints,Math.floor(Math.abs(q)/10)*10);}
   function propertyAmount(prop,level){return (prop.group==="Perte"?-level:level)*(prop.step||1);}
+  function isPreciousStone(record){return !!record&&(record.pierrePrecieuse===true||[record.sousCategorieBoutique,record.typeGarniture,record.matiere].some(function(v){return typeof v==="string"&&/^pierres? precieuses?$/.test(slug(v.trim()));}));}
   function structureAffinities(craft,zone,n){var affinities={},unknown=0;
-    function collect(values,qualities){(values||[]).forEach(function(id,i){var mat=craft.catalogue[id];if(!mat)return;if(mat.affinites==null)unknown++;
-      Object.entries(effectiveAffinities(mat,(qualities||[])[i])).forEach(function(e){if(e[1]>0)affinities[e[0]]=integer((affinities[e[0]]||0)+e[1],1e9);});});}
-    collect((zone.materials||[]).slice(0,n),zone.qualities);
+    function give(id,amount){if(amount>0)affinities[id]=integer((affinities[id]||0)+amount,1e9);}
+    function collect(values,qualities,linked){(values||[]).forEach(function(id,i){var mat=craft.catalogue[id];if(!mat)return;if(mat.affinites==null)unknown++;
+      var quality=(qualities||[])[i];Object.entries(effectiveAffinities(mat,quality)).forEach(function(e){give(e[0],e[1]);});
+      // Only a main structure can reference the garnish at exactly the same index.
+      // The copied property is the first natural affinity, not the gemstone's value.
+      if(linked&&mat.affinitePierreIncrustee===6){var gem=craft.catalogue[(zone.garnitures||[])[i]];if(isPreciousStone(gem)){var first=Object.entries(gem.affinites||{}).find(function(e){return propertyMap[e[0]]&&Number(e[1])>0;});if(first)give(first[0],effectiveAffinity(6,quality));}}
+    });}
+    collect((zone.materials||[]).slice(0,n),zone.qualities,true);
     var t=zone.bonus&&zone.bonus[zone.technique];if(t)collect(t.values.Structure,t.qualities.Structure);
     return {affinities:affinities,unknown:unknown};
   }
@@ -154,7 +160,7 @@
   var toolCategories={"couture":["Couture"],"lacage":["Laçage"],"tricotage":["Tricotage","Crochet"],"feutrage":["Feutrage"],"rivetage":["Rivetage"],"maillage":["Maillage"],"sculpture":["Sculpture"],"forgeage":["Forgeage"],"coulage":["Coulage"],"moulage":["Moulage"]};
   function toolRecord(craft,value,technique){var r=craft.catalogue[value];return r&&r.categorieBoutique==='Outils'&&(toolCategories[technique]||[]).includes(r.sousCategorieBoutique)?r:null;}
   function materialMode(technique){return (techniqueRules[technique]||techniqueRules.couture).mode;}
-  function normalizedCategory(category){if(['Écheveaux','Pelotes'].includes(category))return 'Fils';if(['Œillets','œillets','Oeillets'].includes(category))return 'Anneaux';if(category==='Tiges végétales')return 'Tiges';return category;}
+  function normalizedCategory(category){if(['Écheveaux','Pelotes'].includes(category))return 'Fils';if(['Œillets','œillets','Oeillets'].includes(category))return 'Anneaux';if(category==='Tiges végétales')return 'Tiges';if(typeof category==='string'&&/^pierres? precieuses?$/.test(slug(category.trim())))return 'Garnitures';return category;}
   var modeCategories=Object.fromEntries(enabledTechniques.map(function(id){var r=techniqueRules[id];return [r.mode,r.structure];}));
   // Compétences de matière par famille. Une référence peut préciser sa matière réelle
   // (p. ex. une plaque non métallique ou un bloc de bois) via competenceMateriau.
@@ -284,7 +290,7 @@
         var q=previous?prior.assemblyQualities&&prior.assemblyQualities[previousKey]&&prior.assemblyQualities[previousKey][0]:category==='Fils'&&source.threadQualities&&source.threadQualities[index];
         z.assembly[category]=[value];z.assemblyQualities[category]=[value?qualityLevel(q):0];
       });
-      resolveMaterialSkill(craft,z,n);normalizeAllocations(craft,z,n);layer.bySlot[key]=z;
+      resolveMaterialSkill(craft,z,n);normalizeAllocations(craft,z,n);z.propertySelections=Array.from(new Set((prior&&Array.isArray(prior.propertySelections)?prior.propertySelections:[]).filter(function(id){return id===""||propertyMap[id];}).concat(Object.keys(z.allocations))));layer.bySlot[key]=z;
     });layer.materials=slots.flatMap(function(key){return layer.bySlot[key].materials;});
     out.structure=layer;
     slots.filter(function(s){return category==="vetement"&&zoneOf(s)==="Pied";}).forEach(function(slot){
@@ -488,7 +494,7 @@
     function drawShopAffinities(card,rec){
       var q=qualityFor(rec.id);if(card.dataset.affinityQuality===String(q))return;card.dataset.affinityQuality=String(q);
       card.querySelectorAll(".oa-shop-affinity").forEach(function(el){el.remove();});
-      var description=Object.entries(effectiveAffinities(rec,q)).map(function(e){return propertyMap[e[0]].label+" +"+fmt(e[1]);});
+      var description=Object.entries(effectiveAffinities(rec,q)).map(function(e){return propertyMap[e[0]].label+" +"+fmt(e[1]);});if(rec.affinitePierreIncrustee===6)description.push("Affinité de la pierre liée +"+fmt(effectiveAffinity(6,q)));
       description.forEach(function(label){add(card,"span","oa-shop-affinity",label);});
       var title=rec.nom+(Number.isInteger(rec.rang)?" - Rang "+rec.rang:"")+(rec.categorieBoutique==="Outils"?"":" - Q"+(q>0?"+":"")+q);
       card.title=title+(description.length?" - "+description.join(" · "):rec.affinites===null?" - affinités à définir":rec.affinites?" - aucune affinité":"");
@@ -546,23 +552,20 @@
     function accessorySlots(parent,count){var grid=add(parent,"div","oa-accessory-slots");for(var i=0;i<count;i++){var cell=add(grid,"div","oa-accessory-slot");cell.title="Accessoire facultatif — à définir";cell.setAttribute("role","img");cell.setAttribute("aria-label","Case d'accessoire facultative "+(i+1));add(cell,"span","oa-accessory-icon","◇");}if(!count)add(grid,"span","oa-no-material-slot","—");}
     function refreshProperties(){propertyViews.forEach(function(v){v();});}
     function propertyEditor(parent,key,zone,n){
-      var panel=add(parent,"div","oa-properties"),budget=add(panel,"div","oa-zone-budget"),rows=add(panel,"div","oa-property-rows"),controls=add(panel,"div","oa-property-add");rows.tabIndex=0;rows.setAttribute("aria-label","Propriétés de "+labels[key]);
-      var picker=add(controls,"select");picker.setAttribute("aria-label","Propriété de "+labels[key]);var groups={};properties.forEach(function(p){if(!groups[p.group]){groups[p.group]=add(picker,"optgroup");groups[p.group].label=p.group;}option(groups[p.group],p.id,p.label);});
-      var modifierInfo=add(controls,"small","oa-modifier-info");modifierInfo.setAttribute("aria-live","polite");
-      var stepControls=add(controls,"div","oa-property-step-controls"),minus=button(stepControls,"−",function(){adjust(picker.value,-1);},"oa-btn oa-property-decrease"),plus=button(stepControls,"+",function(){adjust(picker.value,1);},"oa-btn oa-property-increase");
-      function adjust(id,delta){var b=normalizeAllocations(craft,zone,n),r=b.rows[id];if(!r||(delta>0?r.next:r.previous)>b.remaining)return;zone.allocations[id]=r.extra+delta*10;refreshProperties();onChange();}
-      function signedPercent(v){return (v>0?"+":"")+v+" %";}
-      function modifierDescription(m){return "Difficulté "+signedPercent(m.global)+" · Empl. "+signedPercent(m.anatomical)+" · Cat. "+signedPercent(m.category)+" = "+signedPercent(m.total);}
-      function stepDescription(change){return change<0?"Récupère "+fmt(-change)+" pts":change>0?"Coûte "+fmt(change)+" pts":"Gratuit";}
-      function setupStep(btn,r,delta,remaining,full){var change=delta>0?r.next:r.previous;btn.disabled=!Number.isFinite(change)||change>remaining;var label=delta>0?"+10":"−10";btn.title=Number.isFinite(change)?label+" : "+stepDescription(change):"Limite de niveau";btn.setAttribute("aria-label",propertyMap[r.id].label+" "+btn.title);if(full)btn.textContent=label+" pts";}
-      function refresh(){var b=normalizeAllocations(craft,zone,n);budget.replaceChildren();
-        var gen=add(budget,"div","oa-budget-line");add(gen,"span","","Points libres");add(gen,"strong","",fmt(b.remaining)+" / "+fmt(b.free));
-        if(b.earned){var gain=add(budget,"div","oa-budget-line oa-recovered-points");add(gain,"span","","Par les malus");add(gain,"strong","","+"+fmt(b.earned)+" pts");}
-        if(b.unknown)add(budget,"small","oa-muted",b.unknown+" matériau(x) : affinités non définies");
-        Array.from(picker.options).forEach(function(opt){var r=b.rows[opt.value],prop=propertyMap[opt.value];if(r&&prop){opt.textContent=prop.label+" ("+signedPercent(r.modifier.total)+(r.affinity?" · aff. +"+r.affinity:"")+")";opt.title=modifierDescription(r.modifier);}});
-        rows.replaceChildren();Object.values(b.rows).filter(function(r){return r.extra;}).forEach(function(r){var prop=propertyMap[r.id],row=add(rows,"div","oa-property-row "+(r.level<0?"oa-property-negative":"oa-property-positive"));var info=add(row,"div","oa-property-info");add(info,"strong","",prop.label);add(info,"small","",r.extra<0?"Mod. "+signedPercent(r.modifier.total)+" · "+fmt(r.effective)+" pts effectifs · +"+fmt(r.earned)+" pts gagnés":(r.affinity?"Aff. +"+r.affinity+" · ":"")+"Mod. "+signedPercent(r.modifier.total)+" · "+fmt(r.spent)+" pts investis → "+fmt(r.effective)+" effectifs · "+(r.nextThreshold===null?"aucun effet possible":"seuil suivant "+fmt(r.nextThreshold)));add(row,"strong","oa-property-value",propertyValue(prop,r.level));var dec=button(row,"−",function(){adjust(r.id,-1);},"oa-btn");setupStep(dec,r,-1,b.remaining,false);var inc=button(row,"+",function(){adjust(r.id,1);},"oa-btn");setupStep(inc,r,1,b.remaining,false);});
-        var chosen=b.rows[picker.value];modifierInfo.textContent=modifierDescription(chosen.modifier)+(chosen.modifier.factor===0?" · aucun point effectif":"");modifierInfo.title=modifierDescription(chosen.modifier)+" ; facteur "+chosen.modifier.factor+" %";setupStep(minus,chosen,-1,b.remaining,true);setupStep(plus,chosen,1,b.remaining,true);
-      }picker.addEventListener("change",refresh);propertyViews.push(refresh);refresh();
+      var panel=add(parent,"div","oa-properties"),budget=add(panel,"div","oa-zone-budget"),rows=add(panel,"div","oa-property-rows"),controls=add(panel,"div","oa-property-add");rows.setAttribute("aria-label","Propriétés de "+labels[key]);
+      var addBtn=button(controls,"Ajouter une propriété",function(){var list=selections();if(list.includes("")||list.length>=properties.length)return;zone.propertySelections=list.concat("");refresh();onChange();var select=rows.querySelector('[data-property-id=""] select');if(select)select.focus();},"oa-btn oa-property-new");
+      function selections(){return Array.from(new Set((zone.propertySelections||[]).filter(function(id){return id===""||propertyMap[id];}).concat(Object.keys(zone.allocations||{}))));}
+      function adjust(id,delta){var b=normalizeAllocations(craft,zone,n),r=b.rows[id];if(!r)return;var cost=delta>0?r.next:r.previous;if(!Number.isFinite(cost)||cost>b.remaining)return;zone.allocations[id]=r.extra+delta*10;refreshProperties();onChange();}
+      function setupStep(btn,r,delta,remaining){var change=r?(delta>0?r.next:r.previous):Infinity;btn.disabled=!r||!Number.isFinite(change)||change>remaining;btn.setAttribute("aria-label",(r?propertyMap[r.id].label+" ":"")+(delta>0?"Ajouter 10 points":"Retirer 10 points"));}
+      function refresh(){var b=normalizeAllocations(craft,zone,n),list=selections();zone.propertySelections=list;budget.replaceChildren();
+        var meter=add(budget,"div","oa-points-meter");add(meter,"span","","Points libres");var gauge=add(meter,"div","oa-points-gauge");gauge.setAttribute("role","progressbar");gauge.setAttribute("aria-label","Points libres");gauge.setAttribute("aria-valuemin","0");gauge.setAttribute("aria-valuemax",String(Math.max(1,b.free)));gauge.setAttribute("aria-valuenow",String(Math.max(0,b.remaining)));var fill=add(gauge,"i");fill.style.width=(b.free?Math.max(0,Math.min(100,100*b.remaining/b.free)):0)+"%";var val=add(gauge,"span","oa-points-gauge-value");add(val,"b","",fmt(b.remaining)+" / "+fmt(b.free));
+        rows.replaceChildren();list.forEach(function(id,index){var r=b.rows[id],prop=propertyMap[id],row=add(rows,"div","oa-property-row "+(r&&r.extra<0?"oa-property-negative":r&&r.level>0?"oa-property-positive":"oa-property-neutral"));row.dataset.propertyId=id;
+          var remove=button(row,"×",function(){if(r&&r.earned>b.remaining)return;delete zone.allocations[id];zone.propertySelections=list.filter(function(_,i){return i!==index;});refreshProperties();onChange();},"oa-btn oa-property-remove");remove.setAttribute("aria-label","Supprimer la propriété"+(prop?" "+prop.label:""));remove.disabled=!!r&&r.earned>b.remaining;if(remove.disabled)remove.title="Libérer d’abord les points récupérés";
+          var info=add(row,"div","oa-property-info"),picker=add(info,"select","oa-property-select");picker.setAttribute("aria-label","Propriété de "+labels[key]);option(picker,"","Choisir une propriété");var groups={};properties.forEach(function(p){if(p.id!==id&&list.includes(p.id))return;if(!groups[p.group]){groups[p.group]=add(picker,"optgroup");groups[p.group].label=p.group;}option(groups[p.group],p.id,p.label);});picker.value=id;picker.addEventListener("change",function(){var next=picker.value;if(next===id||next&&list.includes(next)){picker.value=id;return;}var old=r?r.extra:0;if(old){var previousEarned=r.earned,newEarned=next?earnedFor(old,modifierFor(zone,next)):0,required=old>0&&!next?-old:0;if(previousEarned-newEarned+required>b.remaining){picker.value=id;return;}delete zone.allocations[id];if(next)zone.allocations[next]=old;}zone.propertySelections=list.map(function(p,i){return i===index?next:p;});refreshProperties();onChange();});
+          if(r){var details=add(info,"div","oa-property-detail");add(details,"span","oa-property-investment",signedText(r.extra)+" pts");add(details,"strong","oa-property-value",r.level?propertyValue(prop,r.level):"—");} 
+          var dec=button(row,"−",function(){adjust(id,-1);},"oa-btn oa-property-decrease");setupStep(dec,r,-1,b.remaining);var inc=button(row,"+",function(){adjust(id,1);},"oa-btn oa-property-increase");setupStep(inc,r,1,b.remaining);
+        });addBtn.disabled=list.includes("")||list.length>=properties.length;
+      }propertyViews.push(refresh);refresh();
     }
     function illustrationCredit(parent,ref){
       if(!ref||!ref.url)return;
@@ -607,10 +610,10 @@
           var techniqueRoll=jetInput("jet","TEC","Jet de technique — "+craft.techniques[layer.technique].label);
           var materialRoll=jetInput("jetMateriau","MAT","Jet de matériau");
           var skillBox=add(fabrication,"div","oa-material-skill");add(skillBox,"span","oa-material-skill-label","MAT");var skillBody=add(skillBox,"div","oa-material-skill-body");
-          function refreshMaterialSkill(){var choices=resolveMaterialSkill(craft,z,n),chosen=z.competenceMateriau;skillBody.replaceChildren();if(choices.length>1){var picker=add(skillBody,"select","oa-material-skill-select");picker.setAttribute("aria-label","Compétence de matériau : "+labels[key]);option(picker,"","Choisir la compétence");choices.forEach(function(skill){option(picker,skill,skill);});picker.value=chosen||"";picker.addEventListener("change",function(){z.competenceMateriau=picker.value||null;refreshMaterialSkill();onChange();});}else add(skillBody,"span","",chosen||"À déterminer");var description=chosen||"Compétence de matériau à déterminer";skillBox.title=description;materialRoll.title=description;materialRoll.setAttribute("aria-label","Jet de matériau — "+description+" : "+labels[key]);}
+          function refreshMaterialSkill(){var choices=resolveMaterialSkill(craft,z,n),chosen=z.competenceMateriau;skillBody.replaceChildren();skillBox.hidden=!choices.length;if(choices.length>1){var picker=add(skillBody,"select","oa-material-skill-select");picker.setAttribute("aria-label","Compétence de matériau : "+labels[key]);option(picker,"","Choisir la compétence");choices.forEach(function(skill){option(picker,skill,skill);});picker.value=chosen||"";picker.addEventListener("change",function(){z.competenceMateriau=picker.value||null;refreshMaterialSkill();onChange();});}else if(chosen)add(skillBody,"span","",chosen);var description=chosen||"Jet de matériau";skillBox.title=chosen||"";materialRoll.title=description;materialRoll.setAttribute("aria-label","Jet de matériau"+(chosen?" — "+chosen:"")+" : "+labels[key]);}
           propertyViews.push(refreshMaterialSkill);refreshMaterialSkill();
           var materialArea;
-          function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);materialArea.querySelectorAll(":scope > .oa-body-background").forEach(function(e){e.remove();});zone.querySelectorAll(":scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;materialArea.prepend(img);illustrationCredit(zone,ref);}}
+          function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);zone.querySelectorAll(":scope > .oa-body-background").forEach(function(e){e.remove();});zone.querySelectorAll(":scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;zone.prepend(img);illustrationCredit(zone,ref);}}
           morphologyPicker(title,key,refreshIllustration);materialArea=add(zone,"div","oa-zone-material-area");refreshIllustration();
           var strip=add(materialArea,"div","oa-material-strip"),counts=slotCounts(n,layer.technique);
           var materials=materialColumn(strip,"Structure",counts.materials,"materials");slotGroup(materials,z.materials,materialMode(layer.technique),z.qualities,true);

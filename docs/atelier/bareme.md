@@ -7,7 +7,7 @@ Les quantités et compatibilités ci-dessous concernent les vêtements, sous-vê
 - Le rang d'obtention d'une matière première repose sur sa rareté. Son minimum est 0.
 - Le rang d'un objet fabriqué correspond au rang maximal de ses composants +1, indépendamment de leur quantité. Les alternatives de recyclage ne rehaussent pas le rang de la chaîne de production.
 - Pour l'instant, le charbon est de rang 2 (bois de rang 1) et les débris métalliques ont le rang du lingot correspondant −1. Ces valeurs sont provisoires. Les rangs des articles dont l'origine reste indéfinie ne sont pas inventés.
-- Chaque rang apporte **1 point d'affinité naturelle**. Cette répartition est actuellement appliquée aux cinq étoffes de base ; les autres matériaux conservent leurs anciennes affinités naturelles en attendant leur révision.
+- Chaque rang apporte **2 points d'affinité naturelle**. Cette règle est appliquée aux cinq étoffes de base et aux métaux transformés (lingots, plaques, anneaux et clous). Les autres matériaux restent provisoires. Les affinités naturelles sont positives ; les désavantages proviennent de l’allocation signée de points, pas du matériau.
 - Le rang et la qualité sont indépendants. L'équipement fabriqué affiche son rang lorsque tous ses ingrédients ont un rang connu ; les semelles non définies, composants manquants ou matériaux non classés rendent ce rang indéterminé.
 
 | Textile | Brut | Fibre | Fil | Étoffe |
@@ -40,7 +40,7 @@ Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lace
 - **Seuls les deux jets de fabrication** (technique et matériau) fournissent les points de base : points = (jet TEC + jet MAT) ×10. Les unités de structure ne donnent plus de points génériques.
 - Les affinités ne donnent aucun bonus de propriété automatique. Elles réduisent le coût marginal de chaque niveau choisi, avec un minimum de zéro point : un niveau N coûte au passage max(0, 100 × N − affinité cumulée).
 - La qualité va de −10 à +10 ; Q0 est la qualité standard. L'affinité effective d'une unité est **affinité naturelle × (10 + qualité)**. Le facteur 10 évite les décimales ; chaque niveau de qualité vaut 10 % de la valeur naturelle, sans capitalisation.
-- Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n'ajoutent pas encore de points ni d'affinités.
+- Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n’ajoutent pas directement de points ni d’affinités. Exception : l’électrum reprend la première affinité naturelle d’une pierre précieuse de garniture liée (voir ci-dessous).
 - Le barème négatif reste de **100 points** par niveau, sans affinité ni progression du coût. Une propriété conserve une seule allocation signée.
 - Les points sont attribués ou retirés exclusivement par tranches de **10**. Avant de calculer le niveau, la somme des trois modificateurs (difficulté globale, emplacement et catégorie) détermine le facteur **max(0, 100 + somme) / 100** ; consulter les [Nouvelles règles](../nouvelles-regles/index.md) pour les tableaux complets. La valeur absolue de l'allocation est multipliée par ce facteur, arrondie à l'inférieur, puis son signe est rétabli.
 - Le niveau positif est le plus haut niveau dont le coût cumulé, réduit par les affinités, est inférieur ou égal aux points effectifs positifs. Les points attribués restent investis, même lorsque le facteur est nul. Le niveau négatif vaut l'arrondi inférieur des points effectifs négatifs divisés par 100. Seule leur valeur absolue effective, arrondie à l'inférieur par tranches de 10, est récupérée dans le budget. Un facteur nul ne donne ni effet ni points récupérés.
@@ -48,56 +48,57 @@ Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lace
 
 ### Affinités naturelles des étoffes
 
-| Textile | Rang | Affinités naturelles |
-| --- | ---: | --- |
-| Chanvre | 3 | Résistance physique +1 ; Défense chaud +1 ; Défense froid +1 |
-| Lin | 4 | Résistance physique +1 ; Résistance feu +1 ; Défense chaud +2 |
-| Laine | 4 | Résistance physique +1 ; Résistance froid +1 ; Défense froid +2 |
-| Coton | 5 | Réduction perte PM +2 ; Résistance physique +1 ; Résistance froid +1 ; Défense froid +1 |
-| Soie | 5 | Réduction perte PE +2 ; Résistance physique +1 ; Résistance feu +1 ; Défense chaud +1 |
+| Textile | Rang | Affinités naturelles | Total |
+| --- | ---: | --- | ---: |
+| Chanvre | 3 | Résistance physique +2 ; Défense chaud +1 ; Défense froid +1 ; Poches +2 | 6 |
+| Lin | 4 | Résistance physique +2 ; Résistance feu +1 ; Défense chaud +3 ; Poches +2 | 8 |
+| Laine | 4 | Résistance physique +2 ; Résistance froid +1 ; Défense froid +3 ; Poches +2 | 8 |
+| Coton | 5 | Résistance physique +1 ; Résistance froid +1 ; Défense froid +2 ; Réduction perte PM +3 ; Gain PR +1 ; Poches +2 | 10 |
+| Soie | 5 | Résistance physique +1 ; Résistance feu +1 ; Défense chaud +2 ; Réduction perte PE +3 ; Gain PR +1 ; Poches +2 | 10 |
 
-Exemple pour une étoffe de laine : les affinités effectives sont respectivement 10, 10 et 20 en Q0 ; 12, 12 et 24 en Q+2 ; 5, 5 et 10 en Q−5 ; 0 en Q−10.
+### Affinités naturelles des lingots
 
-### Affinités des autres matériaux (provisoires)
+La protection et la résistance reçoivent chacune la valeur indiquée ; la puissance et l’amplification reçoivent chacune la valeur offensive indiquée. Les affinités élémentaires défensives (hors physique et éther) valent ⌊ rang brut / 2 ⌋ + 1 ; les points restants sont répartis à égalité entre puissance et amplification dans l’élément offensif affilié. Feu et froid, éclair et décomposition, sont opposés.
 
-Les anciennes valeurs naturelles des métaux et des autres matériaux sont conservées. Elles bénéficient du même calcul de qualité et du passage à l'échelle ×10 ; leur répartition par rang reste à faire.
+**Protection et résistance (valeur par propriété)**
 
-| Métal | Rareté | Affinités |
-| --- | ---: | --- |
-| Fer | 1 | Résistance physique +10 |
-| Acier | 2 | Résistance physique +10 |
-| Zinc | 3 | Résistance physique +10 ; Résistance décomposition +5 |
-| Cuivre | 3 | Résistance décomposition +10 ; Résistance physique +5 |
-| Plomb | 4 | Résistance décomposition +10 ; Résistance physique +5 ; Résistance éthéré +5 |
-| Laiton | 4 | Résistance feu +10 ; Résistance physique +5 |
-| Étain | 6 | Résistance éclair +10 ; Résistance physique +5 |
-| Bronze | 7 | Résistance éclair +10 ; Résistance physique +5 |
-| Argent | 8 | Résistance froid +10 ; Résistance physique +5 |
-| Or | 9 | Résistance feu +10 ; Résistance physique +5 ; Résistance éthéré +5 |
-| Palladium | 9 | Résistance éclair +10 ; Résistance physique +5 ; Résistance éthéré +5 |
-| Électrum | 10 | Pierre incrustée +10 ; Résistance physique +5 ; Résistance éthéré +5 |
+| Métal | Rang | Physique | Feu | Froid | Éclair | Décomposition | Éther |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fer | 2 | 2 | — | — | — | — | — |
+| Acier | 3 | 3 | — | — | — | — | — |
+| Zinc | 4 | 1 | — | — | 2 | — | — |
+| Cuivre | 4 | 2 | — | — | 2 | — | — |
+| Plomb | 5 | 1 | — | — | 3 | — | 1 |
+| Laiton | 5 | 2 | — | 3 | — | — | — |
+| Étain | 7 | 1 | — | — | — | 4 | — |
+| Bronze | 8 | 2 | — | — | — | 4 | — |
+| Argent | 9 | 1 | 5 | — | — | — | — |
+| Or | 10 | 1 | — | 5 | — | — | 2 |
+| Palladium | 10 | 1 | — | — | — | 5 | 1 |
+| Électrum | 11 | 2 | 2 | 2 | — | — | 2 |
 
-La rareté de référence des alliages est celle du métal le plus rare +1, avec un plafond de 10. Le rang de fabrication est distinct de cette rareté et n'est pas plafonné à 10. L'électrum est fixé à 10. Les effets Sommeil, Sapped, la protection physique des métaux et leurs malus restent à définir. Le mécanisme de la pierre incrustée n'est pas encore actif.
+**Puissance et amplification (valeur par propriété)**
 
-Les cuirs suivants sont prévus ; leurs caractéristiques, images et disponibilités restent à finaliser avant ajout à la boutique.
+| Métal | Feu | Froid | Éclair | Décomposition | Pierre liée | Total cumulé |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fer | — | — | — | — | — | 4 |
+| Acier | — | — | — | — | — | 6 |
+| Zinc | — | — | — | 1 | — | 8 |
+| Cuivre | — | — | — | — | — | 8 |
+| Plomb | — | — | — | — | — | 10 |
+| Laiton | — | — | — | — | — | 10 |
+| Étain | — | — | 2 | — | — | 14 |
+| Bronze | — | — | 2 | — | — | 16 |
+| Argent | — | 3 | — | — | — | 18 |
+| Or | 2 | — | — | — | — | 20 |
+| Palladium | — | — | 3 | — | — | 20 |
+| Électrum | — | — | — | — | 6 | 22 |
 
-| Cuir | Affinités prévues | Rigidité |
-| --- | --- | --- |
-| Tanné | Résistance physique +10 ; animal +5 | Ferme |
-| Bouilli | Protection physique +10 ; animal +5 | Rigide |
-| Chamoisé | Réduction perte PM +10 ; animal +5 | Souple |
-| Mégissé | Réduction perte PE +10 ; animal +5 | Souple |
-| Cru | Animal +10 ; Protection physique +5 | Rigide |
-| Fourrure | Animal +10 ; Défense froid +5 | Souple |
+**Plaques, anneaux et clous :** mêmes affinités que le lingot correspondant, avec +1 en protection physique et +1 en résistance physique, soit deux points de plus pour leur rang supplémentaire.
 
-| Niveau positif | Coût marginal de base | Coût total de base |
-| ---: | ---: | ---: |
-| 1 | 100 | 100 |
-| 2 | 200 | 300 |
-| 3 | 300 | 600 |
-| 4 | 400 | 1 000 |
-| 5 | 500 | 1 500 |
-| N | 100 × N | 50 × N × (N + 1) |
+**Électrum :** 6 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite. Le bonus suit la qualité de la structure en électrum (Q0 = 60 points effectifs), pas celle de la garniture. Les structures supplémentaires de technique n’ont pas de garniture liée. Sans pierre précieuse, ces 6 points conditionnels ne s’appliquent pas.
+
+Les minerais, débris et autres matériaux non révisés conservent provisoirement leurs anciennes valeurs. La rareté de référence des alliages est celle du métal le plus rare +1, plafonnée à 10. Les rangs de fabrication ne sont pas plafonnés à 10. L’électrum est fixé à rareté 10.
 
 ### Propriétés disponibles
 
@@ -182,7 +183,7 @@ Le vêtement comporte une seule structure. Le nombre de slots de structure est l
 
 Les sous-vêtements reprennent exactement les quantités anatomiques ci-dessus, sans semelle.
 
-Les trois couches partagent les mêmes treize emplacements anatomiques. Le torse comprend aussi le dos ; le bassin remplace la taille. Chaque emplacement dispose de son propre jet, de deux cases de technique et de garnitures. Le manteau occupe le torse, les deux bras, le bassin et les deux jambes.
+Les trois couches partagent les mêmes treize emplacements anatomiques. Le torse comprend aussi le dos ; le bassin remplace la taille. Chaque emplacement dispose de ses deux jets, de deux cases de technique et de garnitures. Le manteau occupe le torse, les deux bras, le bassin et les deux jambes.
 
 | Emplacement de survêtement | Unités |
 | --- | ---: |
@@ -221,7 +222,7 @@ Une unité de textile de référence pèse 0,1 kg. Les quantités sont abstraite
 
 Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Les deux emplacements de technique comprennent les composants secondaires requis et, selon la technique, des emplacements supplémentaires de structure, d’anneaux ou de garniture. Aucun bonus multiplicatif propre à une technique n’est appliqué.
 
-Les cases de chaque emplacement sont organisées en **Structure**, **Technique** et **Garnitures**. Au nombre de cases de structure de base s'ajoutent exactement deux cases de technique spécifiques. Chaque unité de structure de base donne une case de garniture. Les composants secondaires requis restent nécessaires ; les autres cases de technique et de garniture sont facultatives. Les matériaux de structure supplémentaires occupés ajoutent leur masse et leurs affinités ; les garnitures et autres composants n'ont pas encore d'affinités propres. Aucun emplacement « Poche » n'existe.
+Les cases de chaque emplacement sont organisées en **Structure**, **Technique** et **Garnitures**. Au nombre de cases de structure de base s'ajoutent exactement deux cases de technique spécifiques. Chaque unité de structure de base donne une case de garniture. Les composants secondaires requis restent nécessaires ; les autres cases de technique et de garniture sont facultatives. Les matériaux de structure supplémentaires occupés ajoutent leur masse et leurs affinités ; les garnitures et autres composants ne transmettent pas d’affinités directement (sauf la copie conditionnelle de l’électrum). Aucun emplacement « Poche » n'existe.
 
 Les douze techniques sont sélectionnables. Les outils nommés sont référencés dans la boutique ; leurs caractéristiques, leur fabrication et leurs visuels restent à définir lorsqu'ils ne sont pas encore validés. Les familles de structure et de composants secondaires sans article restent accessibles mais vides.
 

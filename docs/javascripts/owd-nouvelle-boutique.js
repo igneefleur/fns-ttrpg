@@ -47,10 +47,12 @@
       addInfo(dl,"Poids",selected.poids," kg");addInfo(dl,"Volume",selected.volume," L");addInfo(dl,"Taille",selected.taille);addInfo(dl,"Mains",selected.mains);addInfo(dl,"Rang",selected.rang);addInfo(dl,"Rareté",selected.rarete,selected.rarete==null?"":" / 10");addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);if(dl.childElementCount)detailBody.append(dl);
       // Keep fabrication effects separate from physical characteristics and recipe ingredients.
       const affinityLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Réduction perte PE",perte_pm:"Réduction perte PM",resistance_physique:"Résistance physique",resistance_feu:"Résistance feu",resistance_froid:"Résistance froid",resistance_eclair:"Résistance éclair",resistance_decomposition:"Résistance décomposition",resistance_ethere:"Résistance éthéré",protection_physique:"Protection physique"};
+      for(const [id,label] of Object.entries({protection:"Protection",resistance:"Résistance",puissance:"Puissance",amplification:"Amplification"}))for(const [e,n] of Object.entries({physique:"physique",feu:"feu",froid:"froid",eclair:"éclair",decomposition:"décomposition",ethere:"éthéré",brut:"brut"}))affinityLabels[id+"_"+e]=label+" "+n;
+      Object.assign(affinityLabels,{poches:"Poches",gain_pr:"Gain PR"});
       function section(title,cls){const box=el("section","nb-fabrication-section "+cls);box.append(el("h3","nb-section-label",title));detailBody.append(box);return box;}
       function rows(box,values){const list=el("ul","nb-fabrication-list");for(const value of values)list.append(el("li","",value));box.append(list);}
       const affinities=Object.entries(selected.affinites||{}).filter(([id,value])=>Number.isFinite(value)&&value>0).map(([id,value])=>(affinityLabels[id]||id)+" : +"+fmt.format(value*10));
-      if(Number.isFinite(selected.affinitePierreIncrustee)&&selected.affinitePierreIncrustee>0)affinities.push("Pierre incrustée : +"+fmt.format(selected.affinitePierreIncrustee*10));
+      if(Number.isFinite(selected.affinitePierreIncrustee)&&selected.affinitePierreIncrustee>0)affinities.push((selected.affinitePierreIncrustee===6?"Première affinité de la pierre liée : +":"Pierre incrustée (provisoire) : +")+fmt.format(selected.affinitePierreIncrustee*10));
       if(affinities.length)rows(section("Affinités de fabrication (Q0)","nb-fabrication-properties"),affinities);
       const effects=(Array.isArray(selected.proprietesFabrication)?selected.proprietesFabrication:[]).filter(p=>typeof p==="string"&&p.trim());
       if(effects.length)rows(section("Propriétés de fabrication","nb-fabrication-effects"),effects);
