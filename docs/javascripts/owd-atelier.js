@@ -570,18 +570,19 @@
       function setupStep(btn,r,delta,remaining){var change=r?(delta>0?r.next:r.previous):Infinity;btn.disabled=!r||!Number.isFinite(change)||(delta>0&&change>remaining);btn.setAttribute("aria-label",(r?propertyMap[r.id].label+" ":"")+(delta>0?"Ajouter 10 points":"Retirer 10 points"));}
       function refresh(){var b=normalizeAllocations(craft,zone,n),list=selections();zone.propertySelections=list;budget.replaceChildren();
         var meter=add(budget,"div","oa-points-meter");var gauge=add(meter,"div","oa-points-gauge");gauge.setAttribute("role","progressbar");gauge.setAttribute("aria-label","Points libres");gauge.setAttribute("aria-valuemin","0");gauge.setAttribute("aria-valuemax",String(Math.max(1,b.free)));gauge.setAttribute("aria-valuenow",String(Math.max(0,b.remaining)));var fill=add(gauge,"i");fill.style.width=(b.free?Math.max(0,Math.min(100,100*b.remaining/b.free)):0)+"%";var val=add(gauge,"span","oa-points-gauge-value");add(val,"b","",fmt(b.remaining)+" / "+fmt(b.free));
-        rows.replaceChildren();list.forEach(function(id,index){var r=b.rows[id],prop=propertyMap[id],row=add(rows,"div","oa-property-row "+(r&&r.extra<0?"oa-property-negative":r&&r.level>0?"oa-property-positive":"oa-property-neutral"));row.dataset.propertyId=id;
+        rows.replaceChildren();list.forEach(function(id,index){var r=b.rows[id],prop=propertyMap[id],row=add(rows,"div","oa-property-row "+(r&&r.extra<0?"oa-property-negative":r&&r.level>0?"oa-property-positive":"oa-property-neutral"));row.dataset.propertyId=id;row.dataset.propertyTier=r&&r.extra<0?"negative":String(Math.max(0,Math.min(6,r?r.level:0)));
           var remove=button(row,"×",function(){if(r&&r.earned>b.remaining)return;delete zone.allocations[id];zone.propertySelections=list.filter(function(_,i){return i!==index;});refreshProperties();onChange();},"oa-btn oa-property-remove");remove.setAttribute("aria-label","Supprimer la propriété"+(prop?" "+prop.label:""));remove.disabled=!!r&&r.earned>b.remaining;if(remove.disabled)remove.title="Libérer d’abord les points récupérés";
+          var dec=button(row,"−",function(){adjust(id,-1);},"oa-btn oa-property-decrease");setupStep(dec,r,-1,b.remaining);
           var info=add(row,"div","oa-property-info"),picker=add(info,"select","oa-property-select");picker.setAttribute("aria-label","Propriété de "+labels[key]);option(picker,"","Choisir une propriété");var groups={};properties.forEach(function(p){if(p.id!==id&&list.includes(p.id))return;if(!groups[p.group]){groups[p.group]=add(picker,"optgroup");groups[p.group].label=p.group;}option(groups[p.group],p.id,p.label);});picker.value=id;picker.title=prop?prop.label:"";picker.addEventListener("change",function(){var next=picker.value;if(next===id||next&&list.includes(next)){picker.value=id;return;}var old=r?r.extra:0;if(old){var previousEarned=r.earned,newEarned=next?earnedFor(old,modifierFor(zone,next)):0,required=old>0&&!next?-old:0;if(previousEarned-newEarned+required>b.remaining){picker.value=id;return;}delete zone.allocations[id];if(next)zone.allocations[next]=old;}zone.propertySelections=list.map(function(p,i){return i===index?next:p;});refreshProperties();onChange();});
           var progress=propertyProgress(r,n),rail=add(info,"div","oa-property-progress");rail.setAttribute("role","progressbar");rail.setAttribute("aria-label",prop?"Progression : "+prop.label:"Progression");rail.setAttribute("aria-valuemin","0");rail.setAttribute("aria-valuemax",String(Math.max(1,progress.target)));rail.setAttribute("aria-valuenow",String(progress.current));if(r)rail.title=fmt(progress.current)+" / "+fmt(progress.target)+" pts";var indicator=add(rail,"i");indicator.style.width=Math.max(0,Math.min(100,progress.ratio*100))+"%";
-          var dec=button(row,"−",function(){adjust(id,-1);},"oa-btn oa-property-decrease");setupStep(dec,r,-1,b.remaining);var inc=button(row,"+",function(){adjust(id,1);},"oa-btn oa-property-increase");setupStep(inc,r,1,b.remaining);
+          var inc=button(row,"+",function(){adjust(id,1);},"oa-btn oa-property-increase");setupStep(inc,r,1,b.remaining);
           var result=add(row,"div","oa-property-result");add(result,"strong","oa-property-value",r?propertyValue(prop,r.level):"—");result.setAttribute("aria-label",prop?"Valeur finale : "+prop.label:"Valeur finale");
         });addBtn.disabled=list.includes("")||list.length>=properties.length;
       }propertyViews.push(refresh);refresh();
     }
     function illustrationCredit(parent,ref){
       if(!ref||!ref.url)return;
-      var a=add(parent,"a","oa-illustration-credit",ref.author||"Source");
+      var a=add(parent,"a","oa-illustration-credit","Source");
       a.href=ref.url;a.target="_blank";a.rel="noopener noreferrer";a.title=ref.author?"Illustration : "+ref.author+" — voir la source":"Voir la source originale";
     }
     function morphologyPicker(parent,key,onMorphologyChange){
@@ -603,8 +604,9 @@
           var title=add(zone,"div","oa-zone-header");add(title,"h3","oa-zone-title",labels[key]);
           var fabrication=add(zone,"div","oa-zone-fabrication");
           var tool=add(fabrication,"div","oa-fabrication-field oa-tool-field");
-          add(tool,"span","oa-fabrication-label","Outil");
-          var toolCell=add(tool,"div","oa-tool-cell");
+          add(tool,"span","oa-fabrication-label","Outils & Lieu");
+          var toolPlace=add(tool,"div","oa-tool-place-slots");
+          var toolCell=add(toolPlace,"div","oa-tool-cell");
           var toolSlot=button(toolCell,"",function(){var r=toolRecord(craft,selectedId,layer.technique);if(r){z.tools[layer.technique]=r.id;drawTool();onChange();}else{showShop();chooseCategory("Outils",true);}},"oa-tool-slot");
           var removeTool=button(toolCell,"×",function(){z.tools[layer.technique]=null;drawTool();onChange();},"oa-btn oa-material-remove");
           removeTool.setAttribute("aria-label","Retirer l'outil : "+labels[key]);
@@ -614,6 +616,8 @@
           toolSlot.addEventListener("dragleave",function(){toolSlot.classList.remove("oa-drop-over");});
           toolSlot.addEventListener("drop",function(ev){var r=dragState&&toolRecord(craft,dragState.id,layer.technique);if(!r||ev.dataTransfer.getData(dragMime)!==r.id)return;ev.preventDefault();ev.stopPropagation();z.tools[layer.technique]=r.id;stopDrag();drawTool();onChange();});
           toolViews.push({button:toolSlot,refresh:refreshTool});drawTool();
+          var place=craft.techniques[layer.technique].place,placeCell=add(toolPlace,"div","oa-place-cell"),placeSlot=add(placeCell,"div","oa-place-slot"+(place?" oa-place-required":""),place||"—");
+          placeSlot.setAttribute("role","img");placeSlot.setAttribute("aria-label",place?"Lieu requis : "+place:"Aucun lieu requis");placeSlot.title=place?"Lieu requis : "+place:"Aucun lieu requis";
           var time=add(fabrication,"div","oa-fabrication-field oa-time-field");add(time,"span","oa-fabrication-label","Temps");
           var timeRows=add(time,"div","oa-fabrication-rows");
           [[slotDuration(craft,key,layer.technique),"TRA","Travail"],[slotWaiting(craft,key,layer.technique),"ATT","Attente"]].forEach(function(entry){var line=add(timeRows,"div","oa-fabrication-line oa-duration-line");line.title=entry[2]+" : "+durationText(entry[0]);add(line,"strong","oa-zone-duration",durationText(entry[0]));add(line,"span","oa-fabrication-abbr",entry[1]);});
@@ -625,7 +629,7 @@
           function refreshMaterialSkill(){var choices=resolveMaterialSkill(craft,z,n),chosen=z.competenceMateriau;skillBody.replaceChildren();skillBox.hidden=!choices.length;if(choices.length>1){var picker=add(skillBody,"select","oa-material-skill-select");picker.setAttribute("aria-label","Compétence de matériau : "+labels[key]);option(picker,"","Choisir la compétence");choices.forEach(function(skill){option(picker,skill,skill);});picker.value=chosen||"";picker.addEventListener("change",function(){z.competenceMateriau=picker.value||null;refreshMaterialSkill();onChange();});}else if(chosen)add(skillBody,"span","",chosen);var description=chosen||"Jet de matériau";skillBox.title=chosen||"";materialRoll.title=description;materialRoll.setAttribute("aria-label","Jet de matériau"+(chosen?" — "+chosen:"")+" : "+labels[key]);}
           propertyViews.push(refreshMaterialSkill);refreshMaterialSkill();
           var materialArea;
-          function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);zone.querySelectorAll(":scope > .oa-body-background").forEach(function(e){e.remove();});zone.querySelectorAll(":scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;zone.prepend(img);illustrationCredit(zone,ref);}}
+          function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);zone.querySelectorAll(":scope > .oa-body-background").forEach(function(e){e.remove();});title.querySelectorAll(":scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;zone.prepend(img);illustrationCredit(title,ref);}}
           morphologyPicker(title,key,refreshIllustration);materialArea=add(zone,"div","oa-zone-material-area");refreshIllustration();
           var strip=add(materialArea,"div","oa-material-strip"),counts=slotCounts(n,layer.technique);
           var materials=materialColumn(strip,"Structure",counts.materials,"materials");slotGroup(materials,z.materials,materialMode(layer.technique),z.qualities,true);
