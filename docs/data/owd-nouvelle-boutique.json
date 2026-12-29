@@ -195,7 +195,12 @@
           "quantite": 1
         }
       },
-      "rang": 3
+      "rang": 3,
+      "affinites": {
+        "defense_froid": 2,
+        "perte_pm": 3,
+        "gain_pr": 1
+      }
     },
     {
       "id": "owd:fiber:hemp",
@@ -228,7 +233,11 @@
           "quantite": 1
         }
       },
-      "rang": 1
+      "rang": 1,
+      "affinites": {
+        "defense_chaud": 1,
+        "defense_froid": 1
+      }
     },
     {
       "id": "owd:fiber:flax",
@@ -261,7 +270,11 @@
           "quantite": 1
         }
       },
-      "rang": 2
+      "rang": 2,
+      "affinites": {
+        "resistance_feu": 1,
+        "defense_chaud": 3
+      }
     },
     {
       "id": "owd:fiber:wool",
@@ -294,7 +307,11 @@
           "quantite": 1
         }
       },
-      "rang": 2
+      "rang": 2,
+      "affinites": {
+        "resistance_froid": 1,
+        "defense_froid": 3
+      }
     },
     {
       "id": "owd:fiber:silk",
@@ -327,7 +344,12 @@
           "quantite": 1
         }
       },
-      "rang": 3
+      "rang": 3,
+      "affinites": {
+        "defense_chaud": 2,
+        "perte_pe": 3,
+        "gain_pr": 1
+      }
     },
     {
       "id": "ffxiv:textile:5324",
@@ -1277,7 +1299,12 @@
           "quantite": 4
         }
       },
-      "affinites": {},
+      "affinites": {
+        "resistance_physique": 1,
+        "defense_chaud": 1,
+        "defense_froid": 1,
+        "poches": 1
+      },
       "rang": 2
     },
     {
@@ -1314,8 +1341,11 @@
         }
       },
       "affinites": {
-        "perte_pm": 10,
-        "defense_chaud": 5
+        "resistance_froid": 1,
+        "defense_froid": 2,
+        "perte_pm": 3,
+        "gain_pr": 1,
+        "poches": 1
       },
       "rang": 4
     },
@@ -1353,8 +1383,10 @@
         }
       },
       "affinites": {
-        "defense_chaud": 10,
-        "perte_pe": 5
+        "resistance_physique": 1,
+        "resistance_feu": 1,
+        "defense_chaud": 3,
+        "poches": 1
       },
       "rang": 3
     },
@@ -1392,8 +1424,10 @@
         }
       },
       "affinites": {
-        "defense_froid": 10,
-        "perte_pm": 5
+        "resistance_physique": 1,
+        "resistance_froid": 1,
+        "defense_froid": 3,
+        "poches": 1
       },
       "rang": 3
     },
@@ -1431,8 +1465,11 @@
         }
       },
       "affinites": {
-        "perte_pe": 10,
-        "defense_chaud": 5
+        "resistance_feu": 1,
+        "defense_chaud": 2,
+        "perte_pe": 3,
+        "gain_pr": 1,
+        "poches": 1
       },
       "rang": 4
     },
@@ -2664,8 +2701,8 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 1,
+        "resistance_physique": 3,
         "protection_eclair": 2,
         "resistance_eclair": 2,
         "puissance_decomposition": 1,
@@ -2710,8 +2747,8 @@
       },
       "rarete": 6,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 1,
+        "resistance_physique": 3,
         "protection_decomposition": 4,
         "resistance_decomposition": 4,
         "puissance_eclair": 2,
@@ -2756,8 +2793,8 @@
       },
       "rarete": 1,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3
+        "protection_physique": 2,
+        "resistance_physique": 4
       },
       "rang": 3
     },
@@ -2798,8 +2835,8 @@
       },
       "rarete": 2,
       "affinites": {
-        "protection_physique": 4,
-        "resistance_physique": 4
+        "protection_physique": 3,
+        "resistance_physique": 5
       },
       "rang": 4
     },
@@ -2840,8 +2877,8 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
+        "protection_physique": 2,
+        "resistance_physique": 4,
         "protection_eclair": 2,
         "resistance_eclair": 2
       },
@@ -2884,8 +2921,8 @@
       },
       "rarete": 7,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
+        "protection_physique": 2,
+        "resistance_physique": 4,
         "protection_decomposition": 4,
         "resistance_decomposition": 4,
         "puissance_eclair": 2,
@@ -2930,8 +2967,8 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
+        "protection_physique": 2,
+        "resistance_physique": 4,
         "protection_froid": 3,
         "resistance_froid": 3
       },
@@ -2974,8 +3011,8 @@
       },
       "rarete": 8,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 1,
+        "resistance_physique": 3,
         "protection_feu": 5,
         "resistance_feu": 5,
         "puissance_froid": 3,
@@ -3020,8 +3057,8 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 1,
+        "resistance_physique": 3,
         "protection_eclair": 3,
         "resistance_eclair": 3,
         "protection_ethere": 1,
@@ -3066,8 +3103,8 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 1,
+        "resistance_physique": 3,
         "protection_decomposition": 5,
         "resistance_decomposition": 5,
         "protection_ethere": 1,
@@ -3114,8 +3151,8 @@
       },
       "rarete": 10,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
+        "protection_physique": 2,
+        "resistance_physique": 4,
         "protection_ethere": 2,
         "resistance_ethere": 2,
         "protection_feu": 2,
@@ -3163,8 +3200,8 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 1,
+        "resistance_physique": 3,
         "protection_froid": 5,
         "resistance_froid": 5,
         "protection_ethere": 2,
@@ -3210,8 +3247,8 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 3,
+        "resistance_physique": 1,
         "protection_eclair": 2,
         "resistance_eclair": 2,
         "puissance_decomposition": 1,
@@ -3255,8 +3292,8 @@
       },
       "rarete": 6,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 3,
+        "resistance_physique": 1,
         "protection_decomposition": 4,
         "resistance_decomposition": 4,
         "puissance_eclair": 2,
@@ -3300,8 +3337,8 @@
       },
       "rarete": 1,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3
+        "protection_physique": 4,
+        "resistance_physique": 2
       },
       "rang": 3
     },
@@ -3341,8 +3378,8 @@
       },
       "rarete": 2,
       "affinites": {
-        "protection_physique": 4,
-        "resistance_physique": 4
+        "protection_physique": 5,
+        "resistance_physique": 3
       },
       "rang": 4
     },
@@ -3382,8 +3419,8 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
+        "protection_physique": 4,
+        "resistance_physique": 2,
         "protection_eclair": 2,
         "resistance_eclair": 2
       },
@@ -3425,8 +3462,8 @@
       },
       "rarete": 7,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
+        "protection_physique": 4,
+        "resistance_physique": 2,
         "protection_decomposition": 4,
         "resistance_decomposition": 4,
         "puissance_eclair": 2,
@@ -3470,8 +3507,8 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
+        "protection_physique": 4,
+        "resistance_physique": 2,
         "protection_froid": 3,
         "resistance_froid": 3
       },
@@ -3513,8 +3550,8 @@
       },
       "rarete": 8,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 3,
+        "resistance_physique": 1,
         "protection_feu": 5,
         "resistance_feu": 5,
         "puissance_froid": 3,
@@ -3558,8 +3595,8 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 3,
+        "resistance_physique": 1,
         "protection_eclair": 3,
         "resistance_eclair": 3,
         "protection_ethere": 1,
@@ -3603,8 +3640,8 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 3,
+        "resistance_physique": 1,
         "protection_decomposition": 5,
         "resistance_decomposition": 5,
         "protection_ethere": 1,
@@ -3650,8 +3687,8 @@
       },
       "rarete": 10,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
+        "protection_physique": 4,
+        "resistance_physique": 2,
         "protection_ethere": 2,
         "resistance_ethere": 2,
         "protection_feu": 2,
@@ -3698,8 +3735,8 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 3,
+        "resistance_physique": 1,
         "protection_froid": 5,
         "resistance_froid": 5,
         "protection_ethere": 2,
