@@ -18,8 +18,8 @@
       slots[`${key}-${side}`] = {name: `${name} ${key === 'main' || key === 'jambe' ? (side === 'd' ? 'droite' : 'gauche') : label}`,values};
     }
   });
-  // Shared scale for the sum of all three modifiers.
-  const stops = [[-180,[130,25,34]],[-120,[185,40,44]],[-60,[213,83,60]],[-20,[203,140,77]],[0,[116,117,122]],[20,[143,172,78]],[40,[76,170,91]],[60,[24,153,74]]];
+  // Shared scale for anatomical and category modifiers.
+  const stops = [[-60,[185,40,44]],[-40,[213,83,60]],[-20,[203,140,77]],[0,[116,117,122]],[20,[143,172,78]],[40,[76,170,91]],[60,[24,153,74]]];
   function color(n) {
     const upper = stops.findIndex(([v]) => n <= v);
     if(upper <= 0) return `rgb(${stops[upper < 0 ? stops.length-1 : 0][1].join(',')})`;
@@ -122,13 +122,14 @@
     });
     function render() {
       const property=data.properties[Number(select.value)];if(!property)return;
+      const explanation=root.querySelector('.owd-ra-explain');if(explanation)explanation.textContent=`Coût du niveau 1 : ${property.cost} pts · Emplacement + catégorie`;
       views.forEach((view,i)=>{
         const category=property.cat[i];
         const calc=key=>rules.profile(property.id,key,i);
-        view.modifier.textContent=`Difficulté : ${signed(property.global)} · Catégorie : ${signed(category)}`;
+        view.modifier.textContent=`Catégorie : ${signed(category)}`;
         view.modifier.dataset.value=category;
         view.values.forEach(({key,p,t,title})=>{
-          const m=calc(key), n=m.total, description=`${slots[key].name} : ${signed(n)} (difficulté ${signed(m.global)} ; emplacement ${signed(m.anatomical)} ; catégorie ${signed(m.category)} ; facteur ${m.factor} %)${m.factor===0?" — aucun point effectif":""}`;
+          const m=calc(key), n=m.total, description=`${slots[key].name} : ${signed(n)} (emplacement ${signed(m.anatomical)} ; catégorie ${signed(m.category)} ; facteur ${m.factor} % ; coût du niveau 1 : ${m.cost} pts)${m.factor===0?" — aucun point effectif":""}`;
           if(p){p.setAttribute('fill',color(n));p.dataset.value=n;title.textContent=description;}
           if(t){if(!t.dataset.baseSize)t.dataset.baseSize=t.getAttribute('font-size');t.setAttribute('font-size',String(Math.abs(n)>=100?Math.min(11,Number(t.dataset.baseSize)):Number(t.dataset.baseSize)));t.textContent=signed(n).replace(' ','');t.dataset.value=n;}
         });

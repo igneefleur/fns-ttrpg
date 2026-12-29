@@ -2,11 +2,9 @@
 
 Règles en cours de définition, à compléter avant leur intégration dans le système de jeu.
 
-## Fabrication — modificateurs des propriétés
+## Fabrication - coût des propriétés
 
-Les 56 propriétés de fabrication reçoivent un modificateur global de difficulté compris entre 0 % et −120 %. Le physique sert de référence (0 %), et −120 % constitue le malus global maximal.
-
-Ces modificateurs portent sur les points attribués, et non sur la valeur finale de la propriété.
+Les 56 propriétés de fabrication ont chacune un coût de niveau 1, exprimé en points effectifs. Les niveaux suivants coûtent respectivement deux fois, trois fois, quatre fois ce coût, et ainsi de suite. Les anciens malus globaux sont remplacés par des coûts : 0 % → 100, -20 % → 200, -40 % → 300, -60 % → 400, -80 % → 500, -120 % → 700. Toutes les protections coûtent 500 points au premier niveau, quel que soit leur élément.
 
 ### Propriétés élémentaires (28)
 
@@ -14,13 +12,13 @@ Ces modificateurs portent sur les points attribués, et non sur la valeur finale
 
 | Type | Protection | Résistance | Puissance | Amplification |
 | --- | :---: | :---: | :---: | :---: |
-| Physique | 0 % | 0 % | 0 % | 0 % |
-| Feu | −20 % | −20 % | −20 % | −20 % |
-| Froid | −20 % | −20 % | −20 % | −20 % |
-| Éclair | −40 % | −40 % | −40 % | −40 % |
-| Décomposition | −40 % | −40 % | −40 % | −40 % |
-| Éthéré | −60 % | −60 % | −60 % | −60 % |
-| Brut | −120 % | −120 % | −120 % | −120 % |
+| Physique | 500 | 100 | 100 | 100 |
+| Feu | 500 | 200 | 200 | 200 |
+| Froid | 500 | 200 | 200 | 200 |
+| Éclair | 500 | 300 | 300 | 300 |
+| Décomposition | 500 | 300 | 300 | 300 |
+| Éthéré | 500 | 400 | 400 | 400 |
+| Brut | 500 | 700 | 700 | 700 |
 
 </div>
 
@@ -30,13 +28,13 @@ Ces modificateurs portent sur les points attribués, et non sur la valeur finale
 
 | Réserve | Perte | Gain |
 | --- | :---: | :---: |
-| PV | −120 % | −80 % |
-| PE | −20 % | −20 % |
-| PM | −20 % | −20 % |
-| PI | −80 % | −120 % |
-| PS | −60 % | −120 % |
-| PH | −40 % | −120 % |
-| PR | −120 % | −20 % |
+| PV | 700 | 500 |
+| PE | 200 | 200 |
+| PM | 200 | 200 |
+| PI | 500 | 700 |
+| PS | 400 | 700 |
+| PH | 300 | 700 |
+| PR | 700 | 200 |
 
 </div>
 
@@ -46,22 +44,22 @@ La propriété Perte réduit une perte existante ; la propriété Gain amplifie 
 
 <div class="sepia-table table-armes owd-rules-table" data-rules-table="other" markdown>
 
-| Propriété | Modificateur |
+| Propriété | Coût du niveau 1 |
 | --- | :---: |
-| Défense au chaud | 0 % |
-| Défense au froid | 0 % |
-| Vitesse de marche | −60 % |
-| Vitesse de nage | −40 % |
-| Vitesse d'escalade | −40 % |
-| Récupération d'action | −120 % |
-| Poches | 0 % |
-| Accès rapides | −40 % |
-| Accroches | −20 % |
-| Charge | −60 % |
-| PC maximum | −80 % |
-| Mémoire | −80 % |
-| Résistance aux altérations | −120 % |
-| Amplification des altérations | −120 % |
+| Défense au chaud | 100 |
+| Défense au froid | 100 |
+| Vitesse de marche | 400 |
+| Vitesse de nage | 300 |
+| Vitesse d’escalade | 300 |
+| Récupération d’action | 700 |
+| Poches | 100 |
+| Accès rapides | 300 |
+| Accroches | 200 |
+| Charge | 400 |
+| PC maximum | 500 |
+| Mémoire | 500 |
+| Résistance aux altérations | 700 |
+| Amplification des altérations | 700 |
 
 </div>
 
@@ -69,11 +67,11 @@ Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modifi
 
 La propriété Vitesse est remplacée par trois propriétés distinctes : vitesse de marche, vitesse de nage et vitesse d'escalade (1 pas par niveau chacune).
 
-La résistance aux altérations soustrait des points à chaque apport de cumul reçu, avec un minimum de zéro ; l'amplification ajoute des points à chaque apport de cumul émis. Leur modificateur de difficulté n'est pas un pourcentage appliqué au cumul.
+La résistance aux altérations soustrait des points à chaque apport de cumul reçu, avec un minimum de zéro ; l'amplification ajoute des points à chaque apport de cumul émis. Leur coût de fabrication ne change pas directement le cumul appliqué.
 
 ## Fabrication — modificateurs par emplacement
 
-Les modificateurs anatomiques des **56 propriétés** sont définis ci-dessous. Ils sont distincts des modificateurs globaux de difficulté de fabrication et portent sur les points attribués, non sur la valeur finale de la propriété.
+Les modificateurs anatomiques des **56 propriétés** sont définis ci-dessous. Ils sont distincts du coût des propriétés et portent sur les points attribués, non sur la valeur finale de la propriété.
 
 Les vêtements, sous-vêtements et survêtements disposent des mêmes 13 emplacements : crâne, visage, cou, torse, bassin, bras gauche et droit, main gauche et droite, jambe gauche et droite, pied gauche et droit. Les modificateurs par catégorie sont définis séparément.
 
@@ -122,7 +120,7 @@ Le cou possède exceptionnellement un modificateur de −30 % pour la charge. L'
 
 ### Réserves - perte et gain (14 propriétés)
 
-Pour une même réserve, la perte et le gain partagent le même modificateur anatomique, sans fusionner leurs effets ni leurs modificateurs globaux de difficulté. Un gain amplifie un apport existant ; il ne crée pas de régénération spontanée.
+Pour une même réserve, la perte et le gain partagent le même modificateur anatomique, sans fusionner leurs effets ni leurs coûts de fabrication. Un gain amplifie un apport existant ; il ne crée pas de régénération spontanée.
 
 - PV : vie ; PE : endurance ; PM : mana ; PI : innocence ; PS : satiété ; PH : hydratation ; PR : repos.
 
@@ -205,8 +203,8 @@ Le total est la somme des modificateurs des 56 propriétés, en comptant chaque 
     <label for="owd-ra-property">Propriété</label>
     <select id="owd-ra-property" aria-label="Propriété de fabrication"></select>
   </div>
-  <p class="owd-ra-explain">Difficulté globale + modificateur d'emplacement + modificateur de catégorie, hors affinités des matériaux.</p>
-  <div class="owd-ra-legend" aria-label="Échelle de moins cent quatre-vingts à plus soixante pour cent"></div>
+  <p class="owd-ra-explain">Modificateur d'emplacement + modificateur de catégorie, hors affinités des matériaux.</p>
+  <div class="owd-ra-legend" aria-label="Échelle de moins soixante à plus soixante pour cent"></div>
   <div class="owd-ra-scroll" tabindex="0" aria-label="Comparaison des trois catégories de vêtement">
     <div class="owd-ra-grid"></div>
   </div>
@@ -217,14 +215,14 @@ Le total est la somme des modificateurs des 56 propriétés, en comptant chaque 
 
 ## Calcul des modificateurs
 
-Les modificateurs globaux de difficulté, les modificateurs anatomiques et les modificateurs par catégorie de vêtement sont définis.
+Le coût du niveau 1 de chaque propriété est indépendant des modificateurs anatomiques et de catégorie.
 
-Pour une propriété, le modificateur total est la somme de la difficulté globale, du modificateur anatomique et du modificateur de catégorie. Le facteur appliqué aux points attribués est **max(0, 100 + modificateur total) / 100**.
+Pour une propriété, le modificateur total est la somme du modificateur anatomique et du modificateur de catégorie. Le facteur appliqué aux points attribués est **max(0, 100 + modificateur total) / 100**.
 
-Les points effectifs sont calculés en multipliant la valeur absolue des points attribués par ce facteur, en arrondissant le résultat à l'inférieur, puis en rétablissant son signe. Les allocations restent effectuées par tranches de 10 points. Un total de −120 % est affiché comme tel, mais donne un facteur nul : 10 points attribués produisent 0 point effectif.
+Les points effectifs sont calculés en multipliant la valeur absolue des points attribués par ce facteur, en arrondissant le résultat à l'inférieur, puis en rétablissant son signe. Les allocations restent effectuées par tranches de 10 points.
 
-Les affinités des matériaux, ajustées par leur qualité, continuent de réduire le coût marginal de chaque niveau. Le niveau obtenu est déterminé avec les points effectifs et ce coût réduit. Les désavantages utilisent le même facteur ; seuls les points négatifs effectifs sont récupérés dans le budget, arrondis à l'inférieur par tranches de 10. Un facteur nul ne donne ni effet ni point récupéré.
+Les affinités des matériaux, ajustées par leur qualité, réduisent le coût marginal du niveau N : max(0, N × coût du niveau 1 - affinité cumulée). Le niveau obtenu est déterminé avec les points effectifs et la somme de ces coûts réduits. Les désavantages gardent un coût fixe de 100 points par niveau et utilisent le même facteur ; seuls les points négatifs effectifs sont récupérés dans le budget, arrondis à l'inférieur par tranches de 10. Un facteur nul ne donne ni effet ni point récupéré.
 
 Chaque zone couverte par un vêtement dispose de son propre budget et de ses propres modificateurs. Les niveaux obtenus sur ces zones sont additionnés dans les propriétés du vêtement ; un objet multi-emplacements applique ensuite son effet global une seule fois.
 
-Les trois familles de modificateurs sont appliquées dans l'atelier et dans la comparaison anatomique. La fiche de personnage n'est pas modifiée : elle reçoit les propriétés finales du vêtement.
+Les coûts et les deux familles de modificateurs sont appliqués dans l'atelier ; la comparaison anatomique affiche le coût et représente uniquement les deux modificateurs. La fiche de personnage n'est pas modifiée : elle reçoit les propriétés finales du vêtement.
