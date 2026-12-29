@@ -7,7 +7,7 @@ permissions:
   actions: write
 jobs:
   approve:
-    if: github.actor == github.repository_owner && github.event.label.name == 'Validé' && startsWith(github.event.issue.body, '<!-- OWD-PROPOSITION-V1 -->')
+    if: github.actor == github.repository_owner && github.event.label.name == 'validate item' && startsWith(github.event.issue.body, '<!-- OWD-PROPOSITION-V1 -->')
     runs-on: ubuntu-latest
     steps:
       - name: Enregistrer l'approbation et déclencher OWD beta
