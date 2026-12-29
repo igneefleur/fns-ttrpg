@@ -40,3 +40,13 @@ domaines/alchimie.svg - Lorc - https://game-icons.net/1x1/lorc/fizzing-flask.htm
 domaines/cuisine.svg - Delapouite - https://game-icons.net/1x1/delapouite/camp-cooking-pot.html (tracé vectoriel de l’aperçu officiel, fond transparent)
 domaines/construction.svg - Delapouite - https://game-icons.net/1x1/delapouite/brick-wall.html (tracé vectoriel de l’aperçu officiel, fond transparent)
 domaines/personnalise.svg - OWD (icône originale du sélecteur d’emplacements)
+
+Icônes de techniques (mise à jour) :
+lacage-corset.svg — Corset, Delapouite — https://game-icons.net/1x1/delapouite/corset.html (CC BY 3.0).
+lacage.svg — Knot, Delapouite — https://game-icons.net/1x1/delapouite/knot.html (CC BY 3.0), réutilisé pour le tressage ; également conservé pour le matériau Lacets.
+feutrage.svg — Roll mat variant, Freepik / Flaticon — https://www.flaticon.com/free-icon/roll-mat-variant_31600 (licence Flaticon avec attribution ; aperçu vectorisé et adapté au masque monochrome).
+maillage.svg — Linked rings, Lorc — https://game-icons.net/1x1/lorc/linked-rings.html (CC BY 3.0).
+coulage.svg — Melting metal, Delapouite — https://game-icons.net/1x1/delapouite/melting-metal.html (CC BY 3.0).
+moulage.svg — Trowel, Delapouite — https://game-icons.net/1x1/delapouite/trowel.html (CC BY 3.0).
+collage-pot.svg — Honey jar, Delapouite — https://game-icons.net/1x1/delapouite/honey-jar.html (CC BY 3.0, abeille retirée de l’étiquette).
+Licence CC BY 3.0 : https://creativecommons.org/licenses/by/3.0/
