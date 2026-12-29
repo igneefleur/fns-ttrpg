@@ -190,8 +190,8 @@ assert.deepEqual(nul.rows.memoire.modifier,{cost:500,anatomical:-40,category:0,t
 assert.equal(nul.rows.memoire.effective,60);assert.equal(nul.rows.memoire.level,0);assert.equal(nul.remaining,0);
 pied.jet=0;pied.allocations={memoire:-100,charge:100};
 nul=A.slotBudget(craft,pied,pied.materials.length);
-assert.equal(nul.rows.memoire.effective,-60);assert.equal(nul.rows.memoire.level,-1);assert.equal(nul.earned,60);assert.equal(nul.rows.charge.extra,60);
-// Le facteur anatomique/de catégorie reste identique pour les deux signes.
+assert.equal(nul.rows.memoire.effective,0);assert.equal(nul.rows.memoire.level,0);assert.equal(nul.earned,0);assert.equal(nul.rows.charge.extra,0);assert.equal(nul.rows.memoire.previous,Infinity);
+// Le facteur anatomique/de catégorie reste inchangé pour les investissements autorisés.
 const torse=A.normalizeCraft(craft,['surTorse'],null,'personnalise',false,'survetement').structure.bySlot.surTorse;
 torse.jet=32;torse.allocations={protection_physique:320};
 let bonus=A.slotBudget(craft,torse,torse.materials.length);
@@ -204,14 +204,17 @@ for(const p of A.properties.filter(p=>p.group==='Protection')){
 }
 torse.jet=0;torse.allocations={protection_physique:-100};
 bonus=A.slotBudget(craft,torse,torse.materials.length);
-assert.equal(bonus.rows.protection_physique.effective,-160);assert.equal(bonus.rows.protection_physique.level,-2);assert.equal(bonus.earned,160);
+assert.equal(bonus.rows.protection_physique.effective,0);assert.equal(bonus.rows.protection_physique.level,0);assert.equal(bonus.earned,0);assert.equal(bonus.rows.protection_physique.previous,Infinity);
+ const sanitized=A.normalizeAllocations(craft,torse,torse.materials.length);assert.deepEqual(torse.allocations,{});assert.equal(sanitized.free,0);
+ torse.jet=10;torse.allocations={defense_froid:-100,charge:200};const clamped=A.normalizeAllocations(craft,torse,torse.materials.length);assert.equal(clamped.rows.defense_froid.level,0);assert.equal(clamped.rows.charge.extra,100);assert.equal(clamped.remaining,0);assert.equal(clamped.earned,0);assert.equal(clamped.rows.charge.previous,-10);assert.ok(Object.values(torse.allocations).every(v=>v>=0));
+ torse.allocationUnit=undefined;torse.allocations={defense_froid:-2};A.normalizeAllocations(craft,torse,torse.materials.length);assert.deepEqual(torse.allocations,{});
 // Barème complet et unités : les coûts affichés et ceux de l'atelier doivent coïncider.
 const barème=expectedCosts;
 const shared=require('../docs/javascripts/owd-fabrication-modificateurs.js');
 assert.equal(shared.data.properties.length,56);
 for(const p of shared.data.properties){assert.equal(p.cost,barème[p.id],p.id);assert.equal(shared.neutralProfile(p.id).cost,barème[p.id],p.id);}
 assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='poches'),1),1);
-assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='poches'),-1),-1);
+assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='poches'),-1),0);
 assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='protection_physique'),1),5);
 assert.equal(A.propertyAmount(A.properties.find(p=>p.id==='puissance_physique'),1),5);
 const pocket=A.normalizeCraft(craft,['Torse'],null,'personnalise',false,'vetement');
@@ -230,8 +233,8 @@ assert.deepEqual(ruleTables.other.map(row=>Number(row[1])),[200,200,500,400,400,
 assert.equal(A.propertyCost(1,1,225,500),275);
 assert.equal(A.propertyCost(2,1,225,500),1050);
 assert.equal(A.propertyCost(3,1,1100,500),400);
-assert.equal(A.propertyCost(-2,1,225,500),-200);
-console.log('OK atelier : coûts progressifs, modificateurs anatomiques et de catégorie, seuils, six effets, sommes multi-emplacements et désavantages.');
+assert.equal(A.propertyCost(-2,1,225,500),0);
+console.log('OK atelier : coûts progressifs, modificateurs anatomiques et de catégorie, seuils, six effets, sommes multi-emplacements et blocage des allocations négatives.');
 console.log('OK atelier : 56 propriétés, six nouveaux effets, 13 zones et 20 unités.');
 
 

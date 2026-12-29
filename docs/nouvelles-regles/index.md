@@ -219,9 +219,9 @@ Le coût du niveau 1 de chaque propriété est indépendant des modificateurs an
 
 Pour une propriété, le modificateur total est la somme du modificateur anatomique et du modificateur de catégorie. Le facteur appliqué aux points attribués est **max(0, 100 + modificateur total) / 100**.
 
-Les points effectifs sont calculés en multipliant la valeur absolue des points attribués par ce facteur, en arrondissant le résultat à l'inférieur, puis en rétablissant son signe. Les allocations restent effectuées par tranches de 10 points.
+Les points effectifs sont calculés en multipliant les points attribués par ce facteur et en arrondissant le résultat à l’inférieur. Les allocations sont effectuées par tranches de 10 points, avec un minimum de zéro.
 
-Les affinités des matériaux, ajustées par leur qualité, réduisent le coût marginal du niveau N : max(0, N × coût du niveau 1 - affinité cumulée). Le niveau obtenu est déterminé avec les points effectifs et la somme de ces coûts réduits. Les désavantages gardent un coût fixe de 100 points par niveau et utilisent le même facteur ; seuls les points négatifs effectifs sont récupérés dans le budget, arrondis à l'inférieur par tranches de 10. Un facteur nul ne donne ni effet ni point récupéré.
+Les affinités des matériaux, ajustées par leur qualité, réduisent le coût marginal du niveau N : max(0, N × coût du niveau 1 - affinité cumulée). Le niveau obtenu est déterminé avec les points effectifs et la somme de ces coûts réduits. Aucun investissement négatif ni point récupéré par un désavantage ne sont autorisés. Un facteur nul ne donne aucun effet.
 
 Chaque zone couverte par un vêtement dispose de son propre budget et de ses propres modificateurs. Les niveaux obtenus sur ces zones sont additionnés dans les propriétés du vêtement ; un objet multi-emplacements applique ensuite son effet global une seule fois.
 
