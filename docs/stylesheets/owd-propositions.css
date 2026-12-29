@@ -1,0 +1,15 @@
+#owd-propositions { max-width: 46rem; margin: auto; color: var(--ink); }
+#owd-propositions form { display: grid; gap: .55rem; }
+#owd-propositions fieldset { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:.45rem; border: 1px solid var(--trait); background:var(--paper); border-radius:6px; padding:.7rem; margin:0; }
+#owd-propositions fieldset[hidden] { display:none; }
+#owd-propositions legend { padding:0 .35rem; font-weight:700; color:var(--or-titre); }
+#owd-propositions label { display:grid; gap:.15rem; min-width:0; font-size:.72rem; }
+#owd-propositions :is(input,textarea,select,button) { font:inherit; min-width:0; border:1px solid var(--trait); background:var(--paper); color:var(--ink); border-radius:4px; padding:.4rem; }
+#owd-propositions textarea,#owd-propositions input[type=file] { width:100%; }
+#owd-propositions label:has(textarea),#owd-propositions .op-full { grid-column:1/-1; }
+#owd-propositions .op-row { display:grid; grid-template-columns:minmax(0,1fr) 4rem 2rem; gap:.25rem; margin:.2rem 0; }
+#owd-propositions .op-image { width:84px; height:128px; object-fit:contain; border:1px solid var(--trait); }
+#owd-propositions button,#owd-propositions a.op-primary { cursor:pointer; }
+#owd-propositions .op-primary { display:inline-block; text-align:center; background:var(--bandeau); color:var(--sur-bandeau); border:1px solid var(--trait-or); border-radius:4px; padding:.5rem; margin:.1rem; }
+#owd-propositions button:hover,#owd-propositions a.op-primary:hover { border-color:var(--or-titre); }
+@media(max-width:600px){#owd-propositions fieldset{grid-template-columns:1fr;}}

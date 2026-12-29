@@ -14,8 +14,13 @@ on:
         description: "Signer l'extension Outward chez Mozilla (consomme le quota AMO)"
         type: boolean
         default: false
+      propositions:
+        description: "Importer les propositions OWD approuvées"
+        type: boolean
+        default: false
 permissions:
   contents: write
+  issues: write
 # Les branches du dépôt écrivent toutes sur la même branche gh-pages, chacune dans
 # son dossier : un groupe de concurrence commun (partagé entre workflows du dépôt)
 # sérialise leurs déploiements, et force: false fait rebaser l'action (avec
@@ -70,6 +75,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Préparer les propositions validées
+        if: ${{ inputs.propositions && github.ref == 'refs/heads/owd-beta' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/import_propositions.js prepare "$RUNNER_TEMP/owd-propositions.json"
+      - name: Vérifier les propositions et le recalcul des équipements
+        run: node scripts/test_propositions.js
       - name: Édition collaborative et migrations
         run: |
           node scripts/test_sync.js
@@ -125,6 +138,17 @@ jobs:
         run: |
           node scripts/test_boutique.js
           node scripts/test_boutique_reference.js
+      - name: Enregistrer les propositions dans owd-beta
+        if: ${{ inputs.propositions && github.ref == 'refs/heads/owd-beta' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/data/owd-nouvelle-boutique.json
+          if [ -d docs/assets/objets/propositions ]; then git add -- docs/assets/objets/propositions; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "OWD : ajouter les propositions validées"
+            git push origin HEAD:owd-beta
+          fi
 
       # BRANCHE BETA : LA SIGNATURE MOZILLA NE PART JAMAIS TOUTE SEULE. Un push
       # ne fait que déployer le site beta ; l'extension ne se signe que sur
@@ -245,3 +269,8 @@ jobs:
           clean: false
           force: false
           attempt-limit: 10  # gh-pages partagé : davantage de rebases sans jamais force-pusher
+      - name: Clôturer les propositions publiées
+        if: ${{ inputs.propositions && github.ref == 'refs/heads/owd-beta' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/import_propositions.js close "$RUNNER_TEMP/owd-propositions.json"

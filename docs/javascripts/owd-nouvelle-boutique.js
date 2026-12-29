@@ -49,8 +49,17 @@
       const affinityLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Réduction perte PE",perte_pm:"Réduction perte PM",resistance_physique:"Résistance physique",resistance_feu:"Résistance feu",resistance_froid:"Résistance froid",resistance_eclair:"Résistance éclair",resistance_decomposition:"Résistance décomposition",resistance_ethere:"Résistance éthéré",protection_physique:"Protection physique"};
       for(const [id,label] of Object.entries({protection:"Protection",resistance:"Résistance",puissance:"Puissance",amplification:"Amplification"}))for(const [e,n] of Object.entries({physique:"physique",feu:"feu",froid:"froid",eclair:"éclair",decomposition:"décomposition",ethere:"éthéré",brut:"brut"}))affinityLabels[id+"_"+e]=label+" "+n;
       Object.assign(affinityLabels,{poches:"Poches",gain_pr:"Gain PR"});
+      for(const p of window.OwdAtelier?.properties||[])if(!affinityLabels[p.id])affinityLabels[p.id]=p.label;
       function section(title,cls){const box=el("section","nb-fabrication-section "+cls);box.append(el("h3","nb-section-label",title));detailBody.append(box);return box;}
       function rows(box,values){const list=el("ul","nb-fabrication-list");for(const value of values)list.append(el("li","",value));box.append(list);}
+      if(selected.atelier){
+        const box=section("Propriétés de l'équipement","nb-fabrication-effects");
+        if(selected.recalculCompatible===false)box.append(el("p","","Fabrication à revoir : "+selected.recalculErreur+". Dernières valeurs enregistrées."));
+        const properties=window.OwdAtelier.properties;
+        rows(box,properties.filter(p=>selected.proprietes?.[p.id]).map(p=>p.label+" : "+fmt.format(selected.proprietes[p.id])+" "+p.unit));
+        const dl=el("dl","nb-stats");addInfo(dl,"Rigidité",selected.rigidite);addInfo(dl,"Travail",selected.dureeFabricationHeures," hr");addInfo(dl,"Attente",selected.dureeAttenteHeures," hr");box.append(dl);
+        const original=button("nb-toggle","Télécharger le JSON original");original.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(selected.atelier,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download=selected.id.replace(/[^a-zA-Z0-9_-]/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};box.append(original);
+      }
       const affinities=Object.entries(selected.affinites||{}).filter(([id,value])=>Number.isFinite(value)&&value>0).map(([id,value])=>(affinityLabels[id]||id)+" : +"+fmt.format(value*10));
       if(Number.isFinite(selected.affinitePierreIncrustee)&&selected.affinitePierreIncrustee>0)affinities.push((selected.affinitePierreIncrustee===6?"Première affinité de la pierre liée : +":"Pierre incrustée (provisoire) : +")+fmt.format(selected.affinitePierreIncrustee*10));
       if(affinities.length)rows(section("Affinités de fabrication (Q0)","nb-fabrication-properties"),affinities);
@@ -93,6 +102,6 @@
     }
     search.addEventListener("input",refresh);hide.addEventListener("click",()=>{hideUndefined=!hideUndefined;refresh();});refresh();
   }
-  async function init(){const mount=document.getElementById("owd-nouvelle-boutique");if(!mount||mount.dataset.nbMounted)return;mount.dataset.nbMounted="1";try{const r=await fetch(catalogueURL,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(mount.isConnected)render(mount,data);}catch(e){if(mount.isConnected){delete mount.dataset.nbMounted;mount.replaceChildren(el("p","nb-error","Impossible de charger la Nouvelle Boutique."));console.error("[Nouvelle Boutique]",e);}}}
+  async function init(){const mount=document.getElementById("owd-nouvelle-boutique");if(!mount||mount.dataset.nbMounted)return;mount.dataset.nbMounted="1";try{const r=await fetch(catalogueURL,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(data.equipements.some(i=>i.atelier)){try{const b=await fetch(new URL("atelier/bareme/",base),{cache:"no-cache"});if(!b.ok)throw Error("Barème inaccessible");const doc=new DOMParser().parseFromString(await b.text(),"text/html"),tables=Array.from(doc.querySelectorAll("table"),t=>Array.from(t.rows,r=>Array.from(r.cells,c=>c.textContent.trim()))),P=window.OwdPropositionsData,craft=P.makeCraft(tables,data);data.equipements=data.equipements.map(i=>P.refresh(i,craft));}catch(e){data.equipements=data.equipements.map(i=>i.atelier?{...i,recalculCompatible:false,recalculErreur:e.message}:i);}}if(mount.isConnected)render(mount,data);}catch(e){if(mount.isConnected){delete mount.dataset.nbMounted;mount.replaceChildren(el("p","nb-error","Impossible de charger la Nouvelle Boutique."));console.error("[Nouvelle Boutique]",e);}}}
   if(typeof document$!=="undefined")document$.subscribe(init);else if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

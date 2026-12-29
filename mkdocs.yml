@@ -44,6 +44,7 @@ nav:
       - atelier/index.md
       - Barème des vêtements: atelier/bareme.md
   - Nouvelle Boutique: nouvelle-boutique/index.md
+  - Propositions: propositions/index.md
   - Extension: extension/index.md
 theme:
   name: material
@@ -75,6 +76,7 @@ extra_css:
   - stylesheets/cartes.css?v=24
   - stylesheets/owd-atelier.css?v=37
   - stylesheets/owd-nouvelle-boutique.css?v=30
+  - stylesheets/owd-propositions.css?v=1
   - stylesheets/owd-nouvelles-regles.css?v=6
   # LES ?v= DE LA FICHE SE MONTENT PAR OUTIL, JAMAIS À LA MAIN, et tous
   # ensemble : scripts/release_fiche.py les pose ici ET dans
@@ -98,8 +100,10 @@ extra_javascript:
   - javascripts/owd-inventaire-data.js?v=384
   - javascripts/owd-fiche.js?v=384
   - javascripts/owd-fabrication-modificateurs.js?v=1
-  - javascripts/owd-atelier.js?v=38
-  - javascripts/owd-nouvelle-boutique.js?v=35
+  - javascripts/owd-atelier.js?v=39
+  - javascripts/owd-propositions-data.js?v=1
+  - javascripts/owd-nouvelle-boutique.js?v=36
+  - javascripts/owd-propositions.js?v=1
   - javascripts/owd-nouvelles-regles.js?v=6
   - javascripts/copybtn.js
 hooks:
