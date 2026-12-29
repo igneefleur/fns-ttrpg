@@ -1,0 +1,78 @@
+/* Scoped to Nouvelles règles; no changes to character-sheet or atelier styles. */
+#owd-rules-anatomy {
+  --ra-line: rgba(177, 154, 111, .36);
+  --ra-gold: #e2c58d;
+  width: 100%;
+  min-width: 0;
+  margin: 1.15em 0 1.5em;
+  color: #eee8dd;
+  background: #24211d;
+  border: 1px solid var(--ra-line);
+  border-radius: .55rem;
+  padding: .8rem;
+  box-sizing: border-box;
+}
+#owd-rules-anatomy .owd-ra-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .6rem;
+}
+#owd-rules-anatomy .owd-ra-controls label {
+  font-size: .73rem;
+  font-weight: 700;
+  color: var(--ra-gold);
+}
+#owd-rules-anatomy select {
+  min-width: 0;
+  flex: 1 1 12rem;
+  max-width: 100%;
+  padding: .42rem .55rem;
+  font: inherit;
+  font-size: .72rem;
+  color: #f7f1e7;
+  background: #191714;
+  color-scheme: dark;
+  border: 1px solid var(--ra-line);
+  border-radius: .28rem;
+  outline-offset: 3px;
+}
+#owd-rules-anatomy select:focus-visible, #owd-rules-anatomy .owd-ra-scroll:focus-visible { outline: 2px solid var(--ra-gold); }
+#owd-rules-anatomy .owd-ra-explain,
+#owd-rules-anatomy .owd-ra-note {
+  margin: .55rem 0;
+  color: #c9c1b4;
+  font-size: .61rem;
+  line-height: 1.45;
+}
+#owd-rules-anatomy .owd-ra-note { margin: .55rem 0 0; }
+#owd-rules-anatomy .owd-ra-credit { margin: .28rem 0 0; font-size: .54rem; color: #b6ad9e; }
+#owd-rules-anatomy .owd-ra-credit a { color: #d7bc88; }
+#owd-rules-anatomy .owd-ra-legend {
+  display: flex;
+  align-items: center;
+  gap: .45rem .7rem;
+  flex-wrap: wrap;
+  margin: .65rem 0 .75rem;
+}
+#owd-rules-anatomy .owd-ra-legend-key { display: inline-flex; gap: .2rem; align-items: center; font-size: .6rem; white-space: nowrap; }
+#owd-rules-anatomy .owd-ra-legend-key i { display: block; width: .56rem; height: .56rem; border-radius: .12rem; border: 1px solid #ffffff38; box-sizing: border-box; }
+#owd-rules-anatomy .owd-ra-scroll { overflow-x: auto; max-width: 100%; scrollbar-color: #9c8057 #171512; padding-bottom: .28rem; }
+#owd-rules-anatomy .owd-ra-grid { display: grid; grid-template-columns: repeat(3,minmax(265px,1fr)); gap: .45rem; }
+#owd-rules-anatomy .owd-ra-card { min-width: 0; margin: 0; padding: .45rem .25rem .4rem; border: 1px solid var(--ra-line); border-radius: .35rem; background: #1b1916; text-align: center; }
+#owd-rules-anatomy .owd-ra-card h3 { margin: 0; color: var(--ra-gold); font-size: .74rem; font-weight: 700; }
+#owd-rules-anatomy .owd-ra-modifier { font-size: .64rem; color: #c9c1b4; margin: .12rem 0 .2rem; font-variant-numeric: tabular-nums; }
+#owd-rules-anatomy .owd-ra-modifier[data-value="20"] { color: #99d69f; }
+#owd-rules-anatomy .owd-ra-modifier[data-value="-20"] { color: #f49b8b; }
+#owd-rules-anatomy .owd-ra-figure { display: block; width: 100%; height: auto; aspect-ratio: 1; overflow: hidden; }
+#owd-rules-anatomy .owd-ra-frame { stroke: #b7ad944c; }
+#owd-rules-anatomy .owd-ra-outline { stroke: #e2d9c6; pointer-events: none; }
+#owd-rules-anatomy .owd-ra-zone { stroke: #221e1bc9; }
+#owd-rules-anatomy .owd-ra-labels { pointer-events: none; fill: #fff; stroke: #1b1916; stroke-width: 2.2px; paint-order: stroke fill; stroke-linejoin: round; font-family: system-ui,sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; }
+#owd-rules-anatomy .owd-ra-labels text { letter-spacing: -.3px; }
+#owd-rules-anatomy .owd-ra-total { font-size: .62rem; color: #e8dfce; margin: .25rem 0 0; padding-top: .35rem; border-top: 1px solid var(--ra-line); font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 600px) {
+  #owd-rules-anatomy { padding: .65rem .5rem; }
+  #owd-rules-anatomy .owd-ra-grid { grid-template-columns: repeat(3, minmax(265px,1fr)); }
+  #owd-rules-anatomy .owd-ra-legend { gap: .25rem .5rem; }
+}

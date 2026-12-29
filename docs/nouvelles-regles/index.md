@@ -53,7 +53,7 @@ La propriété Perte réduit une perte existante ; la propriété Gain amplifie 
 | Résistance aux altérations | -120 % |
 | Amplification des altérations | -120 % |
 
-Aucun modificateur de catégorie de vêtement n’est prévu. Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modificateurs figurent dans les tableaux ci-dessous.
+Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modificateurs d'emplacement et de catégorie figurent dans les tableaux ci-dessous.
 
 La propriété Vitesse est remplacée par trois propriétés distinctes : vitesse de marche, vitesse de nage et vitesse d'escalade (1 pas par niveau chacune).
 
@@ -63,7 +63,7 @@ La résistance aux altérations soustrait des points à chaque apport de cumul r
 
 Les modificateurs anatomiques des **56 propriétés** sont définis ci-dessous. Ils sont distincts des modificateurs globaux de difficulté de fabrication et portent sur les points attribués, non sur la valeur finale de la propriété.
 
-Les vêtements, sous-vêtements et survêtements disposent des mêmes 13 emplacements : crâne, visage, cou, torse, bassin, bras gauche et droit, main gauche et droite, jambe gauche et droite, pied gauche et droit. Aucun modificateur par catégorie de vêtement n'est prévu.
+Les vêtements, sous-vêtements et survêtements disposent des mêmes 13 emplacements : crâne, visage, cou, torse, bassin, bras gauche et droit, main gauche et droite, jambe gauche et droite, pied gauche et droit. Les modificateurs par catégorie sont définis séparément.
 
 Chaque colonne regroupée applique le même modificateur anatomique à chacune des propriétés qu'elle contient. Dans les tableaux, toutes les valeurs sont en pourcentage. Le total est la somme sur les 13 emplacements, avec une quantité de deux pour les zones bilatérales ; il sert à comparer les répartitions et ne constitue pas un modificateur supplémentaire.
 
@@ -136,11 +136,58 @@ Pour une même réserve, la perte et le gain partagent le même modificateur ana
 
 Les 56 propriétés disposent ainsi d'un modificateur pour chacun des 13 emplacements.
 
+## Fabrication - modificateurs par catégorie de vêtement
+
+Chaque catégorie applique un modificateur d'adéquation propre à la propriété : **+20 %** (adaptée), **0 %** (neutre), **-20 %** (peu adaptée). Les trois catégories conservent les mêmes 13 emplacements.
+
+| Propriété | Qté | Sous-vêtements | Vêtements | Survêtements |
+| --- | ---: | ---: | ---: | ---: |
+| Protection (7 types) | 7 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
+| Résistance (7 types) | 7 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
+| Puissance (7 types) | 7 | 🟩 +20 % | 🟩 +20 % | 🟥 -20 % |
+| Amplification (7 types) | 7 | 🟩 +20 % | 🟩 +20 % | 🟥 -20 % |
+| Pertes des réserves (PV, PE, PM, PI, PS, PH, PR) | 7 | ⬜ 0 % | 🟩 +20 % | ⬜ 0 % |
+| Gains des réserves (PV, PE, PM, PI, PS, PH, PR) | 7 | 🟩 +20 % | ⬜ 0 % | 🟥 -20 % |
+| Défense au chaud | 1 | 🟩 +20 % | 🟩 +20 % | 🟩 +20 % |
+| Défense au froid | 1 | 🟩 +20 % | 🟩 +20 % | 🟩 +20 % |
+| Vitesse de marche | 1 | 🟥 -20 % | 🟩 +20 % | ⬜ 0 % |
+| Vitesse d’escalade | 1 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
+| Vitesse de nage | 1 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
+| Récupération d’action | 1 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
+| Poches | 1 | 🟥 -20 % | 🟩 +20 % | 🟩 +20 % |
+| Accès rapides | 1 | 🟥 -20 % | ⬜ 0 % | 🟩 +20 % |
+| Accroches | 1 | 🟥 -20 % | ⬜ 0 % | 🟩 +20 % |
+| Charge | 1 | 🟥 -20 % | ⬜ 0 % | 🟩 +20 % |
+| PC maximum | 1 | 🟩 +20 % | ⬜ 0 % | 🟩 +20 % |
+| Mémoire | 1 | 🟩 +20 % | ⬜ 0 % | ⬜ 0 % |
+| Résistance aux altérations | 1 | 🟥 -20 % | ⬜ 0 % | 🟩 +20 % |
+| Amplification des altérations | 1 | 🟩 +20 % | ⬜ 0 % | 🟥 -20 % |
+| **Total** | **56** | **+60 %** | **+840 %** | **+60 %** |
+
+Le total est la somme des modificateurs des 56 propriétés, en comptant chaque type élémentaire et chaque réserve séparément. Il sert à comparer les catégories ; il ne constitue pas un bonus supplémentaire.
+
+## Comparaison anatomique des catégories
+
+<div id="owd-rules-anatomy">
+  <div class="owd-ra-controls">
+    <label for="owd-ra-property">Propriété</label>
+    <select id="owd-ra-property" aria-label="Propriété de fabrication"></select>
+  </div>
+  <p class="owd-ra-explain">Modificateur d'emplacement + modificateur de catégorie, hors difficulté globale et affinités des matériaux.</p>
+  <div class="owd-ra-legend" aria-label="Échelle de moins soixante à plus soixante pour cent"></div>
+  <div class="owd-ra-scroll" tabindex="0" aria-label="Comparaison des trois catégories de vêtement">
+    <div class="owd-ra-grid"></div>
+  </div>
+  <p class="owd-ra-note">Les membres dédoublés de l'homme de Vitruve représentent les mêmes emplacements. Le total indicatif ne compte que les 13 emplacements réels.</p>
+  <p class="owd-ra-credit">Silhouette adaptée de <a href="https://commons.wikimedia.org/wiki/File:Vitruvian_Man_icon_30259.svg">Vitruvian Man icon 30259</a> (x0n0x, The Noun Project), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+  <noscript>Activez JavaScript pour afficher la comparaison anatomique.</noscript>
+</div>
+
 ## Calcul des modificateurs
 
-Les modificateurs anatomiques sont définis. Les modificateurs globaux de difficulté de la charge, du PC maximum et de la mémoire restent à définir.
+Les modificateurs anatomiques et par catégorie de vêtement sont définis. Les modificateurs globaux de difficulté de la charge, du PC maximum et de la mémoire restent à définir.
 
-Les modalités précises de calcul des points, notamment pour les modificateurs globaux inférieurs à −100 % et l'interaction entre la difficulté globale, les affinités des matériaux et les emplacements, restent à préciser avant leur intégration dans l'atelier.
+Les modalités précises de calcul des points, notamment pour les modificateurs globaux inférieurs à −100 % et l'interaction entre la difficulté globale, les affinités des matériaux, les emplacements et les catégories, restent à préciser avant leur intégration dans l'atelier.
 
 Le calcul du modificateur d'emplacement d'un objet couvrant plusieurs zones reste également à préciser. Un objet multi-emplacements ne doit appliquer son effet qu'une seule fois.
 
