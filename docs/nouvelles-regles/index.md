@@ -202,6 +202,10 @@ Le total est la somme des modificateurs des 56 propriétés, en comptant chaque 
   <div class="owd-ra-controls">
     <label for="owd-ra-property">Propriété</label>
     <select id="owd-ra-property" aria-label="Propriété de fabrication"></select>
+    <div class="owd-ra-toggles" role="group" aria-label="Modificateurs affichés">
+      <button class="owd-ra-toggle" type="button" data-modifier="anatomical" aria-pressed="true"><span>Emplacement</span><strong>ACTIF</strong></button>
+      <button class="owd-ra-toggle" type="button" data-modifier="category" aria-pressed="true"><span>Catégorie</span><strong>ACTIF</strong></button>
+    </div>
   </div>
   <p class="owd-ra-explain">Modificateur d'emplacement + modificateur de catégorie, hors affinités des matériaux.</p>
   <div class="owd-ra-legend" aria-label="Échelle de moins soixante à plus soixante pour cent"></div>
