@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>un geste par carte — essai</title>
+<link rel="stylesheet" href="../../../fns-owd-beta/extension/firefox/des3d.css">
+<style>
+  body { margin: 0; background: #101014; color: #e7e2d6;
+         font: 12px/1.55 ui-monospace, monospace; padding: 14px; }
+  pre { white-space: pre-wrap; margin: 0; }
+  .mal { background: #5a1420; color: #fff; padding: 10px; }
+  .bon { background: #14301c; padding: 10px; }
+</style></head><body>
+<script>
+var FILE = [];
+window.requestAnimationFrame = function (cb) { FILE.push(cb); return FILE.length; };
+window.matchMedia = function (q) {
+  return { matches: false, media: q, addListener: function () {},
+           removeListener: function () {}, addEventListener: function () {},
+           removeEventListener: function () {} };
+};
+var H = 1000;
+function image() { H += 16.7; var f = FILE; FILE = []; for (var i = 0; i < f.length; i++) f[i](H); return f.length; }
+</script>
+<script src="../../../fns-owd-beta/extension/firefox/des3d.js"></script>
+<pre id="s">…</pre>
+<script>
+(function () {
+  var L = [], mal = false;
+  function dire(t) { L.push(t); }
+  function faux(t) { mal = true; L.push("ÉCHEC — " + t); }
+  function meme(a, b) {
+    return a && b && Math.abs(a.W - b.W) < 1e-12 &&
+      Math.abs(a.axe[0] - b.axe[0]) < 1e-12 &&
+      Math.abs(a.axe[1] - b.axe[1]) < 1e-12 &&
+      Math.abs(a.axe[2] - b.axe[2]) < 1e-12;
+  }
+  try {
+    var M = window.OwdDes3d;
+    M.couleur("#e7e2d6");
+    var piste = document.createElement("div");
+    piste.style.cssText = "display:flex;gap:14px;align-items:flex-end;margin:10px 0";
+    document.body.appendChild(piste);
+
+    // ---- 1. une carte, cinq dés : UN seul geste ---------------------------
+    var lot = M.lot(), des = [], vus = [], i;
+    for (i = 0; i < 5; i++) {
+      var f = M.creer(8, 1 + i, i, 23, lot);
+      des.push(f);
+      piste.appendChild(f.noeud);
+      vus.push(lot.elan);        /* l'élan tel qu'il est APRÈS ce dé-là */
+    }
+    if (!lot.elan) faux("le lot n'a pris aucun élan");
+    var stable = true;
+    for (i = 1; i < vus.length; i++) if (!meme(vus[i], vus[0])) stable = false;
+    if (stable) dire("une carte de cinq dés : un seul geste, inchangé du premier au dernier");
+    else faux("l'élan a changé en cours de carte");
+    if (lot.servis.length !== 5) faux("le lot compte " + lot.servis.length + " dés servis au lieu de 5");
+
+    var geste1 = lot.elan;
+    dire("  geste 1 : axe " + geste1.axe.map(function (x) { return x.toFixed(4); }).join(" ") +
+         "   vitesse " + geste1.W.toFixed(6));
+
+    // ---- 2. « re-animer » : UN nouveau geste, un seul ---------------------
+    des.forEach(function (f) { f.rejoue(); });
+    var geste2 = lot.elan;
+    if (meme(geste2, geste1)) faux("« re-animer » a repris le geste précédent au lieu d'en ouvrir un neuf");
+    else dire("« re-animer » : un geste neuf");
+    if (lot.servis.length !== 5) faux("après relance, le lot compte " + lot.servis.length + " dés au lieu de 5");
+    dire("  geste 2 : axe " + geste2.axe.map(function (x) { return x.toFixed(4); }).join(" ") +
+         "   vitesse " + geste2.W.toFixed(6));
+
+    // ---- 3. vingt relances : toujours UN geste par relance ----------------
+    var mauv = 0, prec = geste2;
+    for (var k = 0; k < 20; k++) {
+      var av = [];
+      des.forEach(function (f) { f.rejoue(); av.push(lot.elan); });
+      for (i = 1; i < av.length; i++) if (!meme(av[i], av[0])) mauv++;
+      if (meme(av[0], prec)) mauv++;
+      if (lot.servis.length !== 5) mauv++;
+      prec = av[0];
+    }
+    if (mauv) faux("vingt relances : " + mauv + " anomalies de geste");
+    else dire("vingt relances : un geste neuf à chaque fois, un seul par carte");
+
+    // ---- 4. deux cartes différentes : deux gestes différents --------------
+    var lotB = M.lot(), desB = [];
+    for (i = 0; i < 5; i++) { var g = M.creer(8, 1 + i, i, 23, lotB); desB.push(g); piste.appendChild(g.noeud); }
+    if (meme(lotB.elan, lot.elan)) faux("deux cartes partagent le même geste");
+    else dire("deux cartes : deux gestes distincts");
+
+    // ---- 5. sans lot, chacun le sien -------------------------------------
+    var sansLot = [];
+    for (i = 0; i < 5; i++) { var h = M.creer(8, 1 + i, i, 23, null); sansLot.push(h); }
+    dire("sans lot : accepté, chaque dé part du sien");
+
+    // ---- 6. et tout cela s'anime encore -----------------------------------
+    function mat(f) { return f.noeud.querySelector(".owd-d3-de").style.transform || ""; }
+    var tous = des.concat(desB), av2 = tous.map(mat).join("|"), bouge = false;
+    for (k = 0; k < 200; k++) {
+      var n = image();
+      var ap = tous.map(mat).join("|");
+      if (ap !== av2) bouge = true;
+      av2 = ap;
+      if (!n) break;
+    }
+    if (bouge) dire("les deux cartes s'animent");
+    else faux("plus rien ne s'anime");
+
+    if (!mal) dire("\naucune anomalie");
+  } catch (e) {
+    mal = true;
+    L = ["ERREUR : " + e.message, "", String(e.stack)];
+  }
+  var p = document.getElementById("s");
+  p.textContent = L.join("\n");
+  p.className = mal ? "mal" : "bon";
+})();
+</script>
+</body></html>

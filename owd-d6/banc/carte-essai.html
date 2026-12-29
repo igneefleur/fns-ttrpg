@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>la carte du tchat — essai</title>
+<link rel="stylesheet" href="../../../fns-owd-beta/extension/firefox/overlay.css">
+<link rel="stylesheet" href="../../../fns-owd-beta/extension/firefox/des3d.css">
+<style>
+  /* le tchat de Roll20, en gros : un fond clair, une colonne étroite */
+  body { margin: 0; background: #d7d3cb; padding: 16px;
+         font: 13px/1.4 "Helvetica Neue", Arial, sans-serif; }
+  .colonne { width: 320px; }
+  .colonne + .colonne { margin-left: 22px; }
+  .cotes { display: flex; align-items: flex-start; }
+  .nuit { background: #23252b; padding: 16px; }
+  h2 { font: 600 12px/1 ui-monospace, monospace; color: #555; margin: 0 0 8px;
+       letter-spacing: .08em; }
+  .nuit h2 { color: #9aa0ad; }
+</style></head><body>
+<script>
+  /* capture headless : on fige l'animation pour photographier la pose finale */
+  if (location.search.indexOf("fige") >= 0) {
+    var vrai = window.matchMedia;
+    window.matchMedia = function (q) {
+      if (String(q).indexOf("reduced-motion") >= 0) {
+        return { matches: true, media: q, addListener: function () {},
+                 removeListener: function () {}, addEventListener: function () {},
+                 removeEventListener: function () {} };
+      }
+      return vrai.call(window, q);
+    };
+  }
+</script>
+<script src="../../../fns-owd-beta/extension/firefox/des3d.js"></script>
+<div class="cotes">
+  <div class="colonne"><h2>JOUR</h2><div id="jour"></div></div>
+  <div class="colonne nuit"><h2>NUIT</h2><div id="nuit"></div></div>
+</div>
+<script>
+(function () {
+  /* Les deux aides que content-roll20.js fournit au vrai code. */
+  function el(t, c, txt) {
+    var n = document.createElement(t);
+    if (c) n.className = c;
+    if (txt != null) n.appendChild(document.createTextNode(txt));
+    return n;
+  }
+  var M = window.OwdDes3d;
+
+  /* La MÊME structure de carte que desCarte() : si elle se déforme ici, elle se
+     déforme dans le tchat. */
+  function carte(liste, nuit) {
+    var c = el("div", "owd-des" + (nuit ? " owd-nuit" : ""));
+    var tete = el("div", "owd-des-tete");
+    tete.appendChild(el("span", "owd-des-titre", "Dés d'action"));
+    var compte = {}, ordre = [], i;
+    for (i = 0; i < liste.length; i++) {
+      var t = liste[i].taille;
+      if (!compte[t]) { compte[t] = 0; ordre.push(t); }
+      compte[t]++;
+    }
+    var bouts = [];
+    for (i = 0; i < ordre.length; i++) bouts.push(compte[ordre[i]] + "d" + ordre[i]);
+    tete.appendChild(el("span", "owd-des-compte", bouts.join(" · ")));
+    c.appendChild(tete);
+
+    var lot = M.lot ? M.lot() : null;
+    var piste = el("div", "owd-des-piste"), somme = 0, haut = 0;
+    for (i = 0; i < liste.length; i++) {
+      var d = liste[i];
+      var boite = el("div", "owd-de");
+      if (d.valeur >= d.taille) boite.classList.add("owd-de-haut");
+      if (d.valeur <= 1) boite.classList.add("owd-de-bas");
+      var fait = M.creer(d.taille, d.valeur, i, 23, lot, nuit);
+      if (fait) {
+        boite.appendChild(fait.noeud);
+      } else {                                   /* le jeton, comme unJeton() */
+        boite.className += " owd-de-jeton";
+        var j = el("div", "owd-cube");
+        j.appendChild(el("span", "owd-de-n", String(d.valeur)));
+        boite.appendChild(j);
+      }
+      /* la sélection : on en coche deux, pour voir l'anneau */
+      var bt = el("button", "owd-de-choix");
+      bt.type = "button";
+      bt.setAttribute("aria-pressed", (i === 0 || i === liste.length - 1) ? "true" : "false");
+      bt.appendChild(boite);
+      piste.appendChild(bt);
+      somme += d.valeur;
+      if (d.valeur > haut) haut = d.valeur;
+    }
+    c.appendChild(piste);
+
+    var chiffres = el("div", "owd-des-chiffres");
+    for (i = 0; i < liste.length; i++) {
+      var sp = el("span", "owd-des-chiffre", String(liste[i].valeur));
+      if (liste[i].valeur >= liste[i].taille) sp.classList.add("owd-des-chiffre-haut");
+      if (liste[i].valeur <= 1) sp.classList.add("owd-des-chiffre-bas");
+      chiffres.appendChild(sp);
+    }
+    c.appendChild(chiffres);
+
+    var pied = el("div", "owd-des-pied");
+    pied.appendChild(el("span", "owd-des-info", "somme " + somme));
+    pied.appendChild(el("span", "owd-des-info", "meilleur " + haut));
+    var b = el("button", "owd-des-rejouer", "re-animer");
+    b.type = "button";
+    pied.appendChild(b);
+    var det = el("button", "owd-des-rejouer owd-des-detail", "détail Roll20");
+    det.type = "button";
+    det.setAttribute("aria-expanded", "false");
+    pied.appendChild(det);
+    var rel = el("button", "owd-des-rejouer owd-des-relancer", "relancer 2");
+    rel.type = "button";
+    pied.appendChild(rel);
+    c.appendChild(pied);
+    return c;
+  }
+
+  var d8 = function (v) { return { taille: 8, valeur: v }; };
+  var jeux = [
+    [d8(5), d8(8), d8(1), d8(3), d8(7)],
+    [d8(2), d8(6), d8(8), d8(8)],
+    [{ taille: 20, valeur: 20 }, { taille: 12, valeur: 7 }, { taille: 6, valeur: 3 },
+     { taille: 4, valeur: 1 }, { taille: 10, valeur: 9 }, { taille: 100, valeur: 73 }]
+  ];
+  for (var k = 0; k < jeux.length; k++) {
+    document.getElementById("jour").appendChild(carte(jeux[k], false));
+    document.getElementById("nuit").appendChild(carte(jeux[k], true));
+  }
+})();
+</script>
+</body></html>

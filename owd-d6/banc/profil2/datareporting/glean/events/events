@@ -1,0 +1,8 @@
+{"timestamp":36601381,"category":"session_restore","name":"backup_can_be_loaded_session_file","extra":{"loadfail_reason":"File doesn't exist.","path_key":"clean","can_load":"false","glean_timestamp":"1786658232535"}}
+{"timestamp":36601385,"category":"session_restore","name":"backup_can_be_loaded_session_file","extra":{"loadfail_reason":"File doesn't exist.","path_key":"recovery","glean_timestamp":"1786658232539","can_load":"false"}}
+{"timestamp":36601410,"category":"session_restore","name":"backup_can_be_loaded_session_file","extra":{"loadfail_reason":"File doesn't exist.","glean_timestamp":"1786658232564","can_load":"false","path_key":"recoveryBackup"}}
+{"timestamp":36601412,"category":"session_restore","name":"backup_can_be_loaded_session_file","extra":{"loadfail_reason":"File doesn't exist.","can_load":"false","path_key":"cleanBackup","glean_timestamp":"1786658232566"}}
+{"timestamp":36601415,"category":"session_restore","name":"backup_can_be_loaded_session_file","extra":{"path_key":"clean","can_load":"false","glean_timestamp":"1786658232569","loadfail_reason":"File doesn't exist."}}
+{"timestamp":36601460,"category":"session_restore","name":"backup_can_be_loaded_session_file","extra":{"loadfail_reason":"File doesn't exist.","can_load":"false","path_key":"recovery","glean_timestamp":"1786658232614"}}
+{"timestamp":36601487,"category":"session_restore","name":"backup_can_be_loaded_session_file","extra":{"loadfail_reason":"File doesn't exist.","can_load":"false","path_key":"recoveryBackup","glean_timestamp":"1786658232641"}}
+{"timestamp":36601489,"category":"session_restore","name":"backup_can_be_loaded_session_file","extra":{"path_key":"cleanBackup","can_load":"false","loadfail_reason":"File doesn't exist.","glean_timestamp":"1786658232643"}}

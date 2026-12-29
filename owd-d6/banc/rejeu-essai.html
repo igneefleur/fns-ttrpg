@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>la boucle survit-elle ? — essai</title>
+<link rel="stylesheet" href="../../../fns-owd-beta/extension/firefox/des3d.css">
+<style>
+  body { margin: 0; background: #101014; color: #e7e2d6;
+         font: 12px/1.55 ui-monospace, monospace; padding: 14px; }
+  pre { white-space: pre-wrap; margin: 0; }
+  .mal { background: #5a1420; color: #fff; padding: 10px; }
+  .bon { background: #14301c; padding: 10px; }
+  h1 { font-size: 13px; margin: 0 0 8px; letter-spacing: .07em; }
+</style></head><body>
+<script>
+/* LE TEMPS EST PILOTÉ À LA MAIN. `requestAnimationFrame` devient une file que ce
+   banc vide lui-même, image par image : tout le lancer est synchrone, donc
+   reproductible, et la capture headless — qui arrive avant toute minuterie — voit
+   le résultat de deux cents relances au lieu de la première image de la première.
+   Le remplacement doit avoir lieu AVANT le chargement du moteur. */
+var FILE = [];
+window.requestAnimationFrame = function (cb) { FILE.push(cb); return FILE.length; };
+window.matchMedia = function (q) {
+  return { matches: false, media: q, addListener: function () {},
+           removeListener: function () {}, addEventListener: function () {},
+           removeEventListener: function () {} };
+};
+var HORLOGE = 1000;
+function image() {
+  HORLOGE += 16.7;
+  var f = FILE; FILE = [];
+  for (var i = 0; i < f.length; i++) {
+    /* le banc n'avale RIEN : si le moteur laisse une image lever, on veut le
+       savoir, c'est précisément le défaut qu'on éprouve */
+    try { f[i](HORLOGE); } catch (e) { window.__leve = (window.__leve || 0) + 1; }
+  }
+  return f.length;
+}
+/* quel moteur ? « ?avant » charge la boucle d'origine, pour comparaison */
+document.write('<script src="' +
+  (location.search.indexOf("avant") >= 0
+    ? "_des3d-avant.js"
+    : "../../../fns-owd-beta/extension/firefox/des3d.js") + '"><\/script>');
+</script>
+<h1 id="titre"></h1>
+<pre id="s">…</pre>
+<script>
+(function () {
+  var avant = location.search.indexOf("avant") >= 0;
+  document.getElementById("titre").textContent =
+    "MOTEUR : " + (avant ? "la boucle D'AVANT" : "la boucle corrigée");
+  var L = [], mal = false;
+  function dire(t) { L.push(t); }
+
+  try {
+    var M = window.OwdDes3d;
+    M.couleur("#e7e2d6");
+
+    var piste = document.createElement("div");
+    piste.style.cssText = "display:flex;gap:14px;align-items:flex-end;margin:10px 0";
+    document.body.appendChild(piste);
+
+    function faire(v, r) {
+      var f = M.creer(8, v, r, 23);
+      piste.appendChild(f.noeud);
+      f.de = f.noeud.querySelector(".owd-d3-de");
+      return f;
+    }
+    function mat(f) { return f.de.style.transform || ""; }
+
+    /* Anime-t-il ? On relance, on pompe, et on regarde si la matrice a changé. */
+    function bouge(liste, images) {
+      var av = liste.map(mat).join("|"), vu = false;
+      for (var t = 0; t < (images || 200); t++) {
+        var n = image();
+        var ap = liste.map(mat).join("|");
+        if (ap !== av) vu = true;
+        av = ap;
+        if (!n) break;
+      }
+      return vu;
+    }
+
+    // ---- 1. deux cents relances ordinaires ---------------------------------
+    var des = [faire(5, 0), faire(8, 1), faire(1, 2), faire(3, 3), faire(7, 4)];
+    var mort = 0;
+    for (var k = 1; k <= 200; k++) {
+      des.forEach(function (f) { f.rejoue(); });
+      if (!bouge(des)) { mort = k; break; }
+    }
+    dire(mort ? ("ÉCHEC — figé dès la relance " + mort)
+              : "200 relances ordinaires : toutes animent");
+    if (mort) mal = true;
+
+    // ---- 2. UN DÉ QUI LÈVE, au milieu des autres ---------------------------
+    // C'est le cœur de l'affaire. On empoisonne un dé pour que sa mise à jour
+    // lève une exception, exactement comme le ferait n'importe quel accident
+    // dans une image, et on demande deux choses : que les AUTRES dés de la même
+    // image continuent, et surtout que la boucle reste rallumable APRÈS.
+    var poison = faire(4, 5);
+    Object.defineProperty(poison.noeud, "isConnected", {
+      configurable: true,
+      get: function () { throw new Error("poison"); }
+    });
+    des.push(poison);
+    des.forEach(function (f) { f.rejoue(); });
+    var autres = des.slice(0, 5);
+    var survit = bouge(autres, 40);
+    dire(survit ? "un dé qui lève : les cinq autres continuent dans la même image"
+                : "ÉCHEC — un dé qui lève emporte les autres");
+    if (!survit) mal = true;
+
+    // ---- 3. LA BOUCLE EST-ELLE ENCORE RALLUMABLE ? -------------------------
+    // On vide la file, on laisse tout retomber, puis on relance les dés sains.
+    for (var z = 0; z < 400; z++) if (!image()) break;
+    var neuf = [faire(2, 6), faire(6, 7)];
+    neuf.forEach(function (f) { f.rejoue(); });
+    var rallume = bouge(neuf, 60);
+    dire(rallume ? "après l'incident, un nouveau lancer s'anime encore"
+                 : "ÉCHEC — plus rien ne s'anime après l'incident");
+    if (!rallume) mal = true;
+
+    // ---- 4. et les anciens dés, sains, repartent-ils ? ---------------------
+    autres.forEach(function (f) { f.rejoue(); });
+    var repart = bouge(autres, 60);
+    dire(repart ? "les dés d'avant l'incident repartent eux aussi"
+                : "ÉCHEC — les dés d'avant l'incident restent figés");
+    if (!repart) mal = true;
+
+    dire("");
+    dire("images ayant levé, vues par le banc : " + (window.__leve || 0));
+    dire(mal ? "" : "aucune anomalie");
+  } catch (e) {
+    mal = true;
+    L = ["ERREUR : " + e.message, "", String(e.stack)];
+  }
+  var p = document.getElementById("s");
+  p.textContent = L.join("\n");
+  p.className = mal ? "mal" : "bon";
+})();
+</script>
+</body></html>

@@ -10,11 +10,11 @@ C'est la plus indirecte des six catégories, et souvent la plus redoutée : un m
 
 La manipulation de créature ne crée rien : elle s'empare d'une créature qui existe déjà et soumet sa volonté à celle du manipulateur.
 
-Prendre une cible sous emprise se résout par un jet opposé : la manipulation du manipulateur contre la résistance de la cible. Une fois prise, la cible obéit selon le degré de contrôle retenu, de la simple suggestion au pilotage total.
+Prendre une cible sous emprise se résout par un jet de [Résistance à l'Influence](../personnage/competences.md) de la cible, contre une difficulté égale au niveau du manipulateur × 20, plus le modificateur retenu. La cible qui réussit ce jet échappe à l'emprise. Une fois prise, elle obéit selon le degré de contrôle retenu, de la simple suggestion au pilotage total.
 
 C'est un socle en soi. L'emprise part du manipulateur et se tient sur lui : cible Soi-même, à maintien direct. Pour l'exercer sur une créature, le manipulateur la relie à un raccord qui en déplace la cible.
 
-On la bâtit en retenant le degré de contrôle qu'elle impose, la puissance de la cible qu'elle peut saisir et le nombre de cibles tenues à la fois. Viser une cible puissante attache un frein d'affinité : nul contre une cible sans défense, il s'alourdit à mesure que la puissance de la cible approche celle du manipulateur. Un serment restrictif, posé en condition, renforce l'emprise d'autant.
+On la bâtit en retenant le degré de contrôle qu'elle impose, le modificateur qu'elle ajoute à la difficulté du jet et le nombre de cibles tenues à la fois. Relever ce modificateur attache un frein d'affinité, nul en bas de l'échelle et de plus en plus lourd à chaque cran vers le haut. Un serment restrictif, posé en condition, renforce l'emprise d'autant.
 
 <div class="cj-modules anima" markdown>
 
@@ -24,7 +24,7 @@ On la bâtit en retenant le degré de contrôle qu'elle impose, la puissance de 
 
 <p class="mod-type">Socle : manipulation de créature</p>
 
-La manipulation de créature est un socle à part entière : le manipulateur s'empare d'une créature existante et la soumet à sa volonté. On la définit par le degré de contrôle qu'elle impose, la puissance de la cible qu'elle peut saisir et le nombre de cibles. La prise se résout par un jet opposé ; le socle en fixe les bornes, et un serment posé en condition la renforce.
+La manipulation de créature est un socle à part entière : le manipulateur s'empare d'une créature existante et la soumet à sa volonté. On la définit par le degré de contrôle qu'elle impose, le modificateur qu'elle ajoute à la difficulté du jet et le nombre de cibles. La prise se résout par un jet de Résistance à l'Influence de la cible ; le socle en fixe la difficulté, et un serment posé en condition la renforce.
 
 Le degré de contrôle fixe jusqu'où va l'emprise, de la suggestion au pilotage total. Le pilotage total attache son propre frein d'affinité.
 
@@ -47,24 +47,24 @@ Le degré de contrôle fixe jusqu'où va l'emprise, de la suggestion au pilotage
 
 </div>
 
-La puissance de la cible fixe la plus forte créature que l'emprise peut saisir, exprimée par rapport au manipulateur. Une cible loin en dessous du manipulateur n'attache aucun frein d'affinité ; le frein s'alourdit à chaque niveau à mesure que la puissance de la cible approche puis dépasse la sienne.
+Le modificateur relève ou abaisse la difficulté du jet que la cible oppose à l'emprise. Le relever attache un frein d'affinité, nul en bas de l'échelle et de plus en plus lourd à chaque cran vers le haut.
 
 <table>
-<thead><tr><th>Puissance</th><th>DM</th><th>ERU</th><th>UAA</th><th>MA</th><th>AEG</th></tr></thead>
+<thead><tr><th>Modificateur</th><th>DM</th><th>ERU</th><th>UAA</th><th>MA</th><th>AEG</th></tr></thead>
 <tbody>
-<tr><td>Manipulateur −4 ou moins</td><td>5</td><td>5</td><td>20</td><td>10</td><td>—</td></tr>
-<tr><td>Manipulateur −3</td><td>10</td><td>8</td><td>20</td><td>10</td><td>−10%</td></tr>
-<tr><td>Manipulateur −2</td><td>20</td><td>11</td><td>30</td><td>20</td><td>−20%</td></tr>
-<tr><td>Manipulateur −1</td><td>35</td><td>15</td><td>40</td><td>30</td><td>−30%</td></tr>
-<tr><td>Manipulateur</td><td>55</td><td>19</td><td>60</td><td>40</td><td>−40%</td></tr>
-<tr><td>Manipulateur +1</td><td>80</td><td>24</td><td>90</td><td>60</td><td>−50%</td></tr>
-<tr><td>Manipulateur +2</td><td>110</td><td>30</td><td>130</td><td>90</td><td>−60%</td></tr>
+<tr><td>−40</td><td>5</td><td>5</td><td>20</td><td>10</td><td>—</td></tr>
+<tr><td>−20</td><td>10</td><td>8</td><td>20</td><td>10</td><td>−10%</td></tr>
+<tr><td>0</td><td>20</td><td>11</td><td>30</td><td>20</td><td>−20%</td></tr>
+<tr><td>+20</td><td>35</td><td>15</td><td>40</td><td>30</td><td>−30%</td></tr>
+<tr><td>+40</td><td>55</td><td>19</td><td>60</td><td>40</td><td>−40%</td></tr>
+<tr><td>+60</td><td>80</td><td>24</td><td>90</td><td>60</td><td>−50%</td></tr>
+<tr><td>+80</td><td>110</td><td>30</td><td>130</td><td>90</td><td>−60%</td></tr>
 </tbody>
 </table>
 
 <div class="defs" markdown>
 
-**Puissance de la cible :** le plafond de ce que le manipulateur peut tenter de soumettre, exprimé par rapport à lui ; une cible plus forte que ce plafond échappe entièrement à l'emprise. La prise d'une cible dans cette limite se résout par un jet opposé, sa manipulation contre la résistance de la cible.
+**Modificateur :** s'ajoute à la difficulté du jet de Résistance à l'Influence de la cible, qui vaut le niveau du manipulateur × 20. La cible qui réussit son jet échappe à l'emprise ; celle qui échoue y tombe.
 
 </div>
 

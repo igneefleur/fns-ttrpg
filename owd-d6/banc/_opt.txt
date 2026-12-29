@@ -1,0 +1,12 @@
+  distance minimale atteinte : 0.0450
+  clartés jour : 0.779 0.854 0.893 0.783 0.820 0.760
+  clartés nuit : 0.443 0.478 0.535 0.486 0.486 0.475
+
+  d4   jour #89CA8B   nuit #246329
+  d6   jour #D8CEB9   nuit #655C4A
+  d8   jour #BEE0FF   nuit #2B73A8
+  d10  jour #50CECE   nuit #006E6E
+  d12  jour #FFAC97   nuit #934532
+  d20  jour #C99CE3   nuit #714888
+
+  contraste : jour face lue 8.4:1 (encre 0.20) ; nuit 5.2:1 (encre 1.00)

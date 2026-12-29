@@ -1,0 +1,52 @@
+{
+  "boutonsDe": 105,
+  "cartes": 26,
+  "derniers": [
+    {
+      "classe": "message system",
+      "html": "<div class=\"message system\"><div class=\"spacer\"></div><div class=\"userscript-commandintro\"><h1>Astuces de chat</h1><p>Tapez ces commandes de chat dans la zone de texte ci-dessous, puis appuyez sur <strong>Entrée</strong>.</p><ul><li>Jets de dés<br><strong>/roll</strong> 1d20 or <strong>/r</strong> 1d20<br><strong>/gmroll</strong> 2d6&gt;5 or <strong>/gr</strong> 2d6&gt;5</li><li>Chuchoter à un joueur ou personnage<br><strong>/w</strong> nom message<br><strong>/w gm</strong> message</li></ul></div></div>",
+      "texte": "Astuces de chatTapez ces commandes de chat dans la zone de texte ci-dessous, puis appuyez "
+    },
+    {
+      "classe": "message system",
+      "html": "<div class=\"message system\"><div class=\"spacer\"></div><h1 style=\"font-size: 1.2em\">Inviter des joueurs</h1>Voici le lien joueur pour cette campagne&nbsp;:<div class=\"userscript-sharelink\"><a href=\"https://app.roll20.net/join/21791727/oMLfRQ\">https://app.roll20.net/join/21791727/oMLfRQ</a></div><div style=\"font-size: 0.9em\"></div></div>",
+      "texte": "Inviter des joueursVoici le lien joueur pour cette campagne :https://app.roll20.net/join/2"
+    },
+    {
+      "classe": "message general you",
+      "html": "<div class=\"message general you\" data-messageid=\"-Ozx7YfMKXvWMOmMuRK3\"><div class=\"spacer\"></div><div class=\"avatar\" aria-hidden=\"true\"><img src=\"/users/avatar/10373614/30\"></div><span class=\"tstamp\" aria-hidden=\"true\">11:58PM</span><span class=\"by\">igneefleur (GM):</span><div class=\"owd-des-hote\"><div class=\"owd-des\"><div class=\"owd-des-tete\"><span class=\"owd-des-titre\">Dés d'action</span><span class=\"owd-des-compte\">2d8 · 1d6</span></div><div class=\"owd-des-piste\"><div class=\"owd-de-case\"><div class=\"owd-de-halo\"></div><div class=\"owd-de\"><div class=\"owd-d3\" style=\"width: 46px; height: 26.5581px; perspective: 257.6px; --diam: 46px; --arete: 26.55811238272279px; font-size: 10.7982px; --encre-de: rgb(12,24,29);\" role=\"img\" aria-label=\"dé 1 (d8) : 3\" title=\"&lt;img src=&quot;/images/quantumrollwhite.png&quot; class=&quot;inlineqroll&quot;&gt; Rolling 1d8 = (&lt;span class=&quot;basicdiceroll&quot;&gt;3&lt;/span&gt;)\"><div class=\"owd-d3-ombre owd-d3-ombre--large\" style=\"transform: translate(-50%) translate(-1.55px) scale(1); opacity: 0.07;\"></div><div class=\"owd-d3-ombre owd-d3-ombre--nette\" style=\"transform: translate(-50%) translate(-1.55px) scale(1); opacity: 0.54;\"></div><div class=\"owd-d3-vol\" style=\"transform: translate3d(0px, -5.5px, 0px) scale(1);\"><div class=\"owd-d3-de\" style=\"transform: matrix3d(0.707107, -0.408248, -0.57735, 0, 0.707107, 0.408248, 0.57735, 0, 0, -0.816497, 0.57735, 0, 0, 0, 0, 1);\"><div class=\"owd-d3-f\" style=\"transform: matrix3d(-0.707107, 0, 0.7071",
+      "texte": "11:58PMigneefleur (GM):Dés d'action2d8 · 1d61234567812345678123456361somme 10meilleur 6re-"
+    }
+  ],
+  "gabaritsClassiques": 29,
+  "gabaritsQuelconques": 29,
+  "jetsClassiques": 117,
+  "jetsQuelconques": 117,
+  "journal": [],
+  "titres": [
+    {
+      "texte": "5",
+      "titre": "<img src=\"/images/quantumrollwhite.png\" class=\"inlineqroll\"> Rolling 1d8 = (<span class=\"basicdiceroll\">5</span>)"
+    },
+    {
+      "texte": "7",
+      "titre": "<img src=\"/images/quantumrollwhite.png\" class=\"inlineqroll\"> Rolling 0d8+7 = ()+7"
+    },
+    {
+      "texte": "5",
+      "titre": "<img src=\"/images/quantumrollwhite.png\" class=\"inlineqroll\"> Rolling 0d6+5 = ()+5"
+    },
+    {
+      "texte": "3",
+      "titre": "<img src=\"/images/quantumrollwhite.png\" class=\"inlineqroll\"> Rolling 1d8 = (<span class=\"basicdiceroll\">3</span>)"
+    },
+    {
+      "texte": "6",
+      "titre": "<img src=\"/images/quantumrollwhite.png\" class=\"inlineqroll\"> Rolling 1d8 = (<span class=\"basicdiceroll\">6</span>)"
+    },
+    {
+      "texte": "1",
+      "titre": "<img src=\"/images/quantumrollwhite.png\" class=\"inlineqroll\"> Rolling 1d6 = (<span class=\"basicdiceroll critfail \">1</span>)"
+    }
+  ]
+}

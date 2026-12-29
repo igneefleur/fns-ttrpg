@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>raf</title>
+<style>body{margin:0;background:#101014;color:#e7e2d6;font:20px monospace;padding:20px}</style>
+</head><body><div id="o">rien</div><script>
+var n = 0, t0 = performance.now();
+function f() { n++; document.getElementById("o").textContent =
+  n + " images en " + (performance.now() - t0).toFixed(0) + " ms";
+  if (n < 400) requestAnimationFrame(f); }
+requestAnimationFrame(f);
+</script></body></html>

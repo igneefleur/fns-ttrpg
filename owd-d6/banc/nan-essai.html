@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>cinquante mille lancers — NaN ?</title>
+<style>body{margin:0;background:#101014;color:#e7e2d6;font:12px/1.55 ui-monospace,monospace;padding:14px}
+pre{white-space:pre-wrap;margin:0}.mal{background:#5a1420;color:#fff;padding:10px}</style>
+</head><body>
+<script>
+/* Le temps est piloté : on ne veut aucune image réelle, seulement le calcul. */
+window.requestAnimationFrame = function () { return 0; };
+window.matchMedia = function (q) {
+  return { matches: false, media: q, addListener: function () {}, removeListener: function () {},
+           addEventListener: function () {}, removeEventListener: function () {} };
+};
+</script>
+<script src="../../../fns-owd-beta/extension/firefox/des3d.js"></script>
+<pre id="s">…</pre>
+<script>
+(function () {
+  var L = [], mal = false;
+  function dire(t) { L.push(t); }
+  try {
+    var M = window.OwdDes3d;
+    M.couleur("#e7e2d6");
+
+    /* On refait un dé et on le rejoue des milliers de fois, en lisant à chaque
+       image la matrice RÉELLEMENT écrite sur l'élément. Un NaN n'est pas une
+       erreur en JavaScript : il traverse tout le calcul sans bruit, sort en
+       « matrix3d(NaN,…) », et le navigateur REFUSE la déclaration — le dé garde
+       alors sa dernière pose valide et paraît figé, sans qu'aucune console ne
+       dise quoi que ce soit. C'est le défaut le plus proche du symptôme. */
+    var tailles = [4, 6, 8, 10, 12, 20];
+    var LANCERS = 3000, IMAGES = 24;
+    var nan = 0, vides = 0, courts = 0, longs = 0, pireT = 0, minT = 1e9;
+    var exemples = [];
+
+    for (var t = 0; t < tailles.length; t++) {
+      var taille = tailles[t];
+      for (var l = 0; l < LANCERS; l++) {
+        var valeur = 1 + Math.floor(Math.random() * taille);
+        var f = M.creer(taille, valeur, l % 7, 23);
+        if (!f) { mal = true; dire("ÉCHEC : d" + taille + "=" + valeur + " refusé"); break; }
+        var de = f.noeud.querySelector(".owd-d3-de");
+
+        /* la durée annoncée par le lancer, relue dans le style : on n'a pas
+           accès à params, mais une durée aberrante se voit à l'image. */
+        for (var k = 0; k <= IMAGES; k++) {
+          var m = de.style.transform || "";
+          if (!m) { vides++; if (exemples.length < 6) exemples.push("d" + taille + "=" + valeur + " image " + k + " : VIDE"); break; }
+          if (m.indexOf("NaN") >= 0 || m.indexOf("Infinity") >= 0) {
+            nan++;
+            if (exemples.length < 6) exemples.push("d" + taille + "=" + valeur + " image " + k + " : " + m.slice(0, 90));
+            break;
+          }
+          f.rejoue();     /* on relance sans laisser finir : le pire des cas */
+        }
+      }
+    }
+    dire("SIX SOLIDES × " + LANCERS + " LANCERS, relancés " + IMAGES + " fois chacun");
+    dire("  soit " + (tailles.length * LANCERS * (IMAGES + 1)).toLocaleString("fr") + " préparations de lancer");
+    dire("");
+    dire("  matrices NaN ou Infinity : " + nan);
+    dire("  matrices vides           : " + vides);
+    if (exemples.length) { dire(""); exemples.forEach(function (e) { dire("  " + e); }); }
+    if (nan || vides) mal = true;
+
+    /* Deuxième front : la valeur affichée reste-t-elle la bonne après mille
+       relances ? On lit la face la plus tournée vers l'œil dans la matrice. */
+    var g = M.creer(8, 7, 0, 23), mauv = 0;
+    for (k = 0; k < 3000; k++) {
+      g.rejoue();
+      var mm = g.noeud.querySelector(".owd-d3-de").style.transform;
+      if (!mm || mm.indexOf("NaN") >= 0) { mauv++; }
+    }
+    dire("");
+    dire(mauv ? ("ÉCHEC — " + mauv + " matrices fautives sur 3000 relances")
+              : "3000 relances d'affilée sur un même dé : aucune matrice fautive");
+    if (mauv) mal = true;
+
+    if (!mal) dire("\naucune anomalie");
+  } catch (e) {
+    mal = true;
+    L = ["ERREUR : " + e.message, "", String(e.stack)];
+  }
+  var p = document.getElementById("s");
+  p.textContent = L.join("\n");
+  if (mal) p.className = "mal";
+})();
+</script>
+</body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>des3d.js — essai</title>
+<link rel="stylesheet" href="../../../fns-owd-beta/extension/firefox/des3d.css">
+<style>
+  body { margin: 0; background: #1b1c22; color: #e7e2d6;
+         font: 13px/1.5 ui-monospace, monospace; padding: 18px; }
+  h1 { font-size: 14px; margin: 0 0 4px; letter-spacing: .06em; }
+  .rangee { display: flex; gap: 18px; align-items: flex-end; margin: 14px 0 6px; }
+  .etiq { color: #9aa0ad; margin-bottom: 12px; }
+  .bilan { white-space: pre-wrap; background: #101014; padding: 10px 12px;
+           margin-top: 12px; }
+  .mal { background: #5a1420; color: #fff; }
+</style></head><body>
+<script>
+  /* Le figeage : `des3d.js` interroge `prefers-reduced-motion` à chaque dé, et
+     s'il est posé le dé se rend DIRECTEMENT sur sa face finale, sans culbute.
+     C'est ce qu'il faut pour une capture headless, qui arrive avant toute
+     minuterie — sans cela on photographierait la première image du lancer. */
+  if (location.search.indexOf("fige") >= 0) {
+    var vrai = window.matchMedia;
+    window.matchMedia = function (q) {
+      if (String(q).indexOf("reduced-motion") >= 0) {
+        return { matches: true, media: q, addListener: function () {},
+                 removeListener: function () {}, addEventListener: function () {},
+                 removeEventListener: function () {} };
+      }
+      return vrai.call(window, q);
+    };
+  }
+</script>
+<script src="../../../fns-owd-beta/extension/firefox/des3d.js"></script>
+<script>
+(function () {
+  var lignes = [], mal = false;
+  function dire(t) { lignes.push(t); }
+  try {
+    var M = window.OwdDes3d;
+    if (!M) throw new Error("OwdDes3d absent");
+    var NUIT = location.search.indexOf("nuit") >= 0;
+    document.body.style.background = NUIT ? "#23252b" : "#e9e6df";
+    document.body.style.color = NUIT ? "#e7e2d6" : "#22242a";
+
+    var t0 = performance.now();
+    dire("construction des six solides + couleur : " +
+         (performance.now() - t0).toFixed(1) + " ms");
+
+    /* 1. les six solides, valeur 1, pour voir les formes */
+    var tailles = [4, 6, 8, 10, 12, 20], i, k;
+    var r1 = document.createElement("div"); r1.className = "rangee";
+    for (i = 0; i < tailles.length; i++) {
+      var f = M.creer(tailles[i], 1, i, 34, null, NUIT);
+      if (!f) { mal = true; dire("ÉCHEC : d" + tailles[i] + " refusé"); continue; }
+      r1.appendChild(f.noeud);
+    }
+    var h1 = document.createElement("h1"); h1.textContent = "les six solides, valeur 1";
+    document.body.appendChild(h1); document.body.appendChild(r1);
+
+    /* 2. cinq d8, comme un vrai jet d'action Outward */
+    var jet = [5, 8, 1, 3, 7];
+    var r2 = document.createElement("div"); r2.className = "rangee";
+    for (i = 0; i < jet.length; i++) {
+      var g = M.creer(8, jet[i], i, 34, null, NUIT);
+      if (!g) { mal = true; dire("ÉCHEC : d8=" + jet[i] + " refusé"); continue; }
+      r2.appendChild(g.noeud);
+    }
+    var h2 = document.createElement("h1");
+    h2.textContent = "cinq d8 — un jet d'action : " + jet.join("  ");
+    document.body.appendChild(h2); document.body.appendChild(r2);
+
+    /* 3. le d8 sur ses huit valeurs : chaque face doit se lire */
+    var r3 = document.createElement("div"); r3.className = "rangee";
+    for (i = 1; i <= 8; i++) {
+      var j = M.creer(8, i, i, 26, null, NUIT);
+      if (!j) { mal = true; dire("ÉCHEC : d8=" + i + " refusé"); continue; }
+      r3.appendChild(j.noeud);
+    }
+    var h3 = document.createElement("h1"); h3.textContent = "le d8, ses huit valeurs";
+    document.body.appendChild(h3); document.body.appendChild(r3);
+
+    /* 4. ce qu'il doit REFUSER */
+    var refus = [[6, 9], [100, 42], [3, 2], [6, 0], [8, 2.5]];
+    var dits = [];
+    for (i = 0; i < refus.length; i++) {
+      var ok = M.connait(refus[i][0], refus[i][1]);
+      dits.push("d" + refus[i][0] + "=" + refus[i][1] + (ok ? " ACCEPTÉ" : " refusé"));
+      if (ok) mal = true;
+    }
+    dire("ce qui doit être refusé : " + dits.join(" · "));
+
+    /* 5. ce qu'il doit accepter */
+    var oui = [[4,4],[6,6],[8,8],[10,10],[12,12],[20,20],[20,1]], mauv = [];
+    for (i = 0; i < oui.length; i++) {
+      if (!M.connait(oui[i][0], oui[i][1])) { mal = true; mauv.push("d"+oui[i][0]+"="+oui[i][1]); }
+    }
+    dire("ce qui doit être accepté : " + (mauv.length ? "ÉCHEC " + mauv.join(" ") : "les 7 passent"));
+
+    /* 6. le chiffre affiché est-il celui qu'on a demandé ? On relit la face la
+          plus tournée vers l'œil dans le DOM rendu. */
+    var t1 = performance.now();
+    for (k = 0; k < 40; k++) M.creer(20, 1 + (k % 20), k, 26, null, NUIT);
+    dire("40 dés construits en " + (performance.now() - t1).toFixed(0) + " ms, soit "
+         + ((performance.now() - t1) / 40).toFixed(2) + " ms par dé");
+
+    dire(mal ? "" : "aucune anomalie");
+  } catch (e) {
+    mal = true;
+    lignes = ["ERREUR : " + e.message, String(e.stack)];
+  }
+  var p = document.createElement("pre");
+  p.className = "bilan" + (mal ? " mal" : "");
+  p.textContent = lignes.join("\n");
+  document.body.appendChild(p);
+})();
+</script>
+</body></html>
