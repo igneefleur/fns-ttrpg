@@ -147,57 +147,69 @@ assert.equal(A.rowsForCategory('survetement').flat().length,13);
 const tables=Array.from(fs.readFileSync('docs/atelier/bareme.md','utf8').matchAll(/(?:^\|.*\|\r?\n)+/gm)).map(m=>m[0].trim().split(/\r?\n/).map(line=>line.slice(1,-1).split('|').map(v=>v.trim())).filter(row=>!row.every(cell=>/^:?-+:?$/.test(cell))));
 const craft=A.parseCraftTables(tables);assert.equal(A.structureUnits(craft,D.equipGroups.survetement),20);
 const coatSlots=A.slotsFor(D,'manteau','DG','survetement');assert.equal(A.structureUnits(craft,coatSlots),13);
-// Le coût de 100 points reste le seuil du premier niveau, mais les points
-// investis sont désormais convertis par les trois modificateurs. Tester des
-// emplacements réels, et non un brouillon sans catégorie ni anatomie.
+// Le coût de chaque propriété évolue par paliers, sans modificateur global.
+// Tester les seuils entiers de 10 points avec les deux modificateurs conservés.
 const fabrication=A.normalizeCraft(craft,['PiedD','Tete'],null,'personnalise',false,'vetement');
 const pied=fabrication.structure.bySlot.PiedD;
-pied.jet=58;
-pied.allocations={vitesse_marche:100,vitesse_escalade:90,vitesse_nage:90,charge:130,pc_max:170};
+pied.jet=128;
+pied.allocations={vitesse_marche:250,vitesse_escalade:190,vitesse_nage:190,charge:290,pc_max:360};
 const budget=A.slotBudget(craft,pied,pied.materials.length);
 assert.equal(budget.remaining,0);
-for(const [id,global,anatomical,category,total,effective] of [
-  ['vitesse_marche',-60,40,20,0,100],
-  ['vitesse_escalade',-40,40,20,20,108],
-  ['vitesse_nage',-40,40,20,20,108],
-  ['charge',-60,40,0,-20,104],
-  ['pc_max',-80,40,0,-40,102]
+for(const [id,cost,anatomical,category,total,effective] of [
+  ['vitesse_marche',400,40,20,60,400],
+  ['vitesse_escalade',300,40,20,60,304],
+  ['vitesse_nage',300,40,20,60,304],
+  ['charge',400,40,0,40,406],
+  ['pc_max',500,40,0,40,504]
 ]){
   const row=budget.rows[id];
-  assert.deepEqual(row.modifier,{global,anatomical,category,total,factor:Math.max(0,100+total)},id);
+  assert.deepEqual(row.modifier,{cost,anatomical,category,total,factor:Math.max(0,100+total)},id);
   assert.equal(row.effective,effective,id);
   assert.equal(row.level,1,id);
+  assert.equal(row.threshold,pied.allocations[id],id);
+  assert.ok(Math.floor((row.threshold-10)*row.modifier.factor/100)<cost,id);
+  assert.equal(A.propertyCost(1,pied.materials.length,0,cost),cost,id);
+  assert.equal(A.propertyCost(2,pied.materials.length,0,cost),cost*3,id);
+  assert.equal(A.propertyProgress(row,pied.materials.length).target,cost*2,id);
 }
 const tete=fabrication.structure.bySlot.Tete;
-tete.jet=17;tete.allocations={memoire:170};
+tete.jet=36;tete.allocations={memoire:360};
 const teteBudget=A.slotBudget(craft,tete,tete.materials.length);
 assert.equal(teteBudget.remaining,0);
-assert.deepEqual(teteBudget.rows.memoire.modifier,{global:-80,anatomical:40,category:0,total:-40,factor:60});
-assert.equal(teteBudget.rows.memoire.effective,102);
+assert.deepEqual(teteBudget.rows.memoire.modifier,{cost:500,anatomical:40,category:0,total:40,factor:140});
+assert.equal(teteBudget.rows.memoire.effective,504);
 assert.equal(teteBudget.rows.memoire.level,1);
 const resultat=A.totalsProperties(craft,['PiedD','Tete'],fabrication);
 for(const id of ['vitesse_marche','vitesse_escalade','vitesse_nage','charge','pc_max','memoire']){
   assert.equal(resultat.values[id],1,id);assert.equal(resultat.effectValues[id],1,id);
 }
-// Le malus global de -80 % de Mémoire cumulé au -40 % du pied vaut -120 %.
-// Il ne doit ni produire un effet ni permettre de financer d'autres propriétés.
+// La difficulté de mémoire n'annule plus les points : seul le malus de pied subsiste.
 pied.jet=10;pied.allocations={memoire:100};
 let nul=A.slotBudget(craft,pied,pied.materials.length);
-assert.deepEqual(nul.rows.memoire.modifier,{global:-80,anatomical:-40,category:0,total:-120,factor:0});
-assert.equal(nul.rows.memoire.effective,0);assert.equal(nul.rows.memoire.level,0);assert.equal(nul.remaining,0);
+assert.deepEqual(nul.rows.memoire.modifier,{cost:500,anatomical:-40,category:0,total:-40,factor:60});
+assert.equal(nul.rows.memoire.effective,60);assert.equal(nul.rows.memoire.level,0);assert.equal(nul.remaining,0);
 pied.jet=0;pied.allocations={memoire:-100,charge:100};
 nul=A.slotBudget(craft,pied,pied.materials.length);
-assert.equal(nul.rows.memoire.effective,0);assert.equal(nul.rows.memoire.level,0);assert.equal(nul.earned,0);assert.equal(nul.rows.charge.extra,0);
-// Le même facteur s'applique aux allocations de signes opposés.
+assert.equal(nul.rows.memoire.effective,-60);assert.equal(nul.rows.memoire.level,-1);assert.equal(nul.earned,60);assert.equal(nul.rows.charge.extra,60);
+// Le facteur anatomique/de catégorie reste identique pour les deux signes.
 const torse=A.normalizeCraft(craft,['surTorse'],null,'personnalise',false,'survetement').structure.bySlot.surTorse;
-torse.jet=10;torse.allocations={protection_physique:100};
+torse.jet=32;torse.allocations={protection_physique:320};
 let bonus=A.slotBudget(craft,torse,torse.materials.length);
-assert.deepEqual(bonus.rows.protection_physique.modifier,{global:0,anatomical:40,category:20,total:60,factor:160});
-assert.equal(bonus.rows.protection_physique.effective,160);assert.equal(bonus.rows.protection_physique.level,1);
+assert.deepEqual(bonus.rows.protection_physique.modifier,{cost:500,anatomical:40,category:20,total:60,factor:160});
+assert.equal(bonus.rows.protection_physique.effective,512);assert.equal(bonus.rows.protection_physique.level,1);
+for(const p of A.properties.filter(p=>p.group==='Protection')){
+  assert.equal(bonus.rows[p.id].modifier.cost,500,p.id);
+  assert.equal(bonus.rows[p.id].threshold,p.id==='protection_physique'?320:0,p.id);
+}
 torse.jet=0;torse.allocations={protection_physique:-100};
 bonus=A.slotBudget(craft,torse,torse.materials.length);
 assert.equal(bonus.rows.protection_physique.effective,-160);assert.equal(bonus.rows.protection_physique.level,-2);assert.equal(bonus.earned,160);
-console.log('OK atelier : modificateurs globaux, anatomiques et de catégorie, six effets, sommes multi-emplacements, malus maximal et désavantages.');
+// Vérifier les affinités et la progression avec le coût de protection de 500.
+assert.equal(A.propertyCost(1,1,225,500),275);
+assert.equal(A.propertyCost(2,1,225,500),1050);
+assert.equal(A.propertyCost(3,1,1100,500),400);
+assert.equal(A.propertyCost(-2,1,225,500),-200);
+console.log('OK atelier : coûts progressifs, modificateurs anatomiques et de catégorie, seuils, six effets, sommes multi-emplacements et désavantages.');
 console.log('OK atelier : 56 propriétés, six nouveaux effets, 13 zones et 20 unités.');
 
 
