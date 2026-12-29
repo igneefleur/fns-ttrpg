@@ -1,0 +1,26 @@
+name: OWD - approbation des propositions
+on:
+  issues:
+    types: [labeled]
+permissions:
+  issues: write
+  actions: write
+jobs:
+  approve:
+    if: github.actor == github.repository_owner && github.event.label.name == 'validate item' && startsWith(github.event.issue.body, '<!-- OWD-PROPOSITION-V1 -->')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enregistrer l'approbation et déclencher OWD beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import os, json, hashlib, subprocess
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+              event=json.load(f)
+          issue=event["issue"]
+          digest=hashlib.sha256(issue["body"].encode("utf-8")).hexdigest()
+          subprocess.run(["gh","issue","comment",str(int(issue["number"])),"--body","OWD-APPROVAL-V1 "+digest],check=True)
+          subprocess.run(["gh","workflow","run","deploy.yml","--ref","owd-beta","-f","propositions=true"],check=True)
+          PY
