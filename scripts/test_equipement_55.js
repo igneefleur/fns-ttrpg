@@ -147,6 +147,55 @@ assert.equal(A.rowsForCategory('survetement').flat().length,13);
 const tables=Array.from(fs.readFileSync('docs/atelier/bareme.md','utf8').matchAll(/(?:^\|.*\|\r?\n)+/gm)).map(m=>m[0].trim().split(/\r?\n/).map(line=>line.slice(1,-1).split('|').map(v=>v.trim())).filter(row=>!row.every(cell=>/^:?-+:?$/.test(cell))));
 const craft=A.parseCraftTables(tables);assert.equal(A.structureUnits(craft,D.equipGroups.survetement),20);
 const coatSlots=A.slotsFor(D,'manteau','DG','survetement');assert.equal(A.structureUnits(craft,coatSlots),13);
-const z={jet:60,materials:[],allocations:{vitesse_marche:100,vitesse_escalade:100,vitesse_nage:100,charge:100,pc_max:100,memoire:100},allocationUnit:'points'};
-const budget=A.slotBudget(craft,z,0);assert.equal(budget.remaining,0);for(const id of Object.keys(z.allocations))assert.equal(budget.rows[id].level,1);
+// Le coût de 100 points reste le seuil du premier niveau, mais les points
+// investis sont désormais convertis par les trois modificateurs. Tester des
+// emplacements réels, et non un brouillon sans catégorie ni anatomie.
+const fabrication=A.normalizeCraft(craft,['PiedD','Tete'],null,'personnalise',false,'vetement');
+const pied=fabrication.structure.bySlot.PiedD;
+pied.jet=58;
+pied.allocations={vitesse_marche:100,vitesse_escalade:90,vitesse_nage:90,charge:130,pc_max:170};
+const budget=A.slotBudget(craft,pied,pied.materials.length);
+assert.equal(budget.remaining,0);
+for(const [id,global,anatomical,category,total,effective] of [
+  ['vitesse_marche',-60,40,20,0,100],
+  ['vitesse_escalade',-40,40,20,20,108],
+  ['vitesse_nage',-40,40,20,20,108],
+  ['charge',-60,40,0,-20,104],
+  ['pc_max',-80,40,0,-40,102]
+]){
+  const row=budget.rows[id];
+  assert.deepEqual(row.modifier,{global,anatomical,category,total,factor:Math.max(0,100+total)},id);
+  assert.equal(row.effective,effective,id);
+  assert.equal(row.level,1,id);
+}
+const tete=fabrication.structure.bySlot.Tete;
+tete.jet=17;tete.allocations={memoire:170};
+const teteBudget=A.slotBudget(craft,tete,tete.materials.length);
+assert.equal(teteBudget.remaining,0);
+assert.deepEqual(teteBudget.rows.memoire.modifier,{global:-80,anatomical:40,category:0,total:-40,factor:60});
+assert.equal(teteBudget.rows.memoire.effective,102);
+assert.equal(teteBudget.rows.memoire.level,1);
+const resultat=A.totalsProperties(craft,['PiedD','Tete'],fabrication);
+for(const id of ['vitesse_marche','vitesse_escalade','vitesse_nage','charge','pc_max','memoire']){
+  assert.equal(resultat.values[id],1,id);assert.equal(resultat.effectValues[id],1,id);
+}
+// Le malus global de -80 % de Mémoire cumulé au -40 % du pied vaut -120 %.
+// Il ne doit ni produire un effet ni permettre de financer d'autres propriétés.
+pied.jet=10;pied.allocations={memoire:100};
+let nul=A.slotBudget(craft,pied,pied.materials.length);
+assert.deepEqual(nul.rows.memoire.modifier,{global:-80,anatomical:-40,category:0,total:-120,factor:0});
+assert.equal(nul.rows.memoire.effective,0);assert.equal(nul.rows.memoire.level,0);assert.equal(nul.remaining,0);
+pied.jet=0;pied.allocations={memoire:-100,charge:100};
+nul=A.slotBudget(craft,pied,pied.materials.length);
+assert.equal(nul.rows.memoire.effective,0);assert.equal(nul.rows.memoire.level,0);assert.equal(nul.earned,0);assert.equal(nul.rows.charge.extra,0);
+// Le même facteur s'applique aux allocations de signes opposés.
+const torse=A.normalizeCraft(craft,['surTorse'],null,'personnalise',false,'survetement').structure.bySlot.surTorse;
+torse.jet=10;torse.allocations={protection_physique:100};
+let bonus=A.slotBudget(craft,torse,torse.materials.length);
+assert.deepEqual(bonus.rows.protection_physique.modifier,{global:0,anatomical:40,category:20,total:60,factor:160});
+assert.equal(bonus.rows.protection_physique.effective,160);assert.equal(bonus.rows.protection_physique.level,1);
+torse.jet=0;torse.allocations={protection_physique:-100};
+bonus=A.slotBudget(craft,torse,torse.materials.length);
+assert.equal(bonus.rows.protection_physique.effective,-160);assert.equal(bonus.rows.protection_physique.level,-2);assert.equal(bonus.earned,160);
+console.log('OK atelier : modificateurs globaux, anatomiques et de catégorie, six effets, sommes multi-emplacements, malus maximal et désavantages.');
 console.log('OK atelier : 56 propriétés, six nouveaux effets, 13 zones et 20 unités.');
