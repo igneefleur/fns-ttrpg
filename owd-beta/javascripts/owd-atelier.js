@@ -127,17 +127,17 @@
   // Référentiel partagé par le barème, les cases de structure et la boutique.
   var techniqueRules={
     couture:{"mode":"Structure","structure":["Tissus","Peaux"],"components":["Fils"],"tool":"Aiguille","place":"","icon":"couture.svg"},
-    lacage:{"mode":"Structure:lacage","structure":["Tissus","Peaux","Plaques"],"components":["Lacets"],"tool":"Passe-lacet","place":"","icon":"lacage.svg"},
+    lacage:{"mode":"Structure:lacage","structure":["Tissus","Peaux","Plaques"],"components":["Lacets"],"tool":"Passe-lacet","place":"","icon":"lacage-corset.svg"},
     tricotage:{"mode":"Fils","structure":["Fils"],"components":[],"tool":"Broches","place":"","icon":"tricotage.svg"},
-    feutrage:{"mode":"Fibres","structure":["Fibres"],"components":[],"tool":"Natte","place":"","icon":"textile.svg"},
-    tressage:{"mode":"Structure:tressage","structure":["Tiges","Lacets","Fils"],"components":[],"tool":"","place":"","icon":"fil.svg"},
+    feutrage:{"mode":"Fibres","structure":["Fibres"],"components":[],"tool":"Natte","place":"","icon":"feutrage.svg"},
+    tressage:{"mode":"Structure:tressage","structure":["Tiges","Lacets","Fils"],"components":[],"tool":"","place":"","icon":"lacage.svg"},
     rivetage:{"mode":"Structure:rivetage","structure":["Peaux","Plaques"],"components":["Clous"],"tool":"Bouterolle","place":"","icon":"fixation.svg"},
-    maillage:{"mode":"Anneaux","structure":["Anneaux"],"components":[],"tool":"Pince","place":"","icon":"anneau.svg"},
+    maillage:{"mode":"Anneaux","structure":["Anneaux"],"components":[],"tool":"Pince","place":"","icon":"maillage.svg"},
     sculpture:{"mode":"Structure:sculpture","structure":["Blocs","Os","Cornes"],"components":[],"tool":"Ciseau","place":"","icon":"faconnage.svg"},
     forgeage:{"mode":"Structure:forgeage","structure":["Plaques"],"components":[],"tool":"Marteau","place":"Forge","icon":"soudage.svg"},
-    coulage:{"mode":"Structure:coulage","structure":["Lingots"],"components":["Moules"],"tool":"Creuset","place":"Fonderie","icon":"metal.svg"},
-    moulage:{"mode":"Structure:moulage","structure":["Argiles","Résines","Peaux"],"components":["Matrices"],"tool":"Spatule","place":"","icon":"emboitement.svg"},
-    collage:{"mode":"Structure:lacage","structure":["Tissus","Peaux","Plaques"],"components":["Colles"],"tool":"","place":"","icon":"collage.svg"}
+    coulage:{"mode":"Structure:coulage","structure":["Lingots"],"components":["Moules"],"tool":"Creuset","place":"Fonderie","icon":"coulage.svg"},
+    moulage:{"mode":"Structure:moulage","structure":["Argiles","Résines","Peaux"],"components":["Matrices"],"tool":"Spatule","place":"","icon":"moulage.svg"},
+    collage:{"mode":"Structure:lacage","structure":["Tissus","Peaux","Plaques"],"components":["Colles"],"tool":"","place":"","icon":"collage-pot.svg"}
   };
   var enabledTechniques=Object.keys(techniqueRules);
   var assemblyCategories=Object.fromEntries(enabledTechniques.map(function(id){return [id,techniqueRules[id].components];}));
