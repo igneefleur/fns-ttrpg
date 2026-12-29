@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../stylesheets/owd-nouvelle-boutique.css?v=30">
     
-      <link rel="stylesheet" href="../stylesheets/owd-nouvelles-regles.css?v=4">
+      <link rel="stylesheet" href="../stylesheets/owd-nouvelles-regles.css?v=5">
     
       <link rel="stylesheet" href="../stylesheets/owd-fiche.css?v=384">
     
@@ -1030,186 +1030,192 @@
 <h1 id="nouvelles-regles">Nouvelles règles</h1>
 <p>Règles en cours de définition, à compléter avant leur intégration dans le système de jeu.</p>
 <h2 id="fabrication-modificateurs-des-proprietes">Fabrication — modificateurs des propriétés</h2>
-<p>Les 56 propriétés de fabrication reçoivent un modificateur de difficulté en fonction de la difficulté à les obtenir. Le physique sert de référence (0 %).</p>
+<p>Les 56 propriétés de fabrication reçoivent un modificateur global de difficulté compris entre 0 % et −120 %. Le physique sert de référence (0 %), et −120 % constitue le malus global maximal.</p>
 <p>Ces modificateurs portent sur les points attribués, et non sur la valeur finale de la propriété.</p>
 <h3 id="proprietes-elementaires-28">Propriétés élémentaires (28)</h3>
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="elemental">
 <table>
 <thead>
 <tr>
 <th>Type</th>
-<th style="text-align: right;">Protection</th>
-<th style="text-align: right;">Résistance</th>
-<th style="text-align: right;">Puissance</th>
-<th style="text-align: right;">Amplification</th>
+<th style="text-align: center;">Protection</th>
+<th style="text-align: center;">Résistance</th>
+<th style="text-align: center;">Puissance</th>
+<th style="text-align: center;">Amplification</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Physique</td>
-<td style="text-align: right;">0 %</td>
-<td style="text-align: right;">0 %</td>
-<td style="text-align: right;">0 %</td>
-<td style="text-align: right;">0 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">0 %</td>
 </tr>
 <tr>
 <td>Feu</td>
-<td style="text-align: right;">-20 %</td>
-<td style="text-align: right;">-20 %</td>
-<td style="text-align: right;">-20 %</td>
-<td style="text-align: right;">-20 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td>Froid</td>
-<td style="text-align: right;">-20 %</td>
-<td style="text-align: right;">-20 %</td>
-<td style="text-align: right;">-20 %</td>
-<td style="text-align: right;">-20 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td>Éclair</td>
-<td style="text-align: right;">-40 %</td>
-<td style="text-align: right;">-40 %</td>
-<td style="text-align: right;">-40 %</td>
-<td style="text-align: right;">-40 %</td>
+<td style="text-align: center;">−40 %</td>
+<td style="text-align: center;">−40 %</td>
+<td style="text-align: center;">−40 %</td>
+<td style="text-align: center;">−40 %</td>
 </tr>
 <tr>
 <td>Décomposition</td>
-<td style="text-align: right;">-40 %</td>
-<td style="text-align: right;">-40 %</td>
-<td style="text-align: right;">-40 %</td>
-<td style="text-align: right;">-40 %</td>
+<td style="text-align: center;">−40 %</td>
+<td style="text-align: center;">−40 %</td>
+<td style="text-align: center;">−40 %</td>
+<td style="text-align: center;">−40 %</td>
 </tr>
 <tr>
 <td>Éthéré</td>
-<td style="text-align: right;">-60 %</td>
-<td style="text-align: right;">-60 %</td>
-<td style="text-align: right;">-60 %</td>
-<td style="text-align: right;">-60 %</td>
+<td style="text-align: center;">−60 %</td>
+<td style="text-align: center;">−60 %</td>
+<td style="text-align: center;">−60 %</td>
+<td style="text-align: center;">−60 %</td>
 </tr>
 <tr>
 <td>Brut</td>
-<td style="text-align: right;">-240 %</td>
-<td style="text-align: right;">-240 %</td>
-<td style="text-align: right;">-240 %</td>
-<td style="text-align: right;">-240 %</td>
+<td style="text-align: center;">−120 %</td>
+<td style="text-align: center;">−120 %</td>
+<td style="text-align: center;">−120 %</td>
+<td style="text-align: center;">−120 %</td>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="proprietes-de-reserves-14">Propriétés de réserves (14)</h3>
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="reserves">
 <table>
 <thead>
 <tr>
 <th>Réserve</th>
-<th style="text-align: right;">Perte</th>
-<th style="text-align: right;">Gain</th>
+<th style="text-align: center;">Perte</th>
+<th style="text-align: center;">Gain</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>PV</td>
-<td style="text-align: right;">-180 %</td>
-<td style="text-align: right;">-80 %</td>
+<td style="text-align: center;">−120 %</td>
+<td style="text-align: center;">−80 %</td>
 </tr>
 <tr>
 <td>PE</td>
-<td style="text-align: right;">-20 %</td>
-<td style="text-align: right;">-20 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td>PM</td>
-<td style="text-align: right;">-20 %</td>
-<td style="text-align: right;">-20 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td>PI</td>
-<td style="text-align: right;">-80 %</td>
-<td style="text-align: right;">-180 %</td>
+<td style="text-align: center;">−80 %</td>
+<td style="text-align: center;">−120 %</td>
 </tr>
 <tr>
 <td>PS</td>
-<td style="text-align: right;">-60 %</td>
-<td style="text-align: right;">-160 %</td>
+<td style="text-align: center;">−60 %</td>
+<td style="text-align: center;">−120 %</td>
 </tr>
 <tr>
 <td>PH</td>
-<td style="text-align: right;">-40 %</td>
-<td style="text-align: right;">-140 %</td>
+<td style="text-align: center;">−40 %</td>
+<td style="text-align: center;">−120 %</td>
 </tr>
 <tr>
 <td>PR</td>
-<td style="text-align: right;">-120 %</td>
-<td style="text-align: right;">-20 %</td>
+<td style="text-align: center;">−120 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>La propriété Perte réduit une perte existante ; la propriété Gain amplifie un gain existant, sans créer de régénération spontanée.</p>
 <h3 id="autres-proprietes-14">Autres propriétés (14)</h3>
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="other">
 <table>
 <thead>
 <tr>
 <th>Propriété</th>
-<th style="text-align: right;">Modificateur</th>
+<th style="text-align: center;">Modificateur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Défense au chaud</td>
-<td style="text-align: right;">0 %</td>
+<td style="text-align: center;">0 %</td>
 </tr>
 <tr>
 <td>Défense au froid</td>
-<td style="text-align: right;">0 %</td>
+<td style="text-align: center;">0 %</td>
 </tr>
 <tr>
 <td>Vitesse de marche</td>
-<td style="text-align: right;">-60 %</td>
+<td style="text-align: center;">−60 %</td>
 </tr>
 <tr>
 <td>Vitesse de nage</td>
-<td style="text-align: right;">-20 %</td>
+<td style="text-align: center;">−40 %</td>
 </tr>
 <tr>
 <td>Vitesse d'escalade</td>
-<td style="text-align: right;">-40 %</td>
+<td style="text-align: center;">−40 %</td>
 </tr>
 <tr>
 <td>Récupération d'action</td>
-<td style="text-align: right;">-180 %</td>
+<td style="text-align: center;">−120 %</td>
 </tr>
 <tr>
 <td>Poches</td>
-<td style="text-align: right;">0 %</td>
+<td style="text-align: center;">0 %</td>
 </tr>
 <tr>
 <td>Accès rapides</td>
-<td style="text-align: right;">-40 %</td>
+<td style="text-align: center;">−40 %</td>
 </tr>
 <tr>
 <td>Accroches</td>
-<td style="text-align: right;">-20 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td>Charge</td>
-<td style="text-align: right;">À définir</td>
+<td style="text-align: center;">−60 %</td>
 </tr>
 <tr>
 <td>PC maximum</td>
-<td style="text-align: right;">À définir</td>
+<td style="text-align: center;">−80 %</td>
 </tr>
 <tr>
 <td>Mémoire</td>
-<td style="text-align: right;">À définir</td>
+<td style="text-align: center;">−80 %</td>
 </tr>
 <tr>
 <td>Résistance aux altérations</td>
-<td style="text-align: right;">-120 %</td>
+<td style="text-align: center;">−120 %</td>
 </tr>
 <tr>
 <td>Amplification des altérations</td>
-<td style="text-align: right;">-120 %</td>
+<td style="text-align: center;">−120 %</td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modificateurs d'emplacement et de catégorie figurent dans les tableaux ci-dessous.</p>
 <p>La propriété Vitesse est remplacée par trois propriétés distinctes : vitesse de marche, vitesse de nage et vitesse d'escalade (1 pas par niveau chacune).</p>
 <p>La résistance aux altérations soustrait des points à chaque apport de cumul reçu, avec un minimum de zéro ; l'amplification ajoute des points à chaque apport de cumul émis. Leur modificateur de difficulté n'est pas un pourcentage appliqué au cumul.</p>
@@ -1218,36 +1224,38 @@
 <p>Les vêtements, sous-vêtements et survêtements disposent des mêmes 13 emplacements : crâne, visage, cou, torse, bassin, bras gauche et droit, main gauche et droite, jambe gauche et droite, pied gauche et droit. Les modificateurs par catégorie sont définis séparément.</p>
 <p>Chaque colonne regroupée applique le même modificateur anatomique à chacune des propriétés qu'elle contient. Dans les tableaux, toutes les valeurs sont en pourcentage. Le total est la somme sur les 13 emplacements, avec une quantité de deux pour les zones bilatérales ; il sert à comparer les répartitions et ne constitue pas un modificateur supplémentaire.</p>
 <h3 id="echelle-dadequation">Échelle d'adéquation</h3>
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="scale">
 <table>
 <thead>
 <tr>
-<th style="text-align: right;">Modificateur</th>
+<th style="text-align: center;">Modificateur</th>
 <th>Adéquation de l'emplacement</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">🟢 +40 %</td>
+<td style="text-align: center;">+40 %</td>
 <td>Extrêmement adapté</td>
 </tr>
 <tr>
-<td style="text-align: right;">🔵 +20 %</td>
+<td style="text-align: center;">+20 %</td>
 <td>Adapté</td>
 </tr>
 <tr>
-<td style="text-align: right;">⚪ 0 %</td>
+<td style="text-align: center;">0 %</td>
 <td>Neutre</td>
 </tr>
 <tr>
-<td style="text-align: right;">🟠 −20 %</td>
+<td style="text-align: center;">−20 %</td>
 <td>Peu adapté</td>
 </tr>
 <tr>
-<td style="text-align: right;">🔴 −40 %</td>
+<td style="text-align: center;">−40 %</td>
 <td>Pas du tout adapté</td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>Le cou possède exceptionnellement un modificateur de −30 % pour la charge. L'emploi de tous les paliers dans une propriété n'est pas obligatoire.</p>
 <h3 id="combat-alterations-deplacement-et-rangement-38-proprietes">Combat, altérations, déplacement et rangement (38 propriétés)</h3>
 <ul>
@@ -1257,523 +1265,531 @@
 <li>Esc. / Nage : vitesse d'escalade et vitesse de nage, deux propriétés distinctes.</li>
 <li>Poches / Accès / Accr. : poches, accès rapides et accroches, trois propriétés distinctes.</li>
 </ul>
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="combat">
 <table>
 <thead>
 <tr>
 <th>Emplacement</th>
-<th style="text-align: right;">Qté</th>
-<th style="text-align: right;">Prot. / Rés. / Rés. alt.</th>
-<th style="text-align: right;">Pui. / Amp. / Amp. alt.</th>
-<th style="text-align: right;">Déf. chaud</th>
-<th style="text-align: right;">Déf. froid</th>
-<th style="text-align: right;">Marche</th>
-<th style="text-align: right;">Esc. / Nage</th>
-<th style="text-align: right;">Poches / Accès / Accr.</th>
+<th style="text-align: center;">Qté</th>
+<th style="text-align: center;">Prot. / Rés. / Rés. alt.</th>
+<th style="text-align: center;">Pui. / Amp. / Amp. alt.</th>
+<th style="text-align: center;">Déf. chaud</th>
+<th style="text-align: center;">Déf. froid</th>
+<th style="text-align: center;">Marche</th>
+<th style="text-align: center;">Esc. / Nage</th>
+<th style="text-align: center;">Poches / Accès / Accr.</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Crâne</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
 </tr>
 <tr>
 <td>Visage</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
 </tr>
 <tr>
 <td>Cou</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
 </tr>
 <tr>
 <td>Torse</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Bassin</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Bras</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
 </tr>
 <tr>
 <td>Mains</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟠 −20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−20</td>
 </tr>
 <tr>
 <td>Jambes</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
 </tr>
 <tr>
 <td>Pieds</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟠 −20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−20</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>13</strong></td>
-<td style="text-align: right;"><strong>+280 %</strong></td>
-<td style="text-align: right;"><strong>+140 %</strong></td>
-<td style="text-align: right;"><strong>+140 %</strong></td>
-<td style="text-align: right;"><strong>+280 %</strong></td>
-<td style="text-align: right;"><strong>−180 %</strong></td>
-<td style="text-align: right;"><strong>+120 %</strong></td>
-<td style="text-align: right;"><strong>−40 %</strong></td>
+<td style="text-align: center;"><strong>13</strong></td>
+<td style="text-align: center;"><strong>+280 %</strong></td>
+<td style="text-align: center;"><strong>+140 %</strong></td>
+<td style="text-align: center;"><strong>+140 %</strong></td>
+<td style="text-align: center;"><strong>+280 %</strong></td>
+<td style="text-align: center;"><strong>−180 %</strong></td>
+<td style="text-align: center;"><strong>+120 %</strong></td>
+<td style="text-align: center;"><strong>−40 %</strong></td>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="reserves-perte-et-gain-14-proprietes">Réserves - perte et gain (14 propriétés)</h3>
 <p>Pour une même réserve, la perte et le gain partagent le même modificateur anatomique, sans fusionner leurs effets ni leurs modificateurs globaux de difficulté. Un gain amplifie un apport existant ; il ne crée pas de régénération spontanée.</p>
 <ul>
 <li>PV : vie ; PE : endurance ; PM : mana ; PI : innocence ; PS : satiété ; PH : hydratation ; PR : repos.</li>
 </ul>
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="reserve-sites">
 <table>
 <thead>
 <tr>
 <th>Emplacement</th>
-<th style="text-align: right;">Qté</th>
-<th style="text-align: right;">PV</th>
-<th style="text-align: right;">PE</th>
-<th style="text-align: right;">PM</th>
-<th style="text-align: right;">PI</th>
-<th style="text-align: right;">PS</th>
-<th style="text-align: right;">PH</th>
-<th style="text-align: right;">PR</th>
+<th style="text-align: center;">Qté</th>
+<th style="text-align: center;">PV</th>
+<th style="text-align: center;">PE</th>
+<th style="text-align: center;">PM</th>
+<th style="text-align: center;">PI</th>
+<th style="text-align: center;">PS</th>
+<th style="text-align: center;">PH</th>
+<th style="text-align: center;">PR</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Crâne</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Visage</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Cou</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">⚪ 0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">0</td>
 </tr>
 <tr>
 <td>Torse</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Bassin</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Bras</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔵 +20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+20</td>
 </tr>
 <tr>
 <td>Mains</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🟠 −20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−20</td>
 </tr>
 <tr>
 <td>Jambes</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔵 +20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+20</td>
 </tr>
 <tr>
 <td>Pieds</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔵 +20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">+20</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>13</strong></td>
-<td style="text-align: right;"><strong>+100 %</strong></td>
-<td style="text-align: right;"><strong>+200 %</strong></td>
-<td style="text-align: right;"><strong>+200 %</strong></td>
-<td style="text-align: right;"><strong>−240 %</strong></td>
-<td style="text-align: right;"><strong>−400 %</strong></td>
-<td style="text-align: right;"><strong>−200 %</strong></td>
-<td style="text-align: right;"><strong>+240 %</strong></td>
+<td style="text-align: center;"><strong>13</strong></td>
+<td style="text-align: center;"><strong>+100 %</strong></td>
+<td style="text-align: center;"><strong>+200 %</strong></td>
+<td style="text-align: center;"><strong>+200 %</strong></td>
+<td style="text-align: center;"><strong>−240 %</strong></td>
+<td style="text-align: center;"><strong>−400 %</strong></td>
+<td style="text-align: center;"><strong>−200 %</strong></td>
+<td style="text-align: center;"><strong>+240 %</strong></td>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="capacites-et-recuperation-daction-4-proprietes">Capacités et récupération d'action (4 propriétés)</h3>
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="capacities">
 <table>
 <thead>
 <tr>
 <th>Emplacement</th>
-<th style="text-align: right;">Qté</th>
-<th style="text-align: right;">PC maximum</th>
-<th style="text-align: right;">Mémoire</th>
-<th style="text-align: right;">Récup. action</th>
-<th style="text-align: right;">Charge</th>
+<th style="text-align: center;">Qté</th>
+<th style="text-align: center;">PC maximum</th>
+<th style="text-align: center;">Mémoire</th>
+<th style="text-align: center;">Récup. action</th>
+<th style="text-align: center;">Charge</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Crâne</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
 </tr>
 <tr>
 <td>Visage</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔴 −40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−40</td>
 </tr>
 <tr>
 <td>Cou</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🟠 −20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🟠 −30</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">−30</td>
 </tr>
 <tr>
 <td>Torse</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Bassin</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Bras</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🔵 +20</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+20</td>
 </tr>
 <tr>
 <td>Mains</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">⚪ 0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">0</td>
 </tr>
 <tr>
 <td>Jambes</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">⚪ 0</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🔵 +20</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">+20</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td>Pieds</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🔴 −40</td>
-<td style="text-align: right;">🟢 +40</td>
-<td style="text-align: right;">🟢 +40</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">−40</td>
+<td style="text-align: center;">+40</td>
+<td style="text-align: center;">+40</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>13</strong></td>
-<td style="text-align: right;"><strong>+240 %</strong></td>
-<td style="text-align: right;"><strong>−360 %</strong></td>
-<td style="text-align: right;"><strong>+120 %</strong></td>
-<td style="text-align: right;"><strong>+170 %</strong></td>
+<td style="text-align: center;"><strong>13</strong></td>
+<td style="text-align: center;"><strong>+240 %</strong></td>
+<td style="text-align: center;"><strong>−360 %</strong></td>
+<td style="text-align: center;"><strong>+120 %</strong></td>
+<td style="text-align: center;"><strong>+170 %</strong></td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>Les 56 propriétés disposent ainsi d'un modificateur pour chacun des 13 emplacements.</p>
 <h2 id="fabrication-modificateurs-par-categorie-de-vetement">Fabrication - modificateurs par catégorie de vêtement</h2>
 <p>Chaque catégorie applique un modificateur d'adéquation propre à la propriété : <strong>+20 %</strong> (adaptée), <strong>0 %</strong> (neutre), <strong>-20 %</strong> (peu adaptée). Les trois catégories conservent les mêmes 13 emplacements.</p>
+<div class="sepia-table table-armes owd-rules-table" data-rules-table="categories">
 <table>
 <thead>
 <tr>
 <th>Propriété</th>
-<th style="text-align: right;">Qté</th>
-<th style="text-align: right;">Sous-vêtements</th>
-<th style="text-align: right;">Vêtements</th>
-<th style="text-align: right;">Survêtements</th>
+<th style="text-align: center;">Qté</th>
+<th style="text-align: center;">Sous-vêtements</th>
+<th style="text-align: center;">Vêtements</th>
+<th style="text-align: center;">Survêtements</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Protection (7 types)</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Résistance (7 types)</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Puissance (7 types)</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td>Amplification (7 types)</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td>Pertes des réserves (PV, PE, PM, PI, PS, PH, PR)</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">0 %</td>
 </tr>
 <tr>
 <td>Gains des réserves (PV, PE, PM, PI, PS, PH, PR)</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td>Défense au chaud</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Défense au froid</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Vitesse de marche</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">0 %</td>
 </tr>
 <tr>
 <td>Vitesse d’escalade</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Vitesse de nage</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Récupération d’action</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Poches</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Accès rapides</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Accroches</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Charge</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>PC maximum</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Mémoire</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">0 %</td>
 </tr>
 <tr>
 <td>Résistance aux altérations</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟥 -20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">+20 %</td>
 </tr>
 <tr>
 <td>Amplification des altérations</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">🟩 +20 %</td>
-<td style="text-align: right;">⬜ 0 %</td>
-<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+20 %</td>
+<td style="text-align: center;">0 %</td>
+<td style="text-align: center;">−20 %</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>56</strong></td>
-<td style="text-align: right;"><strong>+60 %</strong></td>
-<td style="text-align: right;"><strong>+840 %</strong></td>
-<td style="text-align: right;"><strong>+60 %</strong></td>
+<td style="text-align: center;"><strong>56</strong></td>
+<td style="text-align: center;"><strong>+60 %</strong></td>
+<td style="text-align: center;"><strong>+840 %</strong></td>
+<td style="text-align: center;"><strong>+60 %</strong></td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>Le total est la somme des modificateurs des 56 propriétés, en comptant chaque type élémentaire et chaque réserve séparément. Il sert à comparer les catégories ; il ne constitue pas un bonus supplémentaire.</p>
 <h2 id="comparaison-anatomique-des-categories">Comparaison anatomique des catégories</h2>
 <div id="owd-rules-anatomy">
@@ -1792,7 +1808,7 @@
 </div>
 
 <h2 id="calcul-des-modificateurs">Calcul des modificateurs</h2>
-<p>Les modificateurs anatomiques et par catégorie de vêtement sont définis. Les modificateurs globaux de difficulté de la charge, du PC maximum et de la mémoire restent à définir.</p>
+<p>Les modificateurs globaux de difficulté, les modificateurs anatomiques et les modificateurs par catégorie de vêtement sont définis.</p>
 <p>Les modalités précises de calcul des points, notamment pour les modificateurs globaux inférieurs à −100 % et l'interaction entre la difficulté globale, les affinités des matériaux, les emplacements et les catégories, restent à préciser avant leur intégration dans l'atelier.</p>
 <p>Le calcul du modificateur d'emplacement d'un objet couvrant plusieurs zones reste également à préciser. Un objet multi-emplacements ne doit appliquer son effet qu'une seule fois.</p>
 <p>Ces règles sont documentées ici ; elles ne sont pas encore appliquées dans la fiche de personnage ni dans l'atelier.</p>

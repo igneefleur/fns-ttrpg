@@ -76,3 +76,68 @@
   #owd-rules-anatomy .owd-ra-grid { grid-template-columns: repeat(3, minmax(265px,1fr)); }
   #owd-rules-anatomy .owd-ra-legend { gap: .25rem .5rem; }
 }
+
+
+/* Les tableaux de Nouvelles règles réutilisent .sepia-table et .table-armes.
+   Cette extension règle uniquement leur largeur, leur densité et l'alignement.
+   Elle vaut aussi avant que Material ait posé ses enveloppes au runtime. */
+.md-typeset .owd-rules-table {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: .55rem 0 1.15rem;
+  overflow-x: auto;
+}
+.md-typeset .owd-rules-table .md-typeset__scrollwrap,
+.md-typeset .owd-rules-table .md-typeset__table {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.md-typeset .owd-rules-table .md-typeset__scrollwrap { overflow-x: auto; }
+.md-typeset .owd-rules-table table:not([class]) {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  table-layout: auto;
+  font-size: .68rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  margin: 0 !important;
+}
+.md-typeset .owd-rules-table table:not([class]) th {
+  min-width: 0;
+  padding: .5em .6em;
+  overflow-wrap: normal;
+  vertical-align: middle;
+}
+.md-typeset .owd-rules-table table:not([class]) td { padding: .38em .6em; }
+.md-typeset .owd-rules-table table:not([class]) th:first-child,
+.md-typeset .owd-rules-table table:not([class]) td:first-child { text-align: left !important; }
+.md-typeset .owd-rules-table table:not([class]) td:not(:first-child) { text-align: center !important; white-space: nowrap; }
+.md-typeset .owd-rules-table[data-rules-table="scale"] table:not([class]) th:first-child,
+.md-typeset .owd-rules-table[data-rules-table="scale"] table:not([class]) td:first-child { width: 28%; text-align: center !important; }
+.md-typeset .owd-rules-table[data-rules-table="scale"] table:not([class]) th:nth-child(2),
+.md-typeset .owd-rules-table[data-rules-table="scale"] table:not([class]) td:nth-child(2) { white-space: normal; text-align: left !important; }
+.md-typeset .owd-rules-table[data-rules-table="other"] table:not([class]) th:first-child { width: 70%; }
+.md-typeset .owd-rules-table[data-rules-table="elemental"] table:not([class]) th:first-child { width: 24%; }
+.md-typeset .owd-rules-table[data-rules-table="reserves"] table:not([class]) th:first-child { width: 40%; }
+.md-typeset .owd-rules-table[data-rules-table="categories"] table:not([class]) th:first-child { width: 42%; }
+.md-typeset .owd-rules-table[data-rules-table="categories"] table:not([class]) th:nth-child(2) { width: 8%; }
+.md-typeset .owd-rules-table[data-rules-table="categories"] table:not([class]) td:first-child { white-space: normal; }
+.md-typeset .owd-rules-table[data-rules-table="combat"] table:not([class]) { min-width: 650px; }
+.md-typeset .owd-rules-table[data-rules-table="reserve-sites"] table:not([class]) { min-width: 480px; }
+.md-typeset .owd-rules-table[data-rules-table="capacities"] table:not([class]) { min-width: 430px; }
+.md-typeset .owd-rules-table[data-rules-table="categories"] table:not([class]) { min-width: 500px; }
+.md-typeset .owd-rules-table[data-rules-table="elemental"] table:not([class]) { min-width: 440px; }
+/* Ligne des totaux : une séparation nette, en conservant la palette des armes. */
+.md-typeset .owd-rules-table:is([data-rules-table="combat"],[data-rules-table="reserve-sites"],[data-rules-table="capacities"],[data-rules-table="categories"]) table:not([class]) tbody tr:last-child td {
+  border-top: 1px solid var(--trait-or);
+  font-weight: 700;
+}
