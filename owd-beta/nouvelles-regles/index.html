@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../stylesheets/owd-nouvelle-boutique.css?v=30">
     
+      <link rel="stylesheet" href="../stylesheets/owd-nouvelles-regles.css?v=4">
+    
       <link rel="stylesheet" href="../stylesheets/owd-fiche.css?v=384">
     
       <link rel="stylesheet" href="../stylesheets/owd-des3d.css?v=384">
@@ -658,6 +660,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fabrication-modificateurs-par-categorie-de-vetement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fabrication - modificateurs par catégorie de vêtement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparaison-anatomique-des-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparaison anatomique des catégories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#calcul-des-modificateurs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -954,6 +978,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fabrication-modificateurs-par-categorie-de-vetement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fabrication - modificateurs par catégorie de vêtement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparaison-anatomique-des-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparaison anatomique des catégories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#calcul-des-modificateurs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1164,12 +1210,12 @@
 </tr>
 </tbody>
 </table>
-<p>Aucun modificateur de catégorie de vêtement n’est prévu. Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modificateurs figurent dans les tableaux ci-dessous.</p>
+<p>Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modificateurs d'emplacement et de catégorie figurent dans les tableaux ci-dessous.</p>
 <p>La propriété Vitesse est remplacée par trois propriétés distinctes : vitesse de marche, vitesse de nage et vitesse d'escalade (1 pas par niveau chacune).</p>
 <p>La résistance aux altérations soustrait des points à chaque apport de cumul reçu, avec un minimum de zéro ; l'amplification ajoute des points à chaque apport de cumul émis. Leur modificateur de difficulté n'est pas un pourcentage appliqué au cumul.</p>
 <h2 id="fabrication-modificateurs-par-emplacement">Fabrication — modificateurs par emplacement</h2>
 <p>Les modificateurs anatomiques des <strong>56 propriétés</strong> sont définis ci-dessous. Ils sont distincts des modificateurs globaux de difficulté de fabrication et portent sur les points attribués, non sur la valeur finale de la propriété.</p>
-<p>Les vêtements, sous-vêtements et survêtements disposent des mêmes 13 emplacements : crâne, visage, cou, torse, bassin, bras gauche et droit, main gauche et droite, jambe gauche et droite, pied gauche et droit. Aucun modificateur par catégorie de vêtement n'est prévu.</p>
+<p>Les vêtements, sous-vêtements et survêtements disposent des mêmes 13 emplacements : crâne, visage, cou, torse, bassin, bras gauche et droit, main gauche et droite, jambe gauche et droite, pied gauche et droit. Les modificateurs par catégorie sont définis séparément.</p>
 <p>Chaque colonne regroupée applique le même modificateur anatomique à chacune des propriétés qu'elle contient. Dans les tableaux, toutes les valeurs sont en pourcentage. Le total est la somme sur les 13 emplacements, avec une quantité de deux pour les zones bilatérales ; il sert à comparer les répartitions et ne constitue pas un modificateur supplémentaire.</p>
 <h3 id="echelle-dadequation">Échelle d'adéquation</h3>
 <table>
@@ -1566,9 +1612,188 @@
 </tbody>
 </table>
 <p>Les 56 propriétés disposent ainsi d'un modificateur pour chacun des 13 emplacements.</p>
+<h2 id="fabrication-modificateurs-par-categorie-de-vetement">Fabrication - modificateurs par catégorie de vêtement</h2>
+<p>Chaque catégorie applique un modificateur d'adéquation propre à la propriété : <strong>+20 %</strong> (adaptée), <strong>0 %</strong> (neutre), <strong>-20 %</strong> (peu adaptée). Les trois catégories conservent les mêmes 13 emplacements.</p>
+<table>
+<thead>
+<tr>
+<th>Propriété</th>
+<th style="text-align: right;">Qté</th>
+<th style="text-align: right;">Sous-vêtements</th>
+<th style="text-align: right;">Vêtements</th>
+<th style="text-align: right;">Survêtements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protection (7 types)</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Résistance (7 types)</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Puissance (7 types)</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟥 -20 %</td>
+</tr>
+<tr>
+<td>Amplification (7 types)</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟥 -20 %</td>
+</tr>
+<tr>
+<td>Pertes des réserves (PV, PE, PM, PI, PS, PH, PR)</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+</tr>
+<tr>
+<td>Gains des réserves (PV, PE, PM, PI, PS, PH, PR)</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">🟥 -20 %</td>
+</tr>
+<tr>
+<td>Défense au chaud</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Défense au froid</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Vitesse de marche</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+</tr>
+<tr>
+<td>Vitesse d’escalade</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Vitesse de nage</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Récupération d’action</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Poches</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Accès rapides</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Accroches</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Charge</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>PC maximum</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Mémoire</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+</tr>
+<tr>
+<td>Résistance aux altérations</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟥 -20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">🟩 +20 %</td>
+</tr>
+<tr>
+<td>Amplification des altérations</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">🟩 +20 %</td>
+<td style="text-align: right;">⬜ 0 %</td>
+<td style="text-align: right;">🟥 -20 %</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>56</strong></td>
+<td style="text-align: right;"><strong>+60 %</strong></td>
+<td style="text-align: right;"><strong>+840 %</strong></td>
+<td style="text-align: right;"><strong>+60 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Le total est la somme des modificateurs des 56 propriétés, en comptant chaque type élémentaire et chaque réserve séparément. Il sert à comparer les catégories ; il ne constitue pas un bonus supplémentaire.</p>
+<h2 id="comparaison-anatomique-des-categories">Comparaison anatomique des catégories</h2>
+<div id="owd-rules-anatomy">
+  <div class="owd-ra-controls">
+    <label for="owd-ra-property">Propriété</label>
+    <select id="owd-ra-property" aria-label="Propriété de fabrication"></select>
+  </div>
+  <p class="owd-ra-explain">Modificateur d'emplacement + modificateur de catégorie, hors difficulté globale et affinités des matériaux.</p>
+  <div class="owd-ra-legend" aria-label="Échelle de moins soixante à plus soixante pour cent"></div>
+  <div class="owd-ra-scroll" tabindex="0" aria-label="Comparaison des trois catégories de vêtement">
+    <div class="owd-ra-grid"></div>
+  </div>
+  <p class="owd-ra-note">Les membres dédoublés de l'homme de Vitruve représentent les mêmes emplacements. Le total indicatif ne compte que les 13 emplacements réels.</p>
+  <p class="owd-ra-credit">Silhouette adaptée de <a href="https://commons.wikimedia.org/wiki/File:Vitruvian_Man_icon_30259.svg">Vitruvian Man icon 30259</a> (x0n0x, The Noun Project), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+  <noscript>Activez JavaScript pour afficher la comparaison anatomique.</noscript>
+</div>
+
 <h2 id="calcul-des-modificateurs">Calcul des modificateurs</h2>
-<p>Les modificateurs anatomiques sont définis. Les modificateurs globaux de difficulté de la charge, du PC maximum et de la mémoire restent à définir.</p>
-<p>Les modalités précises de calcul des points, notamment pour les modificateurs globaux inférieurs à −100 % et l'interaction entre la difficulté globale, les affinités des matériaux et les emplacements, restent à préciser avant leur intégration dans l'atelier.</p>
+<p>Les modificateurs anatomiques et par catégorie de vêtement sont définis. Les modificateurs globaux de difficulté de la charge, du PC maximum et de la mémoire restent à définir.</p>
+<p>Les modalités précises de calcul des points, notamment pour les modificateurs globaux inférieurs à −100 % et l'interaction entre la difficulté globale, les affinités des matériaux, les emplacements et les catégories, restent à préciser avant leur intégration dans l'atelier.</p>
 <p>Le calcul du modificateur d'emplacement d'un objet couvrant plusieurs zones reste également à préciser. Un objet multi-emplacements ne doit appliquer son effet qu'une seule fois.</p>
 <p>Ces règles sont documentées ici ; elles ne sont pas encore appliquées dans la fiche de personnage ni dans l'atelier.</p>
 
@@ -1691,6 +1916,8 @@
         <script src="../javascripts/owd-atelier.js?v=37"></script>
       
         <script src="../javascripts/owd-nouvelle-boutique.js?v=35"></script>
+      
+        <script src="../javascripts/owd-nouvelles-regles.js?v=4"></script>
       
         <script src="../javascripts/copybtn.js"></script>
       
