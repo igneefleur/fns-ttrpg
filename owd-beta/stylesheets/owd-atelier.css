@@ -610,3 +610,19 @@ html.night .oa .oa-anatomical-row .oa-zone-material-area>.oa-body-background,htm
 
 /* Détail des trois modificateurs, dans le panneau de propriété existant. */
 .oa .oa-property-add .oa-modifier-info{display:block;grid-column:1/-1;color:var(--ink);font-size:.55rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere;opacity:.8}
+
+
+/* Deux durées et deux jets indépendants par emplacement, sur les mêmes rails. */
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-fabrication-field{grid-template-rows:1.02rem minmax(3.2rem,auto);align-items:stretch}
+.oa .oa-anatomical-row .oa-zone-fabrication>.oa-tool-field>.oa-tool-cell{align-self:center;justify-self:center}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-rows{display:grid;grid-template-rows:repeat(2,minmax(1.48rem,1fr));align-content:stretch;width:100%;min-width:0;padding:0;gap:0;box-sizing:border-box}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-line{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:.12rem;width:100%;min-width:0;margin:0;padding:.1rem .12rem;box-sizing:border-box}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-line+.oa-fabrication-line{border-top:1px solid var(--line-2)}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-fabrication-abbr{font-size:.5rem;font-weight:700;letter-spacing:0;color:var(--ink-2);line-height:1;text-align:right;white-space:nowrap}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-zone-duration{display:block;font-size:.57rem;line-height:1.12;text-align:right;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-jet-line>input{width:100%;min-width:0;max-width:none;height:1.2rem;box-sizing:border-box;margin:0;padding:.02rem .08rem;text-align:center;font-size:.65rem;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);border:1px solid var(--line-2);border-radius:3px;appearance:textfield}
+.oa .oa-anatomical-row .oa-zone-fabrication .oa-jet-line>input::-webkit-inner-spin-button,.oa .oa-anatomical-row .oa-zone-fabrication .oa-jet-line>input::-webkit-outer-spin-button{appearance:none;margin:0}
+.oa .oa-anatomical-row .oa-material-skill{grid-column:1/-1;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.3rem;min-height:1.24rem;padding:.1rem .25rem;border-top:1px solid var(--line-2);font-size:.57rem;line-height:1.1;color:var(--ink-2);box-sizing:border-box}
+.oa .oa-anatomical-row .oa-material-skill-label{font-size:.5rem;font-weight:700}
+.oa .oa-anatomical-row .oa-material-skill-body{min-width:0;text-align:center;overflow-wrap:anywhere}
+.oa .oa-anatomical-row .oa-material-skill-select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:.57rem;padding:.05rem .1rem;background:var(--paper);color:var(--ink);border:1px solid var(--line-2);border-radius:3px}

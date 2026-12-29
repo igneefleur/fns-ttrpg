@@ -793,6 +793,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#jets-de-fabrication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jets de fabrication
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1011,6 +1022,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#jets-de-fabrication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jets de fabrication
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1191,7 +1213,7 @@
 <p>Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lacet de lin de rang 4. Leurs quantités de fabrication ne sont pas encore définies.</p>
 <h2 id="proprietes">Propriétés</h2>
 <ul>
-<li><strong>Seul le jet de fabrication</strong> fournit des points de base : points = valeur du jet ×10. Les unités de structure ne donnent plus de points génériques.</li>
+<li><strong>Seuls les deux jets de fabrication</strong> (technique et matériau) fournissent les points de base : points = (jet TEC + jet MAT) ×10. Les unités de structure ne donnent plus de points génériques.</li>
 <li>Les affinités ne donnent aucun bonus de propriété automatique. Elles réduisent le coût marginal de chaque niveau choisi, avec un minimum de zéro point : un niveau N coûte au passage max(0, 100 × N − affinité cumulée).</li>
 <li>La qualité va de −10 à +10 ; Q0 est la qualité standard. L'affinité effective d'une unité est <strong>affinité naturelle × (10 + qualité)</strong>. Le facteur 10 évite les décimales ; chaque niveau de qualité vaut 10 % de la valeur naturelle, sans capitalisation.</li>
 <li>Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n'ajoutent pas encore de points ni d'affinités.</li>
@@ -1921,25 +1943,123 @@
 <thead>
 <tr>
 <th>Technique</th>
-<th style="text-align: right;">Heures par unité</th>
+<th style="text-align: right;">Heures de travail par unité</th>
+<th style="text-align: right;">Heures d’attente</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Couture</td>
 <td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td>Laçage</td>
 <td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td>Tricotage</td>
 <td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Feutrage</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Tressage</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Rivetage</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Maillage</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Sculpture</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Forgeage</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Coulage</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Moulage</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Collage</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">24</td>
 </tr>
 </tbody>
 </table>
-<p>La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les composants secondaires et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Les durées des neuf autres techniques ne sont pas définies. Les outils indiqués dans le tableau des techniques sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés. Les lieux spécialisés sont indiqués comme exigences de la technique ; aucune validation de disponibilité du lieu n'est encore définie.</p>
+<p>Le travail (TRA) d'un emplacement correspond au nombre d'unités de structure de base exigées, multiplié par le temps unitaire de la technique. L'attente (ATT) est fixe, non multipliée par les unités. Les pièces peuvent attendre simultanément : le récapitulatif additionne le travail des emplacements et retient l'attente maximale. Les composants secondaires, les cases supplémentaires, les garnitures et les semelles ne rajoutent pas de temps. Le moulage a une attente standard de 24 heures ; une cuisson de céramique distincte n'est pas encore définie. Les temps sont exprimés en HR dans l'atelier.</p>
+<h3 id="jets-de-fabrication">Jets de fabrication</h3>
+<p>Chaque emplacement requiert deux jets distincts : <strong>TEC</strong> pour la compétence portant le nom de la technique et <strong>MAT</strong> pour la compétence de la matière dominante. Le budget initial de l'emplacement vaut <strong>(TEC + MAT) × 10</strong>. Le matériau dominant est déterminé par le nombre d'unités de structure de base relevant de chaque compétence de matière ; les cases supplémentaires de technique, les composants secondaires, les garnitures et les semelles ne sont pas prises en compte. En cas d'égalité, choisir l'une des compétences de matière ex æquo. Une référence peut préciser sa compétence de matière lorsqu'elle diffère de sa famille de boutique ; les familles encore sans articles utilisent un classement provisoire.</p>
+<table>
+<thead>
+<tr>
+<th>Famille de matériaux</th>
+<th>Compétence de matière</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tissus, fils, fibres, lacets textiles</td>
+<td>Travail du tissu</td>
+</tr>
+<tr>
+<td>Peaux</td>
+<td>Travail du cuir</td>
+</tr>
+<tr>
+<td>Plaques métalliques, anneaux métalliques, lingots</td>
+<td>Travail du métal</td>
+</tr>
+<tr>
+<td>Tiges végétales, blocs de bois</td>
+<td>Travail du bois</td>
+</tr>
+<tr>
+<td>Blocs de pierre</td>
+<td>Travail de la pierre</td>
+</tr>
+<tr>
+<td>Os</td>
+<td>Travail de l’os</td>
+</tr>
+<tr>
+<td>Cornes</td>
+<td>Travail de la corne</td>
+</tr>
+<tr>
+<td>Argiles</td>
+<td>Travail de l’argile</td>
+</tr>
+<tr>
+<td>Résines</td>
+<td>Travail de la résine</td>
+</tr>
+</tbody>
+</table>
+<p>Les outils et lieux spécialisés sont réutilisables et n'altèrent ni la durée, ni le poids, ni les propriétés. La disponibilité du lieu n'est pas encore validée automatiquement.</p>
 <p>Les fils de base utilisés comme structure en tricotage conservent provisoirement leurs anciennes affinités naturelles, qui seront redéfinies ultérieurement. Les composants secondaires ne donnent pas de points ni d'affinités. Les autres textiles et les caractéristiques manquantes des peaux restent à définir.</p>
 
 
