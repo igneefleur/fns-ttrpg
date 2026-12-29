@@ -55,11 +55,11 @@
     
       <link rel="stylesheet" href="../../stylesheets/cartes.css?v=24">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=36">
+      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=37">
     
       <link rel="stylesheet" href="../../stylesheets/owd-nouvelle-boutique.css?v=30">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-nouvelles-regles.css?v=5">
+      <link rel="stylesheet" href="../../stylesheets/owd-nouvelles-regles.css?v=6">
     
       <link rel="stylesheet" href="../../stylesheets/owd-fiche.css?v=384">
     
@@ -1196,7 +1196,8 @@
 <li>La qualité va de −10 à +10 ; Q0 est la qualité standard. L'affinité effective d'une unité est <strong>affinité naturelle × (10 + qualité)</strong>. Le facteur 10 évite les décimales ; chaque niveau de qualité vaut 10 % de la valeur naturelle, sans capitalisation.</li>
 <li>Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n'ajoutent pas encore de points ni d'affinités.</li>
 <li>Le barème négatif reste de <strong>100 points</strong> par niveau, sans affinité ni progression du coût. Une propriété conserve une seule allocation signée.</li>
-<li>Les points sont attribués ou retirés exclusivement par tranches de <strong>10</strong>. Le niveau positif est le plus haut niveau dont le coût cumulé est inférieur ou égal aux points investis. L'excédent reste investi : un seuil de 89 coûte au moins 90 points, sans arrondi de l'affinité. Une allocation négative rapporte les points correspondants ; le niveau négatif vaut l'arrondi inférieur de l'allocation divisée par 100 (par exemple −10 points impose déjà un niveau −1).</li>
+<li>Les points sont attribués ou retirés exclusivement par tranches de <strong>10</strong>. Avant de calculer le niveau, la somme des trois modificateurs (difficulté globale, emplacement et catégorie) détermine le facteur <strong>max(0, 100 + somme) / 100</strong> ; consulter les <a href="../../nouvelles-regles/">Nouvelles règles</a> pour les tableaux complets. La valeur absolue de l'allocation est multipliée par ce facteur, arrondie à l'inférieur, puis son signe est rétabli.</li>
+<li>Le niveau positif est le plus haut niveau dont le coût cumulé, réduit par les affinités, est inférieur ou égal aux points effectifs positifs. Les points attribués restent investis, même lorsque le facteur est nul. Le niveau négatif vaut l'arrondi inférieur des points effectifs négatifs divisés par 100. Seule leur valeur absolue effective, arrondie à l'inférieur par tranches de 10, est récupérée dans le budget. Un facteur nul ne donne ni effet ni points récupérés.</li>
 <li>Les points ne sont pas transférables entre emplacements. Les niveaux sont additionnés sur l'objet, puis convertis en valeur réelle. Perte signifie réduction de la perte ; Gain signifie augmentation du gain.</li>
 </ul>
 <h3 id="affinites-naturelles-des-etoffes">Affinités naturelles des étoffes</h3>
@@ -2057,11 +2058,13 @@
       
         <script src="../../javascripts/owd-fiche.js?v=384"></script>
       
-        <script src="../../javascripts/owd-atelier.js?v=37"></script>
+        <script src="../../javascripts/owd-fabrication-modificateurs.js?v=1"></script>
+      
+        <script src="../../javascripts/owd-atelier.js?v=38"></script>
       
         <script src="../../javascripts/owd-nouvelle-boutique.js?v=35"></script>
       
-        <script src="../../javascripts/owd-nouvelles-regles.js?v=4"></script>
+        <script src="../../javascripts/owd-nouvelles-regles.js?v=6"></script>
       
         <script src="../../javascripts/copybtn.js"></script>
       

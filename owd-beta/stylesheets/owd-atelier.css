@@ -607,3 +607,6 @@ html.night .oa .oa-anatomical-row .oa-zone-material-area>.oa-body-background,htm
 .oa .oa-type-groups[data-category="sousvetement"] .oa-garment-choice,.oa .oa-type-groups[data-category="survetement"] .oa-garment-choice{height:4.15rem;min-height:4.15rem}
 .oa .oa-type-groups .oa-garment-no-image{padding:.32rem .25rem}
 .oa .oa-type-groups .oa-garment-no-image .oa-garment-name{font-size:var(--fs-body);overflow-wrap:normal;hyphens:auto}
+
+/* Détail des trois modificateurs, dans le panneau de propriété existant. */
+.oa .oa-property-add .oa-modifier-info{display:block;grid-column:1/-1;color:var(--ink);font-size:.55rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere;opacity:.8}

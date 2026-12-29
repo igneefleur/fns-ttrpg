@@ -141,3 +141,6 @@
   border-top: 1px solid var(--trait-or);
   font-weight: 700;
 }
+
+/* La difficulté globale et la catégorie sont affichées ensemble, sans code couleur qui puisse les confondre. */
+#owd-rules-anatomy .owd-ra-card .owd-ra-modifier { color: #c9c1b4; font-size: .59rem; line-height: 1.4; }
