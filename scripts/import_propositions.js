@@ -73,7 +73,7 @@ async function main(){
     return;
   }
   const data=JSON.parse(fs.readFileSync(catalogPath,"utf8")),craft=P.makeCraft(P.markdownTables(fs.readFileSync(path.join(root,"docs/atelier/bareme.md"),"utf8")),data);
-  const issues=JSON.parse(gh(["issue","list","--state","open","--label","Validé","--limit","1000","--json","number,body"])).sort((a,b)=>a.number-b.number);
+  const issues=JSON.parse(gh(["issue","list","--state","open","--label","validate item","--limit","1000","--json","number,body"])).sort((a,b)=>a.number-b.number);
   const done=[];
   for(const issue of issues){
     if(!issue.body?.startsWith(marker))continue;
