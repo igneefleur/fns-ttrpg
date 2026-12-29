@@ -205,8 +205,8 @@ Le total est la somme des modificateurs des 56 propriétés, en comptant chaque 
     <label for="owd-ra-property">Propriété</label>
     <select id="owd-ra-property" aria-label="Propriété de fabrication"></select>
   </div>
-  <p class="owd-ra-explain">Modificateur d'emplacement + modificateur de catégorie, hors difficulté globale et affinités des matériaux.</p>
-  <div class="owd-ra-legend" aria-label="Échelle de moins soixante à plus soixante pour cent"></div>
+  <p class="owd-ra-explain">Difficulté globale + modificateur d'emplacement + modificateur de catégorie, hors affinités des matériaux.</p>
+  <div class="owd-ra-legend" aria-label="Échelle de moins cent quatre-vingts à plus soixante pour cent"></div>
   <div class="owd-ra-scroll" tabindex="0" aria-label="Comparaison des trois catégories de vêtement">
     <div class="owd-ra-grid"></div>
   </div>
@@ -219,8 +219,12 @@ Le total est la somme des modificateurs des 56 propriétés, en comptant chaque 
 
 Les modificateurs globaux de difficulté, les modificateurs anatomiques et les modificateurs par catégorie de vêtement sont définis.
 
-Les modalités précises de calcul des points, notamment pour les modificateurs globaux inférieurs à −100 % et l'interaction entre la difficulté globale, les affinités des matériaux, les emplacements et les catégories, restent à préciser avant leur intégration dans l'atelier.
+Pour une propriété, le modificateur total est la somme de la difficulté globale, du modificateur anatomique et du modificateur de catégorie. Le facteur appliqué aux points attribués est **max(0, 100 + modificateur total) / 100**.
 
-Le calcul du modificateur d'emplacement d'un objet couvrant plusieurs zones reste également à préciser. Un objet multi-emplacements ne doit appliquer son effet qu'une seule fois.
+Les points effectifs sont calculés en multipliant la valeur absolue des points attribués par ce facteur, en arrondissant le résultat à l'inférieur, puis en rétablissant son signe. Les allocations restent effectuées par tranches de 10 points. Un total de −120 % est affiché comme tel, mais donne un facteur nul : 10 points attribués produisent 0 point effectif.
 
-Ces règles sont documentées ici ; elles ne sont pas encore appliquées dans la fiche de personnage ni dans l'atelier.
+Les affinités des matériaux, ajustées par leur qualité, continuent de réduire le coût marginal de chaque niveau. Le niveau obtenu est déterminé avec les points effectifs et ce coût réduit. Les désavantages utilisent le même facteur ; seuls les points négatifs effectifs sont récupérés dans le budget, arrondis à l'inférieur par tranches de 10. Un facteur nul ne donne ni effet ni point récupéré.
+
+Chaque zone couverte par un vêtement dispose de son propre budget et de ses propres modificateurs. Les niveaux obtenus sur ces zones sont additionnés dans les propriétés du vêtement ; un objet multi-emplacements applique ensuite son effet global une seule fois.
+
+Les trois familles de modificateurs sont appliquées dans l'atelier et dans la comparaison anatomique. La fiche de personnage n'est pas modifiée : elle reçoit les propriétés finales du vêtement.
