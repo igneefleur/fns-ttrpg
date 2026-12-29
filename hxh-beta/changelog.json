@@ -1,5 +1,19 @@
 [
 {
+"short": "5d431a3",
+"author": "Théo Cavaillès",
+"date": "2026-12-29T22:35:50+01:00",
+"message": "git action automatisation",
+"url": "https://github.com/igneefleur/fns-ttrpg/commit/5d431a3b39f79637ee77ba4cd7452ef54a38c186",
+"files": [
+{
+"status": "modified",
+"filename": "content/regles/nen/manipulation.md",
+"url": "content/regles/nen/manipulation/"
+}
+]
+},
+{
 "short": "1746303",
 "author": "Théo Cavaillès",
 "date": "2026-07-18T13:11:40+02:00",
@@ -260,20 +274,6 @@
 "date": "2026-07-16T23:55:46+02:00",
 "message": "Blessures : 4 zones de plus, la fusion réduite à ce qui la mérite",
 "url": "https://github.com/igneefleur/fns-ttrpg/commit/e29a46ff99710740dc7b66dd146e2e8f97de624d",
-"files": [
-{
-"status": "modified",
-"filename": "content/regles/combat/critique-blessures.md",
-"url": "content/regles/combat/critique-blessures/"
-}
-]
-},
-{
-"short": "c5513eb",
-"author": "Théo Cavaillès",
-"date": "2026-07-16T23:49:59+02:00",
-"message": "Blessures : le chapitre redevient humain, et 47 constats de relecture",
-"url": "https://github.com/igneefleur/fns-ttrpg/commit/c5513eb93afbb1a0078bd671deff7817bda1d000",
 "files": [
 {
 "status": "modified",

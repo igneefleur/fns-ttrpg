@@ -7,17 +7,17 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <link href="https://igneefleur.github.io/fns-ttrpg/hxh-beta/content/regles/nen/refonte_nen/" rel="canonical"/>
 <link href="../../../../assets/images/favicon.png" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>Refonte du Nen : un système de capacités modulaire - HxH Système JDR</title>
-<link href="../../../../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../../../../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/fonts.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/extra.css?v=13" rel="stylesheet"/>
 <link href="../../../../stylesheets/atelier.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/night.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/forge.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/creation.css?v=57" rel="stylesheet"/>
-<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 <script>
     (function () {
       if (location.pathname.indexOf("/content/") !== -1) {
@@ -1583,10 +1583,10 @@ nature, l'exception qui échappe aux règles communes).</p>
 <ul>
 <li>la séparation nette entre le type d'une capacité et la catégorie de chaque
   <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> ;</li>
-<li>un modificateur d'affinité d'emploi porté à la fois par la capacité et par
+<li>un <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> d'affinité d'emploi porté à la fois par la capacité et par
   chaque <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> ;</li>
 <li>des conditions qui s'attachent à une capacité ou à un <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> et décalent ce
-  modificateur ;</li>
+  <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> ;</li>
 <li>le raccord explicite des capacités entre elles.</li>
 </ul>
 <hr/>
@@ -1603,7 +1603,7 @@ nature, l'exception qui échappe aux règles communes).</p>
   une capacité pour la façonner.</li>
 </ul>
 <p>Un pouvoir est donc un ensemble de capacités raccordées entre elles ; une capacité
-est un socle plus une pile de <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a>, dotée d'une durée, d'un modificateur
+est un socle plus une pile de <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a>, dotée d'une durée, d'un <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a>
 d'affinité d'emploi et, parfois, de conditions.</p>
 <hr/>
 <h3 id="2-les-deux-axes-type-et-categorie">2. Les deux axes : type et catégorie</h3>
@@ -1677,7 +1677,7 @@ puissance d'un <a class="gloss-link" data-key="terme:module" href="../../../cont
 <li>le type (le socle) ;</li>
 <li>les <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a> (les sorts empilés), chacun avec ses attributs ;</li>
 <li>la durée (instantané ou à maintien) ;</li>
-<li>le modificateur d'affinité d'emploi global de la capacité ;</li>
+<li>le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> d'affinité d'emploi global de la capacité ;</li>
 <li>les conditions (facultatives), au <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a> de la capacité ou d'un <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>.</li>
 </ol>
 <p>On notera une capacité ainsi, sans aucun chiffre à ce stade :</p>
@@ -1725,7 +1725,7 @@ Paliers (on en retient une ligne par grille) :
 <ul>
 <li>L'en-tête porte ce qui ne change pas d'un palier de puissance à l'autre : la ou
   les catégories, les types compatibles, la <a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> requise, le
-  modificateur d'affinité d'emploi du <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>.</li>
+  <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> d'affinité d'emploi du <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>.</li>
 <li>Les paliers chiffrés portent ce qui monte avec la puissance : l'effet, le coût
   de conception, l'UA, le maintien. Ils se liront, le moment venu, sur la même
   grille que les <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a> existants ; ici on ne nomme que les colonnes.</li>
@@ -1772,7 +1772,7 @@ pour éviter toute confusion.</p>
 propre au personnage, par catégorie, fixé par son archétype (sa catégorie au plus
 haut, les voisines en dessous, l'opposée au plus bas). Elle gouverne la puissance
 du Nen quand il emploie cette catégorie. C'est l'assise.</p>
-<p>Le modificateur d'affinité d'emploi ne crée pas une affinité nouvelle : il
+<p>Le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> d'affinité d'emploi ne crée pas une affinité nouvelle : il
 décale l'affinité d'emploi que l'archétype donne déjà à la catégorie
 concernée, vers le haut ou vers le bas. Il existe à deux rangs :</p>
 <ul>
@@ -1781,7 +1781,7 @@ concernée, vers le haut ou vers le bas. Il existe à deux rangs :</p>
 </ul>
 <p>Deux bornes de périmètre, pour ne pas déborder sur le reste du système :</p>
 <ul>
-<li>le modificateur touche la seule affinité d'emploi (la puissance), jamais
+<li>le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> touche la seule affinité d'emploi (la puissance), jamais
   l'affinité d'apprentissage, ou AA (la vitesse de progression) ;</li>
 <li>il porte sur la puissance de l'effet, dont il multiplie la valeur, et non sur les
   coûts d'UA ou de conception, qui restent gouvernés par la grille de chiffrage.</li>
@@ -1798,7 +1798,7 @@ tenues séparées :</p>
 <li>son énoncé : la restriction, le serment, le déclencheur (« seulement contre tel
   ennemi », « seulement après l'avoir annoncé à voix haute », « au prix d'une
   sanction en cas de triche ») ;</li>
-<li>son effet de règle : un décalage du modificateur d'affinité d'emploi,
+<li>son effet de règle : un décalage du <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> d'affinité d'emploi,
   exprimé en pourcentage signé.</li>
 </ul>
 <p>Plus la condition est <a class="gloss-link" data-key="terme:lourde" href="../../../content/regles/personnage/capacites-physiques/#gloss-lourde">lourde</a>, plus le décalage lui est favorable : dans l'œuvre,
@@ -1806,12 +1806,12 @@ une capacité que son porteur s'interdit d'employer sauf cas précis frappe d'au
 plus fort. C'est un levier de puissance, pas un coût.</p>
 <p>L'effet est strictement localisé au <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a> d'attache :</p>
 <ul>
-<li>une condition posée sur la capacité décale le modificateur global, donc se
+<li>une condition posée sur la capacité décale le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> global, donc se
   répercute sur tous ses <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a> ;</li>
-<li>une condition posée sur un <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> ne décale que le modificateur de ce <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>.</li>
+<li>une condition posée sur un <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> ne décale que le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> de ce <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>.</li>
 </ul>
 <p>On peut cumuler plusieurs conditions au même <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a> ; leurs décalages s'ajoutent
-en points de pourcentage sur le modificateur de ce <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a>, comme l'expose la
+en points de pourcentage sur le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> de ce <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a>, comme l'expose la
 composition plus bas.</p>
 <p>Les conditions recouvrent deux familles, souvent combinées :</p>
 <ul>
@@ -1820,17 +1820,17 @@ composition plus bas.</p>
 <li>le serment et la restriction, qui bornent l'emploi.</li>
 </ul>
 <p>Toutes deux sont des conditions au sens de cette règle ; reste à trancher si une
-condition de pur raccord décale elle aussi le modificateur, ou si seul le serment
+condition de pur raccord décale elle aussi le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a>, ou si seul le serment
 le fait.</p>
 <h4 id="37-la-composition-module-par-module">3.7 La composition, module par module</h4>
 <p>L'affinité d'emploi effective se lit <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> par <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>, jamais pour la
 capacité en bloc : chaque <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> peut relever d'une autre catégorie et porter son
-propre modificateur. Pour un <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> donné, on empile, du plus large au plus fin :</p>
+propre <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a>. Pour un <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> donné, on empile, du plus large au plus fin :</p>
 <ol>
 <li>la base : l'affinité d'emploi d'archétype du personnage dans la catégorie
    de ce <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> ;</li>
-<li>le modificateur global de la capacité (partagé par tous les <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a>) ;</li>
-<li>le modificateur local du <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> (propre à lui) ;</li>
+<li>le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> global de la capacité (partagé par tous les <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a>) ;</li>
+<li>le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> local du <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> (propre à lui) ;</li>
 <li>les décalages des conditions, chacune à son <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a> (les conditions de capacité
    valent pour tous les <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a>, celles du <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> ne valent que pour lui).</li>
 </ol>
@@ -1839,12 +1839,12 @@ propre modificateur. Pour un <a class="gloss-link" data-key="terme:module" href=
 en pourcentage (100 % pour une catégorie tenue à son sommet). Cette affinité
 multiplie alors la valeur de l'effet du <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>. Ainsi un <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> de +30 à l'attaque,
 employé par un <a class="gloss-link" data-key="terme:renforceur" href="../../../content/regles/nen/archetypes-nen/#gloss-renforceur">renforceur</a> dont l'affinité effective atteint 120 % (100 % d'archétype,
-plus 20 % de modificateur), donne +36 au lieu de +30 ; une affinité sous 100 %
-réduit d'autant, et un modificateur négatif peut faire descendre l'effet plus bas
+plus 20 % de <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a>), donne +36 au lieu de +30 ; une affinité sous 100 %
+réduit d'autant, et un <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> négatif peut faire descendre l'effet plus bas
 encore. Deux invariants de structure : ce qui est posé au <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a> capacité se
 répercute identiquement sur tous ses <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a> ; ce qui est posé au <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a> <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> ne
-touche que lui. Le total des décalages (les niveaux 2 à 4 : modificateur global de
-la capacité, modificateur du <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> et conditions) ne dépasse jamais +100 % : des
+touche que lui. Le total des décalages (les niveaux 2 à 4 : <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> global de
+la capacité, <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> du <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> et conditions) ne dépasse jamais +100 % : des
 bonus peuvent le porter au-delà, mais on n'en applique jamais plus de +100 %, et
 cela vaut pour n'importe quel <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>.</p>
 <hr/>
@@ -1896,7 +1896,7 @@ peut elle-même en porter un, de sorte que les déclencheurs s'enchaînent. Le
 <a class="gloss-link" data-key="terme:catalogue" href="../../../content/regles/nen/conjuration/#gloss-catalogue">Catalogue</a>.</p>
 <h4 id="exemple-de-circuit-le-janken">Exemple de circuit : le Janken</h4>
 <p>Le pouvoir de Gon se lit en quatre capacités : une source à maintien, trois
-finisseurs liés. On y montre, sans chiffre, un modificateur global et une
+finisseurs liés. On y montre, sans chiffre, un <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> global et une
 condition (le décalage indiqué n'est qu'un exemple d'illustration).</p>
 <pre><code>Pouvoir : Janjanken
 
@@ -1941,7 +1941,7 @@ naturel : chaque finisseur se résout sur l'affinité de la catégorie de ses
 sort que l'on greffe sur les types compatibles. Aucun chiffre ici : seulement le
 nom, l'effet en une ligne, et les types acceptés (parmi attaque, <a class="gloss-link" data-key="terme:defense-regle" href="../../../content/regles/personnage/competences/#gloss-defense-regle">défense</a>, effet).
 Les six attributs chiffrables de chaque fiche (UA, maintien, conception,
-<a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a>, modificateur) se brancheront ensuite.</p>
+<a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a>, <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a>) se brancheront ensuite.</p>
 <blockquote>
 <p>Les catégories marquées <em>(esquisse)</em> n'avaient pas encore de <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a> ; ce qui
 suit en pose le squelette, à développer.</p>
@@ -2330,14 +2330,14 @@ qu'on laisse de côté, par cohérence avec l'œuvre.</p>
   les catégories. Les types spéciaux (<a class="gloss-link" data-key="terme:conjuration" href="../../../content/regles/nen/capacites-de-nen/#gloss-conjuration">conjuration</a> de réceptacle, effet conjuré)
   sont reportés.</li>
 <li>La fiche de <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> s'élargit à des attributs fixes : catégorie(s), types
-  compatibles, UA, maintien, conception, <a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> requise, modificateur
+  compatibles, UA, maintien, conception, <a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> requise, <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a>
   d'affinité d'emploi.</li>
 <li>Une fiche se lit en plusieurs paliers de puissance croissante, un retenu à la
   conception, et peut comporter plusieurs grilles combinables (par exemple le
   <a class="gloss-link" data-key="terme:catalogue" href="../../../content/regles/nen/conjuration/#gloss-catalogue">Catalogue</a>).</li>
 <li>Chaque <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> relève d'une seule catégorie ; un concept présent dans plusieurs
   écoles y figure comme autant d'entrées distinctes, triables par catégorie.</li>
-<li>Chaque capacité et chaque <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> portent un modificateur d'affinité
+<li>Chaque capacité et chaque <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a> portent un <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> d'affinité
   d'emploi ; les conditions le décalent au <a class="gloss-link" data-key="terme:niveau-regle" href="../../../content/regles/personnage/points-formation/#gloss-niveau-regle">niveau</a> où elles sont posées.</li>
 <li>Le raccord entre capacités devient un jeu de <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a> à part entière.</li>
 <li>Certains <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a> portent une ou plusieurs capacités imbriquées (Add Trigger,
@@ -2353,7 +2353,7 @@ qu'on laisse de côté, par cohérence avec l'œuvre.</p>
 <li>Tous les <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">modules</a> déjà écrits (<a class="gloss-link" data-key="terme:renforcement" href="../../../content/regles/nen/capacites-de-nen/#gloss-renforcement">renforcement</a>, <a class="gloss-link" data-key="terme:emission" href="../../../content/regles/nen/capacites-de-nen/#gloss-emission">émission</a>, <a class="gloss-link" data-key="terme:conjuration" href="../../../content/regles/nen/capacites-de-nen/#gloss-conjuration">conjuration</a>) et leur
   intention.</li>
 <li>Le modèle d'archétype et d'affinité : il rebranche sur la catégorie <a class="gloss-link" data-key="terme:portee-propriete" href="../../../content/regles/combat/armes/#gloss-portee-propriete">portée</a> par
-  chaque <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>, et le modificateur ne fait que le décaler.</li>
+  chaque <a class="gloss-link" data-key="terme:module" href="../../../content/regles/nen/capacites-de-nen/#gloss-module">module</a>, et le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> ne fait que le décaler.</li>
 <li>Les régimes de durée et la persistance propre à la <a class="gloss-link" data-key="terme:conjuration" href="../../../content/regles/nen/capacites-de-nen/#gloss-conjuration">conjuration</a>.</li>
 </ul>
 <p><em>Ce qui reste à chiffrer.</em></p>
@@ -2366,7 +2366,7 @@ qu'on laisse de côté, par cohérence avec l'œuvre.</p>
 </ul>
 <p><em>Ce qui reste à trancher (arbitrages).</em></p>
 <ul>
-<li>Si une condition de pur raccord décale le modificateur, ou si seul le serment le
+<li>Si une condition de pur raccord décale le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a>, ou si seul le serment le
   fait.</li>
 <li>Quand et sous quelle forme réintroduire les types spéciaux reportés.</li>
 </ul>
@@ -6376,6 +6376,11 @@ en même temps.</p>
 <div class="gcard-text">
 <p>ce qui n'entre nulle part ailleurs.</p>
 </div>
+</div><div class="gcard gloss-card" data-key="terme:modificateur">
+<p><strong>Modificateur</strong></p>
+<div class="gcard-text">
+<p>s'ajoute à la difficulté du jet de Résistance à l'Influence de la cible, qui vaut le niveau du manipulateur × 20. La cible qui réussit son jet échappe à l'emprise ; celle qui échoue y tombe.</p>
+</div>
 </div><div class="gcard gloss-card" data-key="terme:pouvoir">
 <p><strong>Pouvoir</strong></p>
 <div class="gcard-text">
@@ -7576,8 +7581,8 @@ en même temps.</p>
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "navigation.indexes", "navigation.footer", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
-<script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "navigation.indexes", "navigation.footer", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+<script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="../../../../javascripts/changelog.js"></script>
 <script src="../../../../javascripts/continuous.js"></script>
 <script src="../../../../javascripts/nav-drawer.js"></script>

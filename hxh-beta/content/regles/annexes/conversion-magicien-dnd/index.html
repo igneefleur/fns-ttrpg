@@ -9,17 +9,17 @@
 <link href="../../nen/specialisation/" rel="prev"/>
 <link href="../../../univers/" rel="next"/>
 <link href="../../../../assets/images/favicon.png" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>Conversion Magicien D&amp;D - HxH Système JDR</title>
-<link href="../../../../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../../../../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/fonts.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/extra.css?v=13" rel="stylesheet"/>
 <link href="../../../../stylesheets/atelier.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/night.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/forge.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/creation.css?v=57" rel="stylesheet"/>
-<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 <script>
     (function () {
       if (location.pathname.indexOf("/content/") !== -1) {
@@ -1513,8 +1513,8 @@
 </tbody>
 </table>
 <h3 id="le-modificateur-de-caracteristique">Le modificateur de caractéristique</h3>
-<p>Quand un sort emploie un modificateur de <a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> de D&amp;D, il se calcule sur la <a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> du livre la plus proche, avec la formule de D&amp;D : la valeur moins 10, divisée par 2, arrondie à l'inférieur. Le modificateur d'incantation du magicien se calcule ainsi sur la <a href="../../personnage/caracteristiques/">Logique</a>.</p>
-<p class="formula">Modificateur de D&amp;D = (<a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> du livre − 10) ÷ 2, arrondi à l'inférieur</p>
+<p>Quand un sort emploie un <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> de <a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> de D&amp;D, il se calcule sur la <a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> du livre la plus proche, avec la formule de D&amp;D : la valeur moins 10, divisée par 2, arrondie à l'inférieur. Le <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> d'incantation du magicien se calcule ainsi sur la <a href="../../personnage/caracteristiques/">Logique</a>.</p>
+<p class="formula"><a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">Modificateur</a> de D&amp;D = (<a class="gloss-link" data-key="terme:caracteristique-concept" href="../../../content/regles/personnage/caracteristiques/">caractéristique</a> du livre − 10) ÷ 2, arrondi à l'inférieur</p>
 <h3 id="les-degats-et-les-soins">Les dégâts et les soins</h3>
 <p>Les dés du sort se lancent tels quels et leur total se multiplie par 10 : <a class="gloss-link" data-key="terme:degats-propriete" href="../../../content/regles/combat/armes/#gloss-degats-propriete">dégâts</a>, soins et <a class="gloss-link" data-key="terme:points-de-vie" href="../../../content/regles/personnage/classe/#gloss-points-de-vie">points de vie</a> temporaires. La résistance à un <a class="gloss-link" data-key="terme:type-de-degats" href="../../../content/regles/combat/armes/#gloss-type-de-degats">type de dégâts</a> divise par deux les <a class="gloss-link" data-key="terme:degats-propriete" href="../../../content/regles/combat/armes/#gloss-degats-propriete">dégâts</a> de ce type ; l'immunité les annule ; la vulnérabilité les double. Le <a href="../../monde/degats/">type de dégâts</a> se lit dans la table ci-dessous.</p>
 <table>
@@ -3970,6 +3970,11 @@ Types : effet</p>
 </div><div class="mcard gloss-card" data-key="terme:charisme">
 <p><strong>Charisme</strong></p>
 <p><span class="prereq">CHA</span> Le Charisme mesure l'intelligence sociale et l'art de toucher autrui par la parole. Il sert à convaincre, négocier, séduire, tromper ou se lier, partout où il faut choisir ses mots et lire ceux d'en face.</p>
+</div><div class="gcard gloss-card" data-key="terme:modificateur">
+<p><strong>Modificateur</strong></p>
+<div class="gcard-text">
+<p>s'ajoute à la difficulté du jet de Résistance à l'Influence de la cible, qui vaut le niveau du manipulateur × 20. La cible qui réussit son jet échappe à l'emprise ; celle qui échoue y tombe.</p>
+</div>
 </div><div class="mcard gloss-card" data-key="terme:type-de-degats">
 <p><strong>Type de dégâts</strong></p>
 <p>Le ou les types de dégâts que l'arme inflige : contondant (CON), tranchant (TRA), perforant (PER), ou un type élémentaire, feu (FEU), froid (FRO), électricité (ÉLE), décomposition (DÉC). Quand l'arme en porte plusieurs, l'attaquant choisit le type employé à chaque attaque.</p>
@@ -4123,8 +4128,8 @@ Types : effet</p>
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "navigation.indexes", "navigation.footer", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
-<script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "navigation.indexes", "navigation.footer", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+<script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="../../../../javascripts/changelog.js"></script>
 <script src="../../../../javascripts/continuous.js"></script>
 <script src="../../../../javascripts/nav-drawer.js"></script>

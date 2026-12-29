@@ -9,17 +9,17 @@
 <link href="../manoeuvres/" rel="prev"/>
 <link href="../armes/" rel="next"/>
 <link href="../../../../assets/images/favicon.png" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>Critique et Blessures - HxH Système JDR</title>
-<link href="../../../../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../../../../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/fonts.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/extra.css?v=13" rel="stylesheet"/>
 <link href="../../../../stylesheets/atelier.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/night.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/forge.css" rel="stylesheet"/>
 <link href="../../../../stylesheets/creation.css?v=57" rel="stylesheet"/>
-<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 <script>
     (function () {
       if (location.pathname.indexOf("/content/") !== -1) {
@@ -1823,7 +1823,7 @@
 <h3 id="le-coup-critique">Le coup critique</h3>
 <p>Une attaque inflige un critique lorsqu'elle atteint 200 % de son <a class="gloss-link" data-key="terme:degre-de-touche" href="../../../content/regles/nen/capacites-de-nen/#gloss-degre-de-touche">degré de touche</a>. Le coup peut alors laisser une blessure grave, déterminée par les étapes ci-dessous.</p>
 <span class="gloss-anchor" id="gloss-gravite"></span><h3 id="gravite">Gravité</h3>
-<p class="formula"><a class="gloss-link" data-key="terme:gravite" href="#gloss-gravite">Gravité</a> = <a class="gloss-link" data-key="terme:degats-propriete" href="../../../content/regles/combat/armes/#gloss-degats-propriete">dégâts</a> subis (en % des PV max, plafonné à 100) + modificateur de critique + 1d100</p>
+<p class="formula"><a class="gloss-link" data-key="terme:gravite" href="#gloss-gravite">Gravité</a> = <a class="gloss-link" data-key="terme:degats-propriete" href="../../../content/regles/combat/armes/#gloss-degats-propriete">dégâts</a> subis (en % des PV max, plafonné à 100) + <a class="gloss-link" data-key="terme:modificateur" href="../../../content/regles/nen/manipulation/#gloss-modificateur">modificateur</a> de critique + 1d100</p>
 <p>Les <a class="gloss-link" data-key="terme:degats-propriete" href="../../../content/regles/combat/armes/#gloss-degats-propriete">dégâts</a> subis comptent pour leur part des PV maximaux : un coup qui en emporte la moitié pèse 50, un coup qui les épuise tous plafonne à 100. La <a class="gloss-link" data-key="terme:gravite" href="#gloss-gravite">gravité</a> se lit sur l'échelle de difficulté, de 120 à 400 : en deçà de 120, le coup reste une attaque ordinaire, sans séquelle ; à 120 et plus, il inflige une blessure grave, d'autant plus sévère que la <a class="gloss-link" data-key="terme:gravite" href="#gloss-gravite">gravité</a> est haute.</p>
 <span class="gloss-anchor" id="gloss-degre-de-blessure"></span><h3 id="degre-de-blessure">Degré de blessure</h3>
 <p>La <a class="gloss-link" data-key="terme:gravite" href="#gloss-gravite">gravité</a> se convertit en <a class="gloss-link" data-key="terme:degre-de-blessure" href="#gloss-degre-de-blessure">degré de blessure</a>, de 1 (le plus léger) à 5 (le pire).</p>
@@ -5149,6 +5149,11 @@
 <div class="gcard-text">
 <p>la marge de réussite exigée de l'attaque, de 0 % à 200 % ; plus la marge exigée est haute, plus l'affinité accordée monte.</p>
 </div>
+</div><div class="gcard gloss-card" data-key="terme:modificateur">
+<p><strong>Modificateur</strong></p>
+<div class="gcard-text">
+<p>s'ajoute à la difficulté du jet de Résistance à l'Influence de la cible, qui vaut le niveau du manipulateur × 20. La cible qui réussit son jet échappe à l'emprise ; celle qui échoue y tombe.</p>
+</div>
 </div><div class="gcard gloss-card" data-key="terme:degre-de-blessure">
 <p><strong>Degré de blessure</strong></p>
 <div class="gcard-text">
@@ -5780,8 +5785,8 @@
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "navigation.indexes", "navigation.footer", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
-<script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "navigation.expand", "navigation.indexes", "navigation.footer", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+<script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="../../../../javascripts/changelog.js"></script>
 <script src="../../../../javascripts/continuous.js"></script>
 <script src="../../../../javascripts/nav-drawer.js"></script>
