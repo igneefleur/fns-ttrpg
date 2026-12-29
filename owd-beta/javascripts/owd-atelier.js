@@ -65,15 +65,15 @@
   function signedLevel(v){return Math.max(-maximumPropertyLevel,Math.min(maximumPropertyLevel,Math.trunc(Number(v)||0)));}
   // Discount each individual level; cumulative price remains monotonic even
   // when the first levels are free. All allocations are explicit.
-  function propertyCost(level,n,affinity){
+  function propertyCost(level,n,affinity,baseCost=100){
     level=signedLevel(level);affinity=integer(affinity,1e9);
     if(level<0)return level*negativeLevelPoints;
-    // Le nombre de cases n’influe plus sur le prix de base : 100, 300, 600, 1000…
+    // Le prix marginal du niveau N vaut N × le coût de niveau 1 de la propriété.
     // On retire l’affinité cumulée de chaque niveau marginal, sans prix négatif.
-    var zero=Math.min(level,Math.floor(affinity/100));
-    return 50*(level*(level+1)-zero*(zero+1))-affinity*(level-zero);
+    var zero=Math.min(level,Math.floor(affinity/baseCost));
+    return baseCost/2*(level*(level+1)-zero*(zero+1))-affinity*(level-zero);
   }
-  function affordableLevel(points,n,affinity){var low=0,high=1;while(high<1e7&&propertyCost(high,n,affinity)<=points)high=Math.min(high*2,1e7);if(propertyCost(high,n,affinity)<=points)return high;while(low+1<high){var mid=Math.floor((low+high)/2);if(propertyCost(mid,n,affinity)<=points)low=mid;else high=mid;}return low;}
+  function affordableLevel(points,n,affinity,baseCost){var low=0,high=1;while(high<1e7&&propertyCost(high,n,affinity,baseCost)<=points)high=Math.min(high*2,1e7);if(propertyCost(high,n,affinity,baseCost)<=points)return high;while(low+1<high){var mid=Math.floor((low+high)/2);if(propertyCost(mid,n,affinity,baseCost)<=points)low=mid;else high=mid;}return low;}
   // Les allocations sont des points signés, toujours par tranches de dix.
   function allocatedPoints(v){var q=Number(v)||0;return Math.sign(q)*Math.min(maximumPropertyLevel*negativeLevelPoints,Math.floor(Math.abs(q)/10)*10);}
   function propertyAmount(prop,level){return (prop.group==="Perte"?-level:level)*(prop.step||1);}
@@ -95,26 +95,26 @@
     return {affinities:affinities,unknown:unknown};
   }
   function migratePoints(craft,zone,n){if(zone.allocationUnit==="points")return;var affinities=structureAffinities(craft,zone,n).affinities,old=zone.allocations||{};
-    zone.allocations=Object.fromEntries(properties.filter(function(p){return signedLevel(old[p.id])!==0;}).map(function(p){var lvl=signedLevel(old[p.id]),cost=propertyCost(lvl,n,affinities[p.id]||0);return [p.id,lvl<0?cost:Math.max(10,Math.ceil(cost/10)*10)];}));zone.allocationUnit="points";
+    zone.allocations=Object.fromEntries(properties.filter(function(p){return signedLevel(old[p.id])!==0;}).map(function(p){var lvl=signedLevel(old[p.id]),cost=propertyCost(lvl,n,affinities[p.id]||0,modifierFor(zone,p.id).cost);return [p.id,lvl<0?cost:Math.max(10,Math.ceil(cost/10)*10)];}));zone.allocationUnit="points";
   }
   // Each anatomical slot carries its own category and slot context; persisted
   // investments remain raw points in increments of ten. Both signs receive the
   // exact same factor, with zero as a lower bound.
   function modifierFor(zone,id){
     var context=zone.modifierContext;
-    return context?modifiers.profile(id,context.slot,context.category):modifiers.globalProfile(id);
+    return context?modifiers.profile(id,context.slot,context.category):modifiers.neutralProfile(id);
   }
   function rawThreshold(level,n,affinity,mod){
     if(level<=0)return 0;
     if(mod.factor===0)return null;
-    return Math.max(10,Math.ceil(propertyCost(level,n,affinity)*10/mod.factor)*10);
+    return Math.max(10,Math.ceil(propertyCost(level,n,affinity,mod.cost)*10/mod.factor)*10);
   }
   // Progress within the current level, expressed in EFFECTIVE points, after
   // applying the current slot's modifiers and its accumulated affinities.
   function propertyProgress(row,n){
     if(!row||row.modifier.factor===0)return {current:0,target:0,ratio:0};
     if(row.effective<0){var negative=Math.min(negativeLevelPoints,Math.abs(row.effective)-negativeLevelPoints*(Math.abs(row.level)-1));return {current:negative,target:negativeLevelPoints,ratio:negative/negativeLevelPoints};}
-    var lower=propertyCost(row.level,n,row.affinity),upper=propertyCost(row.level+1,n,row.affinity),goal=Math.max(0,upper-lower),current=Math.max(0,Math.min(goal,row.effective-lower));return {current:current,target:goal,ratio:goal?current/goal:0};
+    var lower=propertyCost(row.level,n,row.affinity,row.modifier.cost),upper=propertyCost(row.level+1,n,row.affinity,row.modifier.cost),goal=Math.max(0,upper-lower),current=Math.max(0,Math.min(goal,row.effective-lower));return {current:current,target:goal,ratio:goal?current/goal:0};
   }
   function earnedFor(points,mod){return points<0?allocatedPoints(-modifiers.effectivePoints(points,mod)):0;}
   function stepCost(points,delta,mod){var next=points+delta;if(Math.abs(next)>maximumPropertyLevel*negativeLevelPoints)return Infinity;return Math.max(0,next)-Math.max(0,points)+earnedFor(points,mod)-earnedFor(next,mod);}
@@ -122,7 +122,7 @@
     var base=10*(integer(jet===undefined?zone.jet:jet,1e7)+integer(zone.jetMateriau,1e7)),facts=structureAffinities(craft,zone,n),affinities=facts.affinities,rows={},used=0,earned=0,requested={},profiles={};
     properties.forEach(function(prop){var id=prop.id,points=allocatedPoints((zone.allocations||{})[id]),mod=modifierFor(zone,id);profiles[id]=mod;requested[id]=points;earned+=earnedFor(points,mod);});
     var free=base+earned;
-    properties.forEach(function(prop){var id=prop.id,affinity=affinities[id]||0,wanted=requested[id],mod=profiles[id],points=wanted<0?wanted:Math.min(wanted,free-used),effective=modifiers.effectivePoints(points,mod),level=effective<0?Math.floor(effective/negativeLevelPoints):effective>0?affordableLevel(effective,n,affinity):0;
+    properties.forEach(function(prop){var id=prop.id,affinity=affinities[id]||0,wanted=requested[id],mod=profiles[id],points=wanted<0?wanted:Math.min(wanted,free-used),effective=modifiers.effectivePoints(points,mod),level=effective<0?Math.floor(effective/negativeLevelPoints):effective>0?affordableLevel(effective,n,affinity,mod.cost):0;
       if(points>0)used+=points;
       rows[id]={id:id,level:level,extra:points,affinity:affinity,modifier:mod,effective:effective,earned:earnedFor(points,mod),spent:points,threshold:level<0?null:rawThreshold(level,n,affinity,mod),nextThreshold:level<0?null:rawThreshold(level+1,n,affinity,mod),next:stepCost(points,10,mod),previous:stepCost(points,-10,mod)};
     });return {base:base,earned:earned,free:free,used:used,remaining:free-used,affinities:affinities,rows:rows,unknown:facts.unknown};
