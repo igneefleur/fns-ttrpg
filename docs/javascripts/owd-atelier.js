@@ -43,12 +43,12 @@
       if(!techniqueRules[id]||structure.join("|")!==techniqueRules[id].structure.join("|")||components.join("|")!==assemblyCategories[id].join("|")||slots.join("|")!==techniqueSlots[id].join("|")||tool!==techniqueRules[id].tool||place!==techniqueRules[id].place||techniques[id])throw Error("Technique incohérente : "+r[0]);
       techniques[id]={id:id,label:r[0],structure:structure,components:components,slots:slots,tool:tool,place:place};
     });
-    find("Technique|Heures par unité").forEach(function(r){
-      var id=slug(r[0]),hours=Number(r[1]);
-      if(!techniques[id]||!Number.isSafeInteger(hours)||hours<=0)throw Error("Durée unitaire invalide.");
-      techniques[id].hoursPerUnit=hours;
+    find("Technique|Heures de travail par unité|Heures d’attente").forEach(function(r){
+      var id=slug(r[0]),hours=Number(r[1]),waiting=Number(r[2]);
+      if(!techniques[id]||Object.hasOwn(techniques[id],"hoursPerUnit")||!Number.isSafeInteger(hours)||hours<=0||hours%2||!Number.isSafeInteger(waiting)||waiting<0||waiting%2||r[2]==="")throw Error("Durée de fabrication invalide : "+r[0]);
+      techniques[id].hoursPerUnit=hours;techniques[id].waitingHours=waiting;
     });
-    if(!["couture","lacage","tricotage"].every(function(id){return techniques[id]&&techniques[id].hoursPerUnit>0;}))throw Error("Barème des durées incomplet.");
+    if(!enabledTechniques.every(function(id){return techniques[id]&&techniques[id].hoursPerUnit>0&&Number.isFinite(techniques[id].waitingHours);}))throw Error("Barème des durées incomplet.");
     if(Object.keys(quantities).length!==Object.keys(zones).length+Object.keys(outerZones).length||Object.keys(techniques).length!==enabledTechniques.length)throw Error("Barème de fabrication incomplet.");
     return {quantities:quantities,techniques:techniques,catalogue:{},aliasMateriaux:{},fonds:{},patrons:{},corps:{},creditsPatrons:{}};
 
@@ -102,7 +102,7 @@
   function earnedFor(points,mod){return points<0?allocatedPoints(-modifiers.effectivePoints(points,mod)):0;}
   function stepCost(points,delta,mod){var next=points+delta;if(Math.abs(next)>maximumPropertyLevel*negativeLevelPoints)return Infinity;return Math.max(0,next)-Math.max(0,points)+earnedFor(points,mod)-earnedFor(next,mod);}
   function slotBudget(craft,zone,n,jet){
-    var base=10*integer(jet===undefined?zone.jet:jet,1e7),facts=structureAffinities(craft,zone,n),affinities=facts.affinities,rows={},used=0,earned=0,requested={},profiles={};
+    var base=10*(integer(jet===undefined?zone.jet:jet,1e7)+integer(zone.jetMateriau,1e7)),facts=structureAffinities(craft,zone,n),affinities=facts.affinities,rows={},used=0,earned=0,requested={},profiles={};
     properties.forEach(function(prop){var id=prop.id,points=allocatedPoints((zone.allocations||{})[id]),mod=modifierFor(zone,id);profiles[id]=mod;requested[id]=points;earned+=earnedFor(points,mod);});
     var free=base+earned;
     properties.forEach(function(prop){var id=prop.id,affinity=affinities[id]||0,wanted=requested[id],mod=profiles[id],points=wanted<0?wanted:Math.min(wanted,free-used),effective=modifiers.effectivePoints(points,mod),level=effective<0?Math.floor(effective/negativeLevelPoints):effective>0?affordableLevel(effective,n,affinity):0;
@@ -120,9 +120,14 @@
     var t=craft.techniques[technique];
     return t&&Number.isFinite(t.hoursPerUnit)?craft.quantities[zoneOf(slot)]*t.hoursPerUnit:null;
   }
+  function slotWaiting(craft,slot,technique){var t=craft.techniques[technique];return t&&Number.isFinite(t.waitingHours)?t.waitingHours:null;}
   function craftDuration(craft,slots,technique){
     var entries=slots.map(function(slot){return [slot,slotDuration(craft,slot,technique)];});
-    return {hours:entries.some(function(e){return e[1]===null;})?null:entries.reduce(function(n,e){return n+e[1];},0),bySlot:Object.fromEntries(entries)};
+    var waits=slots.map(function(slot){return [slot,slotWaiting(craft,slot,technique)];});
+    var work=entries.some(function(e){return e[1]===null;})?null:entries.reduce(function(n,e){return n+e[1];},0);
+    // Les pièces d'un même vêtement peuvent sécher, durcir ou refroidir ensemble.
+    var waiting=waits.some(function(e){return e[1]===null;})?null:Math.max(0,...waits.map(function(e){return e[1];}));
+    return {hours:work,bySlot:Object.fromEntries(entries),waitingHours:waiting,waitingBySlot:Object.fromEntries(waits),totalHours:work===null||waiting===null?null:work+waiting};
   }
   // Référentiel partagé par le barème, les cases de structure et la boutique.
   var techniqueRules={
@@ -151,6 +156,23 @@
   function materialMode(technique){return (techniqueRules[technique]||techniqueRules.couture).mode;}
   function normalizedCategory(category){if(['Écheveaux','Pelotes'].includes(category))return 'Fils';if(['Œillets','œillets','Oeillets'].includes(category))return 'Anneaux';if(category==='Tiges végétales')return 'Tiges';return category;}
   var modeCategories=Object.fromEntries(enabledTechniques.map(function(id){var r=techniqueRules[id];return [r.mode,r.structure];}));
+  // Compétences de matière par famille. Une référence peut préciser sa matière réelle
+  // (p. ex. une plaque non métallique ou un bloc de bois) via competenceMateriau.
+  var materialSkillsByCategory={Tissus:"Travail du tissu",Fils:"Travail du tissu",Fibres:"Travail du tissu",Lacets:"Travail du tissu",Peaux:"Travail du cuir",Plaques:"Travail du métal",Anneaux:"Travail du métal",Lingots:"Travail du métal",Tiges:"Travail du bois",Blocs:"Travail de la pierre",Os:"Travail de l’os",Cornes:"Travail de la corne",Argiles:"Travail de l’argile",Résines:"Travail de la résine"};
+  function materialSkill(record){
+    if(!record)return null;
+    if(typeof record.competenceMateriau==="string"&&record.competenceMateriau.trim())return record.competenceMateriau.trim();
+    var category=normalizedCategory(record.sousCategorieBoutique);
+    if((category==="Blocs"||category==="Plaques"||category==="Lacets"||category==="Anneaux")&&typeof record.matiere==="string"){
+      var family=slug(record.matiere.trim());var explicit={bois:"Travail du bois",pierre:"Travail de la pierre",metal:"Travail du métal",cuir:"Travail du cuir",tissu:"Travail du tissu",os:"Travail de l’os",corne:"Travail de la corne",argile:"Travail de l’argile",resine:"Travail de la résine"}[family];if(explicit)return explicit;
+    }
+    return materialSkillsByCategory[category]||null;
+  }
+  function materialSkillChoices(craft,zone,n){
+    var counts=new Map();(zone.materials||[]).slice(0,n).forEach(function(id){var skill=materialSkill(typeof id==="string"?craft.catalogue[id]:null);if(skill)counts.set(skill,(counts.get(skill)||0)+1);});
+    var highest=Math.max(0,...counts.values());return Array.from(counts).filter(function(e){return e[1]===highest;}).map(function(e){return e[0];}).sort(function(a,b){return a.localeCompare(b,"fr");});
+  }
+  function resolveMaterialSkill(craft,zone,n){var choices=materialSkillChoices(craft,zone,n);zone.competenceMateriau=choices.length===1?choices[0]:choices.includes(zone.competenceMateriau)?zone.competenceMateriau:null;return choices;}
   function categoriesFor(mode){return modeCategories[mode]||[normalizedCategory(mode)];}
   function accepts(category,actual){return categoriesFor(category).includes(normalizedCategory(actual));}
   var metalPlateIds=new Set(["fer","acier","zinc","cuivre","plomb","laiton","etain","bronze","argent","or","palladium","electrum"].map(function(m){return "owd:plaques:"+m;}));
@@ -176,7 +198,7 @@
       z.allocations=target===current&&!z.materials.some(Boolean)?{}:Object.assign({},target.allocations);z.allocationUnit=target.allocationUnit;
       z.alternates=previous;
     });
-    Object.values(layer.bySlot).forEach(function(z){z.technique=technique;normalizeAllocations(craft,z,z.materials.length);});
+    Object.values(layer.bySlot).forEach(function(z){z.technique=technique;resolveMaterialSkill(craft,z,z.materials.length);normalizeAllocations(craft,z,z.materials.length);});
     layer.technique=technique;layer.materials=Object.values(layer.bySlot).flatMap(function(z){return z.materials;});return true;
   }
   var assemblyLabels={Fils:'Fil',Lacets:'Lacet',Clous:'Clous',Moules:'Moule',Matrices:'Matrice',Colles:'Colle',Anneaux:'Anneau',Garnitures:'Garniture'};
@@ -243,7 +265,7 @@
     var previousOrder=old.bySlot?Object.keys(old.bySlot):slots;
     var oldThread=source.components&&source.components.couture;
     slots.forEach(function(key){var n=craft.quantities[zoneOf(key)],prior=old.bySlot&&old.bySlot[key],arr=prior?prior.materials:(old.bySlot?[]:(old.materials||[]).slice(cursor,cursor+(oldQty[zoneOf(key)]||n)));cursor+=oldQty[zoneOf(key)]||n;
-      var z={jet:integer(prior&&Object.hasOwn(prior,"jet")?prior.jet:source.jet,1e7),materials:Array.from({length:n},function(_,i){return materialRecord(craft,(arr||[])[i],materialMode(layer.technique));}),qualities:Array.from({length:n},function(_,i){return qualityLevel(prior&&prior.qualities&&prior.qualities[i]);}),allocations:prior&&prior.allocations||{},allocationUnit:prior&&prior.allocationUnit,technique:layer.technique};
+      var z={jet:integer(prior&&Object.hasOwn(prior,"jet")?prior.jet:source.jet,1e7),jetMateriau:integer(prior&&prior.jetMateriau,1e7),competenceMateriau:prior&&prior.competenceMateriau||null,materials:Array.from({length:n},function(_,i){return materialRecord(craft,(arr||[])[i],materialMode(layer.technique));}),qualities:Array.from({length:n},function(_,i){return qualityLevel(prior&&prior.qualities&&prior.qualities[i]);}),allocations:prior&&prior.allocations||{},allocationUnit:prior&&prior.allocationUnit,technique:layer.technique};
       Object.defineProperty(z,"modifierContext",{value:{slot:key,category:category},enumerable:false});
       z.bonus=normalizeBonus(craft,prior&&prior.bonus);
       z.garnitures=Array.from({length:n},function(_,i){return materialRecord(craft,prior&&prior.garnitures&&prior.garnitures[i],"Garnitures");});
@@ -262,7 +284,7 @@
         var q=previous?prior.assemblyQualities&&prior.assemblyQualities[previousKey]&&prior.assemblyQualities[previousKey][0]:category==='Fils'&&source.threadQualities&&source.threadQualities[index];
         z.assembly[category]=[value];z.assemblyQualities[category]=[value?qualityLevel(q):0];
       });
-      normalizeAllocations(craft,z,n);layer.bySlot[key]=z;
+      resolveMaterialSkill(craft,z,n);normalizeAllocations(craft,z,n);layer.bySlot[key]=z;
     });layer.materials=slots.flatMap(function(key){return layer.bySlot[key].materials;});
     out.structure=layer;
     slots.filter(function(s){return category==="vetement"&&zoneOf(s)==="Pied";}).forEach(function(slot){
@@ -302,7 +324,7 @@
     var rang=items.length&&rankValues.every(Number.isInteger)?Math.max(...rankValues)+1:null;
     knownWeight=Math.round(knownWeight*1e6)/1e6;
     var duration=craftDuration(craft,slots,state.structure.technique);
-    return {items:items,used:used,structure:structure,rang:rang,rigidity:rigidityNames[rigidity],durationHours:duration.hours,durationBySlot:duration.bySlot,
+    return {items:items,used:used,structure:structure,rang:rang,rigidity:rigidityNames[rigidity],durationHours:duration.hours,durationBySlot:duration.bySlot,waitingHours:duration.waitingHours,waitingBySlot:duration.waitingBySlot,totalHours:duration.totalHours,
       knownWeight:knownWeight,weight:complete?knownWeight:null,complete:complete,missing:missing};
   }
   function zoneOf(slot) { return slot.replace(/[GD]$/, ""); }
@@ -352,7 +374,7 @@
     // disposent de deux figures si une paire est sélectionnée.
     l.pair=pair;l.mirror=side==="G"&&["manche","gant","gant_montant","jambiere","chaussure","cuissarde"].includes(type);if(l.mirror)l.points=l.points.map(function(p){return [l.w-p[0],p[1]];});return l;
   }
-  var api = {properties:properties,propertyAmount:propertyAmount,techniqueSlots:techniqueSlots,normalizeAllocations:normalizeAllocations,propertyCost:propertyCost,qualityLevel:qualityLevel,effectiveAffinity:effectiveAffinity,effectiveAffinities:effectiveAffinities,slotBudget:slotBudget,totalsProperties:totalsProperties,slotCounts:slotCounts,slotsFor:slotsFor,equipmentCasesFor:equipmentCasesFor,rowsForCategory:rowsForCategory,underwearGroups:underwearGroups,outerGroups:outerGroups,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,craftDuration:craftDuration,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeCustomSlots:normalizeCustomSlots,domainDefs:domainDefs,garmentGroupRows:garmentGroupRows,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,acceptsRecord:acceptsRecord,materialMode:materialMode,techniqueRules:techniqueRules,silhouette:silhouette,garmentGroups:garmentGroups};
+  var api = {properties:properties,propertyAmount:propertyAmount,techniqueSlots:techniqueSlots,normalizeAllocations:normalizeAllocations,propertyCost:propertyCost,qualityLevel:qualityLevel,effectiveAffinity:effectiveAffinity,effectiveAffinities:effectiveAffinities,slotBudget:slotBudget,totalsProperties:totalsProperties,slotCounts:slotCounts,slotsFor:slotsFor,equipmentCasesFor:equipmentCasesFor,rowsForCategory:rowsForCategory,underwearGroups:underwearGroups,outerGroups:outerGroups,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,slotWaiting:slotWaiting,craftDuration:craftDuration,materialSkill:materialSkill,materialSkillChoices:materialSkillChoices,resolveMaterialSkill:resolveMaterialSkill,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeCustomSlots:normalizeCustomSlots,domainDefs:domainDefs,garmentGroupRows:garmentGroupRows,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,acceptsRecord:acceptsRecord,materialMode:materialMode,techniqueRules:techniqueRules,silhouette:silhouette,garmentGroups:garmentGroups};
   if (typeof module === "object" && module.exports) module.exports=api;
   if (typeof document === "undefined") return;
   var scriptUrl=document.currentScript && document.currentScript.src;
@@ -387,7 +409,7 @@
   function fmt(n) { return Number(n).toLocaleString("fr-FR"); }
   function signedText(n){return (n>0?"+":n<0?"−":"")+fmt(Math.abs(n));}
   function propertyValue(prop,level){return signedText(propertyAmount(prop,level))+" "+prop.unit;}
-  function durationText(n){return n===null?"—":fmt(n)+" h";}
+  function durationText(n){return n===null?"—":fmt(n)+" HR";}
   function mass(n) { return n===null?"À définir":Number(n).toLocaleString("fr-FR",{maximumFractionDigits:6})+" kg"; }
   function mountCraft(panel,shop,craft,state,getSlots,onChange,inv,activateCraft,showShop) {
     var selectedId="",activeCategory=state.techniqueChosen&&state.craft?defaultCategory(craft,materialMode(state.craft.structure.technique)):"Tissus",dragState=null,slotGroups=[],propertyViews=[],toolViews=[],catalogueQuality=Object.create(null);
@@ -577,10 +599,16 @@
           toolSlot.addEventListener("dragleave",function(){toolSlot.classList.remove("oa-drop-over");});
           toolSlot.addEventListener("drop",function(ev){var r=dragState&&toolRecord(craft,dragState.id,layer.technique);if(!r||ev.dataTransfer.getData(dragMime)!==r.id)return;ev.preventDefault();ev.stopPropagation();z.tools[layer.technique]=r.id;stopDrag();drawTool();onChange();});
           toolViews.push({button:toolSlot,refresh:refreshTool});drawTool();
-          var time=add(fabrication,"div","oa-fabrication-field oa-time-field");add(time,"span","oa-fabrication-label","Temps");var dur=add(time,"strong","oa-zone-duration",durationText(slotDuration(craft,key,layer.technique)));dur.setAttribute("aria-label","Temps de fabrication : "+labels[key]+" — "+dur.textContent);
-          var roll=input(fabrication,"number","Jet",z.jet);roll.parentElement.classList.add("oa-roll-field","oa-fabrication-field");roll.parentElement.firstElementChild.classList.add("oa-fabrication-label");
-          roll.min="0";roll.step="1";roll.max="10000000";roll.setAttribute("aria-label","Jet de fabrication : "+labels[key]);
-          roll.addEventListener("change",function(){z.jet=integer(roll.value,1e7);roll.value=z.jet;refreshProperties();onChange();});
+          var time=add(fabrication,"div","oa-fabrication-field oa-time-field");add(time,"span","oa-fabrication-label","Temps");
+          var timeRows=add(time,"div","oa-fabrication-rows");
+          [[slotDuration(craft,key,layer.technique),"TRA","Travail"],[slotWaiting(craft,key,layer.technique),"ATT","Attente"]].forEach(function(entry){var line=add(timeRows,"div","oa-fabrication-line oa-duration-line");line.title=entry[2]+" : "+durationText(entry[0]);add(line,"strong","oa-zone-duration",durationText(entry[0]));add(line,"span","oa-fabrication-abbr",entry[1]);});
+          var jets=add(fabrication,"div","oa-fabrication-field oa-roll-field");add(jets,"span","oa-fabrication-label","Jets");var jetRows=add(jets,"div","oa-fabrication-rows");
+          function jetInput(field,abbr,label){var line=add(jetRows,"label","oa-fabrication-line oa-jet-line"),roll=add(line,"input");roll.type="number";roll.min="0";roll.step="1";roll.max="10000000";roll.value=z[field]||0;roll.dataset.jet=abbr.toLowerCase();roll.setAttribute("aria-label",label+" : "+labels[key]);line.title=label;add(line,"span","oa-fabrication-abbr",abbr);roll.addEventListener("change",function(){z[field]=integer(roll.value,1e7);roll.value=z[field];refreshProperties();onChange();});return roll;}
+          var techniqueRoll=jetInput("jet","TEC","Jet de technique — "+craft.techniques[layer.technique].label);
+          var materialRoll=jetInput("jetMateriau","MAT","Jet de matériau");
+          var skillBox=add(fabrication,"div","oa-material-skill");add(skillBox,"span","oa-material-skill-label","MAT");var skillBody=add(skillBox,"div","oa-material-skill-body");
+          function refreshMaterialSkill(){var choices=resolveMaterialSkill(craft,z,n),chosen=z.competenceMateriau;skillBody.replaceChildren();if(choices.length>1){var picker=add(skillBody,"select","oa-material-skill-select");picker.setAttribute("aria-label","Compétence de matériau : "+labels[key]);option(picker,"","Choisir la compétence");choices.forEach(function(skill){option(picker,skill,skill);});picker.value=chosen||"";picker.addEventListener("change",function(){z.competenceMateriau=picker.value||null;refreshMaterialSkill();onChange();});}else add(skillBody,"span","",chosen||"À déterminer");var description=chosen||"Compétence de matériau à déterminer";skillBox.title=description;materialRoll.title=description;materialRoll.setAttribute("aria-label","Jet de matériau — "+description+" : "+labels[key]);}
+          propertyViews.push(refreshMaterialSkill);refreshMaterialSkill();
           var materialArea;
           function refreshIllustration(){var ref=bodyReference(craft,key,state.craft.morphologie);materialArea.querySelectorAll(":scope > .oa-body-background").forEach(function(e){e.remove();});zone.querySelectorAll(":scope > .oa-illustration-credit").forEach(function(e){e.remove();});zone.classList.toggle("oa-zone-illustrated",!!ref);if(ref){var img=el("img","oa-body-background");img.src=new URL(ref.img,baseUrl).href;img.alt="";img.draggable=false;materialArea.prepend(img);illustrationCredit(zone,ref);}}
           morphologyPicker(title,key,refreshIllustration);materialArea=add(zone,"div","oa-zone-material-area");refreshIllustration();
@@ -624,9 +652,9 @@
   function mount(node,data,inv) {
     var state={name:"",domain:"",category:"",type:"",side:"",customSlots:[],techniqueChosen:false,craft:null};
     try{stored=JSON.parse(localStorage.getItem(storeKey));}catch(_){}
-    function meaningful(old){if(!old)return false;if(old.name)return true;var c=old.craft;if(!c)return false;var z=c.structure||{};return !!(c.jet||z.family&&z.family!=="textile"||z.technique&&z.technique!=="couture"||z.materials&&z.materials.some(Boolean)||c.threads&&c.threads.some(Boolean)||Object.values(z.bySlot||{}).some(function(v){return v.jet||(v.materials||[]).some(Boolean)||Object.values(v.assembly||{}).some(function(a){return a.some(Boolean);})||Object.values(v.tools||{}).some(Boolean)||Object.keys(v.allocations||{}).length;}));}
-    if(stored&&[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(stored.schema)){
-      if(stored.schema<17){try{var backupKey=storeKey+"-schema"+stored.schema+"-backup";if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(stored));}catch(_){} }
+    function meaningful(old){if(!old)return false;if(old.name)return true;var c=old.craft;if(!c)return false;var z=c.structure||{};return !!(c.jet||z.family&&z.family!=="textile"||z.technique&&z.technique!=="couture"||z.materials&&z.materials.some(Boolean)||c.threads&&c.threads.some(Boolean)||Object.values(z.bySlot||{}).some(function(v){return v.jet||v.jetMateriau||(v.materials||[]).some(Boolean)||Object.values(v.assembly||{}).some(function(a){return a.some(Boolean);})||Object.values(v.tools||{}).some(Boolean)||Object.keys(v.allocations||{}).length;}));}
+    if(stored&&[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].includes(stored.schema)){
+      if(stored.schema<18){try{var backupKey=storeKey+"-schema"+stored.schema+"-backup";if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,JSON.stringify(stored));}catch(_){} }
       if(stored.schema<16&&stored.craft&&stored.craft.structure){
         var by=stored.craft.structure.bySlot||{};
         if(stored.category==="survetement"){
@@ -653,7 +681,7 @@
     function types(){return inv.equipmentTypes(state.category)||{};}
     function slots(){if(state.type==="personnalise")return normalizeCustomSlots(state.customSlots,state.category);var spec=types()[state.type];return spec&&(!spec.side||state.side)?slotsFor(inv,state.type,state.side,state.category):[];}
     function typeLabel(){return state.type==="personnalise"?"Patron personnalisé":(types()[state.type]||{}).label||categoryLabel();}
-    function save(){try{localStorage.setItem(storeKey,JSON.stringify(Object.assign({schema:17},state)));}catch(_){} }
+    function save(){try{localStorage.setItem(storeKey,JSON.stringify(Object.assign({schema:18},state)));}catch(_){} }
     node.replaceChildren();node.classList.add("oa","perso-fiche");
     var sheet=add(node,"div","pc-sheet oa-sheet"),top=add(sheet,"div","oa-top");add(top,"h1","pc-top-title oa-title","Atelier");var tools=add(top,"div","oa-top-actions");
     var shopToggle=button(tools,"Afficher Boutique",function(){setShop(!shopOpen);},"oa-btn");shopToggle.setAttribute("aria-expanded","false");shopToggle.setAttribute("aria-controls","oa-shop-panel");
@@ -674,7 +702,7 @@
       var ct=craftTotals(data.craft,slots(),state.craft);
       var text=[state.name||typeLabel(),categoryLabel()+" : "+typeLabel(),"Rang : "+(ct.rang===null?"À définir":ct.rang)];var pt=totalsProperties(data.craft,slots(),state.craft);Object.entries(pt.values).forEach(function(e){var p=propertyMap[e[0]];text.push(p.label+" : "+propertyValue(p,e[1]));});
       Object.entries(morphologyOptions).forEach(function(entry){var spec=entry[1],choice=spec.choices.find(function(c){return c.id===state.craft.morphologie[spec.id];});if(choice)text.push(spec.label+" : "+choice.label);});
-      text.push("Durée de fabrication : "+durationText(ct.durationHours),"Rigidité : "+ct.rigidity,"Poids : "+(ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus (incomplet)"));
+      text.push("Travail : "+durationText(ct.durationHours),"Attente : "+durationText(ct.waitingHours),"Durée totale : "+durationText(ct.totalHours),"Rigidité : "+ct.rigidity,"Poids : "+(ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus (incomplet)"));
       ct.items.forEach(function(r){text.push((r.quantity===null?"?":r.quantity)+" × "+r.name+(r.qualite!==undefined?" (Q"+(r.qualite>0?"+":"")+r.qualite+")":""));});
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text.join("\n")).then(function(){copy.textContent="Copié";},function(){root.prompt("Copier le récapitulatif",text.join("\n"));});
       else root.prompt("Copier le récapitulatif",text.join("\n"));
@@ -683,7 +711,7 @@
       var ct=craftTotals(data.craft,slots(),state.craft);
       var payload={format:"owd-atelier-v6",nom:state.name,type:state.type,cote:state.side,categorie:state.category,typeObjet:state.category,sousType:state.type,equipCases:equipmentCasesFor(slots(),state.category),equipMode:"tous",
         emplacements:slots(),fabrication:state.craft,materiaux:ct.items,rang:ct.rang,rigidite:ct.rigidity,poids:ct.weight,poidsConnu:ct.knownWeight,
-        dureeFabricationHeures:ct.durationHours,dureeParEmplacementHeures:ct.durationBySlot,fabricationComplete:ct.complete,proprietes:totalsProperties(data.craft,slots(),state.craft).effectValues,niveauxProprietes:totalsProperties(data.craft,slots(),state.craft).values};
+        dureeFabricationHeures:ct.durationHours,dureeParEmplacementHeures:ct.durationBySlot,dureeAttenteHeures:ct.waitingHours,dureeAttenteParEmplacementHeures:ct.waitingBySlot,dureeTotaleHeures:ct.totalHours,fabricationComplete:ct.complete,proprietes:totalsProperties(data.craft,slots(),state.craft).effectValues,niveauxProprietes:totalsProperties(data.craft,slots(),state.craft).values};
       var u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       var a=el("a");a.href=u;a.download=state.category+"-owd.json";a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);
     });
@@ -692,7 +720,7 @@
       var ct=craftTotals(data.craft,slots(),state.craft);
       var pp=totalsProperties(data.craft,slots(),state.craft);state.craft.structure.materials=slots().flatMap(function(k){return state.craft.structure.bySlot[k].materials;});
       craftFigures.replaceChildren();
-      [["Rang",ct.rang===null?"À définir":fmt(ct.rang)],["Durée totale",durationText(ct.durationHours)],["Rigidité",ct.rigidity],["Structure",fmt(ct.structure)+" unités"],["Poids",ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus"]].forEach(function(v){
+      [["Rang",ct.rang===null?"À définir":fmt(ct.rang)],["Travail",durationText(ct.durationHours)],["Attente",durationText(ct.waitingHours)],["Durée totale",durationText(ct.totalHours)],["Rigidité",ct.rigidity],["Structure",fmt(ct.structure)+" unités"],["Poids",ct.complete?mass(ct.weight):mass(ct.knownWeight)+" connus"]].forEach(function(v){
         var r=add(craftFigures,"div","oa-craft-summary-row");add(r,"span","",v[0]);add(r,"strong","",v[1]);
       });
       if(!ct.complete)add(craftFigures,"small","oa-muted","Poids incomplet : masses ou quantités à renseigner.");

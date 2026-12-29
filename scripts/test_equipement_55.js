@@ -199,3 +199,28 @@ bonus=A.slotBudget(craft,torse,torse.materials.length);
 assert.equal(bonus.rows.protection_physique.effective,-160);assert.equal(bonus.rows.protection_physique.level,-2);assert.equal(bonus.earned,160);
 console.log('OK atelier : modificateurs globaux, anatomiques et de catégorie, six effets, sommes multi-emplacements, malus maximal et désavantages.');
 console.log('OK atelier : 56 propriétés, six nouveaux effets, 13 zones et 20 unités.');
+
+
+// Travail/attente et deux jets indépendants, avec conservation du budget ancien.
+const durationSpec={couture:[2,0],lacage:[2,0],tricotage:[6,0],feutrage:[4,24],tressage:[6,0],rivetage:[4,0],maillage:[6,0],sculpture:[12,0],forgeage:[12,0],coulage:[4,4],moulage:[4,24],collage:[2,24]};
+for(const [id,[work,wait]] of Object.entries(durationSpec)){
+  assert.equal(A.slotDuration(craft,'Torse',id),4*work,id);
+  assert.equal(A.slotWaiting(craft,'Torse',id),wait,id);
+  const d=A.craftDuration(craft,['Torse','BrasD','BrasG'],id);
+  assert.equal(d.hours,8*work,id);assert.equal(d.waitingHours,wait,id);assert.equal(d.totalHours,8*work+wait,id);
+}
+craft.catalogue={t:{id:'t',sousCategorieBoutique:'Tissus'},t2:{id:'t2',sousCategorieBoutique:'Tissus'},c:{id:'c',sousCategorieBoutique:'Peaux'},m:{id:'m',sousCategorieBoutique:'Plaques'},b:{id:'b',sousCategorieBoutique:'Blocs',matiere:'Bois'}};
+const draft=A.normalizeCraft(craft,['Torse'],null,'personnalise',false,'vetement');const zone=draft.structure.bySlot.Torse;
+zone.materials=['t','t2','t','c'];zone.bonus.couture.values.Structure=['c'];
+assert.deepEqual(A.resolveMaterialSkill(craft,zone,4),['Travail du tissu']);assert.equal(zone.competenceMateriau,'Travail du tissu');
+zone.materials=['t','t2','c','c'];zone.competenceMateriau=null;
+assert.deepEqual(A.resolveMaterialSkill(craft,zone,4).sort(),['Travail du cuir','Travail du tissu'].sort());assert.equal(zone.competenceMateriau,null);
+zone.competenceMateriau='Travail du cuir';A.resolveMaterialSkill(craft,zone,4);assert.equal(zone.competenceMateriau,'Travail du cuir');
+zone.materials=['t','t2','t','c'];A.resolveMaterialSkill(craft,zone,4);assert.equal(zone.competenceMateriau,'Travail du tissu');
+assert.equal(A.materialSkill(craft.catalogue.m),'Travail du métal');assert.equal(A.materialSkill(craft.catalogue.b),'Travail du bois');
+zone.jet=12;zone.jetMateriau=9;assert.equal(A.slotBudget(craft,zone,4).base,210);
+const reloaded=A.normalizeCraft(craft,['Torse'],JSON.parse(JSON.stringify(draft)),'personnalise',false,'vetement').structure.bySlot.Torse;
+assert.equal(reloaded.jet,12);assert.equal(reloaded.jetMateriau,9);assert.equal(reloaded.competenceMateriau,'Travail du tissu');assert.equal(A.slotBudget(craft,reloaded,4).base,210);
+delete zone.jetMateriau;const oldReload=A.normalizeCraft(craft,['Torse'],JSON.parse(JSON.stringify(draft)),'personnalise',false,'vetement').structure.bySlot.Torse;
+assert.equal(oldReload.jet,12);assert.equal(oldReload.jetMateriau,0);assert.equal(A.slotBudget(craft,oldReload,4).base,120);
+console.log('OK atelier : 12 durées, attente fixe parallèle, dominance de matière, égalité au choix, deux jets et migration.');

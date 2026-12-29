@@ -37,7 +37,7 @@ Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lace
 
 ## Propriétés
 
-- **Seul le jet de fabrication** fournit des points de base : points = valeur du jet ×10. Les unités de structure ne donnent plus de points génériques.
+- **Seuls les deux jets de fabrication** (technique et matériau) fournissent les points de base : points = (jet TEC + jet MAT) ×10. Les unités de structure ne donnent plus de points génériques.
 - Les affinités ne donnent aucun bonus de propriété automatique. Elles réduisent le coût marginal de chaque niveau choisi, avec un minimum de zéro point : un niveau N coûte au passage max(0, 100 × N − affinité cumulée).
 - La qualité va de −10 à +10 ; Q0 est la qualité standard. L'affinité effective d'une unité est **affinité naturelle × (10 + qualité)**. Le facteur 10 évite les décimales ; chaque niveau de qualité vaut 10 % de la valeur naturelle, sans capitalisation.
 - Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n'ajoutent pas encore de points ni d'affinités.
@@ -229,12 +229,39 @@ Uniquement pour les vêtements (pas les sous-vêtements), chaque pied couvert pe
 
 ### Durée de fabrication
 
-| Technique | Heures par unité |
-| --- | ---: |
-| Couture | 2 |
-| Laçage | 2 |
-| Tricotage | 6 |
+| Technique | Heures de travail par unité | Heures d’attente |
+| --- | ---: | ---: |
+| Couture | 2 | 0 |
+| Laçage | 2 | 0 |
+| Tricotage | 6 | 0 |
+| Feutrage | 4 | 24 |
+| Tressage | 6 | 0 |
+| Rivetage | 4 | 0 |
+| Maillage | 6 | 0 |
+| Sculpture | 12 | 0 |
+| Forgeage | 12 | 0 |
+| Coulage | 4 | 4 |
+| Moulage | 4 | 24 |
+| Collage | 2 | 24 |
 
-La durée d'un emplacement correspond au nombre d'unités de structure exigées pour cet emplacement, multiplié par le temps unitaire de la technique. Les composants secondaires et semelles ne rajoutent pas de temps à ce barème provisoire. Le temps total du vêtement est la somme des durées de ses emplacements, y compris si le patron n'est pas encore rempli. Les durées des neuf autres techniques ne sont pas définies. Les outils indiqués dans le tableau des techniques sont réutilisables et n'altèrent ni la durée, ni le poids du vêtement, ni ses propriétés. Les lieux spécialisés sont indiqués comme exigences de la technique ; aucune validation de disponibilité du lieu n'est encore définie.
+Le travail (TRA) d'un emplacement correspond au nombre d'unités de structure de base exigées, multiplié par le temps unitaire de la technique. L'attente (ATT) est fixe, non multipliée par les unités. Les pièces peuvent attendre simultanément : le récapitulatif additionne le travail des emplacements et retient l'attente maximale. Les composants secondaires, les cases supplémentaires, les garnitures et les semelles ne rajoutent pas de temps. Le moulage a une attente standard de 24 heures ; une cuisson de céramique distincte n'est pas encore définie. Les temps sont exprimés en HR dans l'atelier.
+
+### Jets de fabrication
+
+Chaque emplacement requiert deux jets distincts : **TEC** pour la compétence portant le nom de la technique et **MAT** pour la compétence de la matière dominante. Le budget initial de l'emplacement vaut **(TEC + MAT) × 10**. Le matériau dominant est déterminé par le nombre d'unités de structure de base relevant de chaque compétence de matière ; les cases supplémentaires de technique, les composants secondaires, les garnitures et les semelles ne sont pas prises en compte. En cas d'égalité, choisir l'une des compétences de matière ex æquo. Une référence peut préciser sa compétence de matière lorsqu'elle diffère de sa famille de boutique ; les familles encore sans articles utilisent un classement provisoire.
+
+| Famille de matériaux | Compétence de matière |
+| --- | --- |
+| Tissus, fils, fibres, lacets textiles | Travail du tissu |
+| Peaux | Travail du cuir |
+| Plaques métalliques, anneaux métalliques, lingots | Travail du métal |
+| Tiges végétales, blocs de bois | Travail du bois |
+| Blocs de pierre | Travail de la pierre |
+| Os | Travail de l’os |
+| Cornes | Travail de la corne |
+| Argiles | Travail de l’argile |
+| Résines | Travail de la résine |
+
+Les outils et lieux spécialisés sont réutilisables et n'altèrent ni la durée, ni le poids, ni les propriétés. La disponibilité du lieu n'est pas encore validée automatiquement.
 
 Les fils de base utilisés comme structure en tricotage conservent provisoirement leurs anciennes affinités naturelles, qui seront redéfinies ultérieurement. Les composants secondaires ne donnent pas de points ni d'affinités. Les autres textiles et les caractéristiques manquantes des peaux restent à définir.
