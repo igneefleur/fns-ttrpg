@@ -144,3 +144,12 @@
 
 /* La difficulté globale et la catégorie sont affichées ensemble, sans code couleur qui puisse les confondre. */
 #owd-rules-anatomy .owd-ra-card .owd-ra-modifier { color: #c9c1b4; font-size: .59rem; line-height: 1.4; }
+
+/* Deux familles de modificateurs, indépendantes et limitées à la comparaison. */
+#owd-rules-anatomy .owd-ra-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;flex:1 1 100%;min-width:0}
+#owd-rules-anatomy .owd-ra-toggle{display:flex;align-items:center;justify-content:space-between;gap:.28rem;min-width:0;min-height:1.75rem;padding:.32rem .5rem;box-sizing:border-box;border:1px solid var(--ra-line);border-radius:.28rem;background:#191714;color:#b6ad9e;font:inherit;font-size:.66rem;font-weight:650;line-height:1.15;text-align:left;cursor:pointer}
+#owd-rules-anatomy .owd-ra-toggle strong{color:inherit;font-size:.53rem;letter-spacing:.045em;font-weight:750;white-space:nowrap;flex-shrink:0}
+#owd-rules-anatomy .owd-ra-toggle[aria-pressed="true"]{border-color:var(--ra-gold);color:var(--ra-gold);background:#3a3123}
+#owd-rules-anatomy .owd-ra-toggle:hover{border-color:var(--ra-gold);color:#f7f1e7}
+#owd-rules-anatomy .owd-ra-toggle:focus-visible{outline:2px solid var(--ra-gold);outline-offset:3px}
+@media(max-width:600px){#owd-rules-anatomy .owd-ra-toggle{padding:.32rem .3rem;gap:.2rem;font-size:.62rem}#owd-rules-anatomy .owd-ra-toggle strong{font-size:.49rem}}

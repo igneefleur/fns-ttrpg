@@ -105,7 +105,9 @@
     const root=document.getElementById('owd-rules-anatomy');
     if(!root || root.dataset.ready==='true')return;
     const select=root.querySelector('select'),grid=root.querySelector('.owd-ra-grid'),legend=root.querySelector('.owd-ra-legend');
-    if(!select || !grid || !legend)return;
+    const toggles=Array.from(root.querySelectorAll('.owd-ra-toggle'));
+    if(!select || !grid || !legend || toggles.length!==2)return;
+    const active={anatomical:true,category:true};
     root.dataset.ready='true';
     const groups=new Map();
     data.properties.forEach((p,i)=>{
@@ -122,10 +124,12 @@
     });
     function render() {
       const property=data.properties[Number(select.value)];if(!property)return;
-      const explanation=root.querySelector('.owd-ra-explain');if(explanation)explanation.textContent=`Coût du niveau 1 : ${property.cost} pts · Emplacement + catégorie`;
+      const included=[active.anatomical?'Emplacement':null,active.category?'Catégorie':null].filter(Boolean);
+      const explanation=root.querySelector('.owd-ra-explain');if(explanation)explanation.textContent=`Coût du niveau 1 : ${property.cost} pts · ${included.length?included.join(' + '):'Aucun modificateur'}`;
       views.forEach((view,i)=>{
-        const category=property.cat[i];
-        const calc=key=>rules.profile(property.id,key,i);
+        const category=active.category?property.cat[i]:0;
+        // Display-only filter: keep the actual crafting profile untouched.
+        const calc=key=>{const profile=rules.profile(property.id,key,i);const anatomical=active.anatomical?profile.anatomical:0,total=anatomical+category;return {cost:profile.cost,anatomical,category,total,factor:Math.max(0,100+total)};};
         view.modifier.textContent=`Catégorie : ${signed(category)}`;
         view.modifier.dataset.value=category;
         view.values.forEach(({key,p,t,title})=>{
@@ -139,6 +143,10 @@
         view.svg.setAttribute('aria-label',`${layers[i]} — ${property.label} — ${Object.keys(slots).map(k=>`${slots[k].name} ${signed(calc(k).total)}`).join(', ')}`);
       });
     }
+    toggles.forEach(button=>{
+      const key=button.dataset.modifier;
+      button.addEventListener('click',()=>{active[key]=!active[key];button.setAttribute('aria-pressed',String(active[key]));button.querySelector('strong').textContent=active[key]?'ACTIF':'INACTIF';render();});
+    });
     select.addEventListener('change',render);render();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
