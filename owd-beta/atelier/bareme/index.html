@@ -711,6 +711,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#affinites-naturelles-des-fils-et-des-fibres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Affinités naturelles des fils et des fibres
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#affinites-naturelles-des-lingots" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -940,6 +951,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#affinites-naturelles-des-fils-et-des-fibres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Affinités naturelles des fils et des fibres
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#affinites-naturelles-des-lingots" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1062,7 +1084,7 @@
 <li>Le rang d'obtention d'une matière première repose sur sa rareté. Son minimum est 0.</li>
 <li>Le rang d'un objet fabriqué correspond au rang maximal de ses composants +1, indépendamment de leur quantité. Les alternatives de recyclage ne rehaussent pas le rang de la chaîne de production.</li>
 <li>Pour l'instant, le charbon est de rang 2 (bois de rang 1) et les débris métalliques ont le rang du lingot correspondant −1. Ces valeurs sont provisoires. Les rangs des articles dont l'origine reste indéfinie ne sont pas inventés.</li>
-<li>Chaque rang apporte <strong>2 points d'affinité naturelle</strong>. Cette règle est appliquée aux cinq étoffes de base et aux métaux transformés (lingots, plaques, anneaux et clous). Les autres matériaux restent provisoires. Les affinités naturelles sont positives ; les désavantages proviennent de l’allocation signée de points, pas du matériau.</li>
+<li>Chaque rang apporte <strong>2 points d'affinité naturelle</strong>. Cette règle est appliquée aux cinq chaînes textiles de base (fibres, fils, étoffes) et aux métaux transformés (lingots, plaques, anneaux et clous). Les autres matériaux restent provisoires. Les affinités naturelles sont positives ; les désavantages proviennent de l’allocation signée de points, pas du matériau.</li>
 <li>Le rang et la qualité sont indépendants. L'équipement fabriqué affiche son rang lorsque tous ses ingrédients ont un rang connu ; les semelles non définies, composants manquants ou matériaux non classés rendent ce rang indéterminé.</li>
 </ul>
 <table>
@@ -1216,7 +1238,7 @@
 <li><strong>Seuls les deux jets de fabrication</strong> (technique et matériau) fournissent les points de base : points = (jet TEC + jet MAT) ×10. Les unités de structure ne donnent plus de points génériques.</li>
 <li>Les affinités ne donnent aucun bonus de propriété automatique. Elles réduisent le coût marginal de chaque niveau choisi, avec un minimum de zéro point : un niveau N coûte au passage max(0, 100 × N − affinité cumulée).</li>
 <li>La qualité va de −10 à +10 ; Q0 est la qualité standard. L'affinité effective d'une unité est <strong>affinité naturelle × (10 + qualité)</strong>. Le facteur 10 évite les décimales ; chaque niveau de qualité vaut 10 % de la valeur naturelle, sans capitalisation.</li>
-<li>Les affinités effectives des unités de structure, y compris les unités supplémentaires remplies, s'additionnent, propriété par propriété et emplacement par emplacement. Les composants secondaires et garnitures n’ajoutent pas directement de points ni d’affinités. Exception : l’électrum reprend la première affinité naturelle d’une pierre précieuse de garniture liée (voir ci-dessous).</li>
+<li>Les affinités effectives de toutes les matières remplies s’additionnent, propriété par propriété et emplacement par emplacement : structures principales et supplémentaires, composants secondaires de la technique active, cases de technique et garnitures. Les outils réutilisables ne contribuent pas aux affinités. L’électrum peut en plus reprendre la première affinité naturelle d’une pierre précieuse liée (voir ci-dessous).</li>
 <li>Le barème négatif reste de <strong>100 points</strong> par niveau, sans affinité ni progression du coût. Une propriété conserve une seule allocation signée.</li>
 <li>Les points sont attribués ou retirés exclusivement par tranches de <strong>10</strong>. Avant de calculer le niveau, la somme des trois modificateurs (difficulté globale, emplacement et catégorie) détermine le facteur <strong>max(0, 100 + somme) / 100</strong> ; consulter les <a href="../../nouvelles-regles/">Nouvelles règles</a> pour les tableaux complets. La valeur absolue de l'allocation est multipliée par ce facteur, arrondie à l'inférieur, puis son signe est rétabli.</li>
 <li>Le niveau positif est le plus haut niveau dont le coût cumulé, réduit par les affinités, est inférieur ou égal aux points effectifs positifs. Les points attribués restent investis, même lorsque le facteur est nul. Le niveau négatif vaut l'arrondi inférieur des points effectifs négatifs divisés par 100. Seule leur valeur absolue effective, arrondie à l'inférieur par tranches de 10, est récupérée dans le budget. Un facteur nul ne donne ni effet ni points récupérés.</li>
@@ -1262,6 +1284,93 @@
 <td style="text-align: right;">5</td>
 <td>Résistance physique +1 ; Résistance feu +1 ; Défense chaud +2 ; Réduction perte PE +3 ; Gain PR +1 ; Poches +2</td>
 <td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="affinites-naturelles-des-fils-et-des-fibres">Affinités naturelles des fils et des fibres</h3>
+<p><strong>Fils</strong></p>
+<table>
+<thead>
+<tr>
+<th>Matériau</th>
+<th style="text-align: right;">Rang</th>
+<th>Affinités naturelles</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fil de chanvre</td>
+<td style="text-align: right;">2</td>
+<td>Résistance physique +1 ; Défense chaud +1 ; Défense froid +1 ; Poches +1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Fil de lin</td>
+<td style="text-align: right;">3</td>
+<td>Résistance physique +1 ; Résistance feu +1 ; Défense chaud +3 ; Poches +1</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Fil de laine</td>
+<td style="text-align: right;">3</td>
+<td>Résistance physique +1 ; Résistance froid +1 ; Défense froid +3 ; Poches +1</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Fil de coton</td>
+<td style="text-align: right;">4</td>
+<td>Résistance froid +1 ; Défense froid +2 ; Réduction perte PM +3 ; Gain PR +1 ; Poches +1</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Fil de soie</td>
+<td style="text-align: right;">4</td>
+<td>Résistance feu +1 ; Défense chaud +2 ; Réduction perte PE +3 ; Gain PR +1 ; Poches +1</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fibres</strong></p>
+<table>
+<thead>
+<tr>
+<th>Matériau</th>
+<th style="text-align: right;">Rang</th>
+<th>Affinités naturelles</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fibre de chanvre</td>
+<td style="text-align: right;">1</td>
+<td>Défense chaud +1 ; Défense froid +1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Fibre de lin</td>
+<td style="text-align: right;">2</td>
+<td>Résistance feu +1 ; Défense chaud +3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Fibre de laine</td>
+<td style="text-align: right;">2</td>
+<td>Résistance froid +1 ; Défense froid +3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Fibre de coton</td>
+<td style="text-align: right;">3</td>
+<td>Défense froid +2 ; Réduction perte PM +3 ; Gain PR +1</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Fibre de soie</td>
+<td style="text-align: right;">3</td>
+<td>Défense chaud +2 ; Réduction perte PE +3 ; Gain PR +1</td>
+<td style="text-align: right;">6</td>
 </tr>
 </tbody>
 </table>
@@ -1528,8 +1637,34 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Plaques, anneaux et clous :</strong> mêmes affinités que le lingot correspondant, avec +1 en protection physique et +1 en résistance physique, soit deux points de plus pour leur rang supplémentaire.</p>
-<p><strong>Électrum :</strong> 6 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite. Le bonus suit la qualité de la structure en électrum (Q0 = 60 points effectifs), pas celle de la garniture. Les structures supplémentaires de technique n’ont pas de garniture liée. Sans pierre précieuse, ces 6 points conditionnels ne s’appliquent pas.</p>
+<p><strong>Transformations des lingots :</strong> les autres affinités restent identiques. Chaque transformation ajoute deux points correspondant au rang supplémentaire.</p>
+<table>
+<thead>
+<tr>
+<th>Transformation</th>
+<th style="text-align: right;">Protection physique</th>
+<th style="text-align: right;">Résistance physique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plaque</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Anneaux</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+2</td>
+</tr>
+<tr>
+<td>Clous</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">+1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Électrum :</strong> 6 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite, mais ses propres affinités s’ajoutent normalement à celles de l’électrum. Le bonus suit la qualité de la structure en électrum (Q0 = 60 points effectifs), pas celle de la garniture. Les structures supplémentaires de technique n’ont pas de garniture liée. Sans pierre précieuse, ces 6 points conditionnels ne s’appliquent pas.</p>
 <p>Les minerais, débris et autres matériaux non révisés conservent provisoirement leurs anciennes valeurs. La rareté de référence des alliages est celle du métal le plus rare +1, plafonnée à 10. Les rangs de fabrication ne sont pas plafonnés à 10. L’électrum est fixé à rareté 10.</p>
 <h3 id="proprietes-disponibles">Propriétés disponibles</h3>
 <table>
@@ -2049,7 +2184,7 @@
 </tbody>
 </table>
 <p>Douze techniques, dont six nécessitent un composant secondaire, dix un outil et deux un lieu spécialisé. Les outils sont distincts des composants secondaires et réutilisables. Le forgeage utilise uniquement les plaques en métal (catégorie Plaques). Le crochet reste une variante du tricotage. Les deux emplacements de technique comprennent les composants secondaires requis et, selon la technique, des emplacements supplémentaires de structure, d’anneaux ou de garniture. Aucun bonus multiplicatif propre à une technique n’est appliqué.</p>
-<p>Les cases de chaque emplacement sont organisées en <strong>Structure</strong>, <strong>Technique</strong> et <strong>Garnitures</strong>. Au nombre de cases de structure de base s'ajoutent exactement deux cases de technique spécifiques. Chaque unité de structure de base donne une case de garniture. Les composants secondaires requis restent nécessaires ; les autres cases de technique et de garniture sont facultatives. Les matériaux de structure supplémentaires occupés ajoutent leur masse et leurs affinités ; les garnitures et autres composants ne transmettent pas d’affinités directement (sauf la copie conditionnelle de l’électrum). Aucun emplacement « Poche » n'existe.</p>
+<p>Les cases de chaque emplacement sont organisées en <strong>Structure</strong>, <strong>Technique</strong> et <strong>Garnitures</strong>. Au nombre de cases de structure de base s'ajoutent exactement deux cases de technique spécifiques. Chaque unité de structure de base donne une case de garniture. Les composants secondaires requis restent nécessaires ; les autres cases de technique et de garniture sont facultatives. Les matériaux de structure supplémentaires occupés ajoutent leur masse et leurs affinités ; les garnitures et autres composants occupés ajoutent eux aussi leurs affinités propres (ainsi que la copie conditionnelle de l’électrum, le cas échéant). Aucun emplacement « Poche » n'existe.</p>
 <p>Les douze techniques sont sélectionnables. Les outils nommés sont référencés dans la boutique ; leurs caractéristiques, leur fabrication et leurs visuels restent à définir lorsqu'ils ne sont pas encore validés. Les familles de structure et de composants secondaires sans article restent accessibles mais vides.</p>
 <p>Uniquement pour les vêtements (pas les sous-vêtements), chaque pied couvert peut recevoir une semelle facultative, ferme ou rigide, avec toutes les techniques. Sans semelle, un vêtement de pied peut rester souple. Le poids final comprend les matériaux, composants et semelles effectivement utilisés. La rigidité finale est celle de la structure ou de la semelle utilisée la plus rigide.</p>
 <h3 id="duree-de-fabrication">Durée de fabrication</h3>
@@ -2174,7 +2309,7 @@
 </tbody>
 </table>
 <p>Les outils et lieux spécialisés sont réutilisables et n'altèrent ni la durée, ni le poids, ni les propriétés. La disponibilité du lieu n'est pas encore validée automatiquement.</p>
-<p>Les fils de base utilisés comme structure en tricotage conservent provisoirement leurs anciennes affinités naturelles, qui seront redéfinies ultérieurement. Les composants secondaires ne donnent pas de points ni d'affinités. Les autres textiles et les caractéristiques manquantes des peaux restent à définir.</p>
+<p>Les fils et les fibres de base possèdent les affinités définies ci-dessus. Les composants secondaires ne donnent pas de points génériques, mais ajoutent leurs affinités naturelles. Les autres textiles et les caractéristiques manquantes des peaux restent à définir.</p>
 
 
 

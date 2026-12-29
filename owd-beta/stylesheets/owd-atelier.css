@@ -661,3 +661,17 @@ html.night .oa .oa-anatomical-row .oa-zone-material-area>.oa-body-background,htm
 
 .oa .oa-anatomical-row .oa-property-add .oa-property-new{width:100%;min-height:1.55rem;font-size:.67rem;padding:.17rem .3rem}
 .oa .oa-property-neutral .oa-property-value{color:var(--ink-3)}
+
+
+/* Affichage du budget et de la progression par niveau. */
+.oa .oa-points-meter{display:block;width:100%;min-width:0}
+.oa .oa-points-meter .oa-points-gauge{width:100%;min-width:0}
+.oa .oa-anatomical-row .oa-property-row{grid-template-columns:1.1rem minmax(0,1fr) 1.15rem 1.15rem minmax(2.6rem,auto);gap:.18rem;align-items:stretch}
+.oa .oa-anatomical-row .oa-property-row>button{align-self:center}
+.oa .oa-property-info{display:grid;grid-template-rows:auto .34rem;gap:.14rem;align-self:center;min-width:0}
+.oa .oa-property-progress{position:relative;display:block;width:100%;height:.34rem;background:var(--panel);border:1px solid var(--line);border-radius:3px;box-sizing:border-box;overflow:hidden}
+.oa .oa-property-progress>i{position:absolute;inset:0 auto 0 0;background:var(--or);transition:width .15s;border-radius:1px}
+.oa .oa-property-negative .oa-property-progress>i{background:var(--danger)}
+.oa .oa-property-result{display:grid;place-items:center;min-width:0;padding:.1rem .15rem;align-self:stretch;border:1px solid var(--line-2);background:var(--paper);border-radius:3px;box-sizing:border-box;text-align:center}
+.oa .oa-property-result .oa-property-value{font-size:.64rem;line-height:1.1;white-space:normal;overflow-wrap:anywhere;max-width:100%;font-variant-numeric:tabular-nums}
+@container oa-zone (max-width:9rem){.oa .oa-anatomical-row .oa-property-row{grid-template-columns:.9rem minmax(0,1fr) .95rem .95rem minmax(1.95rem,auto);gap:.08rem}.oa .oa-property-result{padding:.06rem}.oa .oa-property-result .oa-property-value{font-size:.59rem}}
