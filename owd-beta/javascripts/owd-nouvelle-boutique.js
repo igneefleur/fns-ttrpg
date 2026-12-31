@@ -19,12 +19,12 @@
     if(!data||!Array.isArray(data.equipements)||!data.fonds)throw Error("Catalogue invalide");
     const ids=new Set(),categories=new Map(),itemsById=new Map(data.equipements.map(item=>[item.id,item]));
     for(const item of data.equipements){if(!item.nom||!item.id||!item.categorieBoutique||!item.sousCategorieBoutique||ids.has(item.id))throw Error("Objet invalide");ids.add(item.id);if(!categories.has(item.categorieBoutique))categories.set(item.categorieBoutique,new Map());const group=categories.get(item.categorieBoutique);if(!group.has(item.sousCategorieBoutique))group.set(item.sousCategorieBoutique,[]);group.get(item.sousCategorieBoutique).push(item);}
-    let category=null,subcategory=null,selected=null,hideUndefined=false;
+    let category=null,subcategory=null,selected=null,showUndefined=false;
     const layout=el("div","nb-layout"),filters=el("aside","nb-panel nb-filters"),collection=el("section","nb-panel nb-collection"),detail=el("aside","nb-panel nb-detail");
     filters.setAttribute("aria-label","Filtres");collection.setAttribute("aria-label","Catalogue");detail.setAttribute("aria-label","Objet sélectionné");
     filters.append(el("h2","nb-heading","Filtres"));
     const filterBody=el("div","nb-panel-body nb-filter-body"),search=el("input","nb-search");search.type="search";search.placeholder="Rechercher…";search.setAttribute("aria-label","Rechercher un objet");
-    const hide=button("nb-toggle","Masquer les objets non définis");hide.setAttribute("aria-pressed","false");
+    const hide=button("nb-toggle","Afficher les objets non définis");hide.setAttribute("aria-pressed","false");
     const categoryList=el("nav","nb-filter-list");categoryList.setAttribute("aria-label","Catégories");
     filterBody.append(search,hide,categoryList);filters.append(filterBody);
     const title=el("h2","nb-heading","Tous les objets"),grid=el("ul","nb-gallery");collection.append(title,grid);
@@ -34,7 +34,7 @@
     function addFilter(label,cat,sub,cls,parent){const b=button("nb-filter "+cls,label);b.addEventListener("click",()=>{category=cat;subcategory=sub;refresh();});parent.append(b);filterButtons.push({b,cat,sub});return b;}
     addFilter("Tous",null,null,"nb-all",categoryList);
     for(const [cat,subs] of categories){const section=el("div","nb-filter-group");addFilter(cat,cat,null,"nb-filter-category",section);const children=el("div","nb-filter-children");for(const [sub]of subs)addFilter(sub,cat,sub,"nb-filter-subcategory",children);section.append(children);categoryList.append(section);}
-    function visible(item){return (!category||item.categorieBoutique===category)&&(!subcategory||item.sousCategorieBoutique===subcategory)&&(!hideUndefined||item.defini!==false)&&fold(item.nom).includes(fold(search.value.trim()));}
+    function visible(item){return (!category||item.categorieBoutique===category)&&(!subcategory||item.sousCategorieBoutique===subcategory)&&(showUndefined||item.defini===true)&&fold(item.nom).includes(fold(search.value.trim()));}
     function addInfo(dl,label,value,unit="") {if(value===null||value===undefined||value===""||(typeof value==="number"&&!Number.isFinite(value)))return;const row=el("div","nb-stat");row.append(el("dt","",label),el("dd","",(typeof value==="number"?fmt.format(value):String(value))+unit));dl.append(row);}
     function safeURL(x){try{const u=new URL(x);return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}}
     function drawDetail(){
@@ -44,7 +44,7 @@
       const src=selected.source||{},credit=src.auteur||src.jeu,destination=safeURL(src.page||src.url);
       if(credit&&destination){const a=el("a","nb-credit",credit);a.href=destination;a.target="_blank";a.rel="noopener noreferrer";a.title="Source de l’illustration";figure.append(a);}detailBody.append(figure);
       const dl=el("dl","nb-stats");
-      addInfo(dl,"Poids",selected.poids," kg");addInfo(dl,"Volume",selected.volume," L");addInfo(dl,"Taille",selected.taille);addInfo(dl,"Mains",selected.mains);addInfo(dl,"Rang",selected.rang);addInfo(dl,"Rareté",selected.rarete,selected.rarete==null?"":" / 10");addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);if(dl.childElementCount)detailBody.append(dl);
+      addInfo(dl,"Poids",selected.poids," kg");addInfo(dl,"Volume",selected.volume," L");addInfo(dl,"Taille",selected.taille);addInfo(dl,"Surface",selected.surface," m²");if(!selected.atelier)addInfo(dl,"Rigidité",selected.rigidite);addInfo(dl,"Mains",selected.mains);addInfo(dl,"Rang",selected.rang);addInfo(dl,"Rareté",selected.rarete,selected.rarete==null?"":" / 10");addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);if(dl.childElementCount)detailBody.append(dl);
       // Keep fabrication effects separate from physical characteristics and recipe ingredients.
       const affinityLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Réduction perte PE",perte_pm:"Réduction perte PM",resistance_physique:"Résistance physique",resistance_feu:"Résistance feu",resistance_froid:"Résistance froid",resistance_eclair:"Résistance éclair",resistance_decomposition:"Résistance décomposition",resistance_ethere:"Résistance éthéré",protection_physique:"Protection physique"};
       for(const [id,label] of Object.entries({protection:"Protection",resistance:"Résistance",puissance:"Puissance",amplification:"Amplification"}))for(const [e,n] of Object.entries({physique:"physique",feu:"feu",froid:"froid",eclair:"éclair",decomposition:"décomposition",ethere:"éthéré",brut:"brut"}))affinityLabels[id+"_"+e]=label+" "+n;
@@ -93,14 +93,14 @@
     function choose(item){selected=item;for(const [id,b]of tileButtons)b.setAttribute("aria-pressed",String(id===selected.id));drawDetail();if(window.matchMedia("(max-width: 720px)").matches)detail.scrollIntoView({block:"nearest",behavior:"instant"});}
     function refresh(){
       const items=data.equipements.filter(visible);title.textContent=subcategory||category||"Tous les objets";
-      hide.setAttribute("aria-pressed",String(hideUndefined));hide.textContent=hideUndefined?"Afficher les objets non définis":"Masquer les objets non définis";
+      hide.setAttribute("aria-pressed",String(showUndefined));
       for(const {b,cat,sub}of filterButtons)b.setAttribute("aria-pressed",String(category===cat&&subcategory===sub));
       if(selected&&!items.includes(selected))selected=null;
       tileButtons=new Map();const frag=document.createDocumentFragment();
       for(const item of items){const li=el("li","nb-item"),b=button("nb-item-button");li.dataset.id=item.id;b.setAttribute("aria-pressed",String(selected===item));b.append(portrait(item,data.fonds),el("span","nb-name",item.nom));b.addEventListener("click",()=>choose(item));tileButtons.set(item.id,b);li.append(b);frag.append(li);}
       grid.replaceChildren(frag);if(!items.length){const empty=el("li","nb-empty","Aucun objet");grid.append(empty);}drawDetail();
     }
-    search.addEventListener("input",refresh);hide.addEventListener("click",()=>{hideUndefined=!hideUndefined;refresh();});refresh();
+    search.addEventListener("input",refresh);hide.addEventListener("click",()=>{showUndefined=!showUndefined;refresh();});refresh();
   }
   async function init(){const mount=document.getElementById("owd-nouvelle-boutique");if(!mount||mount.dataset.nbMounted)return;mount.dataset.nbMounted="1";try{const r=await fetch(catalogueURL,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(data.equipements.some(i=>i.atelier)){try{const b=await fetch(new URL("atelier/bareme/",base),{cache:"no-cache"});if(!b.ok)throw Error("Barème inaccessible");const doc=new DOMParser().parseFromString(await b.text(),"text/html"),tables=Array.from(doc.querySelectorAll("table"),t=>Array.from(t.rows,r=>Array.from(r.cells,c=>c.textContent.trim()))),P=window.OwdPropositionsData,craft=P.makeCraft(tables,data);data.equipements=data.equipements.map(i=>P.refresh(i,craft));}catch(e){data.equipements=data.equipements.map(i=>i.atelier?{...i,recalculCompatible:false,recalculErreur:e.message}:i);}}if(mount.isConnected)render(mount,data);}catch(e){if(mount.isConnected){delete mount.dataset.nbMounted;mount.replaceChildren(el("p","nb-error","Impossible de charger la Nouvelle Boutique."));console.error("[Nouvelle Boutique]",e);}}}
   if(typeof document$!=="undefined")document$.subscribe(init);else if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
