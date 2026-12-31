@@ -98,7 +98,7 @@
     return xp + caracsXpDepense();
   }
   function xpDepense() { return pub("xpDepense", xpDepenseBrut(), {}); }
-  function xpRestant() { return state.xpTotal - xpDepense(); }
+  function xpRestant() { return xpTotalEffectif() - xpDepense(); }
   // Les points de rupture ENGAGÉS : ceux des Rangs Max et ceux que les
   // techniques ont demandés. Le compteur de l'en-tête et le bloc Rupture lisent
   // tous deux ces fonctions.

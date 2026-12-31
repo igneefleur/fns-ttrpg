@@ -43,3 +43,54 @@
     applyEdit(b, "bg");
     return b;
   }
+
+  function buildAge() {
+    var b=block("Âge",null,"age");
+    var dates=el("div","pc-age-dates");
+    function dateField(label,key) {
+      var field=el("input");field.type="text";field.placeholder="JJ/MM/AAAA";field.setAttribute("aria-label",label);field.title="Calendrier du Monde : 28 jours par mois, 12 mois par an";
+      field.addEventListener("change",function(){
+        var value=field.value.trim(),j=dateAgeJours(value);
+        if(value&&j===null){field.setCustomValidity("Date invalide : jour 1–28, mois 1–12, année positive.");field.reportValidity();return;}
+        field.setCustomValidity("");state[key]=dateAgeTexte(j);
+        if(key==="dateNaissance"&&state.dateNaissance&&!state.dateDebutCampagne&&typeof tempsWorld!=="undefined"&&tempsWorld)
+          state.dateDebutCampagne=dateAgeMonde(tempsWorld.dateDepart||window.OwdMondeData.dateDepart());
+        field.value=state[key];refresh();
+      });
+      field.addEventListener("input",function(){field.setCustomValidity("");});
+      hooks.push(function(){if(document.activeElement!==field)field.value=state[key]||"";});
+      dates.appendChild(fld(label,field));
+    }
+    dateField("Date de naissance","dateNaissance");dateField("Début de campagne","dateDebutCampagne");
+    b.appendChild(dates);
+    var info=el("div","pc-age-current"),age=el("strong","pc-age-value"),date=el("span","pc-block-note");
+    info.appendChild(age);info.appendChild(date);b.appendChild(info);
+    var line=el("div","pc-vital-tete"),val=el("span","pc-vital-val");
+    line.appendChild(el("span","pc-vital-nom","Longévité"));line.appendChild(val);b.appendChild(line);
+    var bar=el("span","pc-vital-jauge pc-eff-global-jauge"),fill=el("i");bar.appendChild(fill);b.appendChild(bar);
+    hooks.push(function(){
+      var a=ageRevolu(),max=longeviteMax(),reste=longeviteRestante(),cur=dateAgeCourante();
+      age.textContent=a===null?"Âge non renseigné":a+" ans";
+      date.textContent=cur===null?"":dateAgeTexte(cur);
+      val.textContent=(reste===null?"—":fmtP(reste))+" / "+fmtP(max);
+      fill.style.width=(reste===null?0:clamp(reste/max*100,0,100))+"%";
+      bar.title="Longévité restante / maximale";
+    });
+    return b;
+  }
+  function buildXpAge() {
+    var b=block("XP",null,"xp"),grid=el("div","pc-age-dates");
+    var base=el("input");base.type="text";base.readOnly=true;base.setAttribute("aria-label","XP de base");
+    var bonus=el("input");bonus.type="number";bonus.min="0";bonus.step="1";bonus.setAttribute("aria-label","XP supplémentaires");
+    bonus.addEventListener("input",function(){if(bonus.value!==""&&Number.isFinite(Number(bonus.value))){state.xpTotal=Math.max(0,Math.floor(Number(bonus.value)));refresh();}});
+    bonus.addEventListener("blur",function(){bonus.value=state.xpTotal;});
+    grid.appendChild(fld("Base (50 XP/an)",base));grid.appendChild(fld("XP supplémentaires",bonus));b.appendChild(grid);
+    var line=el("div","pc-vital-tete"),val=el("span","pc-vital-val");
+    line.appendChild(el("span","pc-vital-nom","XP dépensée"));line.appendChild(val);b.appendChild(line);
+    var bar=el("span","pc-vital-jauge"),fill=el("i");bar.appendChild(fill);b.appendChild(bar);
+    hooks.push(function(){
+      var total=xpTotalEffectif(),spent=xpDepense();base.value=fmtP(xpAnnuelBase());if(document.activeElement!==bonus)bonus.value=state.xpTotal;
+      val.textContent=fmtP(spent)+" / "+fmtP(total);fill.style.width=clamp(total?spent/total*100:spent?100:0,0,100)+"%";fill.classList.toggle("over",spent>total);
+    });
+    return b;
+  }

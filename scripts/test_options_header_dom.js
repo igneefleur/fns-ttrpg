@@ -18,6 +18,6 @@ all('.pc-tab').find(n=>n.textContent==='Options').click();assert.equal(q('[data-
 const art=all('.pc-modgroupe').find(n=>n.textContent==='Arts');assert.ok(art.nextElementSibling.textContent.includes('Milieu'));assert.ok(!art.nextElementSibling.textContent.includes('Pleine largeur'));
 const opt=q('[data-module="optcomps"]').textContent;assert.ok(!/\bDés\b|Offerts/.test(opt));
 const cap=q('[data-module="optcaps"]');assert.ok(cap.textContent.includes('200'));assert.ok(!cap.textContent.includes('180'));
-q('.pc-id-xp-total').value='1500';q('.pc-id-xp-total').dispatchEvent(new w.Event('input'));assert.equal(JSON.parse(w.localStorage.getItem('owd-perso')).xpTotal,1500);
+all('.pc-tab').find(n=>n.textContent==='Bio').click();const bonus=q('[aria-label="XP supplémentaires"]');bonus.value='1500';bonus.dispatchEvent(new w.Event('input'));assert.equal(JSON.parse(w.localStorage.getItem('owd-perso')).xpTotal,1500);
 assert.deepEqual(errors,[]);console.log('OK DOM réel : en-tête, création en édition, trait, accès rapides, anciens placements Art, options retirées, PV/PE finaux et XP éditable.');
 }finally{w.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

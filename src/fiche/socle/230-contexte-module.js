@@ -25,7 +25,7 @@
     reduction: "Réduction", degats: "Dégâts", portee: "Portée", seuil: "Seuil",
     vetement: "Vêtement", froid: "Froid", chaud: "Chaud", poids: "Poids",
     quantite: "Quantité", places: "Volume", description: "Description",
-    argent: "Bourse", xpTotal: "XP total", de: "Dé des jets"
+    argent: "Bourse", xpTotal: "XP supplémentaires", de: "Dé des jets"
   };
   function contexte(m, reg) {
     var id = m.id;

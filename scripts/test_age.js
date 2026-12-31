@@ -1,0 +1,50 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const M=require('../docs/javascripts/owd-attr-map.js'),C=require('../docs/javascripts/owd-sync.js').Compact;
+const data={creation:{points:250,min:0,max:50,pointsParAn:10,ageMax:25,xpParAn:50},maximumCarac:{parPrestige:100,decalage:1,illimite:10,totalParPrestige:600}};
+const state=M.blank(),ctx={state,D:()=>data,num:(n,d)=>n!==null&&n!==''&&Number.isFinite(Number(n))?Number(n):d,clamp:(n,a,b)=>Math.max(a,Math.min(b,n)),caracsOrdre:()=>Object.keys(state.caracs),pub:(_,v)=>v,window:{},aClef:(o,k)=>Object.hasOwn(o,k),effetBonus:()=>0,effDef:()=>({plafond:10,reserves:[]})};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('src/fiche/socle/080-calculs-capacites.js','utf8'),ctx);
+ctx.effBasePartieOriginal=ctx.effBasePartie;
+ctx.poidsPorte=()=>0;ctx.charge=()=>0;ctx.contenancePrise=()=>0;ctx.contenance=()=>0;
+ctx.capDef=()=>({});ctx.maxDe=()=>0;ctx.courantBrut=()=>0;
+assert.equal(ctx.ageRevolu(),null);assert.equal(ctx.creationPoints(),0);
+assert.equal(ctx.xpAnnuelBase(),0);
+assert.equal(ctx.dateAgeJours('29/01/400'),null);
+assert.equal(ctx.dateAgeJours('01/13/400'),null);
+assert.equal(ctx.dateAgeJours('01/01/1'),0);
+assert.equal(ctx.dateAgeTexte(ctx.dateAgeJours('3/2/412')),'03/02/412');
+state.dateNaissance='04/02/392';state.dateDebutCampagne='03/02/412';
+state.caracs.Vigueur=50;state.xpTotal=125;
+assert.equal(ctx.ageRevolu(),19);assert.equal(ctx.creationPoints(),190);assert.equal(ctx.xpTotalEffectif(),1075);
+assert.equal(ctx.prochainAnniversaireSecondes(),86400);
+state.horloge.heures=23;state.horloge.minutes=59;state.horloge.secondes=59;
+assert.equal(ctx.ageRevolu(),19);assert.equal(ctx.prochainAnniversaireSecondes(),1);
+state.horloge={jours:1,heures:0,minutes:0,secondes:0};
+assert.equal(ctx.ageRevolu(),20);assert.equal(ctx.creationPoints(),200);assert.equal(ctx.xpTotalEffectif(),1125);
+assert.equal(ctx.prochainAnniversaireSecondes(),336*86400);
+assert.equal(ctx.longeviteMax(),80);assert.equal(ctx.longeviteRestante(),60);
+const seuils=[31,36,42,47,53,58,64,69,75,80];
+state.dateNaissance='01/01/1';state.dateDebutCampagne='01/01/1';
+for(let age=0;age<=90;age++){
+ state.horloge={jours:336*age,heures:0,minutes:0,secondes:0};
+ assert.equal(ctx.ageRevolu(),age);
+ assert.equal(ctx.creationPoints(),Math.min(age,25)*10);
+ assert.equal(ctx.xpAnnuelBase(),50*age);
+ assert.equal(ctx.effBasePartie('age'),seuils.filter(s=>age>=s).length);
+}
+state.effAutre=3;state.horloge.jours=336*64;
+assert.equal(ctx.effondrementAuto(),10);
+state.effAutre=0;assert.equal(ctx.effondrementAuto(),7);
+state.effDesactive=true;assert.equal(ctx.effondrement(),0);state.effDesactive=false;
+for(const [v,max] of [[0,75],[25,77],[50,80],[100,85],[200,95],[300,105],[500,125],[1000,175]]){
+ state.prestige=10;state.caracs.Vigueur=Math.min(v,50);state.caracsXp.Vigueur=Math.max(0,v-50);
+ assert.equal(ctx.longeviteMax(),max);
+}
+const attrs=M.stateToAttrs(state,{});delete attrs.owd_state;
+const restored=M.attrsToState(attrs).state;
+assert.equal(restored.dateNaissance,state.dateNaissance);assert.equal(restored.dateDebutCampagne,state.dateDebutCampagne);assert.equal(restored.xpTotal,125);
+const compact=C.read(C.encode(state)).state;assert.equal(compact.dateNaissance,state.dateNaissance);assert.equal(compact.dateDebutCampagne,state.dateDebutCampagne);assert.equal(compact.xpTotal,125);
+state.dateNaissance='';state.dateDebutCampagne='';state.age='34 ans';
+assert.equal(ctx.ageRevolu(),34);assert.equal(ctx.creationPoints(),250);assert.equal(ctx.xpTotalEffectif(),1825);
+console.log('OK anniversaires du calendrier OWD, croissance, XP, huit Vigueurs, dix seuils, cumul, désactivation et sauvegardes.');

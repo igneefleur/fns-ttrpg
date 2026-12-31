@@ -9,7 +9,7 @@ from hooks.owd_creation import _caracs,_creation,_progression,_maximum_caracs,_c
 p=Path('docs/content/regles/base'); s=(p/'caracteristiques.md').read_text(encoding='utf8'); c=_caracs(s)
 print(json.dumps(dict(creation=_creation(s),progressionCarac=_progression(s),maximumCarac=_maximum_caracs(s),capacites=_capacites((p/'capacites-physiques.md').read_text(encoding='utf8'),c))))`],{encoding:'utf8'}));
 const state=M.blank(),ctx={state,window:{OwdInventoryData:require('../docs/javascripts/owd-inventaire-data.js')},D:()=>data,num:(n,d)=>n!==null&&n!==''&&Number.isFinite(Number(n))?Number(n):d,clamp:(n,a,b)=>Math.max(a,Math.min(b,n)),caracsOrdre:()=>Object.keys(state.caracs),pub:(_,v)=>v,aClef:(o,k)=>Object.hasOwn(o,k),capDef:k=>data.capacites.find(c=>c.cle===k)};ctx.effetBonus=k=>ctx.equipementsBonus().reduce((n,o)=>n+Number(o.stats&&o.stats[k]||0),0);ctx.pnum=x=>Math.max(0,Number(x)||0);ctx.invType=o=>o.typeObjet;ctx.MULT_BORNE=999;vm.createContext(ctx);vm.runInContext(fs.readFileSync('src/fiche/socle/080-calculs-capacites.js','utf8'),ctx);
-assert.equal(ctx.creationPoints(),200);assert.equal(data.creation.max,50);
+assert.equal(ctx.creationPoints(),0);state.age="20";assert.equal(ctx.creationPoints(),200);assert.equal(data.creation.max,50);
 Object.keys(state.caracs).forEach(c=>state.caracsXp[c]=50);
 for(const [k,v] of Object.entries({pv:100,pe:100,pi:100,pr:800,ps:1200,ph:400,expo:100,charge:50,pc:10,acces:10,memoire:10,contenance:40,pm:0}))assert.equal(ctx.capAuto(k),v,k);
 state.inv.objets=[{ref:"enhanced",typeObjet:"vetement",ou:"vTorse",equipCases:["vTorse"],equipMode:"tous",qte:1,stats:{charge:5,pcMax:2,memoire:3}}];assert.equal(ctx.charge(),55);assert.equal(ctx.pcMax(),12);assert.equal(ctx.memoireMax(),13);state.inv.objets=[];

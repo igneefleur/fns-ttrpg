@@ -77,7 +77,7 @@
     effVu = e;
   }
   var refreshEmpreintes=null;
-  var VUE_DEPENDANCES={notes:['notes'],notesOrganisees:['notesOrganisees'],recettes:['recettes'],bg:['background'],avantages:['avantages'],techniques:['techniques'],journal:[],modules:['modules','modActifs'],mods:['mods']};
+  var VUE_DEPENDANCES={notes:['notes'],notesOrganisees:['notesOrganisees'],recettes:['recettes'],bg:['background'],age:['age','dateNaissance','dateDebutCampagne','horloge','caracs','caracsXp','caracsLeviers'],avantages:['avantages'],techniques:['techniques'],journal:[],modules:['modules','modActifs'],mods:['mods']};
   function refresh(force) {
     if(typeof tempsSimulation!=="undefined"&&tempsSimulation)return;
     recupSynchroniseSuivi();
@@ -100,7 +100,7 @@
       if(all)return true;
       if(changes.every(function(k){return /^etat\.(pv|pe|pm)$/.test(k);}))return changes.some(function(k){return k==='etat.'+id;})||id==='optcaps';
       if(VUE_DEPENDANCES[id])return changes.some(function(k){return VUE_DEPENDANCES[id].indexOf(k)>=0;});
-      if(changes.every(function(k){return ['notes','background','portrait','name','age','sexe','genre'].indexOf(k)>=0;}))return false;
+      if(changes.every(function(k){return ['notes','background','portrait','name','sexe','genre'].indexOf(k)>=0;}))return false;
       return true;
     }
     var bilan = {};

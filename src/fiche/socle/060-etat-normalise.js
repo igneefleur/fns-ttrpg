@@ -132,6 +132,7 @@
     s.notes = normaliseNotes(s.notes);
     if (!s.de) s.de = DE_DEFAUT;
     s.xpTotal = Math.max(0, num(s.xpTotal, 0));
+    ["dateNaissance","dateDebutCampagne"].forEach(function(k){s[k]=dateAgeTexte(dateAgeJours(s[k]));});
     s.prestige = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(num(s.prestige, 0))));
     s.effort = String(s.effort == null ? "" : s.effort) || b.effort;
     s.qualiteSommeil = String(s.qualiteSommeil == null ? "" : s.qualiteSommeil) || b.qualiteSommeil;
@@ -152,7 +153,7 @@
       var coteExpo = num((s.etat || {}).expo, 0) < 0 ? "froid" : "chaud";
       s.effParties[coteExpo] = { effet: num(s.effParties.expo.effet, 0), mod: num(s.effParties.expo.mod, 0) };
     }
-    ["pr", "charge", "expo", "froid", "chaud", "ps", "contenance", "ph", "pi", "alcool", "autre", "total"].forEach(function (k) {
+    ["pr", "charge", "expo", "froid", "chaud", "ps", "contenance", "ph", "pi", "alcool", "age", "autre", "total"].forEach(function (k) {
       var d = s.effParties[k];
       if (!d || typeof d !== "object" || Array.isArray(d)) d = {};
       s.effParties[k] = { effet: clamp(num(d.effet, 0), -999, 999), mod: clamp(num(d.mod, 0), -999, 999) };
@@ -160,6 +161,7 @@
     });
     s.effDesactive = s.effDesactive === true;
     var pause = s.effPause;
+    if(pause&&pause.parties&&!pause.parties.age)pause.parties.age={base:0,apres:0,niveau:0,effet:0,mod:0};
     if (pause && typeof pause === "object" && !Array.isArray(pause) &&
         isFinite(pause.niveau) && pause.parties && EFF_PARTIES.every(function (cle) {
           var photo = pause.parties[cle];

@@ -19,11 +19,12 @@
 
       // ---- identité ----
       name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "Masculin", genre: "",
+      dateNaissance: "", dateDebutCampagne: "",
       background: "", notes: { format: 1, messages: [] },
 
       // ---- expérience ----
-      // Les règles ne donnent AUCUNE dotation de départ : le total part à zéro
-      // et se saisit dans l'en-tête. Le dépensé, lui, se CALCULE (rangs des
+      // xpTotal conserve le montant saisi manuellement (XP supplémentaires).
+      // La base annuelle est dérivée de l’âge. Le dépensé se CALCULE (rangs des
       // compétences + coût saisi des techniques + points de caractéristique
       // achetés) et ne se range jamais ici :
       // deux endroits pour dire la même chose finiraient par se contredire.

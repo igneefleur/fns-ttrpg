@@ -247,16 +247,19 @@ def _caracs(txt):
 
 
 def _creation(txt):
-    """« répartit 200 points entre les huit caractéristiques. Chacune reçoit de
+    """« répartit 250 points au maximum entre les huit caractéristiques. Chacune reçoit de
     0 à 50 points » : le budget de départ et les deux bornes d'une
     caractéristique à la création."""
-    corps = _section(txt, "La création", "création")
+    corps = _section(txt, "La croissance", "croissance")
     budget = int(_un(r"répartit (\d+) points", corps, "création : le budget").group(1))
     b = _un(r"reçoit de (\d+) à (\d+) points", corps, "création : les bornes")
     mini, maxi = int(b.group(1)), int(b.group(2))
     if mini > maxi:
         raise ErreurRegles(f"création : la borne basse ({mini}) dépasse la haute ({maxi})")
-    return {"points": budget, "min": mini, "max": maxi}
+    par_an = int(_un(r"(\d+) points de croissance par année de vie", corps, "croissance annuelle").group(1))
+    age_max = int(_un(r"jusqu’à (\d+) ans", corps, "âge maximal").group(1))
+    xp_an = int(_un(r"donne également (\d+) XP", corps, "XP annuelle").group(1))
+    return {"points": budget, "min": mini, "max": maxi, "pointsParAn": par_an, "ageMax": age_max, "xpParAn": xp_an}
 
 
 def _maximum_caracs(txt):
@@ -540,7 +543,10 @@ def _effondrement(txt, capacites):
                    "chargePas": -valeurs("Charge")[0], "contenancePas": -valeurs("Contenance")[0],
                    "alcoolMana": -alcool[0], "alcoolDifficulte": alcool[1],
                    "alcoolSecondes": int(_un(r"tranche complète de (\d+) heures retire", corps, "alcool : cadence").group(1)) * 3600}
-    return {"surchargeDepart": surcharge_depart, "surchargeTranche": surcharge, "tranche": tranche, "plafond": plafond,
+    age = _un(r"La longévité maximale vaut (\d+) \+ la Vigueur divisée par (\d+) \(arrondi inférieur\)", corps, "longévité maximale")
+    age_debut = int(_un(r"À partir de (\d+) ans, chaque tranche complète", corps, "début du vieillissement").group(1))
+    vieillissement = {"base": int(age.group(1)), "diviseur": int(age.group(2)), "ageDebut": age_debut}
+    return {"vieillissement": vieillissement, "surchargeDepart": surcharge_depart, "surchargeTranche": surcharge, "tranche": tranche, "plafond": plafond,
             "peParNiveau": pe, "pvParNiveau": pv, "reserves": reserves, "specifiques": specifiques}
 
 

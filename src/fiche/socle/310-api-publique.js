@@ -9,7 +9,7 @@
     var changes=Object.keys(state).concat(Object.keys(s).filter(function(k){return !Object.prototype.hasOwnProperty.call(state,k);})).filter(function(k){return JSON.stringify(s[k])!==JSON.stringify(state[k]);});
     if(!changes.length)return;
     var structural={notes:[],background:['bg'],avantages:['avantages'],comps:['comps','optcomps','attaque','defense'],compsDisposition:['comps','optcomps'],techniques:['techniques'],inv:['inv','attaque','defense','effets'],attaques:['attaque'],defenses:['defense'],combatOptions:['attaque','defense'],combatModifiers:['attaque','defense'],combatAffichage:['attaque','defense'],effetsActifs:['effets','recuperation'],effetsPermanents:['effets','recuperation'],caracs:['caracs'],caracsXp:['caracs'],caracsLeviers:['modcaracs'],capsLeviers:['optcaps'],compsLeviers:['optcomps','comps']};
-    var scalar=['name','portrait','age','sexe','genre','espece','taille','xpTotal','etat','effort','temperature','temperatureMonde','rayonsSoleil','qualiteSommeil','horloge','horlogeDigestion','horlogeExposition','horlogeAlcool','effAlcool','effAlcoolSecondes','effParties','effAutre','effDesactive','effPause','allure','allureCran','desTailles','desUtilises'];
+    var scalar=['name','portrait','age','dateNaissance','dateDebutCampagne','sexe','genre','espece','taille','xpTotal','etat','effort','temperature','temperatureMonde','rayonsSoleil','qualiteSommeil','horloge','horlogeDigestion','horlogeExposition','horlogeAlcool','effAlcool','effAlcoolSecondes','effParties','effAutre','effDesactive','effPause','allure','allureCran','desTailles','desUtilises'];
     var oldData=state.modData||{},newData=s.modData||{};
     var modulesDonnees = ["recuperation", "comps", "optcomps", "attaque"];
     var modulesDonneesChanges = Object.keys(Object.assign({}, oldData, newData)).filter(function (k) {
@@ -159,7 +159,7 @@
       expoMax: expoMax, effondrement: effondrement, effBasePartie: effBasePartie, effApresEffets: effApresEffets, effPartie: effPartie, effNiveauDe: effNiveauDe,
       poidsPorte: poidsPorte, accesPris: accesPris, contenancePrise: contenancePrise,
       desAction: desAction, ruptureMax: ruptureMax, ruptureDepense: ruptureDepense,
-      xpDepense: xpDepense, courant: courant, maxDe: maxDe, autoDe: autoDe,
+      xpDepense: xpDepense, xpAnnuelBase:xpAnnuelBase, xpTotalEffectif:xpTotalEffectif, ageRevolu:ageRevolu, longeviteMax:longeviteMax, longeviteRestante:longeviteRestante, courant: courant, maxDe: maxDe, autoDe: autoDe,
       confort: confort, defenseTotaux:defenseTotaux, defenseValeurs:defenseValeurs,
       effetBonus:effetBonus, effetAlerte:effetAlerte,
       avancerSecondes:function(n){var t=avancerSecondes(n);refresh();return t;},

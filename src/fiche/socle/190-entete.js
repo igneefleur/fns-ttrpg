@@ -208,8 +208,10 @@
     taille.addEventListener("change", function () { state.taille = taille.value; refresh(); });
     hooks.push(function () { if (document.activeElement !== taille) taille.value = state.taille; });
     idBox.appendChild(fld("Taille", taille, "c2"));
-    idBox.appendChild(fld("Âge", textInput(function () { return state.age; },
-      function (v) { state.age = v; }), "c2"));
+    var ageIn=textInput(ageAffiche,function(v){if(dateAgeJours(state.dateNaissance)===null||dateAgeJours(state.dateDebutCampagne)===null)state.age=v;});
+    ageIn.title="Âge calculé dans Bio";
+    hooks.push(function(){ageIn.readOnly=dateAgeJours(state.dateNaissance)!==null&&dateAgeJours(state.dateDebutCampagne)!==null;});
+    idBox.appendChild(fld("Âge",ageIn,"c2"));
     var sexe = el("select", "pc-select pc-sexe"); sexe.setAttribute("aria-label", "Sexe");
     SEXES_PERSONNAGE.forEach(function (v) {
       var op = el("option", null, v); op.value = v; op.selected = state.sexe === v; sexe.appendChild(op);
@@ -267,15 +269,6 @@
       });
       return m;
     }
-    var xpIn = el("input");
-    xpIn.className="pc-id-xp-total";xpIn.setAttribute("aria-label","XP total");xpIn.title="XP total";
-    xpIn.type = "number"; xpIn.min = 0; xpIn.step = 25;
-    xpIn.value = state.xpTotal;
-    xpIn.addEventListener("input", function () {
-      var v = parseInt(xpIn.value, 10);
-      if (isFinite(v)) { state.xpTotal = Math.max(0, v); refresh(); }
-    });
-    hooks.push(function () { if (document.activeElement !== xpIn) xpIn.value = state.xpTotal; });
     var prestigeInput=el('input','pc-id-prestige-input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
     prestigeInput.addEventListener('input',function(){var n=Number(prestigeInput.value);if(prestigeInput.value!==''&&Number.isSafeInteger(n)&&n>=0){state.prestige=n;refresh();}});
     prestigeInput.addEventListener('blur',function(){prestigeInput.value=prestige();});
@@ -287,7 +280,7 @@
     prestigeMeter.appendChild(el('span',null,'Prestige'));prestigeMeter.appendChild(prestigeInput);
     mrow.appendChild(prestigeMeter);
     mrow.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
-    mrow.appendChild(meter("XP dépensée",xpDepense,function(){return state.xpTotal;},"Expérience dépensée / totale",xpIn));
+    mrow.appendChild(meter("XP dépensée",xpDepense,xpTotalEffectif,"Expérience dépensée / totale"));
     var mrow2=el("div","pc-id-meters pc-id-portage");
     mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));
     mrow2.appendChild(meter("Accès rapides",accesPris,accesRapides,"Accès rapides utilisés / maximum"));
@@ -308,17 +301,17 @@
       warns.innerHTML = "";
       function dire(t) { warns.appendChild(el("div", "pc-warn", t)); }
       if (xpRestant() < 0)
-        dire("XP dépensé au-delà du total (" + fmtP(xpDepense()) + " / " + fmtP(state.xpTotal) + ").");
+        dire("XP dépensé au-delà du total (" + fmtP(xpDepense()) + " / " + fmtP(xpTotalEffectif()) + ").");
       if (creation()) {
         if (creationDepense() > creationPoints())
-          dire("Points de création répartis au-delà du compte (" + fmtP(creationDepense()) +
+          dire("Points de croissance répartis au-delà du compte (" + fmtP(creationDepense()) +
                " / " + fmtP(creationPoints()) + ").");
         var hors = caracsOrdre().filter(function (c) {
           var v = caracBase(c);
           return v < num(creation().min, 0) || v > num(creation().max, 9999);
         });
         if (hors.length)
-          dire("Création hors des bornes : " + hors.map(function (c) {
+          dire("Croissance hors des bornes : " + hors.map(function (c) {
             return libCarac(c) + " " + fmtP(caracBase(c));
           }).join(", ") + ".");
       }

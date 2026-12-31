@@ -37,10 +37,10 @@
     var grille = el("div", "pc-eff-grille"), vues = [];
     [["pr", "Repos"], ["charge", "Charge"], ["froid", "Froid"], ["chaud", "Chaud"],
      ["ps", "Satiété"], ["contenance", "Contenance"], ["ph", "Hydratation"], ["alcool", "Alcool"],
-     ["pi", "Innocence"], ["autre", "Autre"]].forEach(function (d) {
+     ["pi", "Innocence"], ["age", "Vieillissement"], ["autre", "Autre"]].forEach(function (d) {
       var cle = d[0], nom = d[1];
       var normal = { pr: "PR", pi: "PI", ps: "PS", ph: "PH" }[cle] || nom;
-      var compact = { charge: "CHG", contenance: "CTN", alcool: "ALC", froid: "FRD", chaud: "CHD", autre: "AUT" }[cle] || normal;
+      var compact = { charge: "CHG", contenance: "CTN", alcool: "ALC", froid: "FRD", chaud: "CHD", age:"VIE", autre: "AUT" }[cle] || normal;
       var carte = el("div", "pc-eff-partie t-" + cle); carte.dataset.effPartie = cle;
       var tete = el("div", "pc-eff-tete");
       var titre = el("span", "k"); titre.dataset.effNom = cle; titre.title = nom; titre.setAttribute("aria-label", nom);

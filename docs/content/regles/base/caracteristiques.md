@@ -40,9 +40,9 @@ La Chance donne une réserve que le personnage dépense pour infléchir un résu
 
 <div class="keep" markdown>
 
-### La création {#la-creation}
+### La croissance {#la-creation}
 
-À la création, le joueur répartit 200 points entre les huit caractéristiques. Chacune reçoit de 0 à 50 points. Sur une nouvelle fiche, les huit caractéristiques commencent à 0 avant la répartition.
+Le joueur répartit 250 points au maximum entre les huit caractéristiques, à raison de 10 points de croissance par année de vie jusqu’à 25 ans. Chacune reçoit de 0 à 50 points. Sur une nouvelle fiche, les huit caractéristiques commencent à 0 avant la répartition. Chaque année de vie donne également 50 XP, auxquels s’ajoutent les XP de campagne.
 
 </div>
 
@@ -61,13 +61,13 @@ La table ci-dessous donne le prix d'un point selon la valeur atteinte.
 | 101 à 150 | 7 XP |
 | 151 à 200 | 8 XP |
 
-Au-delà de 200, le prix d'un point augmente de 1 XP à chaque tranche de 50. La valeur atteinte inclut les points de création et les points acquis, mais pas les bonus d’avantage. Seuls les points acquis coûtent de l’XP.
+Au-delà de 200, le prix d'un point augmente de 1 XP à chaque tranche de 50. La valeur atteinte inclut les points de croissance et les points acquis, mais pas les bonus d’avantage. Seuls les points acquis coûtent de l’XP.
 
 </div>
 
 <div class="memo" markdown>
 
-Exemple. Un personnage mène sa Force de 48 à 52. Les points qui la portent à 49 et à 50 coûtent 5 XP chacun, ceux qui la portent à 51 et à 52 coûtent 6 XP chacun : 22 XP en tout. Avec 50 points de création et aucun point acquis, le premier point acheté porte la caractéristique à 51 et coûte donc 6 XP.
+Exemple. Un personnage mène sa Force de 48 à 52. Les points qui la portent à 49 et à 50 coûtent 5 XP chacun, ceux qui la portent à 51 et à 52 coûtent 6 XP chacun : 22 XP en tout. Avec 50 points de croissance et aucun point acquis, le premier point acheté porte la caractéristique à 51 et coûte donc 6 XP.
 
 </div>
 
@@ -89,7 +89,7 @@ Le maximum d'une caractéristique vaut 100 × (prestige + 1) jusqu'au prestige 9
 | 9 | 1 000 |
 | 10 et plus | Sans limite |
 
-Le plafond individuel porte sur la somme des points de création et de la valeur acquise. Le plafond total des huit caractéristiques vaut 600 × (prestige + 1) à tous les prestiges, sans exception. À partir du prestige 10, seul le plafond individuel disparaît. Les points de création et les points acquis par XP comptent dans le plafond total, sans les bonus d’avantage. Un investissement qui dépasserait l'un de ces plafonds est refusé.
+Le plafond individuel porte sur la somme des points de croissance et de la valeur acquise. Le plafond total des huit caractéristiques vaut 600 × (prestige + 1) à tous les prestiges, sans exception. À partir du prestige 10, seul le plafond individuel disparaît. Les points de croissance et les points acquis par XP comptent dans le plafond total, sans les bonus d’avantage. Un investissement qui dépasserait l'un de ces plafonds est refusé.
 
 ### Bonus d'avantage {#bonus-d-avantage}
 

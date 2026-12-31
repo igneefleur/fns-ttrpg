@@ -46,11 +46,12 @@
     enregistrementEtat=json;
     var out={},caps=card.capacites,caracs=card.caracs;
     function set(id,parts){out[id]=JSON.stringify(parts);}
-    var own={caracs:['caracs','caracsXp','xpTotal','prestige'],effort:['effort','qualiteSommeil','rayonsSoleil','horloge'],exposition:['temperature','temperatureMonde','horlogeExposition'],mouvement:['allure','allureCran'],effondrement:['effParties','effAutre','effAlcool','effAlcoolSecondes','horlogeAlcool','effDesactive','effPause'],desaction:['desTailles','desUtilises'],attaque:['attaques'],defense:['defenses'],comps:['comps','compsDisposition'],effets:['effetsActifs','effetsPermanents'],techniques:['techniques'],recettes:['recettes'],notesOrganisees:['notesOrganisees'],avantages:['avantages'],notes:['notes'],jets:['de'],modcaracs:['caracsLeviers'],optcaps:['capsLeviers'],optcomps:['compsLeviers'],modules:['modules','modActifs'],mods:['mods'],bg:['background'],inv:['inv']};
+    var own={caracs:['caracs','caracsXp','xpTotal','prestige'],effort:['effort','qualiteSommeil','rayonsSoleil','horloge'],exposition:['temperature','temperatureMonde','horlogeExposition'],mouvement:['allure','allureCran'],effondrement:['effParties','effAutre','effAlcool','effAlcoolSecondes','horlogeAlcool','effDesactive','effPause'],desaction:['desTailles','desUtilises'],attaque:['attaques'],defense:['defenses'],comps:['comps','compsDisposition'],effets:['effetsActifs','effetsPermanents'],techniques:['techniques'],recettes:['recettes'],notesOrganisees:['notesOrganisees'],avantages:['avantages'],notes:['notes'],jets:['de'],modcaracs:['caracsLeviers'],optcaps:['capsLeviers'],optcomps:['compsLeviers'],modules:['modules','modActifs'],mods:['mods'],age:['age','dateNaissance','dateDebutCampagne','horloge'],xp:['xpTotal','age','dateNaissance','dateDebutCampagne','horloge'],bg:['background'],inv:['inv']};
     Object.keys(own).forEach(function(id){set(id,own[id].map(function(k){return state[k];}));});
     Object.keys(state.modData||{}).forEach(function(id){set(id,[out[id],state.modData[id]]);});
     function add(id,value){set(id,[out[id],value]);}
-    add('caracs',[caracs,caps.xpDepense]);
+    add('caracs',[caracs,caps.xpDepense,creationPoints(),xpTotalEffectif()]);
+    add('age',[ageRevolu(),longeviteMax(),longeviteRestante()]);add('xp',[xpAnnuelBase(),xpTotalEffectif(),xpDepense()]);
     function taux(k){return [effetConsommation(k),effetGain(k)];}
     ['pv','pe','pm','pi','pc','contenance','rupture'].forEach(function(k){add(k,[caps[k],caps[k+'Max'],reserveAvecTaux(k)?taux(k):null]);});
     add('survie',['pr','ps','ph'].map(function(k){return [caps[k],caps[k+'Max'],taux(k)];}));
@@ -59,7 +60,7 @@
     add('contenance',[caps.contenancePrise,state.horlogeDigestion,
       (state.effetsActifs||[]).filter(function(e){return e.categorie==='digestive';}),
       recupAjoutsModule(false).filter(function(r){return r.categorie==='digestive';})]);
-    var causes=['pr','ps','ph','pi','charge','contenance','chaud','froid','alcool','autre'].map(function(k){return [k,effPartie(k)];});
+    var causes=['pr','ps','ph','pi','charge','contenance','chaud','froid','alcool','age','autre'].map(function(k){return [k,effPartie(k)];});
     add('effondrement',[caps.effondrement,causes,effSpecifiques(),tauxMaximumEffondrement('pv'),tauxMaximumEffondrement('pe')]);
     add('mouvement',[effetBonus('pas'),effetBonus('vitesse'),effSpecifiques().pas]);
     add('recuperation',recupListeModule().map(function(x){return [x,recupEtatVueModule(x)];}));

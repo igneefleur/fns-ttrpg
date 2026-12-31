@@ -44,6 +44,8 @@
     // La prose, dans son propre onglet : ce qui se lit ne se met pas devant ce
     // qui se joue, et ces deux zones sont les seules de la fiche qu'on ne
     // consulte pas en combat. « bg » porte le nom de son champ d'état.
+    { id: "age",          titre: "ÂGE",             onglet: "bio", colonne: "gauche", build: buildAge },
+    { id: "xp",           titre: "XP",              onglet: "bio", colonne: "gauche", build: buildXpAge },
     { id: "bg",           titre: "BIO",              onglet: "bio", colonne: "gauche", build: buildBio },
     { id: "avantages",    titre: "AVANTAGES",        onglet: "bio", colonne: "gauche", build: buildAvantages },
     { id: "notes",        titre: "JOURNAL",          onglet: "bio", colonne: "droite", build: buildNotes },

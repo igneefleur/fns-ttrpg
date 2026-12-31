@@ -7,7 +7,7 @@
     var libelles = el("div", "pc-carac-legendes");
     var titreVal=el("span",null,"VAL"),titreMod=el("span",null,"MOD");
     libelles.appendChild(titreVal);libelles.appendChild(titreMod);
-    function titres(){var edit=isEdit("caracs");titreVal.textContent=edit?"CRÉATION":"VAL";titreMod.textContent=edit?"XP":"MOD";}
+    function titres(){var edit=isEdit("caracs");titreVal.textContent=edit?"CROISSANCE":"VAL";titreMod.textContent=edit?"XP":"MOD";}
     hooks.push(titres);b.querySelector(".pc-gear").addEventListener("click",titres);
     tete.appendChild(libelles);
     b.appendChild(tete);
@@ -23,7 +23,7 @@
 
       var duo = el("div", "pc-segs pc-carac-segs");
 
-      // Les mêmes deux cases passent de VAL/MOD à CRÉATION/XP, sans sous-ligne.
+      // Les mêmes deux cases passent de VAL/MOD à CROISSANCE/XP, sans sous-ligne.
       var cVal = el("span", "c pc-info");
       var val = el("span", "pc-carac-val", "");
       val.title = "Valeur";
@@ -31,7 +31,7 @@
       var creationInput = el("input", "pc-edit-only pc-edit-field pc-carac-input");
       creationInput.type = "number";
       creationInput.step = "1";
-      creationInput.title = "Création";
+      creationInput.title = "Croissance";
       creationInput.addEventListener("input", function () {
         if(!isEdit("caracs"))return;
         var v = parseInt(creationInput.value, 10);
@@ -43,10 +43,10 @@
           v = clamp(v, num(cr.min, 0), num(cr.max, 9999));
           if (v > avant) {
             var baseAvant=caracBase(name),totalAvant=creationDepense();
-            // Si des leviers modifient la création effective, contrôler cette valeur,
+            // Si des leviers modifient la croissance effective, contrôler cette valeur,
             // plutôt que le nombre brut saisi. Une réduction reste toujours possible.
             if(caracBase(name,v)>baseAvant&&totalAvant-baseAvant+caracBase(name,v)>creationPoints()){
-              creationInput.value=avant;flash("Points de création épuisés.");return;
+              creationInput.value=avant;flash("Points de croissance épuisés.");return;
             }
           }
         }
@@ -100,7 +100,7 @@
         val.textContent = String(total);
         mod.textContent = (bonus > 0 ? "+" : "") + String(bonus);
         val.classList.toggle("adj", regle);
-        val.title='Création '+fmtP(caracBase(name))+' · Valeur '+fmtP(caracValeur(name))+' · Maximum '+(caracMaximum(name)===Infinity?'∞':fmtP(caracMaximum(name)))+' · Avantage '+sign(caracAvantage(name));
+        val.title='Croissance '+fmtP(caracBase(name))+' · Valeur '+fmtP(caracValeur(name))+' · Maximum '+(caracMaximum(name)===Infinity?'∞':fmtP(caracMaximum(name)))+' · Avantage '+sign(caracAvantage(name));
         mod.title = "Modificateur — floor(" + total + " / 5) = " + bonus;
         if (document.activeElement !== creationInput) creationInput.value = caracCreationAuto(name);
         if (document.activeElement !== xpInput) xpInput.value = caracAchat(name);
@@ -110,7 +110,7 @@
     if (creation()) {
       var budget=el("div","pc-creation-budget pc-edit-only");
       var ligne=el("div","pc-vital-tete");
-      ligne.appendChild(el("span","pc-vital-nom","Création"));
+      ligne.appendChild(el("span","pc-vital-nom","Croissance"));
       var valeur=el("span","pc-vital-val");ligne.appendChild(valeur);budget.appendChild(ligne);
       var jauge=el("span","pc-vital-jauge"),plein=el("i");jauge.appendChild(plein);budget.appendChild(jauge);b.appendChild(budget);
       hooks.push(function(){

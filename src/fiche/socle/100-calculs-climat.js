@@ -384,6 +384,8 @@
   function prochainStopTemps(reste,debits) {
     var pas=reste;
     function stop(n){if(n>1e-8 && n<pas)pas=n;}
+    // L’anniversaire peut changer l’effondrement en cours de simulation.
+    if(typeof prochainAnniversaireSecondes==="function")stop(prochainAnniversaireSecondes());
     // Expirations : même un effet sans récupération peut modifier les plafonds.
     (state.effetsActifs||[]).forEach(function(e){if(e.actif && e.reste!==null)stop(e.reste);});
     recupListeTemps().forEach(function(r){if(!r.perso||r.permanente===true)return;var e=recupEtatTemps(r);if(e.actif)stop(r.resteSecondes);});

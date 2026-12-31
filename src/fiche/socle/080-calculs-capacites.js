@@ -81,7 +81,58 @@
     state.avantages.forEach(function (a) { t += pnum(a.cout); });
     return Math.round(t * 100) / 100;
   }
-  function creationPoints() { var cr = creation(); return cr ? num(cr.points, 0) : 0; }
+
+  // Calendrier OWD : 12 mois de 28 jours, sans années bissextiles.
+  // L'horloge du personnage partage l'origine de la chronologie de Monde.
+  function dateAgeJours(v) {
+    var m=String(v||"").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{1,9})$/);
+    if(!m)return null;
+    var j=Number(m[1]),mois=Number(m[2]),a=Number(m[3]);
+    return j>=1&&j<=28&&mois>=1&&mois<=12&&a>=1?(a-1)*336+(mois-1)*28+j-1:null;
+  }
+  function dateAgeTexte(j) {
+    if(j===null||!Number.isFinite(j)||j<0)return "";
+    var a=Math.floor(j/336)+1,r=j%336;
+    return String(r%28+1).padStart(2,"0")+"/"+String(Math.floor(r/28)+1).padStart(2,"0")+"/"+a;
+  }
+  function dateAgeMonde(d) {
+    return d?dateAgeTexte((d.annee-1)*336+(d.mois-1)*28+d.jour-1):"";
+  }
+  function ageTemps(s) {
+    var h=(s||state).horloge||{};
+    return Math.max(0,(Number(h.jours)||0)*86400+(Number(h.heures)||0)*3600+(Number(h.minutes)||0)*60+(Number(h.secondes)||0));
+  }
+  function dateAgeCourante(s) {
+    s=s||state;var debut=dateAgeJours(s.dateDebutCampagne);
+    return debut===null?null:debut+Math.floor(ageTemps(s)/86400);
+  }
+  function ageRevolu(s) {
+    s=s||state;var naissance=dateAgeJours(s.dateNaissance),courant=dateAgeCourante(s);
+    if(naissance!==null&&courant!==null)return Math.max(0,Math.floor((courant-naissance)/336));
+    // Anciennes fiches : l'âge saisi auparavant reste utilisable jusqu'à la saisie des dates.
+    var ancien=String(s.age||"").trim().match(/^(\d+)\s*(?:ans?)?$/i);
+    return ancien?Number(ancien[1]):null;
+  }
+  function ageAffiche(){var a=ageRevolu();return a===null?String(state.age||""):a+" ans";}
+  function xpAnnuelBase(){var a=ageRevolu(),cr=creation()||{};return a===null?0:a*num(cr.xpParAn,50);}
+  function xpTotalEffectif(){return xpAnnuelBase()+Math.max(0,num(state.xpTotal,0));}
+  function reglesVieillissement(){return (D().effondrement||{}).vieillissement||{};}
+  function longeviteMax(){var r=reglesVieillissement();return Math.max(1,num(r.base,75)+Math.floor(caracTotal("Vigueur")/Math.max(1,num(r.diviseur,10))));}
+  function longeviteRestante(){var a=ageRevolu();return a===null?null:Math.max(0,longeviteMax()-a);}
+  function effVieillissement(){
+    var a=ageRevolu(),debut=num(reglesVieillissement().ageDebut,25);
+    if(a===null||a<=debut)return 0;
+    var m=longeviteMax();
+    return clamp(Math.floor((a-debut)*100/(Math.max(1,m-debut)*effTranche())),0,effPlafond());
+  }
+  function prochainAnniversaireSecondes(){
+    var n=dateAgeJours(state.dateNaissance),d=dateAgeJours(state.dateDebutCampagne);
+    if(n===null||d===null)return Infinity;
+    var age=ageTemps(state),t=d*86400+age-n*86400,an=336*86400;
+    return (Math.floor(t/an)+1)*an-t;
+  }
+
+  function creationPoints() { var cr=creation(),a=ageRevolu();if(!cr)return 0;return a===null?0:Math.min(num(cr.ageMax,25),a)*num(cr.pointsParAn,10); }
   function creationDepense() {
     var t = 0;
     caracsOrdre().forEach(function (c) { t += caracBase(c); });
@@ -205,7 +256,7 @@
     if(typeof recupSensTemps!=="undefined" && recupSensTemps && recupSensTemps[cle]>0 && Math.abs(q-Math.round(q))<1e-9)q-=1e-9;
     return Math.max(0,Math.floor(q+1e-10));
   }
-  var EFF_PARTIES = ["pr", "charge", "froid", "chaud", "ps", "contenance", "ph", "alcool", "pi", "autre"];
+  var EFF_PARTIES = ["pr", "charge", "froid", "chaud", "ps", "contenance", "ph", "alcool", "pi", "age", "autre"];
   function effReglage(cle) {
     return (state.effParties || {})[cle] || { effet: 0, mod: 0 };
   }
@@ -224,6 +275,7 @@
     if (cle === "alcool") return Math.max(0, num(state.effAlcool, 0));
     if (cle === "pi") return effNiveauDe("pi");
     if (cle === "froid" || cle === "chaud") return (cle === "froid" ? num(state.etat.expo, 0) < 0 : num(state.etat.expo, 0) > 0) ? effNiveauDe("expo") : 0;
+    if (cle === "age") return effVieillissement();
     if (cle === "autre") return 0;
     if (cle === "total") return EFF_PARTIES.reduce(function (t, k) { return t + effBasePartie(k); }, 0);
     return effReserves().indexOf(cle) >= 0 ? effNiveauDe(cle) : 0;

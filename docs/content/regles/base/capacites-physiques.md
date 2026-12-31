@@ -607,6 +607,8 @@ La table ci-dessous donne ce qui reste du maximum de points d'endurance et du ma
 
 Un personnage dont le maximum de points d'endurance atteint zéro tombe inconscient.
 
+La longévité maximale vaut 75 + la Vigueur divisée par 10 (arrondi inférieur). La longévité restante diminue de 1 par année de vie. À partir de 25 ans, chaque tranche complète de 10 % de la longévité maximale moins 25 ans consommée ajoute un niveau d’effondrement de vieillissement, jusqu’à dix.
+
 Les effets spécifiques s'ajoutent aux pertes communes, selon le niveau effectif de chaque cause (effets et ajustements compris). Le plafond global de dix s'applique aux pénalités communes ; les causes gardent leurs propres niveaux. Désactiver l'effondrement annule aussi ces effets spécifiques. Une pause conserve les niveaux figés.
 
 | Type | Effet spécifique |
@@ -620,6 +622,7 @@ Les effets spécifiques s'ajoutent aux pertes communes, selon le niveau effectif
 | Contenance | −1 pas au mouvement total par point, après calcul de l'allure. |
 | Alcool | −5 % au coût en mana et +1 à la difficulté de tous les jets par point. |
 | Innocence | Effet spécifique encore à définir. |
+| Vieillissement | Aucun effet spécifique. |
 | Autre | Aucun effet spécifique. |
 
 Repos s'applique pendant Repos, Léger, Intermédiaire et Lourd, jamais pendant le sommeil. La récupération naturelle des PE peut devenir négative et retirer passivement des PE. Chaud et Froid s'appliquent également pendant le sommeil : leur malus vaut −floor(niveau / 2), soit −1 à 2–3 points, −2 à 4–5 points, jusqu'à −5 à 10 points.

@@ -16,6 +16,7 @@
   function tempsSimule(initial,data,w,plans,force){
     if(!window.__owdSimulationOnly)throw new Error('La simulation exige un document isolé.');
     DATA=tempsCopie(data);state=normalize(tempsCopie(initial));journalTemps=[];effVu=null;effMaxVu={};recupExpireModule={};
+    if(state.dateNaissance&&!state.dateDebutCampagne)state.dateDebutCampagne=dateAgeMonde(w.dateDepart||window.OwdMondeData.dateDepart());
     executeMods();
     var memoKey=JSON.stringify([initial,w,force]),memoEnabled=!force&&!(state.mods||[]).length;
     if(!memoEnabled||!tempsMemo||tempsMemo.key!==memoKey||tempsMemo.data!==data)tempsMemo={key:memoKey,data:data,actions:[]};
@@ -102,6 +103,7 @@
       var changed=r.changed||!tempsWorld;
       if(changed)tempsWorld=window.OwdMondeData.read(r.attrs);
       tempsWorldAt=Date.now();
+      if(state&&state.dateNaissance&&!state.dateDebutCampagne){state.dateDebutCampagne=dateAgeMonde(tempsWorld.dateDepart||window.OwdMondeData.dateDepart());refresh();}
       if(changed)tempsWorldListeners.slice().forEach(function(fn){fn(tempsWorld);});
       confirmeLectureMonde(d,null,tempsWorld);return {state:tempsWorld,changed:changed};
     }catch(e){if(tempsWorldWire)tempsWorldWire.reset();tempsWorldAt=0;confirmeLectureMonde(d,e);return null;}

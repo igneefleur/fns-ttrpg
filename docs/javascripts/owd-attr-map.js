@@ -82,7 +82,7 @@
   // même version, la beta étant ce que le stable recevra à la fusion) : ce qui
   // compare des versions doit donc l'ôter avant de lire les nombres, et c'est
   // exactement ce que fait OwdMods.compareVersions.
-  var RELEASE_DEFAUT = "5.2.12b";
+  var RELEASE_DEFAUT = "5.3.0b";
   // Entier INDÉPENDANT de la release : il ne monte qu'au changement de forme de
   // l'état du personnage, jamais parce que le majeur a bougé. Ajouter une clé
   // racine avec un défaut n'en est PAS un : normalize() complète une clé
@@ -134,7 +134,7 @@
   // surtout, aucun d'eux ne vient disputer au MIROIR les suffixes que les
   // barres de jetons lisent.
   var SCALARS = [
-    ["name", "nom", "s"], ["espece", "espece", "s"], ["taille", "taille", "s"], ["age", "age", "s"],
+    ["name", "nom", "s"], ["espece", "espece", "s"], ["taille", "taille", "s"], ["age", "age", "s"], ["dateNaissance","date_naissance","s"], ["dateDebutCampagne","date_debut_campagne","s"],
     ["sexe", "sexe", "s"], ["genre", "genre", "s"],
     ["portrait", "portrait", "s"],
     ["background", "background", "s"], ["notes", "notes", "j"],
@@ -256,6 +256,7 @@
 
       // ---- identité ----
       name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "Masculin", genre: "",
+      dateNaissance: "", dateDebutCampagne: "",
       background: "", notes: { format: 1, messages: [] },
 
       // ---- expérience ----
