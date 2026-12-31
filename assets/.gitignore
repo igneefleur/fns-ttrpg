@@ -1,0 +1,3 @@
+# Local licensed asset library; do not commit source or derivative banks.
+*
+!.gitignore

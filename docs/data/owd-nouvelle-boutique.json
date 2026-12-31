@@ -1,5 +1,5 @@
 {
-  "version": 35,
+  "version": 36,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -396,8 +396,8 @@
       "nom": "Étoffe de coton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
-      "poids": 0.1,
-      "volume": 0.4,
+      "poids": 0.05,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/tissus/5325-undyed-cotton-cloth.png",
       "fond": "rouge",
@@ -575,8 +575,8 @@
       "nom": "Étoffe de soie",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
-      "poids": 0.1,
-      "volume": 0.4,
+      "poids": 0.05,
+      "volume": 0.2,
       "taille": "Minuscule",
       "img": "assets/objets/tissus/19987-twinsilk.png",
       "fond": "rouge",
@@ -1547,7 +1547,7 @@
         "auteur": "Square Enix"
       },
       "mains": 1,
-      "defini": true,
+      "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
@@ -1571,7 +1571,7 @@
         "auteur": "CD Projekt Red"
       },
       "mains": 1,
-      "defini": true,
+      "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
@@ -1595,7 +1595,7 @@
         "auteur": "CD Projekt Red"
       },
       "mains": 1,
-      "defini": true,
+      "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
@@ -1619,7 +1619,7 @@
         "auteur": "CD Projekt Red"
       },
       "mains": 1,
-      "defini": true,
+      "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
@@ -1643,7 +1643,7 @@
         "auteur": "Mainframe Industries"
       },
       "mains": 1,
-      "defini": true,
+      "defini": false,
       "fabrication": {
         "materiaux": [
           {
@@ -1672,7 +1672,7 @@
         "auteur": "Mainframe Industries"
       },
       "mains": 1,
-      "defini": true,
+      "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
@@ -1696,7 +1696,7 @@
         "auteur": "Mainframe Industries"
       },
       "mains": 1,
-      "defini": true,
+      "defini": false,
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
@@ -1720,7 +1720,7 @@
         "auteur": "Mainframe Industries"
       },
       "mains": 1,
-      "defini": true,
+      "defini": false,
       "fabrication": {
         "materiaux": [
           {
@@ -4844,6 +4844,469 @@
       "fabrication": {
         "materiaux": [],
         "statut": "a-definir"
+      }
+    },
+    {
+      "id": "owd:animal:auroch:peau-brute",
+      "nom": "Peau brute d'Auroch",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 4,
+      "volume": 6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/auroch/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r11-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r11-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      }
+    },
+    {
+      "id": "owd:animal:auroch:cuir-cru",
+      "nom": "Cuir cru d'Auroch",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 1.6,
+      "volume": 3.2,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/auroch/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:auroch:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:auroch:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:auroch:cuir-tanne",
+      "nom": "Cuir tanné d'Auroch",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/auroch/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:auroch:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:auroch:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:auroch:cuir-bouilli",
+      "nom": "Cuir bouilli d'Auroch",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/auroch/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:auroch:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:auroch:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:auroch:cuir-chamoise",
+      "nom": "Cuir chamoisé d'Auroch",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/auroch/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:auroch:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:auroch:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:auroch:cuir-megisse",
+      "nom": "Cuir mégissé d'Auroch",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/auroch/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:auroch:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:auroch:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:boozu:peau-brute",
+      "nom": "Peau brute de Boozu",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 5,
+      "volume": 7.5,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/boozu/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r09-c15.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r09-c15.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      }
+    },
+    {
+      "id": "owd:animal:boozu:cuir-cru",
+      "nom": "Cuir cru de Boozu",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 1.8,
+      "volume": 3.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/boozu/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:boozu:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:boozu:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:boozu:cuir-tanne",
+      "nom": "Cuir tanné de Boozu",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/boozu/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:boozu:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:boozu:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:boozu:cuir-bouilli",
+      "nom": "Cuir bouilli de Boozu",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/boozu/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:boozu:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:boozu:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:boozu:cuir-chamoise",
+      "nom": "Cuir chamoisé de Boozu",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/boozu/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:boozu:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:boozu:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:boozu:cuir-megisse",
+      "nom": "Cuir mégissé de Boozu",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/boozu/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:boozu:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:boozu:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:boozu:fourrure",
+      "nom": "Fourrure de Boozu",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fourrures",
+      "matiere": "Cuir",
+      "poids": 1,
+      "volume": 4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/boozu/fourrure.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Fourrure brune.png",
+        "itemId": "Fourrure brune.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Détourage, mise au format et recoloration OWD — V3 validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:boozu:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:boozu:fourrure",
+          "quantite": 1
+        },
+        "statut": "provisoire"
       }
     }
   ],
