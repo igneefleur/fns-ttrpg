@@ -15,11 +15,70 @@
     const bg=fonds[item.fond];if(!bg)throw Error("Fond invalide");
     const front=img(item.img,"nb-foreground");if(item.imageFallback){front.onerror=()=>{front.onerror=null;front.classList.add("nb-external");front.src=item.imageFallback;};}p.append(img(large?(bg.hd||bg.img):bg.img,"nb-background"),front);return p;
   }
+  // The navigation taxonomy does not change item IDs, recipes or their original catalogue fields.
+  const animalResources = [
+    ["Squelette", ["Os", "Cartilage", "Bois", "Dent", "Défense", "Corail", "Éponge"]],
+    ["Armure naturelle", ["Écaille", "Ostéoderme", "Carapace", "Chitine", "Coquille"]],
+    ["Appendice", ["Corne", "Griffe", "Sabot", "Bec", "Pince", "Piquant", "Aiguillon"]],
+    ["Fibres", ["Poil", "Plume", "Filament"]],
+    ["Tissus corporels", ["Chair", "Organe", "Tendon", "Membrane"]],
+    ["Lipides", ["Graisse", "Cire"]],
+    ["Fluides", ["Sang", "Lait", "Salive", "Mucus", "Suc digestif", "Urine"]],
+    ["Substances", ["Résine", "Colorant", "Encre", "Adhésif", "Musc", "Toxine"]],
+    ["Produits animaux", ["Œuf", "Miel", "Perle", "Concrétion", "Déjection"]]
+  ];
+  const materialRoot = ["Matériaux"], animalRoot = [...materialRoot, "Ressources animales"], skinRoot = [...animalRoot, "Peaux et cuirs"], rawSkinRoot = [...skinRoot, "Peaux brutes"], leatherRoot = [...skinRoot, "Cuirs"];
+  const skinTypes = ["Peau à pelage", "Peau à écailles", "Peau nue"];
+  const leatherTypes = new Map([["cuir-cru", "Cuir cru"], ["cuir-tanne", "Cuir tanné"], ["cuir-bouilli", "Cuir bouilli"], ["cuir-chamoise", "Cuir chamoisé"], ["cuir-megisse", "Cuir mégissé"]]);
+  const textileGroups = ["Matières premières", "Fibres", "Fils", "Tissus"];
+  const metalGroups = ["Minerais", "Lingots", "Plaques", "Anneaux", "Clous", "Débris"];
+  function makeNavigation(items) {
+    const root = {label:"Tous", key:"", items:[], children:new Map()};
+    function ensure(path) {
+      let node=root;
+      for(const label of path){
+        if(!node.children.has(label))node.children.set(label,{label,key:JSON.stringify([...JSON.parse(node.key||"[]"),label]),items:[],children:new Map()});
+        node=node.children.get(label);
+      }
+      return node;
+    }
+    const resourcePaths = new Map();
+    for(const label of textileGroups)ensure([...materialRoot,"Textiles",label]);
+    for(const label of skinTypes){const path=[...rawSkinRoot,label];ensure(path);resourcePaths.set(fold(label),path);}
+    for(const label of leatherTypes.values()){const path=[...leatherRoot,label];ensure(path);resourcePaths.set(fold(label),path);}
+    ensure([...skinRoot,"Fourrures"]);
+    for(const [group,types] of animalResources)for(const label of types){const path=[...animalRoot,group,label];ensure(path);resourcePaths.set(fold(label),path);}
+    for(const label of metalGroups)ensure([...materialRoot,"Métaux",label]);
+    ensure([...materialRoot,"Lacets"]);ensure([...materialRoot,"Combustibles"]);
+    function pathFor(item) {
+      const cat=item.categorieBoutique,sub=item.sousCategorieBoutique;
+      if(cat!=="Matériaux")return [cat,sub];
+      const animal=item.id.match(/^owd:animal:[^:]+:([^:]+)$/),type=animal?.[1];
+      if(type==="peau-brute"){
+        const explicit=skinTypes.find(label=>fold(label)===fold(sub));
+        return [...rawSkinRoot,explicit||(item.poidsPelage===0?"Peau nue":item.poidsPelage>0?"Peau à pelage":"Autres peaux")];
+      }
+      if(leatherTypes.has(type))return [...leatherRoot,leatherTypes.get(type)];
+      if(type==="fourrure"||sub==="Fourrures")return [...skinRoot,"Fourrures"];
+      if(sub==="Cuirs")return leatherRoot;
+      if(resourcePaths.has(fold(sub)))return resourcePaths.get(fold(sub));
+      if(item.id==="owd:raw:charcoal"||sub==="Combustibles")return [...materialRoot,"Combustibles"];
+      if(textileGroups.includes(sub))return [...materialRoot,"Textiles",sub];
+      if(metalGroups.includes(sub))return [...materialRoot,"Métaux",sub];
+      return [...materialRoot,sub];
+    }
+    for(const item of items){
+      const path=pathFor(item);root.items.push(item);
+      for(let depth=1;depth<=path.length;depth++)ensure(path.slice(0,depth)).items.push(item);
+    }
+    return root;
+  }
   function render(mount,data) {
     if(!data||!Array.isArray(data.equipements)||!data.fonds)throw Error("Catalogue invalide");
-    const ids=new Set(),categories=new Map(),itemsById=new Map(data.equipements.map(item=>[item.id,item]));
-    for(const item of data.equipements){if(!item.nom||!item.id||!item.categorieBoutique||!item.sousCategorieBoutique||ids.has(item.id))throw Error("Objet invalide");ids.add(item.id);if(!categories.has(item.categorieBoutique))categories.set(item.categorieBoutique,new Map());const group=categories.get(item.categorieBoutique);if(!group.has(item.sousCategorieBoutique))group.set(item.sousCategorieBoutique,[]);group.get(item.sousCategorieBoutique).push(item);}
-    let category=null,subcategory=null,selected=null,showUndefined=false;
+    const ids=new Set(),itemsById=new Map(data.equipements.map(item=>[item.id,item]));
+    for(const item of data.equipements){if(!item.nom||!item.id||!item.categorieBoutique||!item.sousCategorieBoutique||ids.has(item.id))throw Error("Objet invalide");ids.add(item.id);}
+    const navigation=makeNavigation(data.equipements);
+    let activeNode=navigation,selected=null,showUndefined=false;
     const layout=el("div","nb-layout"),filters=el("aside","nb-panel nb-filters"),collection=el("section","nb-panel nb-collection"),detail=el("aside","nb-panel nb-detail");
     filters.setAttribute("aria-label","Filtres");collection.setAttribute("aria-label","Catalogue");detail.setAttribute("aria-label","Objet sélectionné");
     filters.append(el("h2","nb-heading","Filtres"));
@@ -31,10 +90,24 @@
     const detailTitle=el("h2","nb-heading","Objet"),detailBody=el("div","nb-panel-body nb-detail-body");detail.append(detailTitle,detailBody);
     layout.append(filters,collection,detail);mount.replaceChildren(layout);
     const filterButtons=[];let tileButtons=new Map();
-    function addFilter(label,cat,sub,cls,parent){const b=button("nb-filter "+cls,label);b.addEventListener("click",()=>{category=cat;subcategory=sub;refresh();});parent.append(b);filterButtons.push({b,cat,sub});return b;}
-    addFilter("Tous",null,null,"nb-all",categoryList);
-    for(const [cat,subs] of categories){const section=el("div","nb-filter-group");addFilter(cat,cat,null,"nb-filter-category",section);const children=el("div","nb-filter-children");for(const [sub]of subs)addFilter(sub,cat,sub,"nb-filter-subcategory",children);section.append(children);categoryList.append(section);}
-    function visible(item){return (!category||item.categorieBoutique===category)&&(!subcategory||item.sousCategorieBoutique===subcategory)&&(showUndefined||item.defini===true)&&fold(item.nom).includes(fold(search.value.trim()));}
+    let branchIndex=0;
+    function addFilter(node,parent,depth,all=false){
+      const hasChildren=!all&&node.children.size>0,section=el("div",depth===0&&!all?"nb-filter-group":"nb-filter-node"),row=el("div","nb-filter-row"),b=button("nb-filter "+(all?"nb-all":depth===0?"nb-filter-category":"nb-filter-subcategory"));
+      section.dataset.path=node.key;
+      const count=el("span","nb-filter-count","0");b.append(el("span","nb-filter-label",node.label),count);
+      b.addEventListener("click",()=>{activeNode=node;refresh();});
+      if(hasChildren){
+        const toggle=button("nb-disclosure"),children=el("div","nb-filter-children");children.id="nb-branch-"+(++branchIndex);
+        toggle.setAttribute("aria-controls",children.id);
+        function setExpanded(expanded){children.hidden=!expanded;toggle.setAttribute("aria-expanded",String(expanded));toggle.setAttribute("aria-label",(expanded?"Replier ":"Déplier ")+node.label);}
+        setExpanded(depth===0&&node.label==="Matériaux");toggle.addEventListener("click",()=>setExpanded(children.hidden));
+        row.append(toggle,b);section.append(row,children);
+        for(const child of node.children.values())addFilter(child,children,depth+1);
+      }else{row.classList.add("nb-filter-leaf");row.append(b);section.append(row);}
+      parent.append(section);filterButtons.push({b,node,count});
+    }
+    addFilter(navigation,categoryList,0,true);
+    for(const node of navigation.children.values())addFilter(node,categoryList,0);
     function addInfo(dl,label,value,unit="") {if(value===null||value===undefined||value===""||(typeof value==="number"&&!Number.isFinite(value)))return;const row=el("div","nb-stat");row.append(el("dt","",label),el("dd","",(typeof value==="number"?fmt.format(value):String(value))+unit));dl.append(row);}
     function safeURL(x){try{const u=new URL(x);return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}}
     function drawDetail(){
@@ -92,9 +165,10 @@
     }
     function choose(item){selected=item;for(const [id,b]of tileButtons)b.setAttribute("aria-pressed",String(id===selected.id));drawDetail();if(window.matchMedia("(max-width: 720px)").matches)detail.scrollIntoView({block:"nearest",behavior:"instant"});}
     function refresh(){
-      const items=data.equipements.filter(visible);title.textContent=subcategory||category||"Tous les objets";
+      const query=fold(search.value.trim()),eligible=new Set(data.equipements.filter(item=>(showUndefined||item.defini===true)&&fold(item.nom).includes(query)));
+      const items=activeNode.items.filter(item=>eligible.has(item));title.textContent=activeNode===navigation?"Tous les objets":activeNode.label;
       hide.setAttribute("aria-pressed",String(showUndefined));
-      for(const {b,cat,sub}of filterButtons)b.setAttribute("aria-pressed",String(category===cat&&subcategory===sub));
+      for(const {b,node,count}of filterButtons){b.setAttribute("aria-pressed",String(activeNode===node));count.textContent=fmt.format(node.items.filter(item=>eligible.has(item)).length);}
       if(selected&&!items.includes(selected))selected=null;
       tileButtons=new Map();const frag=document.createDocumentFragment();
       for(const item of items){const li=el("li","nb-item"),b=button("nb-item-button");li.dataset.id=item.id;b.setAttribute("aria-pressed",String(selected===item));b.append(portrait(item,data.fonds),el("span","nb-name",item.nom));b.addEventListener("click",()=>choose(item));tileButtons.set(item.id,b);li.append(b);frag.append(li);}
