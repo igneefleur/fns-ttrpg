@@ -82,7 +82,7 @@
   // « 1.0.0 » sont de même version, la beta étant ce que le site public
   // recevra à la fusion. Les TROIS porteurs du numéro montent ensemble :
   // docs/owd-manifeste.json, RELEASE ici, RELEASE_DEFAUT de owd-attr-map.js.
-  var RELEASE = "5.2.12b";
+  var RELEASE = "5.3.1b";
   var SCHEMA = 29;
 
   // Les modificateurs d'Outward se règlent de 1 en 1 : l'échelle des
@@ -370,11 +370,12 @@
 
       // ---- identité ----
       name: "", portrait: "", espece: "", taille: "moyenne", age: "", sexe: "Masculin", genre: "",
+      dateNaissance: "", dateDebutCampagne: "",
       background: "", notes: { format: 1, messages: [] },
 
       // ---- expérience ----
-      // Les règles ne donnent AUCUNE dotation de départ : le total part à zéro
-      // et se saisit dans l'en-tête. Le dépensé, lui, se CALCULE (rangs des
+      // xpTotal conserve le montant saisi manuellement (XP supplémentaires).
+      // La base annuelle est dérivée de l’âge. Le dépensé se CALCULE (rangs des
       // compétences + coût saisi des techniques + points de caractéristique
       // achetés) et ne se range jamais ici :
       // deux endroits pour dire la même chose finiraient par se contredire.
@@ -737,6 +738,7 @@
     s.notes = normaliseNotes(s.notes);
     if (!s.de) s.de = DE_DEFAUT;
     s.xpTotal = Math.max(0, num(s.xpTotal, 0));
+    ["dateNaissance","dateDebutCampagne"].forEach(function(k){s[k]=dateAgeTexte(dateAgeJours(s[k]));});
     s.prestige = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Math.floor(num(s.prestige, 0))));
     s.effort = String(s.effort == null ? "" : s.effort) || b.effort;
     s.qualiteSommeil = String(s.qualiteSommeil == null ? "" : s.qualiteSommeil) || b.qualiteSommeil;
@@ -757,7 +759,7 @@
       var coteExpo = num((s.etat || {}).expo, 0) < 0 ? "froid" : "chaud";
       s.effParties[coteExpo] = { effet: num(s.effParties.expo.effet, 0), mod: num(s.effParties.expo.mod, 0) };
     }
-    ["pr", "charge", "expo", "froid", "chaud", "ps", "contenance", "ph", "pi", "alcool", "autre", "total"].forEach(function (k) {
+    ["pr", "charge", "expo", "froid", "chaud", "ps", "contenance", "ph", "pi", "alcool", "age", "autre", "total"].forEach(function (k) {
       var d = s.effParties[k];
       if (!d || typeof d !== "object" || Array.isArray(d)) d = {};
       s.effParties[k] = { effet: clamp(num(d.effet, 0), -999, 999), mod: clamp(num(d.mod, 0), -999, 999) };
@@ -765,6 +767,7 @@
     });
     s.effDesactive = s.effDesactive === true;
     var pause = s.effPause;
+    if(pause&&pause.parties&&!pause.parties.age)pause.parties.age={base:0,apres:0,niveau:0,effet:0,mod:0};
     if (pause && typeof pause === "object" && !Array.isArray(pause) &&
         isFinite(pause.niveau) && pause.parties && EFF_PARTIES.every(function (cle) {
           var photo = pause.parties[cle];
@@ -1767,7 +1770,58 @@
     state.avantages.forEach(function (a) { t += pnum(a.cout); });
     return Math.round(t * 100) / 100;
   }
-  function creationPoints() { var cr = creation(); return cr ? num(cr.points, 0) : 0; }
+
+  // Calendrier OWD : 12 mois de 28 jours, sans années bissextiles.
+  // L'horloge du personnage partage l'origine de la chronologie de Monde.
+  function dateAgeJours(v) {
+    var m=String(v||"").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{1,9})$/);
+    if(!m)return null;
+    var j=Number(m[1]),mois=Number(m[2]),a=Number(m[3]);
+    return j>=1&&j<=28&&mois>=1&&mois<=12&&a>=1?(a-1)*336+(mois-1)*28+j-1:null;
+  }
+  function dateAgeTexte(j) {
+    if(j===null||!Number.isFinite(j)||j<0)return "";
+    var a=Math.floor(j/336)+1,r=j%336;
+    return String(r%28+1).padStart(2,"0")+"/"+String(Math.floor(r/28)+1).padStart(2,"0")+"/"+a;
+  }
+  function dateAgeMonde(d) {
+    return d?dateAgeTexte((d.annee-1)*336+(d.mois-1)*28+d.jour-1):"";
+  }
+  function ageTemps(s) {
+    var h=(s||state).horloge||{};
+    return Math.max(0,(Number(h.jours)||0)*86400+(Number(h.heures)||0)*3600+(Number(h.minutes)||0)*60+(Number(h.secondes)||0));
+  }
+  function dateAgeCourante(s) {
+    s=s||state;var debut=dateAgeJours(s.dateDebutCampagne);
+    return debut===null?null:debut+Math.floor(ageTemps(s)/86400);
+  }
+  function ageRevolu(s) {
+    s=s||state;var naissance=dateAgeJours(s.dateNaissance),courant=dateAgeCourante(s);
+    if(naissance!==null&&courant!==null)return Math.max(0,Math.floor((courant-naissance)/336));
+    // Anciennes fiches : l'âge saisi auparavant reste utilisable jusqu'à la saisie des dates.
+    var ancien=String(s.age||"").trim().match(/^(\d+)\s*(?:ans?)?$/i);
+    return ancien?Number(ancien[1]):null;
+  }
+  function ageAffiche(){var a=ageRevolu();return a===null?String(state.age||""):a+" ans";}
+  function xpAnnuelBase(){var a=ageRevolu(),cr=creation()||{};return a===null?0:a*num(cr.xpParAn,50);}
+  function xpTotalEffectif(){return xpAnnuelBase()+Math.max(0,num(state.xpTotal,0));}
+  function reglesVieillissement(){return (D().effondrement||{}).vieillissement||{};}
+  function longeviteMax(){var r=reglesVieillissement();return Math.max(1,num(r.base,75)+Math.floor(caracTotal("Vigueur")/Math.max(1,num(r.diviseur,10))));}
+  function longeviteRestante(){var a=ageRevolu();return a===null?null:Math.max(0,longeviteMax()-a);}
+  function effVieillissement(){
+    var a=ageRevolu(),debut=num(reglesVieillissement().ageDebut,25);
+    if(a===null||a<=debut)return 0;
+    var m=longeviteMax();
+    return clamp(Math.floor((a-debut)*100/(Math.max(1,m-debut)*effTranche())),0,effPlafond());
+  }
+  function prochainAnniversaireSecondes(){
+    var n=dateAgeJours(state.dateNaissance),d=dateAgeJours(state.dateDebutCampagne);
+    if(n===null||d===null)return Infinity;
+    var age=ageTemps(state),t=d*86400+age-n*86400,an=336*86400;
+    return (Math.floor(t/an)+1)*an-t;
+  }
+
+  function creationPoints() { var cr=creation(),a=ageRevolu();if(!cr)return 0;return a===null?0:Math.min(num(cr.ageMax,25),a)*num(cr.pointsParAn,10); }
   function creationDepense() {
     var t = 0;
     caracsOrdre().forEach(function (c) { t += caracBase(c); });
@@ -1891,7 +1945,7 @@
     if(typeof recupSensTemps!=="undefined" && recupSensTemps && recupSensTemps[cle]>0 && Math.abs(q-Math.round(q))<1e-9)q-=1e-9;
     return Math.max(0,Math.floor(q+1e-10));
   }
-  var EFF_PARTIES = ["pr", "charge", "froid", "chaud", "ps", "contenance", "ph", "alcool", "pi", "autre"];
+  var EFF_PARTIES = ["pr", "charge", "froid", "chaud", "ps", "contenance", "ph", "alcool", "pi", "age", "autre"];
   function effReglage(cle) {
     return (state.effParties || {})[cle] || { effet: 0, mod: 0 };
   }
@@ -1910,6 +1964,7 @@
     if (cle === "alcool") return Math.max(0, num(state.effAlcool, 0));
     if (cle === "pi") return effNiveauDe("pi");
     if (cle === "froid" || cle === "chaud") return (cle === "froid" ? num(state.etat.expo, 0) < 0 : num(state.etat.expo, 0) > 0) ? effNiveauDe("expo") : 0;
+    if (cle === "age") return effVieillissement();
     if (cle === "autre") return 0;
     if (cle === "total") return EFF_PARTIES.reduce(function (t, k) { return t + effBasePartie(k); }, 0);
     return effReserves().indexOf(cle) >= 0 ? effNiveauDe(cle) : 0;
@@ -2329,7 +2384,7 @@
     return xp + caracsXpDepense();
   }
   function xpDepense() { return pub("xpDepense", xpDepenseBrut(), {}); }
-  function xpRestant() { return state.xpTotal - xpDepense(); }
+  function xpRestant() { return xpTotalEffectif() - xpDepense(); }
   // Les points de rupture ENGAGÉS : ceux des Rangs Max et ceux que les
   // techniques ont demandés. Le compteur de l'en-tête et le bloc Rupture lisent
   // tous deux ces fonctions.
@@ -2732,6 +2787,8 @@
   function prochainStopTemps(reste,debits) {
     var pas=reste;
     function stop(n){if(n>1e-8 && n<pas)pas=n;}
+    // L’anniversaire peut changer l’effondrement en cours de simulation.
+    if(typeof prochainAnniversaireSecondes==="function")stop(prochainAnniversaireSecondes());
     // Expirations : même un effet sans récupération peut modifier les plafonds.
     (state.effetsActifs||[]).forEach(function(e){if(e.actif && e.reste!==null)stop(e.reste);});
     recupListeTemps().forEach(function(r){if(!r.perso||r.permanente===true)return;var e=recupEtatTemps(r);if(e.actif)stop(r.resteSecondes);});
@@ -3103,11 +3160,12 @@
     enregistrementEtat=json;
     var out={},caps=card.capacites,caracs=card.caracs;
     function set(id,parts){out[id]=JSON.stringify(parts);}
-    var own={caracs:['caracs','caracsXp','xpTotal','prestige'],effort:['effort','qualiteSommeil','rayonsSoleil','horloge'],exposition:['temperature','temperatureMonde','horlogeExposition'],mouvement:['allure','allureCran'],effondrement:['effParties','effAutre','effAlcool','effAlcoolSecondes','horlogeAlcool','effDesactive','effPause'],desaction:['desTailles','desUtilises'],attaque:['attaques'],defense:['defenses'],comps:['comps','compsDisposition'],effets:['effetsActifs','effetsPermanents'],techniques:['techniques'],recettes:['recettes'],notesOrganisees:['notesOrganisees'],avantages:['avantages'],notes:['notes'],jets:['de'],modcaracs:['caracsLeviers'],optcaps:['capsLeviers'],optcomps:['compsLeviers'],modules:['modules','modActifs'],mods:['mods'],bg:['background'],inv:['inv']};
+    var own={caracs:['caracs','caracsXp','xpTotal','prestige'],effort:['effort','qualiteSommeil','rayonsSoleil','horloge'],exposition:['temperature','temperatureMonde','horlogeExposition'],mouvement:['allure','allureCran'],effondrement:['effParties','effAutre','effAlcool','effAlcoolSecondes','horlogeAlcool','effDesactive','effPause'],desaction:['desTailles','desUtilises'],attaque:['attaques'],defense:['defenses'],comps:['comps','compsDisposition'],effets:['effetsActifs','effetsPermanents'],techniques:['techniques'],recettes:['recettes'],notesOrganisees:['notesOrganisees'],avantages:['avantages'],notes:['notes'],jets:['de'],modcaracs:['caracsLeviers'],optcaps:['capsLeviers'],optcomps:['compsLeviers'],modules:['modules','modActifs'],mods:['mods'],age:['age','dateNaissance','dateDebutCampagne','horloge'],xp:['xpTotal','age','dateNaissance','dateDebutCampagne','horloge'],bg:['background'],inv:['inv']};
     Object.keys(own).forEach(function(id){set(id,own[id].map(function(k){return state[k];}));});
     Object.keys(state.modData||{}).forEach(function(id){set(id,[out[id],state.modData[id]]);});
     function add(id,value){set(id,[out[id],value]);}
-    add('caracs',[caracs,caps.xpDepense]);
+    add('caracs',[caracs,caps.xpDepense,creationPoints(),xpTotalEffectif()]);
+    add('age',[ageRevolu(),longeviteMax(),longeviteRestante()]);add('xp',[xpAnnuelBase(),xpTotalEffectif(),xpDepense()]);
     function taux(k){return [effetConsommation(k),effetGain(k)];}
     ['pv','pe','pm','pi','pc','contenance','rupture'].forEach(function(k){add(k,[caps[k],caps[k+'Max'],reserveAvecTaux(k)?taux(k):null]);});
     add('survie',['pr','ps','ph'].map(function(k){return [caps[k],caps[k+'Max'],taux(k)];}));
@@ -3116,7 +3174,7 @@
     add('contenance',[caps.contenancePrise,state.horlogeDigestion,
       (state.effetsActifs||[]).filter(function(e){return e.categorie==='digestive';}),
       recupAjoutsModule(false).filter(function(r){return r.categorie==='digestive';})]);
-    var causes=['pr','ps','ph','pi','charge','contenance','chaud','froid','alcool','autre'].map(function(k){return [k,effPartie(k)];});
+    var causes=['pr','ps','ph','pi','charge','contenance','chaud','froid','alcool','age','autre'].map(function(k){return [k,effPartie(k)];});
     add('effondrement',[caps.effondrement,causes,effSpecifiques(),tauxMaximumEffondrement('pv'),tauxMaximumEffondrement('pe')]);
     add('mouvement',[effetBonus('pas'),effetBonus('vitesse'),effSpecifiques().pas]);
     add('recuperation',recupListeModule().map(function(x){return [x,recupEtatVueModule(x)];}));
@@ -3429,7 +3487,7 @@
     effVu = e;
   }
   var refreshEmpreintes=null;
-  var VUE_DEPENDANCES={notes:['notes'],notesOrganisees:['notesOrganisees'],recettes:['recettes'],bg:['background'],avantages:['avantages'],techniques:['techniques'],journal:[],modules:['modules','modActifs'],mods:['mods']};
+  var VUE_DEPENDANCES={notes:['notes'],notesOrganisees:['notesOrganisees'],recettes:['recettes'],bg:['background'],age:['age','dateNaissance','dateDebutCampagne','horloge','caracs','caracsXp','caracsLeviers'],avantages:['avantages'],techniques:['techniques'],journal:[],modules:['modules','modActifs'],mods:['mods']};
   function refresh(force) {
     if(typeof tempsSimulation!=="undefined"&&tempsSimulation)return;
     recupSynchroniseSuivi();
@@ -3452,7 +3510,7 @@
       if(all)return true;
       if(changes.every(function(k){return /^etat\.(pv|pe|pm)$/.test(k);}))return changes.some(function(k){return k==='etat.'+id;})||id==='optcaps';
       if(VUE_DEPENDANCES[id])return changes.some(function(k){return VUE_DEPENDANCES[id].indexOf(k)>=0;});
-      if(changes.every(function(k){return ['notes','background','portrait','name','age','sexe','genre'].indexOf(k)>=0;}))return false;
+      if(changes.every(function(k){return ['notes','background','portrait','name','sexe','genre'].indexOf(k)>=0;}))return false;
       return true;
     }
     var bilan = {};
@@ -4149,8 +4207,10 @@
     taille.addEventListener("change", function () { state.taille = taille.value; refresh(); });
     hooks.push(function () { if (document.activeElement !== taille) taille.value = state.taille; });
     idBox.appendChild(fld("Taille", taille, "c2"));
-    idBox.appendChild(fld("Âge", textInput(function () { return state.age; },
-      function (v) { state.age = v; }), "c2"));
+    var ageIn=textInput(ageAffiche,function(v){if(dateAgeJours(state.dateNaissance)===null||dateAgeJours(state.dateDebutCampagne)===null)state.age=v;});
+    ageIn.title="Âge calculé dans Bio";
+    hooks.push(function(){ageIn.readOnly=dateAgeJours(state.dateNaissance)!==null&&dateAgeJours(state.dateDebutCampagne)!==null;});
+    idBox.appendChild(fld("Âge",ageIn,"c2"));
     var sexe = el("select", "pc-select pc-sexe"); sexe.setAttribute("aria-label", "Sexe");
     SEXES_PERSONNAGE.forEach(function (v) {
       var op = el("option", null, v); op.value = v; op.selected = state.sexe === v; sexe.appendChild(op);
@@ -4163,7 +4223,7 @@
 
     // 2e ligne : rupture et expérience ; la charge et les accès suivent.
     var mrow = el("div", "pc-id-meters pc-id-progression");
-    function meter(label, getUsed, getTotal, titre, totalInput, unite) {
+    function meter(label, getUsed, getTotal, titre, unite) {
       var m = el("span", "pc-meter");
       m.appendChild(el("span", null, label));
       var bar = el("span", "bar pc-id-jauge");
@@ -4171,13 +4231,12 @@
       bar.appendChild(fill);
       var contenu = el("span", "pc-id-jauge-valeur");
       var b = el("b", null, ""); contenu.appendChild(b);
-      if(totalInput){contenu.appendChild(el("span",null,"/"));contenu.appendChild(totalInput);}
       bar.appendChild(contenu);
       m.appendChild(bar);
       if (titre) m.title = titre;
       hooks.push(function () {
         var used = getUsed(), total = getTotal();
-        b.textContent = totalInput ? fmtP(used) : fmtP(used) + " / " + fmtP(total) + (unite ? " " + unite : "");
+        b.textContent = fmtP(used) + " / " + fmtP(total) + (unite ? " " + unite : "");
         var over = used > total;
         b.classList.toggle("over", over);
         fill.classList.toggle("over", over);
@@ -4208,15 +4267,6 @@
       });
       return m;
     }
-    var xpIn = el("input");
-    xpIn.className="pc-id-xp-total";xpIn.setAttribute("aria-label","XP total");xpIn.title="XP total";
-    xpIn.type = "number"; xpIn.min = 0; xpIn.step = 25;
-    xpIn.value = state.xpTotal;
-    xpIn.addEventListener("input", function () {
-      var v = parseInt(xpIn.value, 10);
-      if (isFinite(v)) { state.xpTotal = Math.max(0, v); refresh(); }
-    });
-    hooks.push(function () { if (document.activeElement !== xpIn) xpIn.value = state.xpTotal; });
     var prestigeInput=el('input','pc-id-prestige-input');prestigeInput.type='number';prestigeInput.min='0';prestigeInput.step='1';prestigeInput.setAttribute('aria-label','Prestige');
     prestigeInput.addEventListener('input',function(){var n=Number(prestigeInput.value);if(prestigeInput.value!==''&&Number.isSafeInteger(n)&&n>=0){state.prestige=n;refresh();}});
     prestigeInput.addEventListener('blur',function(){prestigeInput.value=prestige();});
@@ -4228,9 +4278,9 @@
     prestigeMeter.appendChild(el('span',null,'Prestige'));prestigeMeter.appendChild(prestigeInput);
     mrow.appendChild(prestigeMeter);
     mrow.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
-    mrow.appendChild(meter("XP dépensée",xpDepense,function(){return state.xpTotal;},"Expérience dépensée / totale",xpIn));
+    mrow.appendChild(meter("XP dépensée",xpDepense,xpTotalEffectif,"Expérience dépensée / totale"));
     var mrow2=el("div","pc-id-meters pc-id-portage");
-    mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));
+    mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum","kg"));
     mrow2.appendChild(meter("Accès rapides",accesPris,accesRapides,"Accès rapides utilisés / maximum"));
     mrow2.appendChild(meter("Mémoire",memoirePrise,memoireMax,"Rangs de techniques mémorisés / maximum"));
     idBox.appendChild(mrow);idBox.appendChild(mrow2);
@@ -4249,17 +4299,17 @@
       warns.innerHTML = "";
       function dire(t) { warns.appendChild(el("div", "pc-warn", t)); }
       if (xpRestant() < 0)
-        dire("XP dépensé au-delà du total (" + fmtP(xpDepense()) + " / " + fmtP(state.xpTotal) + ").");
+        dire("XP dépensé au-delà du total (" + fmtP(xpDepense()) + " / " + fmtP(xpTotalEffectif()) + ").");
       if (creation()) {
         if (creationDepense() > creationPoints())
-          dire("Points de création répartis au-delà du compte (" + fmtP(creationDepense()) +
+          dire("Points de croissance répartis au-delà du compte (" + fmtP(creationDepense()) +
                " / " + fmtP(creationPoints()) + ").");
         var hors = caracsOrdre().filter(function (c) {
           var v = caracBase(c);
           return v < num(creation().min, 0) || v > num(creation().max, 9999);
         });
         if (hors.length)
-          dire("Création hors des bornes : " + hors.map(function (c) {
+          dire("Croissance hors des bornes : " + hors.map(function (c) {
             return libCarac(c) + " " + fmtP(caracBase(c));
           }).join(", ") + ".");
       }
@@ -4640,7 +4690,7 @@
     reduction: "Réduction", degats: "Dégâts", portee: "Portée", seuil: "Seuil",
     vetement: "Vêtement", froid: "Froid", chaud: "Chaud", poids: "Poids",
     quantite: "Quantité", places: "Volume", description: "Description",
-    argent: "Bourse", xpTotal: "XP total", de: "Dé des jets"
+    argent: "Bourse", xpTotal: "XP supplémentaires", de: "Dé des jets"
   };
   function contexte(m, reg) {
     var id = m.id;
@@ -4794,7 +4844,7 @@
     var libelles = el("div", "pc-carac-legendes");
     var titreVal=el("span",null,"VAL"),titreMod=el("span",null,"MOD");
     libelles.appendChild(titreVal);libelles.appendChild(titreMod);
-    function titres(){var edit=isEdit("caracs");titreVal.textContent=edit?"CRÉATION":"VAL";titreMod.textContent=edit?"XP":"MOD";}
+    function titres(){var edit=isEdit("caracs");titreVal.textContent=edit?"CROISSANCE":"VAL";titreMod.textContent=edit?"XP":"MOD";}
     hooks.push(titres);b.querySelector(".pc-gear").addEventListener("click",titres);
     tete.appendChild(libelles);
     b.appendChild(tete);
@@ -4810,7 +4860,7 @@
 
       var duo = el("div", "pc-segs pc-carac-segs");
 
-      // Les mêmes deux cases passent de VAL/MOD à CRÉATION/XP, sans sous-ligne.
+      // Les mêmes deux cases passent de VAL/MOD à CROISSANCE/XP, sans sous-ligne.
       var cVal = el("span", "c pc-info");
       var val = el("span", "pc-carac-val", "");
       val.title = "Valeur";
@@ -4818,7 +4868,7 @@
       var creationInput = el("input", "pc-edit-only pc-edit-field pc-carac-input");
       creationInput.type = "number";
       creationInput.step = "1";
-      creationInput.title = "Création";
+      creationInput.title = "Croissance";
       creationInput.addEventListener("input", function () {
         if(!isEdit("caracs"))return;
         var v = parseInt(creationInput.value, 10);
@@ -4830,10 +4880,10 @@
           v = clamp(v, num(cr.min, 0), num(cr.max, 9999));
           if (v > avant) {
             var baseAvant=caracBase(name),totalAvant=creationDepense();
-            // Si des leviers modifient la création effective, contrôler cette valeur,
+            // Si des leviers modifient la croissance effective, contrôler cette valeur,
             // plutôt que le nombre brut saisi. Une réduction reste toujours possible.
             if(caracBase(name,v)>baseAvant&&totalAvant-baseAvant+caracBase(name,v)>creationPoints()){
-              creationInput.value=avant;flash("Points de création épuisés.");return;
+              creationInput.value=avant;flash("Points de croissance épuisés.");return;
             }
           }
         }
@@ -4887,7 +4937,7 @@
         val.textContent = String(total);
         mod.textContent = (bonus > 0 ? "+" : "") + String(bonus);
         val.classList.toggle("adj", regle);
-        val.title='Création '+fmtP(caracBase(name))+' · Valeur '+fmtP(caracValeur(name))+' · Maximum '+(caracMaximum(name)===Infinity?'∞':fmtP(caracMaximum(name)))+' · Avantage '+sign(caracAvantage(name));
+        val.title='Croissance '+fmtP(caracBase(name))+' · Valeur '+fmtP(caracValeur(name))+' · Maximum '+(caracMaximum(name)===Infinity?'∞':fmtP(caracMaximum(name)))+' · Avantage '+sign(caracAvantage(name));
         mod.title = "Modificateur — floor(" + total + " / 5) = " + bonus;
         if (document.activeElement !== creationInput) creationInput.value = caracCreationAuto(name);
         if (document.activeElement !== xpInput) xpInput.value = caracAchat(name);
@@ -4897,7 +4947,7 @@
     if (creation()) {
       var budget=el("div","pc-creation-budget pc-edit-only");
       var ligne=el("div","pc-vital-tete");
-      ligne.appendChild(el("span","pc-vital-nom","Création"));
+      ligne.appendChild(el("span","pc-vital-nom","Croissance"));
       var valeur=el("span","pc-vital-val");ligne.appendChild(valeur);budget.appendChild(ligne);
       var jauge=el("span","pc-vital-jauge"),plein=el("i");jauge.appendChild(plein);budget.appendChild(jauge);b.appendChild(budget);
       hooks.push(function(){
@@ -7900,10 +7950,10 @@
     var grille = el("div", "pc-eff-grille"), vues = [];
     [["pr", "Repos"], ["charge", "Charge"], ["froid", "Froid"], ["chaud", "Chaud"],
      ["ps", "Satiété"], ["contenance", "Contenance"], ["ph", "Hydratation"], ["alcool", "Alcool"],
-     ["pi", "Innocence"], ["autre", "Autre"]].forEach(function (d) {
+     ["pi", "Innocence"], ["age", "Vieillissement"], ["autre", "Autre"]].forEach(function (d) {
       var cle = d[0], nom = d[1];
       var normal = { pr: "PR", pi: "PI", ps: "PS", ph: "PH" }[cle] || nom;
-      var compact = { charge: "CHG", contenance: "CTN", alcool: "ALC", froid: "FRD", chaud: "CHD", autre: "AUT" }[cle] || normal;
+      var compact = { charge: "CHG", contenance: "CTN", alcool: "ALC", froid: "FRD", chaud: "CHD", age:"VIE", autre: "AUT" }[cle] || normal;
       var carte = el("div", "pc-eff-partie t-" + cle); carte.dataset.effPartie = cle;
       var tete = el("div", "pc-eff-tete");
       var titre = el("span", "k"); titre.dataset.effNom = cle; titre.title = nom; titre.setAttribute("aria-label", nom);
@@ -9559,6 +9609,57 @@
     // le rouage peut être déjà ouvert au remontage : sans cet appel le champ
     // resterait grisé jusqu'au premier refresh()
     applyEdit(b, "bg");
+    return b;
+  }
+
+  function buildAge() {
+    var b=block("Âge",null,"age");
+    var dates=el("div","pc-age-dates");
+    function dateField(label,key) {
+      var field=el("input");field.type="text";field.placeholder="JJ/MM/AAAA";field.setAttribute("aria-label",label);field.title="Calendrier du Monde : 28 jours par mois, 12 mois par an";
+      field.addEventListener("change",function(){
+        var value=field.value.trim(),j=dateAgeJours(value);
+        if(value&&j===null){field.setCustomValidity("Date invalide : jour 1–28, mois 1–12, année positive.");field.reportValidity();return;}
+        field.setCustomValidity("");state[key]=dateAgeTexte(j);
+        if(key==="dateNaissance"&&state.dateNaissance&&!state.dateDebutCampagne&&typeof tempsWorld!=="undefined"&&tempsWorld)
+          state.dateDebutCampagne=dateAgeMonde(tempsWorld.dateDepart||window.OwdMondeData.dateDepart());
+        field.value=state[key];refresh();
+      });
+      field.addEventListener("input",function(){field.setCustomValidity("");});
+      hooks.push(function(){if(document.activeElement!==field)field.value=state[key]||"";});
+      dates.appendChild(fld(label,field));
+    }
+    dateField("Date de naissance","dateNaissance");dateField("Début de campagne","dateDebutCampagne");
+    b.appendChild(dates);
+    var info=el("div","pc-age-current"),age=el("strong","pc-age-value"),date=el("span","pc-block-note");
+    info.appendChild(age);info.appendChild(date);b.appendChild(info);
+    var line=el("div","pc-vital-tete"),val=el("span","pc-vital-val");
+    line.appendChild(el("span","pc-vital-nom","Longévité"));line.appendChild(val);b.appendChild(line);
+    var bar=el("span","pc-vital-jauge pc-eff-global-jauge"),fill=el("i");bar.appendChild(fill);b.appendChild(bar);
+    hooks.push(function(){
+      var a=ageRevolu(),max=longeviteMax(),reste=longeviteRestante(),cur=dateAgeCourante();
+      age.textContent=a===null?"Âge non renseigné":a+" ans";
+      date.textContent=cur===null?"":dateAgeTexte(cur);
+      val.textContent=(reste===null?"—":fmtP(reste))+" / "+fmtP(max);
+      fill.style.width=(reste===null?0:clamp(reste/max*100,0,100))+"%";
+      bar.title="Longévité restante / maximale";
+    });
+    return b;
+  }
+  function buildXpAge() {
+    var b=block("XP",null,"xp"),grid=el("div","pc-age-dates");
+    var base=el("input");base.type="text";base.readOnly=true;base.setAttribute("aria-label","XP de base");
+    var bonus=el("input");bonus.type="number";bonus.min="0";bonus.step="1";bonus.setAttribute("aria-label","XP supplémentaires");
+    bonus.addEventListener("input",function(){if(bonus.value!==""&&Number.isFinite(Number(bonus.value))){state.xpTotal=Math.max(0,Math.floor(Number(bonus.value)));refresh();}});
+    bonus.addEventListener("blur",function(){bonus.value=state.xpTotal;});
+    grid.appendChild(fld("Base (50 XP/an)",base));grid.appendChild(fld("XP supplémentaires",bonus));b.appendChild(grid);
+    var line=el("div","pc-vital-tete"),val=el("span","pc-vital-val");
+    line.appendChild(el("span","pc-vital-nom","XP dépensée"));line.appendChild(val);b.appendChild(line);
+    var bar=el("span","pc-vital-jauge"),fill=el("i");bar.appendChild(fill);b.appendChild(bar);
+    hooks.push(function(){
+      var total=xpTotalEffectif(),spent=xpDepense();base.value=fmtP(xpAnnuelBase());if(document.activeElement!==bonus)bonus.value=state.xpTotal;
+      val.textContent=fmtP(spent)+" / "+fmtP(total);fill.style.width=clamp(total?spent/total*100:spent?100:0,0,100)+"%";fill.classList.toggle("over",spent>total);
+    });
     return b;
   }
   // ---------- avantages ----------
@@ -13023,8 +13124,8 @@
         grid(page,nom,mot,borne,auto,function(c){var v=valeur(c);return {texte:texte(v),zero:v===0,titre:chaineTexteDe(lireCarac(nom,c),'Base',texte(auto(c)))};});
       });
     }
-    onglet('Création','creation',['Création','Points de création effectifs'],creation()?creation().max:50,caracCreationAuto,caracBase);
-    onglet('Valeur','valeur',['Valeur','Valeur hors points de création'],Number.MAX_SAFE_INTEGER,caracAchat,caracValeur);
+    onglet('Croissance','creation',['Croissance','Points de croissance effectifs'],creation()?creation().max:50,caracCreationAuto,caracBase);
+    onglet('Valeur','valeur',['Valeur','Valeur hors points de croissance'],Number.MAX_SAFE_INTEGER,caracAchat,caracValeur);
     onglet('XP','xp',['Coût','XP dépensé pour la valeur acquise'],Number.MAX_SAFE_INTEGER,caracXpDe,caracXp);
     onglet('Maximum','max',['Maximum','Maximum avant les avantages'],Number.MAX_SAFE_INTEGER,caracMaxAuto,caracMaximum);
     onglet('Avantage','avantage',['Bonus','Bonus ajouté après tous les calculs'],Number.MAX_SAFE_INTEGER,function(){return 0;},caracAvantage);
@@ -13624,7 +13725,7 @@
   var journalVue = {query:"", page:0, ouverts:{}};
   var JOURNAL_LIBELLES = {
     name:"Nom", age:"Âge", espece:"Espèce", genre:"Genre", sexe:"Sexe", taille:"Taille", portrait:"Portrait", background:"Bio",
-    caracs:"Caractéristiques", caracsXp:"XP des caractéristiques", xpTotal:"XP", prestige:"Prestige", etat:"Réserves", pv:"PV", pe:"PE", pm:"PM", ps:"PS", pr:"PR", ph:"PH", pi:"PI", pc:"PC",
+    caracs:"Caractéristiques", caracsXp:"XP des caractéristiques", xpTotal:"XP supplémentaires",dateNaissance:"Date de naissance",dateDebutCampagne:"Début de campagne", prestige:"Prestige", etat:"Réserves", pv:"PV", pe:"PE", pm:"PM", ps:"PS", pr:"PR", ph:"PH", pi:"PI", pc:"PC",
     comps:"Compétences", compsDisposition:"Organisation des compétences", techniques:"Techniques", notes:"Notes", messages:"Messages", text:"Texte", mode:"Format", at:"Date", format:"Format",
     inv:"Inventaire", objets:"Objets", nom:"Nom", qte:"Quantité", ou:"Emplacement", dans:"Contenant", emp:"Accroche", rang:"Rang", groupe:"Groupe", ordre:"Ordre", order:"Ordre",
     attaques:"Attaques", defenses:"Défenses", avantages:"Avantages", modules:"Disposition des modules", modActifs:"Modules actifs", mods:"Mods", modData:"Données des modules",
@@ -14010,6 +14111,8 @@
     // La prose, dans son propre onglet : ce qui se lit ne se met pas devant ce
     // qui se joue, et ces deux zones sont les seules de la fiche qu'on ne
     // consulte pas en combat. « bg » porte le nom de son champ d'état.
+    { id: "age",          titre: "ÂGE",             onglet: "bio", colonne: "gauche", build: buildAge },
+    { id: "xp",           titre: "XP",              onglet: "bio", colonne: "gauche", build: buildXpAge },
     { id: "bg",           titre: "BIO",              onglet: "bio", colonne: "gauche", build: buildBio },
     { id: "avantages",    titre: "AVANTAGES",        onglet: "bio", colonne: "gauche", build: buildAvantages },
     { id: "notes",        titre: "JOURNAL",          onglet: "bio", colonne: "droite", build: buildNotes },
@@ -14245,6 +14348,7 @@
   function tempsSimule(initial,data,w,plans,force){
     if(!window.__owdSimulationOnly)throw new Error('La simulation exige un document isolé.');
     DATA=tempsCopie(data);state=normalize(tempsCopie(initial));journalTemps=[];effVu=null;effMaxVu={};recupExpireModule={};
+    if(state.dateNaissance&&!state.dateDebutCampagne)state.dateDebutCampagne=dateAgeMonde(w.dateDepart||window.OwdMondeData.dateDepart());
     executeMods();
     var memoKey=JSON.stringify([initial,w,force]),memoEnabled=!force&&!(state.mods||[]).length;
     if(!memoEnabled||!tempsMemo||tempsMemo.key!==memoKey||tempsMemo.data!==data)tempsMemo={key:memoKey,data:data,actions:[]};
@@ -14331,6 +14435,7 @@
       var changed=r.changed||!tempsWorld;
       if(changed)tempsWorld=window.OwdMondeData.read(r.attrs);
       tempsWorldAt=Date.now();
+      if(state&&state.dateNaissance&&!state.dateDebutCampagne){state.dateDebutCampagne=dateAgeMonde(tempsWorld.dateDepart||window.OwdMondeData.dateDepart());refresh();}
       if(changed)tempsWorldListeners.slice().forEach(function(fn){fn(tempsWorld);});
       confirmeLectureMonde(d,null,tempsWorld);return {state:tempsWorld,changed:changed};
     }catch(e){if(tempsWorldWire)tempsWorldWire.reset();tempsWorldAt=0;confirmeLectureMonde(d,e);return null;}
@@ -14616,7 +14721,7 @@
     var changes=Object.keys(state).concat(Object.keys(s).filter(function(k){return !Object.prototype.hasOwnProperty.call(state,k);})).filter(function(k){return JSON.stringify(s[k])!==JSON.stringify(state[k]);});
     if(!changes.length)return;
     var structural={notes:[],background:['bg'],avantages:['avantages'],comps:['comps','optcomps','attaque','defense'],compsDisposition:['comps','optcomps'],techniques:['techniques'],inv:['inv','attaque','defense','effets'],attaques:['attaque'],defenses:['defense'],combatOptions:['attaque','defense'],combatModifiers:['attaque','defense'],combatAffichage:['attaque','defense'],effetsActifs:['effets','recuperation'],effetsPermanents:['effets','recuperation'],caracs:['caracs'],caracsXp:['caracs'],caracsLeviers:['modcaracs'],capsLeviers:['optcaps'],compsLeviers:['optcomps','comps']};
-    var scalar=['name','portrait','age','sexe','genre','espece','taille','xpTotal','etat','effort','temperature','temperatureMonde','rayonsSoleil','qualiteSommeil','horloge','horlogeDigestion','horlogeExposition','horlogeAlcool','effAlcool','effAlcoolSecondes','effParties','effAutre','effDesactive','effPause','allure','allureCran','desTailles','desUtilises'];
+    var scalar=['name','portrait','age','dateNaissance','dateDebutCampagne','sexe','genre','espece','taille','xpTotal','etat','effort','temperature','temperatureMonde','rayonsSoleil','qualiteSommeil','horloge','horlogeDigestion','horlogeExposition','horlogeAlcool','effAlcool','effAlcoolSecondes','effParties','effAutre','effDesactive','effPause','allure','allureCran','desTailles','desUtilises'];
     var oldData=state.modData||{},newData=s.modData||{};
     var modulesDonnees = ["recuperation", "comps", "optcomps", "attaque"];
     var modulesDonneesChanges = Object.keys(Object.assign({}, oldData, newData)).filter(function (k) {
@@ -14766,7 +14871,7 @@
       expoMax: expoMax, effondrement: effondrement, effBasePartie: effBasePartie, effApresEffets: effApresEffets, effPartie: effPartie, effNiveauDe: effNiveauDe,
       poidsPorte: poidsPorte, accesPris: accesPris, contenancePrise: contenancePrise,
       desAction: desAction, ruptureMax: ruptureMax, ruptureDepense: ruptureDepense,
-      xpDepense: xpDepense, courant: courant, maxDe: maxDe, autoDe: autoDe,
+      xpDepense: xpDepense, xpAnnuelBase:xpAnnuelBase, xpTotalEffectif:xpTotalEffectif, ageRevolu:ageRevolu, longeviteMax:longeviteMax, longeviteRestante:longeviteRestante, courant: courant, maxDe: maxDe, autoDe: autoDe,
       confort: confort, defenseTotaux:defenseTotaux, defenseValeurs:defenseValeurs,
       effetBonus:effetBonus, effetAlerte:effetAlerte,
       avancerSecondes:function(n){var t=avancerSecondes(n);refresh();return t;},

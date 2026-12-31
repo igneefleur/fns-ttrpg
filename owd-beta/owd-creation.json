@@ -83,9 +83,12 @@
  ],
  "moyenneHumaine": 50,
  "creation": {
-  "points": 200,
+  "points": 250,
   "min": 0,
-  "max": 50
+  "max": 50,
+  "pointsParAn": 10,
+  "ageMax": 25,
+  "xpParAn": 50
  },
  "progressionCarac": {
   "tranches": [
@@ -317,6 +320,11 @@
   }
  ],
  "effondrement": {
+  "vieillissement": {
+   "base": 75,
+   "diviseur": 10,
+   "ageDebut": 25
+  },
   "surchargeDepart": 1,
   "surchargeTranche": 5,
   "tranche": 10,
