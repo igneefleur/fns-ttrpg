@@ -224,7 +224,7 @@
 
     // 2e ligne : rupture et expérience ; la charge et les accès suivent.
     var mrow = el("div", "pc-id-meters pc-id-progression");
-    function meter(label, getUsed, getTotal, titre, totalInput, unite) {
+    function meter(label, getUsed, getTotal, titre, unite) {
       var m = el("span", "pc-meter");
       m.appendChild(el("span", null, label));
       var bar = el("span", "bar pc-id-jauge");
@@ -232,13 +232,12 @@
       bar.appendChild(fill);
       var contenu = el("span", "pc-id-jauge-valeur");
       var b = el("b", null, ""); contenu.appendChild(b);
-      if(totalInput){contenu.appendChild(el("span",null,"/"));contenu.appendChild(totalInput);}
       bar.appendChild(contenu);
       m.appendChild(bar);
       if (titre) m.title = titre;
       hooks.push(function () {
         var used = getUsed(), total = getTotal();
-        b.textContent = totalInput ? fmtP(used) : fmtP(used) + " / " + fmtP(total) + (unite ? " " + unite : "");
+        b.textContent = fmtP(used) + " / " + fmtP(total) + (unite ? " " + unite : "");
         var over = used > total;
         b.classList.toggle("over", over);
         fill.classList.toggle("over", over);
@@ -282,7 +281,7 @@
     mrow.appendChild(pieces("Rupture", ruptureDepense, ruptureMax, "chaines", "Points de rupture engagés"));
     mrow.appendChild(meter("XP dépensée",xpDepense,xpTotalEffectif,"Expérience dépensée / totale"));
     var mrow2=el("div","pc-id-meters pc-id-portage");
-    mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum",null,"kg"));
+    mrow2.appendChild(meter("Charge",poidsPorte,charge,"Charge portée / maximum","kg"));
     mrow2.appendChild(meter("Accès rapides",accesPris,accesRapides,"Accès rapides utilisés / maximum"));
     mrow2.appendChild(meter("Mémoire",memoirePrise,memoireMax,"Rangs de techniques mémorisés / maximum"));
     idBox.appendChild(mrow);idBox.appendChild(mrow2);

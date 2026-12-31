@@ -44,7 +44,21 @@ for(const [v,max] of [[0,75],[25,77],[50,80],[100,85],[200,95],[300,105],[500,12
 const attrs=M.stateToAttrs(state,{});delete attrs.owd_state;
 const restored=M.attrsToState(attrs).state;
 assert.equal(restored.dateNaissance,state.dateNaissance);assert.equal(restored.dateDebutCampagne,state.dateDebutCampagne);assert.equal(restored.xpTotal,125);
-const compact=C.read(C.encode(state)).state;assert.equal(compact.dateNaissance,state.dateNaissance);assert.equal(compact.dateDebutCampagne,state.dateDebutCampagne);assert.equal(compact.xpTotal,125);
+// The site must stay byte-for-byte identical to the already-distributed extension.
+const engineSource=fs.readFileSync('docs/javascripts/owd-sync.js','utf8');
+assert.equal(engineSource,fs.readFileSync('extension/firefox/sync-engine.js','utf8'));
+const oldEngine={module:{exports:{}},Buffer};vm.createContext(oldEngine);vm.runInContext(engineSource.replace("bio:['name','age','espece'","bio:['name','age','dateNaissance','dateDebutCampagne','espece'"),oldEngine);
+const oldCompact=oldEngine.module.exports.Compact.encode(state);
+assert.equal(C.read(oldCompact).state.dateNaissance,state.dateNaissance);
+assert.equal(C.read(oldCompact).state.dateDebutCampagne,state.dateDebutCampagne);
+const encoded=C.encode(state),extra=JSON.parse(encoded.owd_block_fiche.current);
+assert.equal(extra.dateNaissance,state.dateNaissance);assert.equal(extra.dateDebutCampagne,state.dateDebutCampagne);
+const compact=C.read(encoded).state;assert.equal(compact.dateNaissance,state.dateNaissance);assert.equal(compact.dateDebutCampagne,state.dateDebutCampagne);assert.equal(compact.xpTotal,125);
 state.dateNaissance='';state.dateDebutCampagne='';state.age='34 ans';
 assert.equal(ctx.ageRevolu(),34);assert.equal(ctx.creationPoints(),250);assert.equal(ctx.xpTotalEffectif(),1825);
+const header=fs.readFileSync('src/fiche/socle/190-entete.js','utf8'),bio=fs.readFileSync('src/fiche/bio/bg.js','utf8');
+assert.match(header,/meter\("XP dépensée",xpDepense,xpTotalEffectif,/);
+assert.doesNotMatch(header,/xpIn|totalInput|state\.xpTotal\s*=/);
+assert.match(bio,/bonus\.addEventListener\("input",function\(\)/);
+assert.match(bio,/base\.readOnly=true/);
 console.log('OK anniversaires du calendrier OWD, croissance, XP, huit Vigueurs, dix seuils, cumul, désactivation et sauvegardes.');

@@ -2602,14 +2602,6 @@ button.pc-obj-addtile{background:transparent;font-family:inherit}
 button.pc-obj-addtile:disabled{cursor:default;opacity:.45}
 
 /* En-tête : deux compteurs par ligne ; la création appartient aux caractéristiques. */
-.pc-id-xp-total {
-  width: 7ch; flex: 0 1 auto; min-width: 2ch; padding: 0 .1rem; border: 0;
-  border-bottom: 1px solid currentColor; border-radius: 0; background: transparent;
-  color: var(--ink); font: inherit; font-size: .66rem; font-weight: 700;
-  font-variant-numeric: tabular-nums; appearance: textfield; text-align:center;
-}
-.pc-id-xp-total:focus { outline:none; border-bottom:2px solid currentColor; }
-.pc-id-xp-total::-webkit-inner-spin-button,.pc-id-xp-total::-webkit-outer-spin-button { appearance:none; margin:0; }
 .pc-comp-groupe-trait { flex: 1 1 1rem; min-width: 1rem; height: 1px; background: currentColor; pointer-events: none; }
 .pc-creation-budget { margin-top: .65rem; --teinte: var(--or); }
 .pc-creation-budget .pc-vital-tete { padding: 0; margin-bottom: .25rem; }
