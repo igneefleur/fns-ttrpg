@@ -1,5 +1,5 @@
 {
-  "version": 36,
+  "version": 37,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -5087,7 +5087,7 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.5
+      "poidsPelage": 0.4
     },
     {
       "id": "owd:animal:boozu:cuir-cru",
@@ -5280,8 +5280,8 @@
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
       "matiere": "Cuir",
-      "poids": 1.1,
-      "volume": 4.4,
+      "poids": 1,
+      "volume": 4,
       "taille": "Minuscule",
       "surface": 0.5,
       "rigidite": "Souple",
@@ -6953,6 +6953,1720 @@
         ],
         "resultat": {
           "id": "owd:animal:hyene:fourrure",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lynx:peau-brute",
+      "nom": "Peau brute de Lynx",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 1,
+      "volume": 1.5,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lynx/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "The Blood of Dawnwalker",
+        "nomOriginal": "animal-hide.webp",
+        "page": "https://dawnwalkermap.wiki/",
+        "url": "https://dawnwalkermap.wiki/media/icons/junk/animal-hide.webp",
+        "adaptation": "Détourage, mise au format et correction des couleurs OWD"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "poidsPelage": 0.2
+    },
+    {
+      "id": "owd:animal:lynx:cuir-cru",
+      "nom": "Cuir cru de Lynx",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lynx/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lynx:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lynx:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lynx:cuir-tanne",
+      "nom": "Cuir tanné de Lynx",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lynx/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lynx:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lynx:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lynx:cuir-bouilli",
+      "nom": "Cuir bouilli de Lynx",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lynx/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lynx:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lynx:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lynx:cuir-chamoise",
+      "nom": "Cuir chamoisé de Lynx",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lynx/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lynx:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lynx:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lynx:cuir-megisse",
+      "nom": "Cuir mégissé de Lynx",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lynx/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lynx:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lynx:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lynx:fourrure",
+      "nom": "Fourrure de Lynx",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fourrures",
+      "matiere": "Cuir",
+      "poids": 0.4,
+      "volume": 1.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lynx/fourrure.png",
+      "fond": "rouge",
+      "source": {
+        "banque": "Unity Asset Store – aperçu 3D fourni",
+        "nomOriginal": "8d81a2df-522d-4ab3-82b1-86c1a8408e38.webp",
+        "page": "https://assetstore.unity.com/",
+        "url": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/8d81a2df-522d-4ab3-82b1-86c1a8408e38.webp",
+        "adaptation": "Retouche IA du rendu 3D, mise au format et détourage OWD"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lynx:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lynx:fourrure",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:leopard:peau-brute",
+      "nom": "Peau brute de Léopard",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 2,
+      "volume": 3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/leopard/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r11-c07.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r11-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Retouche IA des motifs et couleurs sur le modèle du tigre, masque alpha original conservé"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "poidsPelage": 0.3
+    },
+    {
+      "id": "owd:animal:leopard:cuir-cru",
+      "nom": "Cuir cru de Léopard",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.7,
+      "volume": 1.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/leopard/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:leopard:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:leopard:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:leopard:cuir-tanne",
+      "nom": "Cuir tanné de Léopard",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/leopard/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:leopard:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:leopard:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:leopard:cuir-bouilli",
+      "nom": "Cuir bouilli de Léopard",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/leopard/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:leopard:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:leopard:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:leopard:cuir-chamoise",
+      "nom": "Cuir chamoisé de Léopard",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/leopard/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:leopard:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:leopard:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:leopard:cuir-megisse",
+      "nom": "Cuir mégissé de Léopard",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/leopard/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:leopard:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:leopard:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:leopard:fourrure",
+      "nom": "Fourrure de Léopard",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fourrures",
+      "matiere": "Cuir",
+      "poids": 0.6,
+      "volume": 2.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/leopard/fourrure.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r09-c05.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r09-c05.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Retouche IA des motifs et couleurs sur le modèle du tigre, masque alpha original conservé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:leopard:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:leopard:fourrure",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:tigre:peau-brute",
+      "nom": "Peau brute de Tigre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 2,
+      "volume": 3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/tigre/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r11-c07.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r11-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et correction des couleurs OWD – sélection validée"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "poidsPelage": 0.4
+    },
+    {
+      "id": "owd:animal:tigre:cuir-cru",
+      "nom": "Cuir cru de Tigre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.6,
+      "volume": 1.2,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/tigre/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:tigre:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:tigre:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:tigre:cuir-tanne",
+      "nom": "Cuir tanné de Tigre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/tigre/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:tigre:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:tigre:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:tigre:cuir-bouilli",
+      "nom": "Cuir bouilli de Tigre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/tigre/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:tigre:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:tigre:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:tigre:cuir-chamoise",
+      "nom": "Cuir chamoisé de Tigre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/tigre/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:tigre:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:tigre:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:tigre:cuir-megisse",
+      "nom": "Cuir mégissé de Tigre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/tigre/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:tigre:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:tigre:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:tigre:fourrure",
+      "nom": "Fourrure de Tigre",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fourrures",
+      "matiere": "Cuir",
+      "poids": 0.7,
+      "volume": 2.8,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/tigre/fourrure.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r09-c05.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r09-c05.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Détourage, mise au format et correction des couleurs OWD – sélection validée"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:tigre:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:tigre:fourrure",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lion:peau-brute",
+      "nom": "Peau brute de Lion",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 2,
+      "volume": 3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lion/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r11-c07.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r11-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Retouche IA des motifs et couleurs sur le modèle du tigre, masque alpha original conservé"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "poidsPelage": 0.2
+    },
+    {
+      "id": "owd:animal:lion:cuir-cru",
+      "nom": "Cuir cru de Lion",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.7,
+      "volume": 1.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lion/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lion:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lion:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lion:cuir-tanne",
+      "nom": "Cuir tanné de Lion",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lion/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lion:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lion:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lion:cuir-bouilli",
+      "nom": "Cuir bouilli de Lion",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lion/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lion:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lion:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lion:cuir-chamoise",
+      "nom": "Cuir chamoisé de Lion",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lion/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lion:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lion:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lion:cuir-megisse",
+      "nom": "Cuir mégissé de Lion",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lion/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lion:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lion:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:lion:fourrure",
+      "nom": "Fourrure de Lion",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fourrures",
+      "matiere": "Cuir",
+      "poids": 0.5,
+      "volume": 2,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/lion/fourrure.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r09-c05.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r09-c05.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Retouche IA des motifs et couleurs sur le modèle du tigre, masque alpha original conservé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:lion:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:lion:fourrure",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:sanglier:peau-brute",
+      "nom": "Peau brute de Sanglier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 1.5,
+      "volume": 2.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/sanglier/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "SWISSskulls",
+        "nomOriginal": "EchtesWildschweinfell-SWISSskulls",
+        "page": "https://swissskulls.com/",
+        "url": "https://swissskulls.com/cdn/shop/files/EchtesWildschweinfell-SWISSskulls.webp?v=1781510976",
+        "adaptation": "Retouche IA du rendu photographique, mise au format et détourage OWD"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "poidsPelage": 0.2
+    },
+    {
+      "id": "owd:animal:sanglier:cuir-cru",
+      "nom": "Cuir cru de Sanglier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.5,
+      "volume": 1,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/sanglier/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:sanglier:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:sanglier:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:sanglier:cuir-tanne",
+      "nom": "Cuir tanné de Sanglier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/sanglier/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:sanglier:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:sanglier:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:sanglier:cuir-bouilli",
+      "nom": "Cuir bouilli de Sanglier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/sanglier/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:sanglier:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:sanglier:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:sanglier:cuir-chamoise",
+      "nom": "Cuir chamoisé de Sanglier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/sanglier/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:sanglier:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:sanglier:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:sanglier:cuir-megisse",
+      "nom": "Cuir mégissé de Sanglier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/sanglier/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:sanglier:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:sanglier:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:sanglier:fourrure",
+      "nom": "Fourrure de Sanglier",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fourrures",
+      "matiere": "Cuir",
+      "poids": 0.5,
+      "volume": 2,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/sanglier/fourrure.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r11-c10.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r11-c10.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration du modèle de peau sélectionné, détourage et mise au format OWD"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:sanglier:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:sanglier:fourrure",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:humain:peau-brute",
+      "nom": "Peau brute d'Humain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 1,
+      "volume": 1.5,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/humain/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "Dapper Cadaver",
+        "nomOriginal": "human_skin_replace_32__48288-Edited",
+        "page": "https://www.dappercadaver.com/",
+        "url": "https://www.dappercadaver.com/cdn/shop/files/human_skin_replace_32__48288-Edited_4b45e13a-4ac4-4139-9dc0-01d441145e8f.png?v=1747437615",
+        "adaptation": "Retouche IA d’une photographie d’accessoire de fiction, mise au format et détourage OWD"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "poidsPelage": 0
+    },
+    {
+      "id": "owd:animal:humain:cuir-cru",
+      "nom": "Cuir cru d'Humain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.4,
+      "volume": 0.8,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/humain/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:humain:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:humain:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:humain:cuir-tanne",
+      "nom": "Cuir tanné d'Humain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/humain/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:humain:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:humain:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:humain:cuir-bouilli",
+      "nom": "Cuir bouilli d'Humain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/humain/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:humain:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:humain:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:humain:cuir-chamoise",
+      "nom": "Cuir chamoisé d'Humain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/humain/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:humain:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:humain:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:humain:cuir-megisse",
+      "nom": "Cuir mégissé d'Humain",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/humain/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:humain:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:humain:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:ours:peau-brute",
+      "nom": "Peau brute d'Ours",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Matières premières",
+      "matiere": "Cuir",
+      "poids": 4,
+      "volume": 6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/ours/peau-brute.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "The Blood of Dawnwalker",
+        "nomOriginal": "bear-fur.webp",
+        "page": "https://dawnwalkermap.wiki/",
+        "url": "https://dawnwalkermap.wiki/media/icons/junk/bear-fur.webp",
+        "adaptation": "Détourage et mise au format OWD, sélection validée"
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "poidsPelage": 0.5
+    },
+    {
+      "id": "owd:animal:ours:cuir-cru",
+      "nom": "Cuir cru d'Ours",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 1.4,
+      "volume": 2.8,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/ours/cuir-cru.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "45-monster-parts-r09-c07.png",
+        "itemId": "45-monster-parts-f74144b4/45-monster-parts-r09-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:ours:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:ours:cuir-cru",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:ours:cuir-tanne",
+      "nom": "Cuir tanné d'Ours",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Ferme",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/ours/cuir-tanne.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "CraftPix",
+        "banque": "RPG Craft Resources Game Icons Pack (CraftPix)",
+        "nomOriginal": "rpg-craft-resources-game-icons-r04-c01.png",
+        "itemId": "rpg-craft-resources-game-icons-r04-c01.png",
+        "page": "https://craftpix.net/product/rpg-craft-resources-game-icons-pack/",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:ours:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:ours:cuir-tanne",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:ours:cuir-bouilli",
+      "nom": "Cuir bouilli d'Ours",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.3,
+      "volume": 0.6,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Rigide",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/ours/cuir-bouilli.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "33-nature-craft-materials-r06-c07.png",
+        "itemId": "33-nature-craft-materials-ab4d3387/33-nature-craft-materials-r06-c07.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:ours:cuir-tanne",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:ours:cuir-bouilli",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:ours:cuir-chamoise",
+      "nom": "Cuir chamoisé d'Ours",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.15,
+      "volume": 0.3,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/ours/cuir-chamoise.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "banque": "Icons - Crafting, Tools, Foraging, Herbalism (David Baumgart)",
+        "nomOriginal": "Cuir roulé.png",
+        "itemId": "Cuir roulé.png",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:ours:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:ours:cuir-chamoise",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:ours:cuir-megisse",
+      "nom": "Cuir mégissé d'Ours",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Cuirs",
+      "matiere": "Cuir",
+      "poids": 0.2,
+      "volume": 0.4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/ours/cuir-megisse.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "A-ravlik",
+        "banque": "RPG Craft Resources (A-ravlik)",
+        "nomOriginal": "24-bones-hides-leather-r10-c01.png",
+        "itemId": "24-bones-hides-leather-7229247b/24-bones-hides-leather-r10-c01.png",
+        "page": "https://assetstore.unity.com/packages/2d/gui/icons/rpg-craft-resources-224629",
+        "adaptation": "Recoloration OWD du modèle de cuir Auroch validé"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:ours:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:ours:cuir-megisse",
+          "quantite": 1
+        },
+        "statut": "provisoire"
+      }
+    },
+    {
+      "id": "owd:animal:ours:fourrure",
+      "nom": "Fourrure d'Ours",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Fourrures",
+      "matiere": "Cuir",
+      "poids": 1,
+      "volume": 4,
+      "taille": "Minuscule",
+      "surface": 0.5,
+      "rigidite": "Souple",
+      "mains": 1,
+      "defini": false,
+      "img": "assets/objets/animaux/ours/fourrure.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "Valheim",
+        "nomOriginal": "Bear Hide",
+        "page": "https://valheim.fandom.com/wiki/Bear_hide",
+        "url": "https://static.wikia.nocookie.net/valheim/images/3/39/Bear_Hide.png/revision/latest?cb=20250821123512",
+        "adaptation": "PNG issu du fichier WebP fourni, mise au format et correction légère de la netteté et du contraste OWD"
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:animal:ours:peau-brute",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:animal:ours:fourrure",
           "quantite": 1
         },
         "statut": "provisoire"
