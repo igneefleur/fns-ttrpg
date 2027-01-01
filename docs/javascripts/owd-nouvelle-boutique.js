@@ -134,7 +134,7 @@
         const original=button("nb-toggle","Télécharger le JSON original");original.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(selected.atelier,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download=selected.id.replace(/[^a-zA-Z0-9_-]/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};box.append(original);
       }
       // Clothing and weapon fabrication have independent property sets.
-      const entries=values=>Object.entries(values||{}).filter(([id,value])=>Number.isFinite(value)&&value!==0).map(([id,value])=>[affinityLabels[id]||id,value*10]);
+      const entries=values=>Object.entries(values||{}).filter(([id,value])=>Number.isFinite(value)&&value!==0).map(([id,value],index)=>[affinityLabels[id]||id,value*10,index===0]);
       const notes=values=>(Array.isArray(values)?values:[]).filter(p=>typeof p==="string"&&p.trim());
       const clothing=entries(selected.affinites),weapons=entries(selected.affinitesArmes);
       const clothingNotes=notes(selected.proprietesFabrication),weaponNotes=notes(selected.proprietesFabricationArmes);
@@ -145,9 +145,21 @@
         const box=section("Propriétés de fabrication","nb-fabrication-properties");
         function card(title,values,descriptions){
           const block=el("div","nb-fabrication-card");block.append(el("h4","nb-fabrication-card-heading",title));
-          for(const description of descriptions)block.append(el("p","nb-fabrication-special",description));
+          for(const description of descriptions){
+            const note=el("p","nb-fabrication-special"),prefix=description.match(/^En structure\s*:\s*/i);
+            if(prefix){
+              const label=el("strong","nb-fabrication-special-label");label.append(el("em","","En Structure :"));
+              note.append(label,document.createTextNode(" "+description.slice(prefix[0].length)));
+            }else note.textContent=description;
+            block.append(note);
+          }
           const list=el("dl","nb-fabrication-rows");
-          for(const [label,value] of values){const row=el("div","nb-fabrication-row");row.append(el("dt","",label),el("dd","",(value>0?"+":"")+fmt.format(value)));list.append(row);}
+          for(const [label,value,primary] of values){
+            const row=el("div","nb-fabrication-row"),name=el("dt","nb-fabrication-affinity");
+            if(primary){const star=el("span","nb-affinity-primary");star.setAttribute("role","img");star.setAttribute("aria-label","Affinité primaire");star.title="Affinité primaire";name.append(star);}
+            name.append(el("span","nb-fabrication-affinity-name",label));
+            row.append(name,el("dd","",(value>0?"+":"")+fmt.format(value)));list.append(row);
+          }
           if(values.length)block.append(list);else if(!descriptions.length)block.append(el("p","nb-fabrication-empty","—"));
           box.append(block);
         }

@@ -75,7 +75,7 @@ extra_css:
   - stylesheets/armes.css?v=9
   - stylesheets/cartes.css?v=24
   - stylesheets/owd-atelier.css?v=38
-  - stylesheets/owd-nouvelle-boutique.css?v=31
+  - stylesheets/owd-nouvelle-boutique.css?v=32
   - stylesheets/owd-propositions.css?v=1
   - stylesheets/owd-nouvelles-regles.css?v=6
   # LES ?v= DE LA FICHE SE MONTENT PAR OUTIL, JAMAIS À LA MAIN, et tous
@@ -102,7 +102,7 @@ extra_javascript:
   - javascripts/owd-fabrication-modificateurs.js?v=1
   - javascripts/owd-atelier.js?v=41
   - javascripts/owd-propositions-data.js?v=2
-  - javascripts/owd-nouvelle-boutique.js?v=37
+  - javascripts/owd-nouvelle-boutique.js?v=38
   - javascripts/owd-propositions.js?v=2
   - javascripts/owd-nouvelles-regles.js?v=6
   - javascripts/copybtn.js
