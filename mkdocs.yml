@@ -100,7 +100,7 @@ extra_javascript:
   - javascripts/owd-inventaire-data.js?v=386
   - javascripts/owd-fiche.js?v=386
   - javascripts/owd-fabrication-modificateurs.js?v=1
-  - javascripts/owd-atelier.js?v=40
+  - javascripts/owd-atelier.js?v=41
   - javascripts/owd-propositions-data.js?v=2
   - javascripts/owd-nouvelle-boutique.js?v=37
   - javascripts/owd-propositions.js?v=2

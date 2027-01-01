@@ -75,7 +75,9 @@
   function affordableLevel(points,n,affinity,baseCost){var low=0,high=1;while(high<1e7&&propertyCost(high,n,affinity,baseCost)<=points)high=Math.min(high*2,1e7);if(propertyCost(high,n,affinity,baseCost)<=points)return high;while(low+1<high){var mid=Math.floor((low+high)/2);if(propertyCost(mid,n,affinity,baseCost)<=points)low=mid;else high=mid;}return low;}
   // Les allocations ne peuvent jamais être négatives ; tranches de dix.
   function allocatedPoints(v){return Math.floor(integer(v,maximumAllocatedPoints)/10)*10;}
-  function propertyAmount(prop,level){return (prop.group==="Perte"?-1:1)*Math.sign(Number(level)||0)*propertyLevel(Math.abs(Number(level)||0))*(prop.step||1); }
+  function propertyAmount(prop,level){return (prop.group==="Perte"?-1:1)*propertyLevel(level)*(prop.step||1); }
+  // Purchased levels stay nonnegative. Only direct adjacency penalties may yield a negative net level.
+  function netPropertyAmount(prop,level){return level<0&&metalPenaltyIds.includes(prop.id)?-propertyAmount(prop,-level):propertyAmount(prop,level);}
   function isPreciousStone(record){return !!record&&(record.pierrePrecieuse===true||[record.sousCategorieBoutique,record.typeGarniture,record.matiere].some(function(v){return typeof v==="string"&&/^pierres? precieuses?$/.test(slug(v.trim()));}));}
   // Main structure has a fixed two-column layout. Only orthogonal edges count.
   var metalStructureNote="En structure : si un autre lingot ou une autre plaque lui est adjacent, ses affinités de résistance s’appliquent aussi aux protections correspondantes. Chaque paire adjacente : −1 aux trois vitesses, +1 % aux pertes de PE et PM, −1 % au gain de PR.";
@@ -134,7 +136,7 @@
     });return {base:base,earned:0,free:free,used:used,remaining:free-used,affinities:affinities,rows:rows,unknown:facts.unknown,adjacentPairs:facts.adjacency.pairs.length};
   }
   function normalizeAllocations(craft,zone,n,jet){migratePoints(craft,zone,n);var b=slotBudget(craft,zone,n,jet);zone.allocations=Object.fromEntries(Object.values(b.rows).filter(function(r){return r.extra!==0;}).map(function(r){return [r.id,r.extra];}));return b;}
-  function totalsProperties(craft,slots,state){var total={},values={},free=0,spent=0,earned=0,bySlot={};slots.forEach(function(key){var z=state.structure.bySlot[key],b=normalizeAllocations(craft,z,craft.quantities[zoneOf(key)]);bySlot[key]=b;free+=b.free;spent+=b.used;earned+=b.earned;Object.values(b.rows).forEach(function(r){if(r.netLevel)total[r.id]=(total[r.id]||0)+r.netLevel;});});Object.keys(total).forEach(function(id){if(!total[id])delete total[id];else values[id]=propertyAmount(propertyMap[id],total[id]);});return {values:total,effectValues:values,free:free,spent:spent,earned:earned,bySlot:bySlot};}
+  function totalsProperties(craft,slots,state){var total={},values={},free=0,spent=0,earned=0,bySlot={};slots.forEach(function(key){var z=state.structure.bySlot[key],b=normalizeAllocations(craft,z,craft.quantities[zoneOf(key)]);bySlot[key]=b;free+=b.free;spent+=b.used;earned+=b.earned;Object.values(b.rows).forEach(function(r){if(r.netLevel)total[r.id]=(total[r.id]||0)+r.netLevel;});});Object.keys(total).forEach(function(id){if(!total[id])delete total[id];else values[id]=netPropertyAmount(propertyMap[id],total[id]);});return {values:total,effectValues:values,free:free,spent:spent,earned:earned,bySlot:bySlot};}
   function structureUnits(craft,slots){
     return slots.reduce(function(n,s){return n+craft.quantities[zoneOf(s)];},0);
   }
@@ -432,7 +434,7 @@
   function option(s,key,name) { var o=add(s,"option","",name); o.value=key; return o; }
   function fmt(n) { return Number(n).toLocaleString("fr-FR"); }
   function signedText(n){return (n>0?"+":n<0?"−":"")+fmt(Math.abs(n));}
-  function propertyValue(prop,level){return signedText(propertyAmount(prop,level))+" "+prop.unit;}
+  function propertyValue(prop,level){return signedText(netPropertyAmount(prop,level))+" "+prop.unit;}
   function durationText(n){return n===null?"—":fmt(n)+" HR";}
   function mass(n) { return n===null?"À définir":Number(n).toLocaleString("fr-FR",{maximumFractionDigits:6})+" kg"; }
   function mountCraft(panel,shop,craft,state,getSlots,onChange,inv,activateCraft,showShop) {
