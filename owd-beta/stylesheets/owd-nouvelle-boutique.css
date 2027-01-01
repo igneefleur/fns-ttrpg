@@ -94,3 +94,11 @@ body:has(#owd-nouvelle-boutique) .md-sidebar--secondary {display:none!important;
 #owd-nouvelle-boutique .nb-fabrication-row dt{overflow-wrap:anywhere}
 #owd-nouvelle-boutique .nb-fabrication-row dd{border-left:1px solid var(--trait);text-align:right;font-weight:700;min-width:2.55rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 #owd-nouvelle-boutique .nb-fabrication-empty{text-align:center;font-size:.67rem;margin:0;padding:.28rem;color:var(--ink-3)}
+
+/* La première affinité naturelle de chaque carte est signalée par une étoile.
+   Le fond de l'icône utilise le même doré que les titres en clair/sombre. */
+#owd-nouvelle-boutique .nb-fabrication-special-label{font-weight:750;font-style:italic}
+#owd-nouvelle-boutique .nb-fabrication-affinity{display:flex;align-items:center;gap:.22rem}
+#owd-nouvelle-boutique .nb-fabrication-affinity-name{min-width:0;overflow-wrap:anywhere}
+#owd-nouvelle-boutique .nb-affinity-primary{display:inline-block;flex:0 0 .72rem;width:.72rem;height:.72rem;background-color:var(--or-titre);mask:url("../assets/objets/affinite-primaire.svg") center/contain no-repeat;-webkit-mask:url("../assets/objets/affinite-primaire.svg") center/contain no-repeat}
+#owd-nouvelle-boutique .nb-fabrication-row dd{display:flex;align-items:center;justify-content:flex-end}
