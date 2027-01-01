@@ -55,9 +55,9 @@
     
       <link rel="stylesheet" href="../../stylesheets/cartes.css?v=24">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=37">
+      <link rel="stylesheet" href="../../stylesheets/owd-atelier.css?v=38">
     
-      <link rel="stylesheet" href="../../stylesheets/owd-nouvelle-boutique.css?v=30">
+      <link rel="stylesheet" href="../../stylesheets/owd-nouvelle-boutique.css?v=31">
     
       <link rel="stylesheet" href="../../stylesheets/owd-propositions.css?v=1">
     
@@ -743,13 +743,30 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#affinites-naturelles-des-lingots" class="md-nav__link">
+  <a href="#affinites-naturelles-des-lingots-et-des-plaques" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Affinités naturelles des lingots
+        Affinités naturelles des lingots et des plaques
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Affinités naturelles des lingots et des plaques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adjacence-metallique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjacence métallique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -1010,13 +1027,30 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#affinites-naturelles-des-lingots" class="md-nav__link">
+  <a href="#affinites-naturelles-des-lingots-et-des-plaques" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Affinités naturelles des lingots
+        Affinités naturelles des lingots et des plaques
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Affinités naturelles des lingots et des plaques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adjacence-metallique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjacence métallique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -1289,7 +1323,7 @@
 <li>Les affinités effectives de toutes les matières remplies s’additionnent, propriété par propriété et emplacement par emplacement : structures principales et supplémentaires, composants secondaires de la technique active, cases de technique et garnitures. Les outils réutilisables ne contribuent pas aux affinités. L’électrum peut en plus reprendre la première affinité naturelle d’une pierre précieuse liée (voir ci-dessous).</li>
 <li>Une propriété possède une seule allocation, toujours <strong>positive ou nulle</strong>. Aucun désavantage ne peut être acheté pour récupérer des points.</li>
 <li>Les points sont attribués ou retirés exclusivement par tranches de <strong>10</strong>. Avant de calculer le niveau, la somme des deux modificateurs (emplacement et catégorie) détermine le facteur <strong>max(0, 100 + somme) / 100</strong> ; consulter les <a href="../../nouvelles-regles/">Nouvelles règles</a> pour les tableaux complets. L’allocation est multipliée par ce facteur, puis arrondie à l’inférieur.</li>
-<li>Le niveau obtenu est le plus haut niveau dont le coût cumulé, réduit par les affinités, est inférieur ou égal aux points effectifs investis. Les points attribués restent investis, même lorsque le facteur est nul. Le niveau ne peut pas être négatif.</li>
+<li>Le niveau obtenu est le plus haut niveau dont le coût cumulé, réduit par les affinités, est inférieur ou égal aux points effectifs investis. Les points attribués restent investis, même lorsque le facteur est nul. Le niveau acheté ne peut pas être négatif ; les effets automatiques de structure peuvent cependant réduire le résultat final sous zéro.</li>
 <li>Les points ne sont pas transférables entre emplacements. Les niveaux sont additionnés sur l'objet, puis convertis en valeur réelle. Perte signifie réduction de la perte ; Gain signifie augmentation du gain. Les poches ajoutent 1 L par niveau ; la protection et la puissance restent à 5 points par niveau.</li>
 </ul>
 <h3 id="affinites-naturelles-des-etoffes">Affinités naturelles des étoffes</h3>
@@ -1422,297 +1456,97 @@
 </tr>
 </tbody>
 </table>
-<h3 id="affinites-naturelles-des-lingots">Affinités naturelles des lingots</h3>
-<p>La protection et la résistance reçoivent chacune la valeur indiquée ; la puissance et l’amplification reçoivent chacune la valeur offensive indiquée. Les affinités élémentaires défensives (hors physique et éther) valent ⌊ rang brut / 2 ⌋ + 1 ; les points restants sont répartis à égalité entre puissance et amplification dans l’élément offensif affilié. Feu et froid, éclair et décomposition, sont opposés.</p>
-<p><strong>Protection et résistance (valeur par propriété)</strong></p>
+<h3 id="affinites-naturelles-des-lingots-et-des-plaques">Affinités naturelles des lingots et des plaques</h3>
+<p>Les lingots et plaques métalliques possèdent <strong>un point d’affinité naturelle par rang</strong>. Les autres familles de matériaux conservent leurs budgets actuels en attendant leur révision.</p>
 <table>
 <thead>
 <tr>
 <th>Métal</th>
-<th style="text-align: right;">Rang</th>
-<th style="text-align: right;">Physique</th>
-<th style="text-align: right;">Feu</th>
-<th style="text-align: right;">Froid</th>
-<th style="text-align: right;">Éclair</th>
-<th style="text-align: right;">Décomposition</th>
-<th style="text-align: right;">Éther</th>
+<th style="text-align: right;">Rang du lingot</th>
+<th>Affinités naturelles du lingot</th>
+<th style="text-align: right;">Total</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Fer</td>
 <td style="text-align: right;">2</td>
+<td>Résistance physique +2</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Acier</td>
 <td style="text-align: right;">3</td>
+<td>Résistance physique +3</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Zinc</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<td>Résistance physique +1 ; Résistance éclair +2 ; Amplification décomposition +1</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
 <td>Cuivre</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<td>Résistance physique +2 ; Résistance éclair +2</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
 <td>Plomb</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">1</td>
+<td>Résistance physique +1 ; Résistance éclair +3 ; Résistance éther +1</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Laiton</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<td>Résistance physique +2 ; Résistance froid +3</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>Étain</td>
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">—</td>
+<td>Résistance physique +1 ; Résistance décomposition +4 ; Puissance éclair +1 ; Amplification éclair +1</td>
+<td style="text-align: right;">7</td>
 </tr>
 <tr>
 <td>Bronze</td>
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">—</td>
+<td>Résistance physique +2 ; Résistance décomposition +4 ; Puissance éclair +1 ; Amplification éclair +1</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
 <td>Argent</td>
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<td>Résistance physique +1 ; Résistance feu +5 ; Puissance froid +1 ; Amplification froid +2</td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr>
 <td>Or</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">2</td>
+<td>Résistance physique +1 ; Résistance froid +5 ; Résistance éther +2 ; Puissance feu +1 ; Amplification feu +1</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>Palladium</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">1</td>
+<td>Résistance physique +1 ; Résistance décomposition +5 ; Résistance éther +1 ; Puissance éclair +1 ; Amplification éclair +2</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>Électrum</td>
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">2</td>
+<td>Résistance physique +2 ; Résistance feu +1 ; Résistance froid +1 ; Résistance éther +2 ; Pierre liée +5</td>
+<td style="text-align: right;">11</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Puissance et amplification (valeur par propriété)</strong></p>
-<table>
-<thead>
-<tr>
-<th>Métal</th>
-<th style="text-align: right;">Feu</th>
-<th style="text-align: right;">Froid</th>
-<th style="text-align: right;">Éclair</th>
-<th style="text-align: right;">Décomposition</th>
-<th style="text-align: right;">Pierre liée</th>
-<th style="text-align: right;">Total cumulé</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Fer</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr>
-<td>Acier</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">6</td>
-</tr>
-<tr>
-<td>Zinc</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">8</td>
-</tr>
-<tr>
-<td>Cuivre</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">8</td>
-</tr>
-<tr>
-<td>Plomb</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr>
-<td>Laiton</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr>
-<td>Étain</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">14</td>
-</tr>
-<tr>
-<td>Bronze</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">16</td>
-</tr>
-<tr>
-<td>Argent</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">18</td>
-</tr>
-<tr>
-<td>Or</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">20</td>
-</tr>
-<tr>
-<td>Palladium</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">20</td>
-</tr>
-<tr>
-<td>Électrum</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">22</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Transformations des lingots :</strong> les autres affinités restent identiques. Chaque transformation ajoute deux points correspondant au rang supplémentaire.</p>
-<table>
-<thead>
-<tr>
-<th>Transformation</th>
-<th style="text-align: right;">Protection physique</th>
-<th style="text-align: right;">Résistance physique</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Plaque</td>
-<td style="text-align: right;">+2</td>
-<td style="text-align: right;">—</td>
-</tr>
-<tr>
-<td>Anneaux</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">+2</td>
-</tr>
-<tr>
-<td>Clous</td>
-<td style="text-align: right;">+1</td>
-<td style="text-align: right;">+1</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Électrum :</strong> 6 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite, mais ses propres affinités s’ajoutent normalement à celles de l’électrum. Le bonus suit la qualité de la structure en électrum (Q0 = 60 points effectifs), pas celle de la garniture. Les structures supplémentaires de technique n’ont pas de garniture liée. Sans pierre précieuse, ces 6 points conditionnels ne s’appliquent pas.</p>
+<p><strong>Plaques :</strong> rang du lingot +1, mêmes affinités que le lingot et <strong>+1 Protection physique</strong>. Les anneaux et les clous conservent provisoirement leurs anciennes affinités, sans recalcul à partir de ces nouveaux lingots.</p>
+<h4 id="adjacence-metallique">Adjacence métallique</h4>
+<p>En structure : si un autre lingot ou une autre plaque lui est adjacent, ses affinités de résistance s’appliquent aussi aux protections correspondantes. Chaque paire adjacente : −1 aux trois vitesses, +1 % aux pertes de PE et PM, −1 % au gain de PR.</p>
+<p>La structure principale de chaque emplacement suit une grille à deux colonnes : une unité ne forme aucune paire ; deux unités peuvent former une paire ; trois peuvent en former deux ; quatre peuvent en former quatre. Les diagonales, les cases des techniques et les garnitures ne créent pas de paires. Chaque unité participante transmet une seule fois ses affinités de résistance (à sa qualité effective), quel que soit le nombre de voisins. Chaque paire est comptée une seule fois. Les malus sont des effets directs, cumulés avec les propriétés achetées, indépendants du budget, de la qualité et des modificateurs anatomiques ou catégoriels.</p>
+<p><strong>Électrum :</strong> 5 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite, mais ses propres affinités s’ajoutent normalement. Le bonus suit la qualité de l’électrum (Q0 = 50 points effectifs), pas celle de la garniture. Si l’affinité copiée est une résistance élémentaire, elle est également transmissible à la protection correspondante lorsque l’électrum est adjacent. Les anneaux et clous d’électrum conservent temporairement leur ancienne copie de 6 points ; aucune copie n’est possible hors structure principale ou sans pierre liée.</p>
 <p>Les minerais, débris et autres matériaux non révisés conservent provisoirement leurs anciennes valeurs. La rareté de référence des alliages est celle du métal le plus rare +1, plafonnée à 10. Les rangs de fabrication ne sont pas plafonnés à 10. L’électrum est fixé à rareté 10.</p>
 <h3 id="proprietes-disponibles">Propriétés disponibles</h3>
 <table>
@@ -2477,13 +2311,13 @@
       
         <script src="../../javascripts/owd-fabrication-modificateurs.js?v=1"></script>
       
-        <script src="../../javascripts/owd-atelier.js?v=39"></script>
+        <script src="../../javascripts/owd-atelier.js?v=41"></script>
       
-        <script src="../../javascripts/owd-propositions-data.js?v=1"></script>
+        <script src="../../javascripts/owd-propositions-data.js?v=2"></script>
       
-        <script src="../../javascripts/owd-nouvelle-boutique.js?v=36"></script>
+        <script src="../../javascripts/owd-nouvelle-boutique.js?v=37"></script>
       
-        <script src="../../javascripts/owd-propositions.js?v=1"></script>
+        <script src="../../javascripts/owd-propositions.js?v=2"></script>
       
         <script src="../../javascripts/owd-nouvelles-regles.js?v=6"></script>
       

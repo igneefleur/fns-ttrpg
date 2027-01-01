@@ -24,10 +24,10 @@
     const material=block(form,"Matériau"),sub=select(material,"Sous-catégorie",P.materialCategories),family=select(material,"Famille",P.families),weight=input(material,"Poids (kg)","number"),hands=select(material,"Mains",["0","1","2"]),rank=input(material,"Rang","number"),rarity=input(material,"Rareté (1–10)","number");
     const affWrap=el("div");affWrap.className="op-full";material.append(affWrap);
     const affTitle=el("strong","Affinités naturelles"),affList=el("div"),affCount=el("p");affWrap.append(affTitle,affList,affCount);
-    function count(){affCount.textContent=Array.from(affList.querySelectorAll("input")).reduce((s,n)=>s+(Number(n.value)||0),0)+Number(gem.value)+" / "+2*(Number(rank.value)||0);}
+    function count(){const metal=A.usesMetalAdjacency({sousCategorieBoutique:sub.value,matiere:family.value});for(const o of gem.options)o.disabled=o.value!=="0"&&o.value!==(metal?"5":"6");if(gem.selectedOptions[0]?.disabled)gem.value="0";affCount.textContent=Array.from(affList.querySelectorAll("input")).reduce((s,n)=>s+(Number(n.value)||0),0)+Number(gem.value)+" / "+(metal?1:2)*(Number(rank.value)||0);}
     function addAffinity(){const row=el("div");row.className="op-row";const s=el("select");for(const p of A.properties)s.append(new Option(p.label,p.id));const q=el("input");q.type="number";q.min="1";q.step="1";q.value="1";q.oninput=count;row.append(s,q,button("×",()=>{row.remove();count();}));affList.append(row);count();}
     affWrap.append(button("Ajouter une affinité",addAffinity));
-    const gem=select(material,"Copie de la première affinité de la pierre liée",["0","6"]);gem.onchange=count;rank.oninput=count;
+    const gem=select(material,"Copie de la première affinité de la pierre liée",["0","5","6"]);gem.onchange=count;rank.oninput=count;sub.onchange=count;family.onchange=count;
     count();const special=field(material,"Propriétés spéciales (une par ligne)",el("textarea"));
     const recipes=el("div");recipes.className="op-full";material.append(recipes);const materials=data.equipements.filter(x=>x.categorieBoutique==="Matériaux");
     function addRecipe(){const recipe=block(recipes,"Recette"),tech=select(recipe,"Technique",Object.keys(A.techniqueRules),true),qty=input(recipe,"Quantité produite","number");qty.value=1;const list=el("div");list.className="op-full";recipe.append(list);

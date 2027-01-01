@@ -746,3 +746,10 @@ html:not(.night) [data-md-color-scheme="slate"] .oa .oa-anatomical-row .oa-place
 .oa .oa-anatomical-row .oa-property-add .oa-property-new{min-height:1.85rem;padding:.22rem .2rem;background:color-mix(in srgb,var(--accent) 23%,var(--paper));color:var(--ink);font-weight:750;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 60%,transparent);font-size:.7rem}
 .oa .oa-anatomical-row .oa-property-add .oa-property-new:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 38%,var(--paper))}
 @container oa-zone (max-width:9rem){.oa .oa-property-progress-value b{font-size:.51rem}.oa .oa-anatomical-row .oa-property-add .oa-property-new{font-size:.64rem}}
+
+/* La topologie des cases de structure détermine les adjacences : 1, 2, 2+1, 2+2. */
+.oa .oa-anatomical-row .oa-material-column-materials .oa-slot-group .oa-material-slots{display:grid;grid-template-columns:repeat(2,minmax(0,var(--oa-material-cell-size)));justify-content:center;align-content:start}
+.oa .oa-anatomical-row .oa-material-column-materials .oa-slot-group[data-slot-count="1"] .oa-material-slots{grid-template-columns:minmax(0,var(--oa-material-cell-size))}
+.oa .oa-anatomical-row .oa-material-column-materials .oa-material-cell{width:100%;height:auto;aspect-ratio:84/108}
+.oa .oa-structure-penalties{display:grid;gap:.12rem;padding:.28rem .4rem;font-size:.63rem;line-height:1.35;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+.oa .oa-structure-penalties[hidden]{display:none}
