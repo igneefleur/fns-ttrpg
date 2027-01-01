@@ -75,23 +75,31 @@
   function affordableLevel(points,n,affinity,baseCost){var low=0,high=1;while(high<1e7&&propertyCost(high,n,affinity,baseCost)<=points)high=Math.min(high*2,1e7);if(propertyCost(high,n,affinity,baseCost)<=points)return high;while(low+1<high){var mid=Math.floor((low+high)/2);if(propertyCost(mid,n,affinity,baseCost)<=points)low=mid;else high=mid;}return low;}
   // Les allocations ne peuvent jamais être négatives ; tranches de dix.
   function allocatedPoints(v){return Math.floor(integer(v,maximumAllocatedPoints)/10)*10;}
-  function propertyAmount(prop,level){return (prop.group==="Perte"?-1:1)*propertyLevel(level)*(prop.step||1);}
+  function propertyAmount(prop,level){return (prop.group==="Perte"?-1:1)*Math.sign(Number(level)||0)*propertyLevel(Math.abs(Number(level)||0))*(prop.step||1); }
   function isPreciousStone(record){return !!record&&(record.pierrePrecieuse===true||[record.sousCategorieBoutique,record.typeGarniture,record.matiere].some(function(v){return typeof v==="string"&&/^pierres? precieuses?$/.test(slug(v.trim()));}));}
-  function structureAffinities(craft,zone,n){var affinities={},unknown=0;
+  // Main structure has a fixed two-column layout. Only orthogonal edges count.
+  var metalStructureNote="En structure : si un autre lingot ou une autre plaque lui est adjacent, ses affinités de résistance s’appliquent aussi aux protections correspondantes. Chaque paire adjacente : −1 aux trois vitesses, +1 % aux pertes de PE et PM, −1 % au gain de PR.";
+  var metalPenaltyIds=["vitesse_marche","vitesse_escalade","vitesse_nage","perte_pe","perte_pm","gain_pr"];
+  function usesMetalAdjacency(mat){return !!mat&&["Lingots","Plaques"].includes(mat.sousCategorieBoutique)&&(mat.adjacenceMetallique===true||mat.metal===true||slug(mat.matiere||"")==="metal"||/^owd:(lingot|plaques):/.test(mat.id||""));}
+  function metalAdjacency(craft,zone,n){
+    var units=(zone.materials||[]).slice(0,n).map(function(id){return usesMetalAdjacency(craft.catalogue[id]);}),pairs=[],participants=new Set();
+    [[0,1],[0,2],[1,3],[2,3]].forEach(function(e){if(units[e[0]]&&units[e[1]]){pairs.push(e);participants.add(e[0]);participants.add(e[1]);}});
+    return {pairs:pairs,participants:participants,penalties:Object.fromEntries(metalPenaltyIds.map(function(id){return [id,-pairs.length];}))};
+  }
+  function structureAffinities(craft,zone,n){var affinities={},unknown=0,adjacency=metalAdjacency(craft,zone,n);
     function give(id,amount){if(amount>0)affinities[id]=integer((affinities[id]||0)+amount,1e9);}
     function collect(values,qualities,linked){(values||[]).forEach(function(id,i){var mat=craft.catalogue[id];if(!mat)return;if(mat.affinites==null)unknown++;
-      var quality=(qualities||[])[i];Object.entries(effectiveAffinities(mat,quality)).forEach(function(e){give(e[0],e[1]);});
+      var quality=(qualities||[])[i],own=effectiveAffinities(mat,quality);
       // Only a main structure can reference the garnish at exactly the same index.
-      // The copied property is the first natural affinity, not the gemstone's value.
-      if(linked&&mat.affinitePierreIncrustee===6){var gem=craft.catalogue[(zone.garnitures||[])[i]];if(isPreciousStone(gem)){var first=Object.entries(gem.affinites||{}).find(function(e){return propertyMap[e[0]]&&Number(e[1])>0;});if(first)give(first[0],effectiveAffinity(6,quality));}}
+      if(linked&&Number.isInteger(mat.affinitePierreIncrustee)&&mat.affinitePierreIncrustee>0){var gem=craft.catalogue[(zone.garnitures||[])[i]];if(isPreciousStone(gem)){var first=Object.entries(gem.affinites||{}).find(function(e){return propertyMap[e[0]]&&Number(e[1])>0;});if(first)own[first[0]]=(own[first[0]]||0)+effectiveAffinity(mat.affinitePierreIncrustee,quality);}}
+      Object.entries(own).forEach(function(e){give(e[0],e[1]);if(linked&&adjacency.participants.has(i)&&e[0].startsWith("resistance_")){var target="protection_"+e[0].slice("resistance_".length);if(propertyMap[target])give(target,e[1]);}});
     });}
     collect((zone.materials||[]).slice(0,n),zone.qualities,true);
-    // Count only the materials actually used by the active technique. Inactive
-    // technique drafts may contain ingredients, but must never contribute.
+    // Secondary components and technique slots do not activate adjacency.
     (assemblyCategories[zone.technique]||[]).forEach(function(category){collect((zone.assembly||{})[category],(zone.assemblyQualities||{})[category]);});
     var t=zone.bonus&&zone.bonus[zone.technique];if(t)Object.keys(t.values||{}).forEach(function(category){collect(t.values[category],(t.qualities||{})[category]);});
     collect((zone.garnitures||[]).slice(0,n),zone.garnitureQualities);
-    return {affinities:affinities,unknown:unknown};
+    return {affinities:affinities,unknown:unknown,adjacency:adjacency};
   }
   function migratePoints(craft,zone,n){if(zone.allocationUnit==="points")return;var affinities=structureAffinities(craft,zone,n).affinities,old=zone.allocations||{};
     zone.allocations=Object.fromEntries(properties.filter(function(p){return propertyLevel(old[p.id])>0;}).map(function(p){var lvl=propertyLevel(old[p.id]),cost=propertyCost(lvl,n,affinities[p.id]||0,modifierFor(zone,p.id).cost);return [p.id,Math.max(10,Math.ceil(cost/10)*10)];}));zone.allocationUnit="points";
@@ -122,11 +130,11 @@
     var free=base;
     properties.forEach(function(prop){var id=prop.id,affinity=affinities[id]||0,wanted=requested[id],mod=profiles[id],points=Math.min(wanted,free-used),effective=modifiers.effectivePoints(points,mod),level=effective>0?affordableLevel(effective,n,affinity,mod.cost):0;
       if(points>0)used+=points;
-      rows[id]={id:id,level:level,extra:points,affinity:affinity,modifier:mod,effective:effective,earned:0,spent:points,threshold:rawThreshold(level,n,affinity,mod),nextThreshold:rawThreshold(level+1,n,affinity,mod),next:stepCost(points,10),previous:stepCost(points,-10)};
-    });return {base:base,earned:0,free:free,used:used,remaining:free-used,affinities:affinities,rows:rows,unknown:facts.unknown};
+      rows[id]={id:id,level:level,netLevel:level+(facts.adjacency.penalties[id]||0),extra:points,affinity:affinity,modifier:mod,effective:effective,earned:0,spent:points,threshold:rawThreshold(level,n,affinity,mod),nextThreshold:rawThreshold(level+1,n,affinity,mod),next:stepCost(points,10),previous:stepCost(points,-10)};
+    });return {base:base,earned:0,free:free,used:used,remaining:free-used,affinities:affinities,rows:rows,unknown:facts.unknown,adjacentPairs:facts.adjacency.pairs.length};
   }
   function normalizeAllocations(craft,zone,n,jet){migratePoints(craft,zone,n);var b=slotBudget(craft,zone,n,jet);zone.allocations=Object.fromEntries(Object.values(b.rows).filter(function(r){return r.extra!==0;}).map(function(r){return [r.id,r.extra];}));return b;}
-  function totalsProperties(craft,slots,state){var total={},values={},free=0,spent=0,earned=0,bySlot={};slots.forEach(function(key){var z=state.structure.bySlot[key],b=normalizeAllocations(craft,z,craft.quantities[zoneOf(key)]);bySlot[key]=b;free+=b.free;spent+=b.used;earned+=b.earned;Object.values(b.rows).forEach(function(r){if(r.level)total[r.id]=(total[r.id]||0)+r.level;});});Object.keys(total).forEach(function(id){if(!total[id])delete total[id];else values[id]=propertyAmount(propertyMap[id],total[id]);});return {values:total,effectValues:values,free:free,spent:spent,earned:earned,bySlot:bySlot};}
+  function totalsProperties(craft,slots,state){var total={},values={},free=0,spent=0,earned=0,bySlot={};slots.forEach(function(key){var z=state.structure.bySlot[key],b=normalizeAllocations(craft,z,craft.quantities[zoneOf(key)]);bySlot[key]=b;free+=b.free;spent+=b.used;earned+=b.earned;Object.values(b.rows).forEach(function(r){if(r.netLevel)total[r.id]=(total[r.id]||0)+r.netLevel;});});Object.keys(total).forEach(function(id){if(!total[id])delete total[id];else values[id]=propertyAmount(propertyMap[id],total[id]);});return {values:total,effectValues:values,free:free,spent:spent,earned:earned,bySlot:bySlot};}
   function structureUnits(craft,slots){
     return slots.reduce(function(n,s){return n+craft.quantities[zoneOf(s)];},0);
   }
@@ -389,7 +397,7 @@
     // disposent de deux figures si une paire est sélectionnée.
     l.pair=pair;l.mirror=side==="G"&&["manche","gant","gant_montant","jambiere","chaussure","cuissarde"].includes(type);if(l.mirror)l.points=l.points.map(function(p){return [l.w-p[0],p[1]];});return l;
   }
-  var api = {properties:properties,propertyAmount:propertyAmount,techniqueSlots:techniqueSlots,normalizeAllocations:normalizeAllocations,propertyCost:propertyCost,qualityLevel:qualityLevel,effectiveAffinity:effectiveAffinity,effectiveAffinities:effectiveAffinities,propertyProgress:propertyProgress,slotBudget:slotBudget,totalsProperties:totalsProperties,slotCounts:slotCounts,slotsFor:slotsFor,equipmentCasesFor:equipmentCasesFor,rowsForCategory:rowsForCategory,underwearGroups:underwearGroups,outerGroups:outerGroups,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,slotWaiting:slotWaiting,craftDuration:craftDuration,materialSkill:materialSkill,materialSkillChoices:materialSkillChoices,resolveMaterialSkill:resolveMaterialSkill,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeCustomSlots:normalizeCustomSlots,domainDefs:domainDefs,garmentGroupRows:garmentGroupRows,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,acceptsRecord:acceptsRecord,materialMode:materialMode,techniqueRules:techniqueRules,silhouette:silhouette,garmentGroups:garmentGroups};
+  var api = {properties:properties,usesMetalAdjacency:usesMetalAdjacency,metalStructureNote:metalStructureNote,propertyAmount:propertyAmount,techniqueSlots:techniqueSlots,normalizeAllocations:normalizeAllocations,propertyCost:propertyCost,qualityLevel:qualityLevel,effectiveAffinity:effectiveAffinity,effectiveAffinities:effectiveAffinities,propertyProgress:propertyProgress,slotBudget:slotBudget,totalsProperties:totalsProperties,slotCounts:slotCounts,slotsFor:slotsFor,equipmentCasesFor:equipmentCasesFor,rowsForCategory:rowsForCategory,underwearGroups:underwearGroups,outerGroups:outerGroups,parseCraftTables:parseCraftTables,makeStructure:makeStructure,normalizeCraft:normalizeCraft,craftTotals:craftTotals,slotDuration:slotDuration,slotWaiting:slotWaiting,craftDuration:craftDuration,materialSkill:materialSkill,materialSkillChoices:materialSkillChoices,resolveMaterialSkill:resolveMaterialSkill,structureUnits:structureUnits,sewingUnits:sewingUnits,anatomicalLayout:anatomicalLayout,normalizeCustomSlots:normalizeCustomSlots,domainDefs:domainDefs,garmentGroupRows:garmentGroupRows,normalizeMorphology:normalizeMorphology,bodyReference:bodyReference,switchTechnique:switchTechnique,toolRecord:toolRecord,accepts:accepts,acceptsRecord:acceptsRecord,materialMode:materialMode,techniqueRules:techniqueRules,silhouette:silhouette,garmentGroups:garmentGroups};
   if (typeof module === "object" && module.exports) module.exports=api;
   root.OwdAtelier=api;
   if (typeof document === "undefined") return;
@@ -504,10 +512,10 @@
     function drawShopAffinities(card,rec){
       var q=qualityFor(rec.id);if(card.dataset.affinityQuality===String(q))return;card.dataset.affinityQuality=String(q);
       card.querySelectorAll(".oa-shop-affinity").forEach(function(el){el.remove();});
-      var description=Object.entries(effectiveAffinities(rec,q)).map(function(e){return propertyMap[e[0]].label+" +"+fmt(e[1]);});if(rec.affinitePierreIncrustee===6)description.push("Affinité de la pierre liée +"+fmt(effectiveAffinity(6,q)));
+      var description=Object.entries(effectiveAffinities(rec,q)).map(function(e){return propertyMap[e[0]].label+" +"+fmt(e[1]);});if(rec.affinitePierreIncrustee>0)description.push("Affinité de la pierre liée +"+fmt(effectiveAffinity(rec.affinitePierreIncrustee,q)));
       description.forEach(function(label){add(card,"span","oa-shop-affinity",label);});
       var title=rec.nom+(Number.isInteger(rec.rang)?" - Rang "+rec.rang:"")+(rec.categorieBoutique==="Outils"?"":" - Q"+(q>0?"+":"")+q);
-      card.title=title+(description.length?" - "+description.join(" · "):rec.affinites===null?" - affinités à définir":rec.affinites?" - aucune affinité":"");
+      card.title=title+(description.length?" - "+description.join(" · "):rec.affinites===null?" - affinités à définir":rec.affinites?" - aucune affinité":"")+(usesMetalAdjacency(rec)?"\n"+metalStructureNote:"");
     }
     function renderShop(){
       Object.keys(tabViews).forEach(function(category){var b=tabViews[category];var hasItems=Object.values(craft.catalogue).some(function(r){return categoryMatches(r,category);}),active=state.techniqueChosen&&state.craft?state.craft.structure.technique:null;var relevant=active&&(categoriesFor(materialMode(active)).includes(category)||(assemblyCategories[active]||[]).includes(category)||bonusCategories(active).some(function(c){return categoriesFor(bonusMode(active,c)).includes(category);})||category==="Garnitures");b.hidden=category!=="Peaux"&&!hasItems&&!relevant&&category!==activeCategory;b.classList.toggle("on",category===activeCategory);b.setAttribute("aria-pressed",String(category===activeCategory));});
@@ -548,7 +556,7 @@
       function draw(){grid.querySelectorAll(".oa-material-cell").forEach(function(e){e.remove();});values.forEach(function(v,i){
         var rec=typeof v==="string"?craft.catalogue[v]:null,label=rec?rec.nom:v&&v.name?v.name:structural?modeLabel(category):assemblyLabels[category],cell=add(grid,"div","oa-material-cell"+(v?" filled":" empty"));
         var b=button(cell,"",function(){assign(i);},"oa-btn oa-material-slot");b.dataset.slotIndex=String(i);b.dataset.category=category;b.dataset.required=String(required);
-        b.setAttribute("aria-label",(v?label+" — qualité "+qualities[i]:"Emplacement vide : "+label)+" "+(i+1));b.title=v?label+" — qualité "+qualities[i]:"Déposer un "+label.toLowerCase();
+        b.setAttribute("aria-label",(v?label+" — qualité "+qualities[i]:"Emplacement vide : "+label)+" "+(i+1));b.title=v?label+" — qualité "+qualities[i]+(usesMetalAdjacency(rec)?"\n"+metalStructureNote:""):"Déposer un "+label.toLowerCase();
         if(rec){portrait(b,rec,"oa-material-portrait");b.draggable=true;b.addEventListener("dragstart",function(ev){startDrag(ev,rec,values,i);});b.addEventListener("dragend",stopDrag);}
         else if(v)add(b,"span","oa-legacy-material",label);
         else{var files=iconsFor(category);var holder=files.length===2?add(b,"span","oa-mixed-icons"):b;files.forEach(function(file){var icon=add(holder,"span","oa-empty-icon");icon.setAttribute("aria-hidden","true");icon.style.maskImage="url("+new URL(file+"?v=15",iconUrl).href+")";});add(b,"span","oa-slot-plus","+");}
@@ -562,20 +570,20 @@
     function accessorySlots(parent,count){var grid=add(parent,"div","oa-accessory-slots");for(var i=0;i<count;i++){var cell=add(grid,"div","oa-accessory-slot");cell.title="Accessoire facultatif — à définir";cell.setAttribute("role","img");cell.setAttribute("aria-label","Case d'accessoire facultative "+(i+1));add(cell,"span","oa-accessory-icon","◇");}if(!count)add(grid,"span","oa-no-material-slot","—");}
     function refreshProperties(){propertyViews.forEach(function(v){v();});}
     function propertyEditor(parent,key,zone,n){
-      var panel=add(parent,"div","oa-properties"),budget=add(panel,"div","oa-zone-budget"),rows=add(panel,"div","oa-property-rows"),controls=add(panel,"div","oa-property-add");rows.setAttribute("aria-label","Propriétés de "+labels[key]);
+      var panel=add(parent,"div","oa-properties"),budget=add(panel,"div","oa-zone-budget"),penalties=add(panel,"div","oa-structure-penalties"),rows=add(panel,"div","oa-property-rows"),controls=add(panel,"div","oa-property-add");rows.setAttribute("aria-label","Propriétés de "+labels[key]);
       var addBtn=button(controls,"Ajouter une propriété",function(){var list=selections();if(list.includes("")||list.length>=properties.length)return;zone.propertySelections=list.concat("");refresh();onChange();var select=rows.querySelector('[data-property-id=""] select');if(select)select.focus();},"oa-btn oa-property-new");
       function selections(){return Array.from(new Set((zone.propertySelections||[]).filter(function(id){return id===""||propertyMap[id];}).concat(Object.keys(zone.allocations||{}))));}
       function adjust(id,delta){var b=normalizeAllocations(craft,zone,n),r=b.rows[id];if(!r)return;var cost=delta>0?r.next:r.previous;if(!Number.isFinite(cost)||r.extra+delta*10<0||(delta>0&&cost>b.remaining))return;zone.allocations[id]=r.extra+delta*10;refreshProperties();onChange();}
       function setupStep(btn,r,delta,remaining){var change=r?(delta>0?r.next:r.previous):Infinity;btn.disabled=!r||!Number.isFinite(change)||(delta<0&&r.extra<10)||(delta>0&&change>remaining);btn.setAttribute("aria-label",(r?propertyMap[r.id].label+" ":"")+(delta>0?"Ajouter 10 points":"Retirer 10 points"));}
       function refresh(){var b=normalizeAllocations(craft,zone,n),list=selections();zone.propertySelections=list;budget.replaceChildren();
         var meter=add(budget,"div","oa-points-meter");var gauge=add(meter,"div","oa-points-gauge");gauge.setAttribute("role","progressbar");gauge.setAttribute("aria-label","Points libres");gauge.setAttribute("aria-valuemin","0");gauge.setAttribute("aria-valuemax",String(Math.max(1,b.free)));gauge.setAttribute("aria-valuenow",String(Math.max(0,b.remaining)));var fill=add(gauge,"i");fill.style.width=(b.free?Math.max(0,Math.min(100,100*b.remaining/b.free)):0)+"%";var val=add(gauge,"span","oa-points-gauge-value");add(val,"b","",fmt(b.remaining)+" / "+fmt(b.free));
-        rows.replaceChildren();list.forEach(function(id,index){var r=b.rows[id],prop=propertyMap[id],row=add(rows,"div","oa-property-row "+(r&&r.level>0?"oa-property-positive":"oa-property-neutral"));row.dataset.propertyId=id;row.dataset.propertyTier=String(Math.max(0,Math.min(6,r?r.level:0)));
+        penalties.replaceChildren();penalties.hidden=!b.adjacentPairs;if(b.adjacentPairs){var nPairs=b.adjacentPairs;add(penalties,"span","","Structure : −"+nPairs+" aux 3 vitesses");add(penalties,"span","","Pertes PE / PM +"+nPairs+" % · Gain PR −"+nPairs+" %");}rows.replaceChildren();list.forEach(function(id,index){var r=b.rows[id],prop=propertyMap[id],row=add(rows,"div","oa-property-row "+(r&&r.level>0?"oa-property-positive":"oa-property-neutral"));row.dataset.propertyId=id;row.dataset.propertyTier=String(Math.max(0,Math.min(6,r?r.level:0)));
           var remove=button(row,"×",function(){delete zone.allocations[id];zone.propertySelections=list.filter(function(_,i){return i!==index;});refreshProperties();onChange();},"oa-btn oa-property-remove");remove.setAttribute("aria-label","Supprimer la propriété"+(prop?" "+prop.label:""));
           var dec=button(row,"−",function(){adjust(id,-1);},"oa-btn oa-property-decrease");setupStep(dec,r,-1,b.remaining);
           var info=add(row,"div","oa-property-info"),picker=add(info,"select","oa-property-select");picker.setAttribute("aria-label","Propriété de "+labels[key]);option(picker,"","Choisir une propriété");var groups={};properties.forEach(function(p){if(p.id!==id&&list.includes(p.id))return;if(!groups[p.group]){groups[p.group]=add(picker,"optgroup");groups[p.group].label=p.group;}option(groups[p.group],p.id,p.label);});picker.value=id;picker.title=prop?prop.label:"";picker.addEventListener("change",function(){var next=picker.value;if(next===id||next&&list.includes(next)){picker.value=id;return;}var old=r?r.extra:0;if(old){delete zone.allocations[id];if(next)zone.allocations[next]=old;}zone.propertySelections=list.map(function(p,i){return i===index?next:p;});refreshProperties();onChange();});
           var progress=propertyProgress(r,n),rail=add(info,"div","oa-property-progress");rail.setAttribute("role","progressbar");rail.setAttribute("aria-label",prop?"Progression : "+prop.label:"Progression");rail.setAttribute("aria-valuemin","0");rail.setAttribute("aria-valuemax",String(Math.max(1,progress.target)));rail.setAttribute("aria-valuenow",String(progress.current));if(r)rail.title=fmt(progress.current)+" / "+fmt(progress.target)+" pts";var indicator=add(rail,"i");indicator.style.width=Math.max(0,Math.min(100,progress.ratio*100))+"%";var progressValue=add(rail,"span","oa-property-progress-value");add(progressValue,"b","",r?fmt(progress.current)+" / "+fmt(progress.target):"—");
           var inc=button(row,"+",function(){adjust(id,1);},"oa-btn oa-property-increase");setupStep(inc,r,1,b.remaining);
-          var result=add(row,"div","oa-property-result");add(result,"strong","oa-property-value",r?propertyValue(prop,r.level):"—");result.setAttribute("aria-label",prop?"Valeur finale : "+prop.label:"Valeur finale");
+          var result=add(row,"div","oa-property-result");add(result,"strong","oa-property-value",r?propertyValue(prop,r.netLevel):"—");result.setAttribute("aria-label",prop?"Valeur finale : "+prop.label:"Valeur finale");
         });addBtn.disabled=list.includes("")||list.length>=properties.length;
       }propertyViews.push(refresh);refresh();
     }

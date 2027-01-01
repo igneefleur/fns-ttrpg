@@ -133,11 +133,26 @@
         const dl=el("dl","nb-stats");addInfo(dl,"Rigidité",selected.rigidite);addInfo(dl,"Travail",selected.dureeFabricationHeures," hr");addInfo(dl,"Attente",selected.dureeAttenteHeures," hr");box.append(dl);
         const original=button("nb-toggle","Télécharger le JSON original");original.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(selected.atelier,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download=selected.id.replace(/[^a-zA-Z0-9_-]/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};box.append(original);
       }
-      const affinities=Object.entries(selected.affinites||{}).filter(([id,value])=>Number.isFinite(value)&&value>0).map(([id,value])=>(affinityLabels[id]||id)+" : +"+fmt.format(value*10));
-      if(Number.isFinite(selected.affinitePierreIncrustee)&&selected.affinitePierreIncrustee>0)affinities.push((selected.affinitePierreIncrustee===6?"Première affinité de la pierre liée : +":"Pierre incrustée (provisoire) : +")+fmt.format(selected.affinitePierreIncrustee*10));
-      if(affinities.length)rows(section("Affinités de fabrication (Q0)","nb-fabrication-properties"),affinities);
-      const effects=(Array.isArray(selected.proprietesFabrication)?selected.proprietesFabrication:[]).filter(p=>typeof p==="string"&&p.trim());
-      if(effects.length)rows(section("Propriétés de fabrication","nb-fabrication-effects"),effects);
+      // Clothing and weapon fabrication have independent property sets.
+      const entries=values=>Object.entries(values||{}).filter(([id,value])=>Number.isFinite(value)&&value!==0).map(([id,value])=>[affinityLabels[id]||id,value*10]);
+      const notes=values=>(Array.isArray(values)?values:[]).filter(p=>typeof p==="string"&&p.trim());
+      const clothing=entries(selected.affinites),weapons=entries(selected.affinitesArmes);
+      const clothingNotes=notes(selected.proprietesFabrication),weaponNotes=notes(selected.proprietesFabricationArmes);
+      const adjacency=window.OwdAtelier?.usesMetalAdjacency(selected)||selected.adjacenceMetallique===true;
+      if(adjacency)clothingNotes.unshift(window.OwdAtelier?.metalStructureNote||"En structure : si un autre lingot ou une autre plaque lui est adjacent, ses affinités de résistance s’appliquent aussi aux protections correspondantes. Chaque paire adjacente : −1 aux trois vitesses, +1 % aux pertes de PE et PM, −1 % au gain de PR.");
+      if(Number.isFinite(selected.affinitePierreIncrustee)&&selected.affinitePierreIncrustee>0)clothing.push(["Première affinité de la pierre liée",selected.affinitePierreIncrustee*10]);
+      if(clothing.length||weapons.length||clothingNotes.length||weaponNotes.length||selected.affinites!=null||selected.affinitesArmes!=null){
+        const box=section("Propriétés de fabrication","nb-fabrication-properties");
+        function card(title,values,descriptions){
+          const block=el("div","nb-fabrication-card");block.append(el("h4","nb-fabrication-card-heading",title));
+          for(const description of descriptions)block.append(el("p","nb-fabrication-special",description));
+          const list=el("dl","nb-fabrication-rows");
+          for(const [label,value] of values){const row=el("div","nb-fabrication-row");row.append(el("dt","",label),el("dd","",(value>0?"+":"")+fmt.format(value)));list.append(row);}
+          if(values.length)block.append(list);else if(!descriptions.length)block.append(el("p","nb-fabrication-empty","—"));
+          box.append(block);
+        }
+        card("Vêtements",clothing,clothingNotes);card("Armes",weapons,weaponNotes);
+      }
       const recipe=selected.fabrication||{};
       function describeRecipe(r){
         if(!Array.isArray(r.materiaux)||!r.materiaux.length||!r.resultat)return null;

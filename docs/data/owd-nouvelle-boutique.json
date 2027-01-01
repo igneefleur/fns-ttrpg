@@ -2043,14 +2043,12 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 1,
         "resistance_physique": 1,
-        "protection_eclair": 2,
         "resistance_eclair": 2,
-        "puissance_decomposition": 1,
         "amplification_decomposition": 1
       },
-      "rang": 4
+      "rang": 4,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:etain",
@@ -2098,14 +2096,13 @@
       },
       "rarete": 6,
       "affinites": {
-        "protection_physique": 1,
         "resistance_physique": 1,
-        "protection_decomposition": 4,
         "resistance_decomposition": 4,
-        "puissance_eclair": 2,
-        "amplification_eclair": 2
+        "puissance_eclair": 1,
+        "amplification_eclair": 1
       },
-      "rang": 7
+      "rang": 7,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:fer",
@@ -2153,10 +2150,10 @@
       },
       "rarete": 1,
       "affinites": {
-        "protection_physique": 2,
         "resistance_physique": 2
       },
-      "rang": 2
+      "rang": 2,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:acier",
@@ -2208,10 +2205,10 @@
       },
       "rarete": 2,
       "affinites": {
-        "protection_physique": 3,
         "resistance_physique": 3
       },
-      "rang": 3
+      "rang": 3,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:cuivre",
@@ -2259,12 +2256,11 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 2,
         "resistance_physique": 2,
-        "protection_eclair": 2,
         "resistance_eclair": 2
       },
-      "rang": 4
+      "rang": 4,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:bronze",
@@ -2316,14 +2312,13 @@
       },
       "rarete": 7,
       "affinites": {
-        "protection_physique": 2,
         "resistance_physique": 2,
-        "protection_decomposition": 4,
         "resistance_decomposition": 4,
-        "puissance_eclair": 2,
-        "amplification_eclair": 2
+        "puissance_eclair": 1,
+        "amplification_eclair": 1
       },
-      "rang": 8
+      "rang": 8,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:laiton",
@@ -2375,12 +2370,11 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 2,
         "resistance_physique": 2,
-        "protection_froid": 3,
         "resistance_froid": 3
       },
-      "rang": 5
+      "rang": 5,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:argent",
@@ -2428,14 +2422,13 @@
       },
       "rarete": 8,
       "affinites": {
-        "protection_physique": 1,
         "resistance_physique": 1,
-        "protection_feu": 5,
         "resistance_feu": 5,
-        "puissance_froid": 3,
-        "amplification_froid": 3
+        "puissance_froid": 1,
+        "amplification_froid": 2
       },
-      "rang": 9
+      "rang": 9,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:plomb",
@@ -2483,14 +2476,12 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 1,
         "resistance_physique": 1,
-        "protection_eclair": 3,
         "resistance_eclair": 3,
-        "protection_ethere": 1,
         "resistance_ethere": 1
       },
-      "rang": 5
+      "rang": 5,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:palladium",
@@ -2538,16 +2529,14 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 1,
         "resistance_physique": 1,
-        "protection_decomposition": 5,
         "resistance_decomposition": 5,
-        "protection_ethere": 1,
         "resistance_ethere": 1,
-        "puissance_eclair": 3,
-        "amplification_eclair": 3
+        "puissance_eclair": 1,
+        "amplification_eclair": 2
       },
-      "rang": 10
+      "rang": 10,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:electrum",
@@ -2595,17 +2584,14 @@
       },
       "rarete": 10,
       "affinites": {
-        "protection_physique": 2,
         "resistance_physique": 2,
-        "protection_ethere": 2,
-        "resistance_ethere": 2,
-        "protection_feu": 2,
-        "resistance_feu": 2,
-        "protection_froid": 2,
-        "resistance_froid": 2
+        "resistance_feu": 1,
+        "resistance_froid": 1,
+        "resistance_ethere": 2
       },
-      "affinitePierreIncrustee": 6,
-      "rang": 11
+      "affinitePierreIncrustee": 5,
+      "rang": 11,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:lingot:or",
@@ -2653,16 +2639,14 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 1,
         "resistance_physique": 1,
-        "protection_froid": 5,
         "resistance_froid": 5,
-        "protection_ethere": 2,
         "resistance_ethere": 2,
-        "puissance_feu": 2,
-        "amplification_feu": 2
+        "puissance_feu": 1,
+        "amplification_feu": 1
       },
-      "rang": 10
+      "rang": 10,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:oeillets:zinc",
@@ -3247,14 +3231,13 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 3,
         "resistance_physique": 1,
-        "protection_eclair": 2,
         "resistance_eclair": 2,
-        "puissance_decomposition": 1,
-        "amplification_decomposition": 1
+        "amplification_decomposition": 1,
+        "protection_physique": 1
       },
-      "rang": 5
+      "rang": 5,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:etain",
@@ -3292,14 +3275,14 @@
       },
       "rarete": 6,
       "affinites": {
-        "protection_physique": 3,
         "resistance_physique": 1,
-        "protection_decomposition": 4,
         "resistance_decomposition": 4,
-        "puissance_eclair": 2,
-        "amplification_eclair": 2
+        "puissance_eclair": 1,
+        "amplification_eclair": 1,
+        "protection_physique": 1
       },
-      "rang": 8
+      "rang": 8,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:fer",
@@ -3337,10 +3320,11 @@
       },
       "rarete": 1,
       "affinites": {
-        "protection_physique": 4,
-        "resistance_physique": 2
+        "resistance_physique": 2,
+        "protection_physique": 1
       },
-      "rang": 3
+      "rang": 3,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:acier",
@@ -3378,10 +3362,11 @@
       },
       "rarete": 2,
       "affinites": {
-        "protection_physique": 5,
-        "resistance_physique": 3
+        "resistance_physique": 3,
+        "protection_physique": 1
       },
-      "rang": 4
+      "rang": 4,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:cuivre",
@@ -3419,12 +3404,12 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 4,
         "resistance_physique": 2,
-        "protection_eclair": 2,
-        "resistance_eclair": 2
+        "resistance_eclair": 2,
+        "protection_physique": 1
       },
-      "rang": 5
+      "rang": 5,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:bronze",
@@ -3462,14 +3447,14 @@
       },
       "rarete": 7,
       "affinites": {
-        "protection_physique": 4,
         "resistance_physique": 2,
-        "protection_decomposition": 4,
         "resistance_decomposition": 4,
-        "puissance_eclair": 2,
-        "amplification_eclair": 2
+        "puissance_eclair": 1,
+        "amplification_eclair": 1,
+        "protection_physique": 1
       },
-      "rang": 9
+      "rang": 9,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:laiton",
@@ -3507,12 +3492,12 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 4,
         "resistance_physique": 2,
-        "protection_froid": 3,
-        "resistance_froid": 3
+        "resistance_froid": 3,
+        "protection_physique": 1
       },
-      "rang": 6
+      "rang": 6,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:argent",
@@ -3550,14 +3535,14 @@
       },
       "rarete": 8,
       "affinites": {
-        "protection_physique": 3,
         "resistance_physique": 1,
-        "protection_feu": 5,
         "resistance_feu": 5,
-        "puissance_froid": 3,
-        "amplification_froid": 3
+        "puissance_froid": 1,
+        "amplification_froid": 2,
+        "protection_physique": 1
       },
-      "rang": 10
+      "rang": 10,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:plomb",
@@ -3595,14 +3580,13 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 3,
         "resistance_physique": 1,
-        "protection_eclair": 3,
         "resistance_eclair": 3,
-        "protection_ethere": 1,
-        "resistance_ethere": 1
+        "resistance_ethere": 1,
+        "protection_physique": 1
       },
-      "rang": 6
+      "rang": 6,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:palladium",
@@ -3640,16 +3624,15 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 3,
         "resistance_physique": 1,
-        "protection_decomposition": 5,
         "resistance_decomposition": 5,
-        "protection_ethere": 1,
         "resistance_ethere": 1,
-        "puissance_eclair": 3,
-        "amplification_eclair": 3
+        "puissance_eclair": 1,
+        "amplification_eclair": 2,
+        "protection_physique": 1
       },
-      "rang": 11
+      "rang": 11,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:electrum",
@@ -3687,17 +3670,15 @@
       },
       "rarete": 10,
       "affinites": {
-        "protection_physique": 4,
         "resistance_physique": 2,
-        "protection_ethere": 2,
+        "resistance_feu": 1,
+        "resistance_froid": 1,
         "resistance_ethere": 2,
-        "protection_feu": 2,
-        "resistance_feu": 2,
-        "protection_froid": 2,
-        "resistance_froid": 2
+        "protection_physique": 1
       },
-      "affinitePierreIncrustee": 6,
-      "rang": 12
+      "affinitePierreIncrustee": 5,
+      "rang": 12,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:plaques:or",
@@ -3735,16 +3716,15 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 3,
         "resistance_physique": 1,
-        "protection_froid": 5,
         "resistance_froid": 5,
-        "protection_ethere": 2,
         "resistance_ethere": 2,
-        "puissance_feu": 2,
-        "amplification_feu": 2
+        "puissance_feu": 1,
+        "amplification_feu": 1,
+        "protection_physique": 1
       },
-      "rang": 11
+      "rang": 11,
+      "adjacenceMetallique": true
     },
     {
       "id": "owd:clous:zinc",

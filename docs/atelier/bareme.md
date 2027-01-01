@@ -43,7 +43,7 @@ Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lace
 - Les affinités effectives de toutes les matières remplies s’additionnent, propriété par propriété et emplacement par emplacement : structures principales et supplémentaires, composants secondaires de la technique active, cases de technique et garnitures. Les outils réutilisables ne contribuent pas aux affinités. L’électrum peut en plus reprendre la première affinité naturelle d’une pierre précieuse liée (voir ci-dessous).
 - Une propriété possède une seule allocation, toujours **positive ou nulle**. Aucun désavantage ne peut être acheté pour récupérer des points.
 - Les points sont attribués ou retirés exclusivement par tranches de **10**. Avant de calculer le niveau, la somme des deux modificateurs (emplacement et catégorie) détermine le facteur **max(0, 100 + somme) / 100** ; consulter les [Nouvelles règles](../nouvelles-regles/index.md) pour les tableaux complets. L’allocation est multipliée par ce facteur, puis arrondie à l’inférieur.
-- Le niveau obtenu est le plus haut niveau dont le coût cumulé, réduit par les affinités, est inférieur ou égal aux points effectifs investis. Les points attribués restent investis, même lorsque le facteur est nul. Le niveau ne peut pas être négatif.
+- Le niveau obtenu est le plus haut niveau dont le coût cumulé, réduit par les affinités, est inférieur ou égal aux points effectifs investis. Les points attribués restent investis, même lorsque le facteur est nul. Le niveau acheté ne peut pas être négatif ; les effets automatiques de structure peuvent cependant réduire le résultat final sous zéro.
 - Les points ne sont pas transférables entre emplacements. Les niveaux sont additionnés sur l'objet, puis convertis en valeur réelle. Perte signifie réduction de la perte ; Gain signifie augmentation du gain. Les poches ajoutent 1 L par niveau ; la protection et la puissance restent à 5 points par niveau.
 
 ### Affinités naturelles des étoffes
@@ -78,53 +78,34 @@ Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lace
 | Fibre de coton | 3 | Défense froid +2 ; Réduction perte PM +3 ; Gain PR +1 | 6 |
 | Fibre de soie | 3 | Défense chaud +2 ; Réduction perte PE +3 ; Gain PR +1 | 6 |
 
-### Affinités naturelles des lingots
+### Affinités naturelles des lingots et des plaques
 
-La protection et la résistance reçoivent chacune la valeur indiquée ; la puissance et l’amplification reçoivent chacune la valeur offensive indiquée. Les affinités élémentaires défensives (hors physique et éther) valent ⌊ rang brut / 2 ⌋ + 1 ; les points restants sont répartis à égalité entre puissance et amplification dans l’élément offensif affilié. Feu et froid, éclair et décomposition, sont opposés.
+Les lingots et plaques métalliques possèdent **un point d’affinité naturelle par rang**. Les autres familles de matériaux conservent leurs budgets actuels en attendant leur révision.
 
-**Protection et résistance (valeur par propriété)**
+| Métal | Rang du lingot | Affinités naturelles du lingot | Total |
+| --- | ---: | --- | ---: |
+| Fer | 2 | Résistance physique +2 | 2 |
+| Acier | 3 | Résistance physique +3 | 3 |
+| Zinc | 4 | Résistance physique +1 ; Résistance éclair +2 ; Amplification décomposition +1 | 4 |
+| Cuivre | 4 | Résistance physique +2 ; Résistance éclair +2 | 4 |
+| Plomb | 5 | Résistance physique +1 ; Résistance éclair +3 ; Résistance éther +1 | 5 |
+| Laiton | 5 | Résistance physique +2 ; Résistance froid +3 | 5 |
+| Étain | 7 | Résistance physique +1 ; Résistance décomposition +4 ; Puissance éclair +1 ; Amplification éclair +1 | 7 |
+| Bronze | 8 | Résistance physique +2 ; Résistance décomposition +4 ; Puissance éclair +1 ; Amplification éclair +1 | 8 |
+| Argent | 9 | Résistance physique +1 ; Résistance feu +5 ; Puissance froid +1 ; Amplification froid +2 | 9 |
+| Or | 10 | Résistance physique +1 ; Résistance froid +5 ; Résistance éther +2 ; Puissance feu +1 ; Amplification feu +1 | 10 |
+| Palladium | 10 | Résistance physique +1 ; Résistance décomposition +5 ; Résistance éther +1 ; Puissance éclair +1 ; Amplification éclair +2 | 10 |
+| Électrum | 11 | Résistance physique +2 ; Résistance feu +1 ; Résistance froid +1 ; Résistance éther +2 ; Pierre liée +5 | 11 |
 
-| Métal | Rang | Physique | Feu | Froid | Éclair | Décomposition | Éther |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fer | 2 | 2 | — | — | — | — | — |
-| Acier | 3 | 3 | — | — | — | — | — |
-| Zinc | 4 | 1 | — | — | 2 | — | — |
-| Cuivre | 4 | 2 | — | — | 2 | — | — |
-| Plomb | 5 | 1 | — | — | 3 | — | 1 |
-| Laiton | 5 | 2 | — | 3 | — | — | — |
-| Étain | 7 | 1 | — | — | — | 4 | — |
-| Bronze | 8 | 2 | — | — | — | 4 | — |
-| Argent | 9 | 1 | 5 | — | — | — | — |
-| Or | 10 | 1 | — | 5 | — | — | 2 |
-| Palladium | 10 | 1 | — | — | — | 5 | 1 |
-| Électrum | 11 | 2 | 2 | 2 | — | — | 2 |
+**Plaques :** rang du lingot +1, mêmes affinités que le lingot et **+1 Protection physique**. Les anneaux et les clous conservent provisoirement leurs anciennes affinités, sans recalcul à partir de ces nouveaux lingots.
 
-**Puissance et amplification (valeur par propriété)**
+#### Adjacence métallique
 
-| Métal | Feu | Froid | Éclair | Décomposition | Pierre liée | Total cumulé |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fer | — | — | — | — | — | 4 |
-| Acier | — | — | — | — | — | 6 |
-| Zinc | — | — | — | 1 | — | 8 |
-| Cuivre | — | — | — | — | — | 8 |
-| Plomb | — | — | — | — | — | 10 |
-| Laiton | — | — | — | — | — | 10 |
-| Étain | — | — | 2 | — | — | 14 |
-| Bronze | — | — | 2 | — | — | 16 |
-| Argent | — | 3 | — | — | — | 18 |
-| Or | 2 | — | — | — | — | 20 |
-| Palladium | — | — | 3 | — | — | 20 |
-| Électrum | — | — | — | — | 6 | 22 |
+En structure : si un autre lingot ou une autre plaque lui est adjacent, ses affinités de résistance s’appliquent aussi aux protections correspondantes. Chaque paire adjacente : −1 aux trois vitesses, +1 % aux pertes de PE et PM, −1 % au gain de PR.
 
-**Transformations des lingots :** les autres affinités restent identiques. Chaque transformation ajoute deux points correspondant au rang supplémentaire.
+La structure principale de chaque emplacement suit une grille à deux colonnes : une unité ne forme aucune paire ; deux unités peuvent former une paire ; trois peuvent en former deux ; quatre peuvent en former quatre. Les diagonales, les cases des techniques et les garnitures ne créent pas de paires. Chaque unité participante transmet une seule fois ses affinités de résistance (à sa qualité effective), quel que soit le nombre de voisins. Chaque paire est comptée une seule fois. Les malus sont des effets directs, cumulés avec les propriétés achetées, indépendants du budget, de la qualité et des modificateurs anatomiques ou catégoriels.
 
-| Transformation | Protection physique | Résistance physique |
-| --- | ---: | ---: |
-| Plaque | +2 | — |
-| Anneaux | — | +2 |
-| Clous | +1 | +1 |
-
-**Électrum :** 6 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite, mais ses propres affinités s’ajoutent normalement à celles de l’électrum. Le bonus suit la qualité de la structure en électrum (Q0 = 60 points effectifs), pas celle de la garniture. Les structures supplémentaires de technique n’ont pas de garniture liée. Sans pierre précieuse, ces 6 points conditionnels ne s’appliquent pas.
+**Électrum :** 5 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite, mais ses propres affinités s’ajoutent normalement. Le bonus suit la qualité de l’électrum (Q0 = 50 points effectifs), pas celle de la garniture. Si l’affinité copiée est une résistance élémentaire, elle est également transmissible à la protection correspondante lorsque l’électrum est adjacent. Les anneaux et clous d’électrum conservent temporairement leur ancienne copie de 6 points ; aucune copie n’est possible hors structure principale ou sans pierre liée.
 
 Les minerais, débris et autres matériaux non révisés conservent provisoirement leurs anciennes valeurs. La rareté de référence des alliages est celle du métal le plus rare +1, plafonnée à 10. Les rangs de fabrication ne sont pas plafonnés à 10. L’électrum est fixé à rareté 10.
 
