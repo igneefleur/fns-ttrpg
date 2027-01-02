@@ -121,7 +121,7 @@
       // Keep fabrication effects separate from physical characteristics and recipe ingredients.
       const affinityLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Réduction perte PE",perte_pm:"Réduction perte PM",resistance_physique:"Résistance physique",resistance_feu:"Résistance feu",resistance_froid:"Résistance froid",resistance_eclair:"Résistance éclair",resistance_decomposition:"Résistance décomposition",resistance_ethere:"Résistance éthéré",protection_physique:"Protection physique"};
       for(const [id,label] of Object.entries({protection:"Protection",resistance:"Résistance",puissance:"Puissance",amplification:"Amplification"}))for(const [e,n] of Object.entries({physique:"physique",feu:"feu",froid:"froid",eclair:"éclair",decomposition:"décomposition",ethere:"éthéré",brut:"brut"}))affinityLabels[id+"_"+e]=label+" "+n;
-      Object.assign(affinityLabels,{poches:"Poches",gain_pr:"Gain PR"});
+      Object.assign(affinityLabels,{poches:"Poches",gain_pr:"Gain PR",gain_pi:"Gain PI",perte_pi:"Réduction perte PI",pc_max:"Chance (PC maximum)",resistance_alterations:"Résistance aux altérations"},{"unique_immunite_malefice":"Immunité au Maléfice","unique_immunite_affaiblissement":"Immunité à l’Affaiblissement","unique_bannissement_corruption":"Bannissement de la Corruption","unique_adaptation_environnementale":"Adaptation environnementale","unique_reflexion_elementaire":"Réflexion élémentaire"});
       for(const p of window.OwdAtelier?.properties||[])if(!affinityLabels[p.id])affinityLabels[p.id]=p.label;
       function section(title,cls){const box=el("section","nb-fabrication-section "+cls);box.append(el("h3","nb-section-label",title));detailBody.append(box);return box;}
       function rows(box,values){const list=el("ul","nb-fabrication-list");for(const value of values)list.append(el("li","",value));box.append(list);}
@@ -129,7 +129,7 @@
         const box=section("Propriétés de l'équipement","nb-fabrication-effects");
         if(selected.recalculCompatible===false)box.append(el("p","","Fabrication à revoir : "+selected.recalculErreur+". Dernières valeurs enregistrées."));
         const properties=window.OwdAtelier.properties;
-        rows(box,properties.filter(p=>selected.proprietes?.[p.id]).map(p=>p.label+" : "+fmt.format(selected.proprietes[p.id])+" "+p.unit));
+        rows(box,properties.filter(p=>selected.proprietes?.[p.id]).map(p=>p.label+" : "+(p.unique?"Acquise":fmt.format(selected.proprietes[p.id])+" "+p.unit)));
         const dl=el("dl","nb-stats");addInfo(dl,"Rigidité",selected.rigidite);addInfo(dl,"Travail",selected.dureeFabricationHeures," hr");addInfo(dl,"Attente",selected.dureeAttenteHeures," hr");box.append(dl);
         const original=button("nb-toggle","Télécharger le JSON original");original.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(selected.atelier,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download=selected.id.replace(/[^a-zA-Z0-9_-]/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};box.append(original);
       }
@@ -138,8 +138,9 @@
       const notes=values=>(Array.isArray(values)?values:[]).filter(p=>typeof p==="string"&&p.trim());
       const clothing=entries(selected.affinites),weapons=entries(selected.affinitesArmes);
       const clothingNotes=notes(selected.proprietesFabrication),weaponNotes=notes(selected.proprietesFabricationArmes);
+      for(const p of window.OwdAtelier?.properties||[])if(p.unique&&selected.affinites?.[p.id]>0)clothingNotes.push(p.label+" (puissance "+p.power+", coût "+p.cost+" pts) : "+p.description+" Cette propriété doit être achetée pendant la fabrication.");
       const adjacency=window.OwdAtelier?.usesMetalAdjacency(selected)||selected.adjacenceMetallique===true;
-      if(adjacency)clothingNotes.unshift(window.OwdAtelier?.metalStructureNote||"En structure : si un autre lingot ou une autre plaque lui est adjacent, ses affinités de résistance s’appliquent aussi aux protections correspondantes. Chaque paire adjacente : −1 aux trois vitesses, +1 % aux pertes de PE et PM, −1 % au gain de PR.");
+      if(adjacency)clothingNotes.unshift(window.OwdAtelier?.metalStructureNote||"En structure : chaque paire adjacente de lingots ou plaques impose -1 aux trois vitesses, +1 % aux pertes de PE et PM, -1 % au gain de PR.");
       if(Number.isFinite(selected.affinitePierreIncrustee)&&selected.affinitePierreIncrustee>0)clothing.push(["Première affinité de la pierre liée",selected.affinitePierreIncrustee*10]);
       if(clothing.length||weapons.length||clothingNotes.length||weaponNotes.length||selected.affinites!=null||selected.affinitesArmes!=null){
         const box=section("Propriétés de fabrication","nb-fabrication-properties");
