@@ -1,5 +1,5 @@
 {
-  "version": 38,
+  "version": 39,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -12,7 +12,7 @@
   },
   "equipements": [
     {
-      "id": "owd:raw:cotton",
+      "id": "raw_cotton",
       "nom": "Coton brut",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -39,7 +39,7 @@
       "rang": 2
     },
     {
-      "id": "owd:raw:hemp",
+      "id": "raw_hemp",
       "nom": "Chanvre brut",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -64,7 +64,7 @@
       "rang": 0
     },
     {
-      "id": "owd:raw:flax",
+      "id": "raw_flax",
       "nom": "Lin brut",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -89,7 +89,7 @@
       "rang": 1
     },
     {
-      "id": "owd:raw:wool",
+      "id": "raw_wool",
       "nom": "Laine brute",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -116,7 +116,7 @@
       "rang": 1
     },
     {
-      "id": "owd:raw:silk",
+      "id": "silkworm_cocoon",
       "nom": "Cocons de vers à soie",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -141,7 +141,7 @@
       "rang": 2
     },
     {
-      "id": "owd:raw:charcoal",
+      "id": "charcoal",
       "nom": "Charbon de bois",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -165,7 +165,7 @@
       "rang": 2
     },
     {
-      "id": "owd:fiber:cotton",
+      "id": "cotton_fiber",
       "nom": "Fibre de coton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fibres",
@@ -186,12 +186,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:raw:cotton",
+            "id": "raw_cotton",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "owd:fiber:cotton",
+          "id": "cotton_fiber",
           "quantite": 1
         }
       },
@@ -203,7 +203,7 @@
       }
     },
     {
-      "id": "owd:fiber:hemp",
+      "id": "hemp_fiber",
       "nom": "Fibre de chanvre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fibres",
@@ -224,12 +224,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:raw:hemp",
+            "id": "raw_hemp",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "owd:fiber:hemp",
+          "id": "hemp_fiber",
           "quantite": 1
         }
       },
@@ -240,7 +240,7 @@
       }
     },
     {
-      "id": "owd:fiber:flax",
+      "id": "flax_fiber",
       "nom": "Fibre de lin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fibres",
@@ -261,12 +261,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:raw:flax",
+            "id": "raw_flax",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "owd:fiber:flax",
+          "id": "flax_fiber",
           "quantite": 1
         }
       },
@@ -277,7 +277,7 @@
       }
     },
     {
-      "id": "owd:fiber:wool",
+      "id": "wool_fiber",
       "nom": "Fibre de laine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fibres",
@@ -298,12 +298,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:raw:wool",
+            "id": "raw_wool",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "owd:fiber:wool",
+          "id": "wool_fiber",
           "quantite": 1
         }
       },
@@ -314,7 +314,7 @@
       }
     },
     {
-      "id": "owd:fiber:silk",
+      "id": "silk_fiber",
       "nom": "Fibre de soie",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fibres",
@@ -335,12 +335,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:raw:silk",
+            "id": "silkworm_cocoon",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "owd:fiber:silk",
+          "id": "silk_fiber",
           "quantite": 1
         }
       },
@@ -352,7 +352,7 @@
       }
     },
     {
-      "id": "ffxiv:textile:5324",
+      "id": "hemp_cloth",
       "nom": "Étoffe de chanvre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -374,12 +374,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "ffxiv:fils:5333",
+            "id": "hemp_thread",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:textile:5324",
+          "id": "hemp_cloth",
           "quantite": 1
         }
       },
@@ -392,7 +392,7 @@
       "rang": 3
     },
     {
-      "id": "ffxiv:textile:5325",
+      "id": "cotton_cloth",
       "nom": "Étoffe de coton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -414,12 +414,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "ffxiv:fils:5334",
+            "id": "cotton_thread",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:textile:5325",
+          "id": "cotton_cloth",
           "quantite": 1
         }
       },
@@ -434,7 +434,7 @@
       "rang": 5
     },
     {
-      "id": "ffxiv:textile:5326",
+      "id": "velveteen",
       "nom": "Étoffe de veloutine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -460,7 +460,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:5327",
+      "id": "linen_cloth",
       "nom": "Étoffe de lin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -482,12 +482,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "ffxiv:fils:5336",
+            "id": "linen_thread",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:textile:5327",
+          "id": "linen_cloth",
           "quantite": 1
         }
       },
@@ -500,7 +500,7 @@
       "rang": 4
     },
     {
-      "id": "ffxiv:textile:5328",
+      "id": "wool_cloth",
       "nom": "Étoffe de laine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -522,12 +522,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "ffxiv:fils:5337",
+            "id": "wool_thread",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:textile:5328",
+          "id": "wool_cloth",
           "quantite": 1
         }
       },
@@ -540,7 +540,7 @@
       "rang": 4
     },
     {
-      "id": "ffxiv:textile:5329",
+      "id": "felt",
       "nom": "Étoffe de feutre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -562,7 +562,7 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:fiber:wool",
+            "id": "wool_fiber",
             "quantite": null
           }
         ]
@@ -571,7 +571,7 @@
       "rang": 3
     },
     {
-      "id": "ffxiv:textile:19987",
+      "id": "silk_cloth",
       "nom": "Étoffe de soie",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -593,12 +593,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "ffxiv:fils:5338",
+            "id": "silk_thread",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:textile:19987",
+          "id": "silk_cloth",
           "quantite": 1
         }
       },
@@ -613,7 +613,7 @@
       "rang": 5
     },
     {
-      "id": "ffxiv:textile:7771",
+      "id": "dress_cloth",
       "nom": "Étoffe de robe",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -639,7 +639,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:7772",
+      "id": "waterproof_cotton_cloth",
       "nom": "Étoffe de coton imperméable",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -665,7 +665,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:10105",
+      "id": "camlet",
       "nom": "Camelot",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -691,7 +691,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:39720",
+      "id": "garnet_cotton",
       "nom": "Coton grenat",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -717,7 +717,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:12588",
+      "id": "rainbow_cloth",
       "nom": "Étoffe arc-en-ciel",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -739,7 +739,7 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "ffxiv:fils:12594",
+            "id": "rainbow_thread",
             "quantite": null
           }
         ]
@@ -747,7 +747,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:12589",
+      "id": "holy_rainbow_cloth",
       "nom": "Étoffe arc-en-ciel sacrée",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -773,7 +773,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:12592",
+      "id": "chimerical_felt",
       "nom": "Étoffe de feutre chimérique",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -799,7 +799,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:12593",
+      "id": "astral_silk",
       "nom": "Étoffe de soie astrale",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -825,7 +825,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:14152",
+      "id": "primal_cloth",
       "nom": "Étoffe primordiale",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -851,7 +851,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:17568",
+      "id": "stormcloud_cloth",
       "nom": "Étoffe de L'Écume des cieux",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -877,7 +877,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:17574",
+      "id": "flannel",
       "nom": "Flanelle",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -903,7 +903,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:24816",
+      "id": "damask",
       "nom": "Étoffe de damas",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -929,7 +929,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:44150",
+      "id": "island_cotton_cloth",
       "nom": "Étoffe de coton des îles",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -955,7 +955,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:36628",
+      "id": "happiness_cloth",
       "nom": "Étoffe du bonheur",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -981,7 +981,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:21206",
+      "id": "thavnairian_wool",
       "nom": "Étoffe de laine épaisse thavnairoise",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1007,7 +1007,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:36208",
+      "id": "paper_mulberry_cloth",
       "nom": "Étoffe de mûrier à papier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1033,7 +1033,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:23371",
+      "id": "oroniri_cloth",
       "nom": "Étoffe oronir",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1059,7 +1059,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:52631",
+      "id": "indigo_twill",
       "nom": "Tissu en twill indigo",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1085,7 +1085,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:31091",
+      "id": "seacloth",
       "nom": "Étoffe des eaux méridionales",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1111,7 +1111,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:36213",
+      "id": "golden_silk",
       "nom": "Étoffe de soie dorée",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1137,7 +1137,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:36211",
+      "id": "scarlet_moko_cloth",
       "nom": "Étoffe de moko vermillon",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1163,7 +1163,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:37834",
+      "id": "myrica_cloth",
       "nom": "Étoffe de myrica",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1189,7 +1189,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:38684",
+      "id": "weatherproof_cloth",
       "nom": "Toile en tissu tous temps",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1215,7 +1215,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:45072",
+      "id": "corduroy",
       "nom": "Velours côtelé",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1241,7 +1241,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:textile:52630",
+      "id": "sweatcloth",
       "nom": "Tissu molletonné",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Tissus",
@@ -1267,7 +1267,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:fils:5333",
+      "id": "hemp_thread",
       "nom": "Fil de chanvre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fils",
@@ -1290,12 +1290,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:fiber:hemp",
+            "id": "hemp_fiber",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "ffxiv:fils:5333",
+          "id": "hemp_thread",
           "quantite": 4
         }
       },
@@ -1308,7 +1308,7 @@
       "rang": 2
     },
     {
-      "id": "ffxiv:fils:5334",
+      "id": "cotton_thread",
       "nom": "Fil de coton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fils",
@@ -1331,12 +1331,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:fiber:cotton",
+            "id": "cotton_fiber",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "ffxiv:fils:5334",
+          "id": "cotton_thread",
           "quantite": 4
         }
       },
@@ -1350,7 +1350,7 @@
       "rang": 4
     },
     {
-      "id": "ffxiv:fils:5336",
+      "id": "linen_thread",
       "nom": "Fil de lin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fils",
@@ -1373,12 +1373,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:fiber:flax",
+            "id": "flax_fiber",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "ffxiv:fils:5336",
+          "id": "linen_thread",
           "quantite": 4
         }
       },
@@ -1391,7 +1391,7 @@
       "rang": 3
     },
     {
-      "id": "ffxiv:fils:5337",
+      "id": "wool_thread",
       "nom": "Fil de laine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fils",
@@ -1414,12 +1414,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:fiber:wool",
+            "id": "wool_fiber",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "ffxiv:fils:5337",
+          "id": "wool_thread",
           "quantite": 4
         }
       },
@@ -1432,7 +1432,7 @@
       "rang": 3
     },
     {
-      "id": "ffxiv:fils:5338",
+      "id": "silk_thread",
       "nom": "Fil de soie",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fils",
@@ -1455,12 +1455,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:fiber:silk",
+            "id": "silk_fiber",
             "quantite": 5
           }
         ],
         "resultat": {
-          "id": "ffxiv:fils:5338",
+          "id": "silk_thread",
           "quantite": 4
         }
       },
@@ -1474,7 +1474,7 @@
       "rang": 4
     },
     {
-      "id": "ffxiv:fils:12594",
+      "id": "rainbow_thread",
       "nom": "Fil arc-en-ciel",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fils",
@@ -1501,7 +1501,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:fils:12934",
+      "id": "moonbeam_silk_thread",
       "nom": "Fil de soie du clair de lune",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fils",
@@ -1528,7 +1528,7 @@
       "affinites": null
     },
     {
-      "id": "ffxiv:lacets:19981",
+      "id": "kudzu_lace",
       "nom": "Lacet de kudzu",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lacets",
@@ -1554,7 +1554,7 @@
       }
     },
     {
-      "id": "witcher-twine",
+      "id": "twine",
       "nom": "Ficelle",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lacets",
@@ -1578,7 +1578,7 @@
       }
     },
     {
-      "id": "witcher-string",
+      "id": "string",
       "nom": "Cordon",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lacets",
@@ -1602,7 +1602,7 @@
       }
     },
     {
-      "id": "witcher-leather-straps",
+      "id": "leather_straps",
       "nom": "Lanières de cuir",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lacets",
@@ -1626,7 +1626,7 @@
       }
     },
     {
-      "id": "paxdei-cotton-cord",
+      "id": "cotton_lace",
       "nom": "Lacet de coton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lacets",
@@ -1647,7 +1647,7 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "ffxiv:fils:5334",
+            "id": "cotton_thread",
             "quantite": null
           }
         ]
@@ -1655,7 +1655,7 @@
       "rang": 5
     },
     {
-      "id": "paxdei-coarse-leather-string",
+      "id": "coarse_leather_lace",
       "nom": "Lacet de cuir grossier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lacets",
@@ -1679,7 +1679,7 @@
       }
     },
     {
-      "id": "paxdei-leather-string",
+      "id": "leather_lace",
       "nom": "Lacet de cuir",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lacets",
@@ -1703,7 +1703,7 @@
       }
     },
     {
-      "id": "paxdei-linen-string",
+      "id": "linen_lace",
       "nom": "Lacet de lin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lacets",
@@ -1724,7 +1724,7 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "ffxiv:fils:5336",
+            "id": "linen_thread",
             "quantite": null
           }
         ]
@@ -1732,7 +1732,7 @@
       "rang": 4
     },
     {
-      "id": "owd:minerai:zinc",
+      "id": "zinc_ore",
       "nom": "Minerai de zinc",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1760,7 +1760,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:etain",
+      "id": "tin_ore",
       "nom": "Minerai d’étain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1788,7 +1788,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:fer",
+      "id": "iron_ore",
       "nom": "Minerai de fer",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1816,7 +1816,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:cuivre",
+      "id": "copper_ore",
       "nom": "Minerai de cuivre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1844,7 +1844,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:argent",
+      "id": "silver_ore",
       "nom": "Minerai d’argent",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1872,7 +1872,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:plomb",
+      "id": "lead_ore",
       "nom": "Minerai de plomb",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1900,7 +1900,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:palladium",
+      "id": "palladium_ore",
       "nom": "Minerai de palladium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1930,7 +1930,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:electrum",
+      "id": "electrum_ore",
       "nom": "Minerai d’électrum",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1958,7 +1958,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:or",
+      "id": "gold_ore",
       "nom": "Minerai d’or",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -1986,7 +1986,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:aluminium",
+      "id": "aluminium_ore",
       "nom": "Minerai d’aluminium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -2014,7 +2014,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:tungstene",
+      "id": "tungsten_ore",
       "nom": "Minerai de tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -2042,7 +2042,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:platine",
+      "id": "platinum_ore",
       "nom": "Minerai de platine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -2070,7 +2070,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:minerai:rhodium",
+      "id": "rhodium_ore",
       "nom": "Minerai de rhodium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Minerais",
@@ -2098,7 +2098,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:lingot:zinc",
+      "id": "zinc_ingot",
       "nom": "Lingot de zinc",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2118,24 +2118,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:zinc",
+            "id": "zinc_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:zinc",
+          "id": "zinc_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:zinc",
+                "id": "zinc_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:zinc",
+              "id": "zinc_ingot",
               "quantite": 1
             }
           }
@@ -2152,10 +2152,14 @@
       "rang": 4,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_eclair"
+      ],
+      "description": "Métal gris bleuté notamment employé pour protéger d’autres métaux contre la corrosion. Il entre dans la composition du laiton."
     },
     {
-      "id": "owd:lingot:etain",
+      "id": "tin_ingot",
       "nom": "Lingot d’étain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2175,24 +2179,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:etain",
+            "id": "tin_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:etain",
+          "id": "tin_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:etain",
+                "id": "tin_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:etain",
+              "id": "tin_ingot",
               "quantite": 1
             }
           }
@@ -2210,10 +2214,14 @@
       "rang": 7,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_decomposition"
+      ],
+      "description": "Métal argenté relativement tendre, utilisé pour protéger la surface d’autres métaux et pour fabriquer le bronze."
     },
     {
-      "id": "owd:lingot:fer",
+      "id": "iron_ingot",
       "nom": "Lingot de fer",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2233,24 +2241,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:fer",
+            "id": "iron_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:fer",
+          "id": "iron_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:fer",
+                "id": "iron_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:fer",
+              "id": "iron_ingot",
               "quantite": 1
             }
           }
@@ -2264,10 +2272,14 @@
       "rang": 2,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_physique"
+      ],
+      "description": "Métal sombre et robuste, principalement utilisé pour la fabrication d’outils, d’armes et de pièces d’armure. Il constitue également la base de l’acier."
     },
     {
-      "id": "owd:lingot:acier",
+      "id": "steel_ingot",
       "nom": "Lingot d’acier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2287,28 +2299,28 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:fer",
+            "id": "iron_ingot",
             "quantite": 1
           },
           {
-            "id": "owd:raw:charcoal",
+            "id": "charcoal",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:acier",
+          "id": "steel_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:acier",
+                "id": "steel_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:acier",
+              "id": "steel_ingot",
               "quantite": 1
             }
           }
@@ -2322,10 +2334,14 @@
       "rang": 3,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_physique"
+      ],
+      "description": "Alliage de fer et de carbone, recherché pour sa résistance mécanique. Il convient particulièrement aux pièces d’armure et aux structures métalliques."
     },
     {
-      "id": "owd:lingot:cuivre",
+      "id": "copper_ingot",
       "nom": "Lingot de cuivre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2345,24 +2361,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:cuivre",
+            "id": "copper_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:cuivre",
+          "id": "copper_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:cuivre",
+                "id": "copper_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:cuivre",
+              "id": "copper_ingot",
               "quantite": 1
             }
           }
@@ -2378,10 +2394,14 @@
       "rang": 4,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_eclair"
+      ],
+      "description": "Métal rouge orangé, ductile et excellent conducteur électrique. Il entre dans la composition du bronze et du laiton."
     },
     {
-      "id": "owd:lingot:bronze",
+      "id": "bronze_ingot",
       "nom": "Lingot de bronze",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2401,28 +2421,28 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:cuivre",
+            "id": "copper_ingot",
             "quantite": 9
           },
           {
-            "id": "owd:lingot:etain",
+            "id": "tin_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:bronze",
+          "id": "bronze_ingot",
           "quantite": 10
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:bronze",
+                "id": "bronze_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:bronze",
+              "id": "bronze_ingot",
               "quantite": 1
             }
           }
@@ -2440,10 +2460,14 @@
       "rang": 8,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_decomposition"
+      ],
+      "description": "Alliage de cuivre et d’étain, traditionnellement employé pour les outils, les armes et les objets résistants à la corrosion."
     },
     {
-      "id": "owd:lingot:laiton",
+      "id": "brass_ingot",
       "nom": "Lingot de laiton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2463,28 +2487,28 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:cuivre",
+            "id": "copper_ingot",
             "quantite": 3
           },
           {
-            "id": "owd:lingot:zinc",
+            "id": "zinc_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:laiton",
+          "id": "brass_ingot",
           "quantite": 4
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:laiton",
+                "id": "brass_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:laiton",
+              "id": "brass_ingot",
               "quantite": 1
             }
           }
@@ -2501,10 +2525,14 @@
       "rang": 5,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_froid"
+      ],
+      "description": "Alliage de cuivre et de zinc à la couleur dorée, façonnable et résistant à la corrosion."
     },
     {
-      "id": "owd:lingot:argent",
+      "id": "silver_ingot",
       "nom": "Lingot d’argent",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2524,24 +2552,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:argent",
+            "id": "silver_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:argent",
+          "id": "silver_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:argent",
+                "id": "silver_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:argent",
+              "id": "silver_ingot",
               "quantite": 1
             }
           }
@@ -2561,10 +2589,14 @@
       "rang": 9,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "unique_immunite_malefice"
+      ],
+      "description": "Métal précieux blanc et brillant. Dans les règles, il est associé à l’immunité au Maléfice et à la protection contre le feu."
     },
     {
-      "id": "owd:lingot:plomb",
+      "id": "lead_ingot",
       "nom": "Lingot de plomb",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2584,24 +2616,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:plomb",
+            "id": "lead_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:plomb",
+          "id": "lead_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:plomb",
+                "id": "lead_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:plomb",
+              "id": "lead_ingot",
               "quantite": 1
             }
           }
@@ -2620,10 +2652,14 @@
       "rang": 5,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_eclair"
+      ],
+      "description": "Métal gris et particulièrement dense, mais relativement tendre. Sa forte densité lui confère une affinité naturelle avec la protection contre l’éther."
     },
     {
-      "id": "owd:lingot:palladium",
+      "id": "palladium_ingot",
       "nom": "Lingot de palladium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2643,24 +2679,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:palladium",
+            "id": "palladium_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:palladium",
+          "id": "palladium_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:palladium",
+                "id": "palladium_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:palladium",
+              "id": "palladium_ingot",
               "quantite": 1
             }
           }
@@ -2679,10 +2715,14 @@
       "rang": 10,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "unique_bannissement_corruption"
+      ],
+      "description": "Métal précieux argenté, associé au Bannissement de la Corruption dans les règles d’Outward."
     },
     {
-      "id": "owd:lingot:electrum",
+      "id": "electrum_ingot",
       "nom": "Lingot d’électrum",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2702,40 +2742,40 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:argent",
+            "id": "silver_ingot",
             "quantite": 1
           },
           {
-            "id": "owd:lingot:or",
+            "id": "gold_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:electrum",
+          "id": "electrum_ingot",
           "quantite": 2
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:minerai:electrum",
+                "id": "electrum_ore",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:electrum",
+              "id": "electrum_ingot",
               "quantite": 1
             }
           },
           {
             "materiaux": [
               {
-                "id": "owd:debris:electrum",
+                "id": "electrum_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:electrum",
+              "id": "electrum_ingot",
               "quantite": 1
             }
           }
@@ -2758,10 +2798,15 @@
       "affinitePierreIncrustee": 6,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_feu",
+        "resistance_froid"
+      ],
+      "description": "Alliage naturel ou artificiel d’or et d’argent, à la couleur jaune pâle. Il reproduit la première affinité de la pierre précieuse qui lui est liée."
     },
     {
-      "id": "owd:lingot:or",
+      "id": "gold_ingot",
       "nom": "Lingot d’or",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2781,24 +2826,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:or",
+            "id": "gold_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:or",
+          "id": "gold_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:or",
+                "id": "gold_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:or",
+              "id": "gold_ingot",
               "quantite": 1
             }
           }
@@ -2818,10 +2863,14 @@
       "rang": 10,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "unique_immunite_affaiblissement"
+      ],
+      "description": "Métal précieux jaune, dense et très peu réactif. Dans les règles, il est associé à l’immunité à l’Affaiblissement et à la protection contre le froid."
     },
     {
-      "id": "owd:lingot:aluminium",
+      "id": "aluminium_ingot",
       "nom": "Lingot d’aluminium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2841,24 +2890,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:aluminium",
+            "id": "aluminium_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:aluminium",
+          "id": "aluminium_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:aluminium",
+                "id": "aluminium_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:aluminium",
+              "id": "aluminium_ingot",
               "quantite": 1
             }
           }
@@ -2873,10 +2922,14 @@
       "rang": 2,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_physique"
+      ],
+      "description": "Métal argenté et léger, remarquable par sa faible densité et sa résistance naturelle à la corrosion."
     },
     {
-      "id": "owd:lingot:tungstene",
+      "id": "tungsten_ingot",
       "nom": "Lingot de tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2896,24 +2949,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:tungstene",
+            "id": "tungsten_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:tungstene",
+          "id": "tungsten_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:tungstene",
+                "id": "tungsten_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:tungstene",
+              "id": "tungsten_ingot",
               "quantite": 1
             }
           }
@@ -2933,10 +2986,14 @@
       "rang": 7,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_physique"
+      ],
+      "description": "Métal gris particulièrement dense, connu pour son point de fusion très élevé. Dans les règles, il possède des affinités physiques et une résistance au feu."
     },
     {
-      "id": "owd:lingot:acier-tungstene",
+      "id": "tungsten_steel_ingot",
       "nom": "Lingot d’acier au tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -2956,28 +3013,28 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:acier",
+            "id": "steel_ingot",
             "quantite": 9
           },
           {
-            "id": "owd:lingot:tungstene",
+            "id": "tungsten_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:acier-tungstene",
+          "id": "tungsten_steel_ingot",
           "quantite": 10
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:acier-tungstene",
+                "id": "tungsten_steel_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:acier-tungstene",
+              "id": "tungsten_steel_ingot",
               "quantite": 1
             }
           }
@@ -2995,10 +3052,14 @@
       "rang": 8,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "resistance_physique"
+      ],
+      "description": "Alliage d’acier et de tungstène, destiné aux applications nécessitant une grande résistance mécanique et une meilleure tenue à la chaleur."
     },
     {
-      "id": "owd:lingot:platine",
+      "id": "platinum_ingot",
       "nom": "Lingot de platine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -3018,24 +3079,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:platine",
+            "id": "platinum_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:platine",
+          "id": "platinum_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:platine",
+                "id": "platinum_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:platine",
+              "id": "platinum_ingot",
               "quantite": 1
             }
           }
@@ -3055,10 +3116,14 @@
       "rang": 10,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "unique_adaptation_environnementale"
+      ],
+      "description": "Métal précieux gris argenté, très dense et chimiquement stable. Son affinité particulière permet l’Adaptation environnementale."
     },
     {
-      "id": "owd:lingot:rhodium",
+      "id": "rhodium_ingot",
       "nom": "Lingot de rhodium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Lingots",
@@ -3078,24 +3143,24 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:rhodium",
+            "id": "rhodium_ore",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:lingot:rhodium",
+          "id": "rhodium_ingot",
           "quantite": 1
         },
         "alternatives": [
           {
             "materiaux": [
               {
-                "id": "owd:debris:rhodium",
+                "id": "rhodium_scrap",
                 "quantite": 1
               }
             ],
             "resultat": {
-              "id": "owd:lingot:rhodium",
+              "id": "rhodium_ingot",
               "quantite": 1
             }
           }
@@ -3120,10 +3185,14 @@
       "rang": 10,
       "adjacenceMetallique": true,
       "metal": true,
-      "matiere": "Métal"
+      "matiere": "Métal",
+      "affinitesFavorites": [
+        "unique_reflexion_elementaire"
+      ],
+      "description": "Métal précieux argenté et particulièrement réfléchissant, connu pour sa résistance à la corrosion. Dans les règles, sa propriété de Réflexion élémentaire permet de renvoyer les dégâts élémentaires annulés par la pièce d’armure."
     },
     {
-      "id": "owd:oeillets:zinc",
+      "id": "zinc_ring",
       "nom": "Anneaux en zinc",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3148,12 +3217,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:zinc",
+            "id": "zinc_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:oeillets:zinc",
+          "id": "zinc_ring",
           "quantite": 1
         }
       },
@@ -3170,7 +3239,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:oeillets:etain",
+      "id": "tin_ring",
       "nom": "Anneaux en étain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3195,12 +3264,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:etain",
+            "id": "tin_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:oeillets:etain",
+          "id": "tin_ring",
           "quantite": 1
         }
       },
@@ -3218,7 +3287,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "ffxiv:oeillets:5082",
+      "id": "iron_ring",
       "nom": "Anneaux en fer",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3243,12 +3312,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:fer",
+            "id": "iron_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:oeillets:5082",
+          "id": "iron_ring",
           "quantite": 1
         }
       },
@@ -3262,7 +3331,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "ffxiv:oeillets:5083",
+      "id": "steel_ring",
       "nom": "Anneaux en acier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3287,12 +3356,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:acier",
+            "id": "steel_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:oeillets:5083",
+          "id": "steel_ring",
           "quantite": 1
         }
       },
@@ -3306,7 +3375,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "ffxiv:oeillets:5086",
+      "id": "copper_ring",
       "nom": "Anneaux en cuivre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3331,12 +3400,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:cuivre",
+            "id": "copper_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:oeillets:5086",
+          "id": "copper_ring",
           "quantite": 1
         }
       },
@@ -3352,7 +3421,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "ffxiv:oeillets:5081",
+      "id": "bronze_ring",
       "nom": "Anneaux en bronze",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3377,12 +3446,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:bronze",
+            "id": "bronze_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:oeillets:5081",
+          "id": "bronze_ring",
           "quantite": 1
         }
       },
@@ -3400,7 +3469,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "ffxiv:oeillets:5087",
+      "id": "brass_ring",
       "nom": "Anneaux en laiton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3425,12 +3494,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:laiton",
+            "id": "brass_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:oeillets:5087",
+          "id": "brass_ring",
           "quantite": 1
         }
       },
@@ -3447,7 +3516,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "ffxiv:oeillets:5088",
+      "id": "silver_ring",
       "nom": "Anneaux en argent",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3472,12 +3541,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:argent",
+            "id": "silver_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:oeillets:5088",
+          "id": "silver_ring",
           "quantite": 1
         }
       },
@@ -3497,7 +3566,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:anneaux:plomb",
+      "id": "lead_ring",
       "nom": "Anneaux en plomb",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3522,12 +3591,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:plomb",
+            "id": "lead_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:anneaux:plomb",
+          "id": "lead_ring",
           "quantite": 1
         }
       },
@@ -3546,7 +3615,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "ffxiv:oeillets:5089",
+      "id": "palladium_ring",
       "nom": "Anneaux en palladium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3571,12 +3640,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:palladium",
+            "id": "palladium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:oeillets:5089",
+          "id": "palladium_ring",
           "quantite": 1
         }
       },
@@ -3595,7 +3664,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "ffxiv:oeillets:5090",
+      "id": "electrum_ring",
       "nom": "Anneaux en électrum",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3620,12 +3689,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:electrum",
+            "id": "electrum_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "ffxiv:oeillets:5090",
+          "id": "electrum_ring",
           "quantite": 1
         }
       },
@@ -3648,7 +3717,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:oeillets:or",
+      "id": "gold_ring",
       "nom": "Anneaux en or",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3673,12 +3742,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:or",
+            "id": "gold_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:oeillets:or",
+          "id": "gold_ring",
           "quantite": 1
         }
       },
@@ -3698,7 +3767,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:anneaux:aluminium",
+      "id": "aluminium_ring",
       "nom": "Anneaux en aluminium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3723,12 +3792,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:aluminium",
+            "id": "aluminium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:anneaux:aluminium",
+          "id": "aluminium_ring",
           "quantite": 1
         }
       },
@@ -3743,7 +3812,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:anneaux:tungstene",
+      "id": "tungsten_ring",
       "nom": "Anneaux en tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3768,12 +3837,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:tungstene",
+            "id": "tungsten_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:anneaux:tungstene",
+          "id": "tungsten_ring",
           "quantite": 1
         }
       },
@@ -3793,7 +3862,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:anneaux:acier-tungstene",
+      "id": "tungsten_steel_ring",
       "nom": "Anneaux en acier au tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3818,12 +3887,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:acier-tungstene",
+            "id": "tungsten_steel_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:anneaux:acier-tungstene",
+          "id": "tungsten_steel_ring",
           "quantite": 1
         }
       },
@@ -3841,7 +3910,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:anneaux:platine",
+      "id": "platinum_ring",
       "nom": "Anneaux en platine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3866,12 +3935,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:platine",
+            "id": "platinum_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:anneaux:platine",
+          "id": "platinum_ring",
           "quantite": 1
         }
       },
@@ -3891,7 +3960,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:anneaux:rhodium",
+      "id": "rhodium_ring",
       "nom": "Anneaux en rhodium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Anneaux",
@@ -3916,12 +3985,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:rhodium",
+            "id": "rhodium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:anneaux:rhodium",
+          "id": "rhodium_ring",
           "quantite": 1
         }
       },
@@ -3946,7 +4015,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:zinc",
+      "id": "zinc_plate",
       "nom": "Plaque de zinc",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -3970,12 +4039,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:zinc",
+            "id": "zinc_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:zinc",
+          "id": "zinc_plate",
           "quantite": 1
         }
       },
@@ -3993,7 +4062,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:etain",
+      "id": "tin_plate",
       "nom": "Plaque d’étain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4017,12 +4086,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:etain",
+            "id": "tin_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:etain",
+          "id": "tin_plate",
           "quantite": 1
         }
       },
@@ -4041,7 +4110,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:fer",
+      "id": "iron_plate",
       "nom": "Plaque de fer",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4065,12 +4134,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:fer",
+            "id": "iron_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:fer",
+          "id": "iron_plate",
           "quantite": 1
         }
       },
@@ -4085,7 +4154,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:acier",
+      "id": "steel_plate",
       "nom": "Plaque d’acier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4109,12 +4178,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:acier",
+            "id": "steel_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:acier",
+          "id": "steel_plate",
           "quantite": 1
         }
       },
@@ -4129,7 +4198,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:cuivre",
+      "id": "copper_plate",
       "nom": "Plaque de cuivre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4153,12 +4222,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:cuivre",
+            "id": "copper_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:cuivre",
+          "id": "copper_plate",
           "quantite": 1
         }
       },
@@ -4175,7 +4244,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:bronze",
+      "id": "bronze_plate",
       "nom": "Plaque de bronze",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4199,12 +4268,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:bronze",
+            "id": "bronze_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:bronze",
+          "id": "bronze_plate",
           "quantite": 1
         }
       },
@@ -4223,7 +4292,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:laiton",
+      "id": "brass_plate",
       "nom": "Plaque de laiton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4247,12 +4316,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:laiton",
+            "id": "brass_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:laiton",
+          "id": "brass_plate",
           "quantite": 1
         }
       },
@@ -4270,7 +4339,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:argent",
+      "id": "silver_plate",
       "nom": "Plaque d’argent",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4294,12 +4363,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:argent",
+            "id": "silver_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:argent",
+          "id": "silver_plate",
           "quantite": 1
         }
       },
@@ -4320,7 +4389,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:plomb",
+      "id": "lead_plate",
       "nom": "Plaque de plomb",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4344,12 +4413,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:plomb",
+            "id": "lead_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:plomb",
+          "id": "lead_plate",
           "quantite": 1
         }
       },
@@ -4369,7 +4438,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:palladium",
+      "id": "palladium_plate",
       "nom": "Plaque de palladium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4393,12 +4462,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:palladium",
+            "id": "palladium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:palladium",
+          "id": "palladium_plate",
           "quantite": 1
         }
       },
@@ -4418,7 +4487,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:electrum",
+      "id": "electrum_plate",
       "nom": "Plaque d’électrum",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4442,12 +4511,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:electrum",
+            "id": "electrum_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:electrum",
+          "id": "electrum_plate",
           "quantite": 1
         }
       },
@@ -4471,7 +4540,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:or",
+      "id": "gold_plate",
       "nom": "Plaque d’or",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4495,12 +4564,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:or",
+            "id": "gold_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:or",
+          "id": "gold_plate",
           "quantite": 1
         }
       },
@@ -4521,7 +4590,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:aluminium",
+      "id": "aluminium_plate",
       "nom": "Plaque d’aluminium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4545,12 +4614,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:aluminium",
+            "id": "aluminium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:aluminium",
+          "id": "aluminium_plate",
           "quantite": 1
         }
       },
@@ -4566,7 +4635,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:tungstene",
+      "id": "tungsten_plate",
       "nom": "Plaque de tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4590,12 +4659,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:tungstene",
+            "id": "tungsten_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:tungstene",
+          "id": "tungsten_plate",
           "quantite": 1
         }
       },
@@ -4616,7 +4685,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:acier-tungstene",
+      "id": "tungsten_steel_plate",
       "nom": "Plaque d’acier au tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4640,12 +4709,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:acier-tungstene",
+            "id": "tungsten_steel_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:acier-tungstene",
+          "id": "tungsten_steel_plate",
           "quantite": 1
         }
       },
@@ -4664,7 +4733,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:platine",
+      "id": "platinum_plate",
       "nom": "Plaque de platine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4688,12 +4757,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:platine",
+            "id": "platinum_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:platine",
+          "id": "platinum_plate",
           "quantite": 1
         }
       },
@@ -4714,7 +4783,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:plaques:rhodium",
+      "id": "rhodium_plate",
       "nom": "Plaque de rhodium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Plaques",
@@ -4738,12 +4807,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:rhodium",
+            "id": "rhodium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:plaques:rhodium",
+          "id": "rhodium_plate",
           "quantite": 1
         }
       },
@@ -4769,7 +4838,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:zinc",
+      "id": "zinc_nail",
       "nom": "Clous en zinc",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -4789,12 +4858,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:zinc",
+            "id": "zinc_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:zinc",
+          "id": "zinc_nail",
           "quantite": 1
         }
       },
@@ -4811,7 +4880,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:etain",
+      "id": "tin_nail",
       "nom": "Clous en étain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -4831,12 +4900,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:etain",
+            "id": "tin_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:etain",
+          "id": "tin_nail",
           "quantite": 1
         }
       },
@@ -4854,7 +4923,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:fer",
+      "id": "iron_nail",
       "nom": "Clous en fer",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -4874,12 +4943,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:fer",
+            "id": "iron_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:fer",
+          "id": "iron_nail",
           "quantite": 1
         }
       },
@@ -4893,7 +4962,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:acier",
+      "id": "steel_nail",
       "nom": "Clous en acier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -4913,12 +4982,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:acier",
+            "id": "steel_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:acier",
+          "id": "steel_nail",
           "quantite": 1
         }
       },
@@ -4932,7 +5001,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:cuivre",
+      "id": "copper_nail",
       "nom": "Clous en cuivre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -4952,12 +5021,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:cuivre",
+            "id": "copper_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:cuivre",
+          "id": "copper_nail",
           "quantite": 1
         }
       },
@@ -4973,7 +5042,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:bronze",
+      "id": "bronze_nail",
       "nom": "Clous en bronze",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -4993,12 +5062,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:bronze",
+            "id": "bronze_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:bronze",
+          "id": "bronze_nail",
           "quantite": 1
         }
       },
@@ -5016,7 +5085,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:laiton",
+      "id": "brass_nail",
       "nom": "Clous en laiton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5036,12 +5105,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:laiton",
+            "id": "brass_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:laiton",
+          "id": "brass_nail",
           "quantite": 1
         }
       },
@@ -5058,7 +5127,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:argent",
+      "id": "silver_nail",
       "nom": "Clous en argent",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5078,12 +5147,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:argent",
+            "id": "silver_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:argent",
+          "id": "silver_nail",
           "quantite": 1
         }
       },
@@ -5103,7 +5172,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:plomb",
+      "id": "lead_nail",
       "nom": "Clous en plomb",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5123,12 +5192,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:plomb",
+            "id": "lead_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:plomb",
+          "id": "lead_nail",
           "quantite": 1
         }
       },
@@ -5147,7 +5216,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:palladium",
+      "id": "palladium_nail",
       "nom": "Clous en palladium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5167,12 +5236,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:palladium",
+            "id": "palladium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:palladium",
+          "id": "palladium_nail",
           "quantite": 1
         }
       },
@@ -5191,7 +5260,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:electrum",
+      "id": "electrum_nail",
       "nom": "Clous en électrum",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5211,12 +5280,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:electrum",
+            "id": "electrum_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:electrum",
+          "id": "electrum_nail",
           "quantite": 1
         }
       },
@@ -5239,7 +5308,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:or",
+      "id": "gold_nail",
       "nom": "Clous en or",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5259,12 +5328,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:or",
+            "id": "gold_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:or",
+          "id": "gold_nail",
           "quantite": 1
         }
       },
@@ -5284,7 +5353,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:aluminium",
+      "id": "aluminium_nail",
       "nom": "Clous en aluminium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5304,12 +5373,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:aluminium",
+            "id": "aluminium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:aluminium",
+          "id": "aluminium_nail",
           "quantite": 1
         }
       },
@@ -5324,7 +5393,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:tungstene",
+      "id": "tungsten_nail",
       "nom": "Clous en tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5344,12 +5413,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:tungstene",
+            "id": "tungsten_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:tungstene",
+          "id": "tungsten_nail",
           "quantite": 1
         }
       },
@@ -5369,7 +5438,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:acier-tungstene",
+      "id": "tungsten_steel_nail",
       "nom": "Clous en acier au tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5389,12 +5458,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:acier-tungstene",
+            "id": "tungsten_steel_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:acier-tungstene",
+          "id": "tungsten_steel_nail",
           "quantite": 1
         }
       },
@@ -5412,7 +5481,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:platine",
+      "id": "platinum_nail",
       "nom": "Clous en platine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5432,12 +5501,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:platine",
+            "id": "platinum_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:platine",
+          "id": "platinum_nail",
           "quantite": 1
         }
       },
@@ -5457,7 +5526,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:clous:rhodium",
+      "id": "rhodium_nail",
       "nom": "Clous en rhodium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Clous",
@@ -5477,12 +5546,12 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:lingot:rhodium",
+            "id": "rhodium_ingot",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:clous:rhodium",
+          "id": "rhodium_nail",
           "quantite": 1
         }
       },
@@ -5507,7 +5576,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:zinc",
+      "id": "zinc_scrap",
       "nom": "Débris de zinc",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5535,7 +5604,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:etain",
+      "id": "tin_scrap",
       "nom": "Débris d’étain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5563,7 +5632,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:fer",
+      "id": "iron_scrap",
       "nom": "Débris de fer",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5591,7 +5660,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:acier",
+      "id": "steel_scrap",
       "nom": "Débris d’acier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5619,7 +5688,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:cuivre",
+      "id": "copper_scrap",
       "nom": "Débris de cuivre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5647,7 +5716,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:bronze",
+      "id": "bronze_scrap",
       "nom": "Débris de bronze",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5675,7 +5744,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:laiton",
+      "id": "brass_scrap",
       "nom": "Débris de laiton",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5703,7 +5772,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:argent",
+      "id": "silver_scrap",
       "nom": "Débris d’argent",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5731,7 +5800,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:plomb",
+      "id": "lead_scrap",
       "nom": "Débris de plomb",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5759,7 +5828,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:palladium",
+      "id": "palladium_scrap",
       "nom": "Débris de palladium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5787,7 +5856,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:electrum",
+      "id": "electrum_scrap",
       "nom": "Débris d’électrum",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5815,7 +5884,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:or",
+      "id": "gold_scrap",
       "nom": "Débris d’or",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5843,7 +5912,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:aluminium",
+      "id": "aluminium_scrap",
       "nom": "Débris d’aluminium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5871,7 +5940,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:tungstene",
+      "id": "tungsten_scrap",
       "nom": "Débris de tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5899,7 +5968,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:acier-tungstene",
+      "id": "tungsten_steel_scrap",
       "nom": "Débris d’acier au tungstène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5927,7 +5996,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:platine",
+      "id": "platinum_scrap",
       "nom": "Débris de platine",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5955,7 +6024,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:debris:rhodium",
+      "id": "rhodium_scrap",
       "nom": "Débris de rhodium",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Débris",
@@ -5983,7 +6052,7 @@
       "matiere": "Métal"
     },
     {
-      "id": "owd:outil:couture",
+      "id": "sewing_needle",
       "nom": "Aiguille",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Couture",
@@ -6008,7 +6077,7 @@
       "imageProvisoire": true
     },
     {
-      "id": "owd:outil:lacage",
+      "id": "bodkin",
       "nom": "Passe-lacet",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Laçage",
@@ -6039,7 +6108,7 @@
       }
     },
     {
-      "id": "owd:outil:aiguilles",
+      "id": "knitting_needles",
       "nom": "Broches",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Tricotage",
@@ -6062,7 +6131,7 @@
       }
     },
     {
-      "id": "owd:outil:crochet",
+      "id": "crochet_hook",
       "nom": "Crochet",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Crochet",
@@ -6085,7 +6154,7 @@
       }
     },
     {
-      "id": "owd:outil:feutrage",
+      "id": "felting_mat",
       "nom": "Natte",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Feutrage",
@@ -6108,7 +6177,7 @@
       }
     },
     {
-      "id": "owd:outil:rivetage",
+      "id": "rivet_set",
       "nom": "Bouterolle",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Rivetage",
@@ -6131,7 +6200,7 @@
       }
     },
     {
-      "id": "owd:outil:maillage",
+      "id": "pliers",
       "nom": "Pince",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Maillage",
@@ -6154,7 +6223,7 @@
       }
     },
     {
-      "id": "owd:outil:sculpture",
+      "id": "chisel",
       "nom": "Ciseau",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Sculpture",
@@ -6177,7 +6246,7 @@
       }
     },
     {
-      "id": "owd:outil:forgeage",
+      "id": "hammer",
       "nom": "Marteau",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Forgeage",
@@ -6200,7 +6269,7 @@
       }
     },
     {
-      "id": "owd:outil:coulage",
+      "id": "crucible",
       "nom": "Creuset",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Coulage",
@@ -6223,7 +6292,7 @@
       }
     },
     {
-      "id": "owd:outil:moulage",
+      "id": "spatula",
       "nom": "Spatule",
       "categorieBoutique": "Outils",
       "sousCategorieBoutique": "Moulage",
@@ -6246,7 +6315,7 @@
       }
     },
     {
-      "id": "owd:animal:auroch:peau-brute",
+      "id": "aurochs_hide",
       "nom": "Peau brute d'Auroch",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -6272,10 +6341,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.1
+      "poidsPelage": 0.1,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:auroch:cuir-cru",
+      "id": "aurochs_raw_leather",
       "nom": "Cuir cru d'Auroch",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6300,19 +6370,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:auroch:peau-brute",
+            "id": "aurochs_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:auroch:cuir-cru",
+          "id": "aurochs_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:auroch:cuir-tanne",
+      "id": "aurochs_tanned_leather",
       "nom": "Cuir tanné d'Auroch",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6337,19 +6408,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:auroch:peau-brute",
+            "id": "aurochs_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:auroch:cuir-tanne",
+          "id": "aurochs_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:auroch:cuir-bouilli",
+      "id": "aurochs_boiled_leather",
       "nom": "Cuir bouilli d'Auroch",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6374,19 +6446,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:auroch:cuir-tanne",
+            "id": "aurochs_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:auroch:cuir-bouilli",
+          "id": "aurochs_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:auroch:cuir-chamoise",
+      "id": "aurochs_chamois_leather",
       "nom": "Cuir chamoisé d'Auroch",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6411,19 +6484,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:auroch:peau-brute",
+            "id": "aurochs_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:auroch:cuir-chamoise",
+          "id": "aurochs_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:auroch:cuir-megisse",
+      "id": "aurochs_tawed_leather",
       "nom": "Cuir mégissé d'Auroch",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6448,19 +6522,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:auroch:peau-brute",
+            "id": "aurochs_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:auroch:cuir-megisse",
+          "id": "aurochs_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:boozu:peau-brute",
+      "id": "boozu_hide",
       "nom": "Peau brute de Boozu",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -6486,10 +6561,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.4
+      "poidsPelage": 0.4,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:boozu:cuir-cru",
+      "id": "boozu_raw_leather",
       "nom": "Cuir cru de Boozu",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6514,19 +6590,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:boozu:peau-brute",
+            "id": "boozu_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:boozu:cuir-cru",
+          "id": "boozu_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:boozu:cuir-tanne",
+      "id": "boozu_tanned_leather",
       "nom": "Cuir tanné de Boozu",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6551,19 +6628,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:boozu:peau-brute",
+            "id": "boozu_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:boozu:cuir-tanne",
+          "id": "boozu_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:boozu:cuir-bouilli",
+      "id": "boozu_boiled_leather",
       "nom": "Cuir bouilli de Boozu",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6588,19 +6666,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:boozu:cuir-tanne",
+            "id": "boozu_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:boozu:cuir-bouilli",
+          "id": "boozu_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:boozu:cuir-chamoise",
+      "id": "boozu_chamois_leather",
       "nom": "Cuir chamoisé de Boozu",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6625,19 +6704,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:boozu:peau-brute",
+            "id": "boozu_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:boozu:cuir-chamoise",
+          "id": "boozu_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:boozu:cuir-megisse",
+      "id": "boozu_tawed_leather",
       "nom": "Cuir mégissé de Boozu",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -6662,19 +6742,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:boozu:peau-brute",
+            "id": "boozu_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:boozu:cuir-megisse",
+          "id": "boozu_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:boozu:fourrure",
+      "id": "boozu_fur",
       "nom": "Fourrure de Boozu",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -6699,19 +6780,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:boozu:peau-brute",
+            "id": "boozu_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:boozu:fourrure",
+          "id": "boozu_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:proposition:5",
+      "id": "steel_bikini_armor_top",
       "nom": "Steel Bikini Armor Top",
       "description": "",
       "volume": null,
@@ -7105,7 +7187,7 @@
       "propositionHash": "15b71a20cc14d8799025bb1ae362c8288c48f4b9ed06cd22b10b4f9368cec1e8"
     },
     {
-      "id": "owd:animal:lapin:peau-brute",
+      "id": "rabbit_hide",
       "nom": "Peau brute de Lapin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -7131,10 +7213,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.1
+      "poidsPelage": 0.1,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:lapin:cuir-cru",
+      "id": "rabbit_raw_leather",
       "nom": "Cuir cru de Lapin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7159,19 +7242,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lapin:peau-brute",
+            "id": "rabbit_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lapin:cuir-cru",
+          "id": "rabbit_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:lapin:cuir-tanne",
+      "id": "rabbit_tanned_leather",
       "nom": "Cuir tanné de Lapin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7196,19 +7280,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lapin:peau-brute",
+            "id": "rabbit_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lapin:cuir-tanne",
+          "id": "rabbit_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:lapin:cuir-bouilli",
+      "id": "rabbit_boiled_leather",
       "nom": "Cuir bouilli de Lapin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7233,19 +7318,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lapin:cuir-tanne",
+            "id": "rabbit_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lapin:cuir-bouilli",
+          "id": "rabbit_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:lapin:cuir-chamoise",
+      "id": "rabbit_chamois_leather",
       "nom": "Cuir chamoisé de Lapin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7270,19 +7356,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lapin:peau-brute",
+            "id": "rabbit_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lapin:cuir-chamoise",
+          "id": "rabbit_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:lapin:cuir-megisse",
+      "id": "rabbit_tawed_leather",
       "nom": "Cuir mégissé de Lapin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7307,19 +7394,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lapin:peau-brute",
+            "id": "rabbit_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lapin:cuir-megisse",
+          "id": "rabbit_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:lapin:fourrure",
+      "id": "rabbit_fur",
       "nom": "Fourrure de Lapin",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -7344,19 +7432,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lapin:peau-brute",
+            "id": "rabbit_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lapin:fourrure",
+          "id": "rabbit_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:renard:peau-brute",
+      "id": "fox_hide",
       "nom": "Peau brute de Renard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -7382,10 +7471,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.3
+      "poidsPelage": 0.3,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:renard:cuir-cru",
+      "id": "fox_raw_leather",
       "nom": "Cuir cru de Renard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7410,19 +7500,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:renard:peau-brute",
+            "id": "fox_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:renard:cuir-cru",
+          "id": "fox_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:renard:cuir-tanne",
+      "id": "fox_tanned_leather",
       "nom": "Cuir tanné de Renard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7447,19 +7538,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:renard:peau-brute",
+            "id": "fox_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:renard:cuir-tanne",
+          "id": "fox_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:renard:cuir-bouilli",
+      "id": "fox_boiled_leather",
       "nom": "Cuir bouilli de Renard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7484,19 +7576,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:renard:cuir-tanne",
+            "id": "fox_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:renard:cuir-bouilli",
+          "id": "fox_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:renard:cuir-chamoise",
+      "id": "fox_chamois_leather",
       "nom": "Cuir chamoisé de Renard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7521,19 +7614,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:renard:peau-brute",
+            "id": "fox_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:renard:cuir-chamoise",
+          "id": "fox_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:renard:cuir-megisse",
+      "id": "fox_tawed_leather",
       "nom": "Cuir mégissé de Renard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7558,19 +7652,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:renard:peau-brute",
+            "id": "fox_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:renard:cuir-megisse",
+          "id": "fox_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:renard:fourrure",
+      "id": "fox_fur",
       "nom": "Fourrure de Renard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -7595,19 +7690,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:renard:peau-brute",
+            "id": "fox_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:renard:fourrure",
+          "id": "fox_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:loup:peau-brute",
+      "id": "wolf_hide",
       "nom": "Peau brute de Loup",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -7633,10 +7729,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.6
+      "poidsPelage": 0.6,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:loup:cuir-cru",
+      "id": "wolf_raw_leather",
       "nom": "Cuir cru de Loup",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7661,19 +7758,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:loup:peau-brute",
+            "id": "wolf_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:loup:cuir-cru",
+          "id": "wolf_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:loup:cuir-tanne",
+      "id": "wolf_tanned_leather",
       "nom": "Cuir tanné de Loup",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7698,19 +7796,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:loup:peau-brute",
+            "id": "wolf_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:loup:cuir-tanne",
+          "id": "wolf_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:loup:cuir-bouilli",
+      "id": "wolf_boiled_leather",
       "nom": "Cuir bouilli de Loup",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7735,19 +7834,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:loup:cuir-tanne",
+            "id": "wolf_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:loup:cuir-bouilli",
+          "id": "wolf_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:loup:cuir-chamoise",
+      "id": "wolf_chamois_leather",
       "nom": "Cuir chamoisé de Loup",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7772,19 +7872,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:loup:peau-brute",
+            "id": "wolf_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:loup:cuir-chamoise",
+          "id": "wolf_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:loup:cuir-megisse",
+      "id": "wolf_tawed_leather",
       "nom": "Cuir mégissé de Loup",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7809,19 +7910,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:loup:peau-brute",
+            "id": "wolf_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:loup:cuir-megisse",
+          "id": "wolf_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:loup:fourrure",
+      "id": "wolf_fur",
       "nom": "Fourrure de Loup",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -7844,19 +7946,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:loup:peau-brute",
+            "id": "wolf_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:loup:fourrure",
+          "id": "wolf_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:cerf:peau-brute",
+      "id": "deer_hide",
       "nom": "Peau brute de Cerf",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -7882,10 +7985,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.4
+      "poidsPelage": 0.4,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:cerf:cuir-cru",
+      "id": "deer_raw_leather",
       "nom": "Cuir cru de Cerf",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7910,19 +8014,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:cerf:peau-brute",
+            "id": "deer_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:cerf:cuir-cru",
+          "id": "deer_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:cerf:cuir-tanne",
+      "id": "deer_tanned_leather",
       "nom": "Cuir tanné de Cerf",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7947,19 +8052,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:cerf:peau-brute",
+            "id": "deer_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:cerf:cuir-tanne",
+          "id": "deer_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:cerf:cuir-bouilli",
+      "id": "deer_boiled_leather",
       "nom": "Cuir bouilli de Cerf",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -7984,19 +8090,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:cerf:cuir-tanne",
+            "id": "deer_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:cerf:cuir-bouilli",
+          "id": "deer_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:cerf:cuir-chamoise",
+      "id": "deer_chamois_leather",
       "nom": "Cuir chamoisé de Cerf",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8021,19 +8128,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:cerf:peau-brute",
+            "id": "deer_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:cerf:cuir-chamoise",
+          "id": "deer_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:cerf:cuir-megisse",
+      "id": "deer_tawed_leather",
       "nom": "Cuir mégissé de Cerf",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8058,19 +8166,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:cerf:peau-brute",
+            "id": "deer_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:cerf:cuir-megisse",
+          "id": "deer_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:cerf:fourrure",
+      "id": "deer_fur",
       "nom": "Fourrure de Cerf",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -8095,19 +8204,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:cerf:peau-brute",
+            "id": "deer_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:cerf:fourrure",
+          "id": "deer_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:hyene:peau-brute",
+      "id": "hyena_hide",
       "nom": "Peau brute de Hyène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -8133,10 +8243,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.3
+      "poidsPelage": 0.3,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:hyene:cuir-cru",
+      "id": "hyena_raw_leather",
       "nom": "Cuir cru de Hyène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8161,19 +8272,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:hyene:peau-brute",
+            "id": "hyena_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:hyene:cuir-cru",
+          "id": "hyena_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:hyene:cuir-tanne",
+      "id": "hyena_tanned_leather",
       "nom": "Cuir tanné de Hyène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8198,19 +8310,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:hyene:peau-brute",
+            "id": "hyena_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:hyene:cuir-tanne",
+          "id": "hyena_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:hyene:cuir-bouilli",
+      "id": "hyena_boiled_leather",
       "nom": "Cuir bouilli de Hyène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8235,19 +8348,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:hyene:cuir-tanne",
+            "id": "hyena_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:hyene:cuir-bouilli",
+          "id": "hyena_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:hyene:cuir-chamoise",
+      "id": "hyena_chamois_leather",
       "nom": "Cuir chamoisé de Hyène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8272,19 +8386,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:hyene:peau-brute",
+            "id": "hyena_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:hyene:cuir-chamoise",
+          "id": "hyena_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:hyene:cuir-megisse",
+      "id": "hyena_tawed_leather",
       "nom": "Cuir mégissé de Hyène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8309,19 +8424,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:hyene:peau-brute",
+            "id": "hyena_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:hyene:cuir-megisse",
+          "id": "hyena_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:hyene:fourrure",
+      "id": "hyena_fur",
       "nom": "Fourrure de Hyène",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -8346,19 +8462,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:hyene:peau-brute",
+            "id": "hyena_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:hyene:fourrure",
+          "id": "hyena_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:lynx:peau-brute",
+      "id": "lynx_hide",
       "nom": "Peau brute de Lynx",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -8383,10 +8500,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.2
+      "poidsPelage": 0.2,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:lynx:cuir-cru",
+      "id": "lynx_raw_leather",
       "nom": "Cuir cru de Lynx",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8411,19 +8529,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lynx:peau-brute",
+            "id": "lynx_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lynx:cuir-cru",
+          "id": "lynx_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:lynx:cuir-tanne",
+      "id": "lynx_tanned_leather",
       "nom": "Cuir tanné de Lynx",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8448,19 +8567,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lynx:peau-brute",
+            "id": "lynx_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lynx:cuir-tanne",
+          "id": "lynx_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:lynx:cuir-bouilli",
+      "id": "lynx_boiled_leather",
       "nom": "Cuir bouilli de Lynx",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8485,19 +8605,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lynx:cuir-tanne",
+            "id": "lynx_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lynx:cuir-bouilli",
+          "id": "lynx_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:lynx:cuir-chamoise",
+      "id": "lynx_chamois_leather",
       "nom": "Cuir chamoisé de Lynx",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8522,19 +8643,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lynx:peau-brute",
+            "id": "lynx_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lynx:cuir-chamoise",
+          "id": "lynx_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:lynx:cuir-megisse",
+      "id": "lynx_tawed_leather",
       "nom": "Cuir mégissé de Lynx",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8559,19 +8681,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lynx:peau-brute",
+            "id": "lynx_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lynx:cuir-megisse",
+          "id": "lynx_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:lynx:fourrure",
+      "id": "lynx_fur",
       "nom": "Fourrure de Lynx",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -8595,19 +8718,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lynx:peau-brute",
+            "id": "lynx_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lynx:fourrure",
+          "id": "lynx_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:leopard:peau-brute",
+      "id": "leopard_hide",
       "nom": "Peau brute de Léopard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -8633,10 +8757,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.3
+      "poidsPelage": 0.3,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:leopard:cuir-cru",
+      "id": "leopard_raw_leather",
       "nom": "Cuir cru de Léopard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8661,19 +8786,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:leopard:peau-brute",
+            "id": "leopard_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:leopard:cuir-cru",
+          "id": "leopard_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:leopard:cuir-tanne",
+      "id": "leopard_tanned_leather",
       "nom": "Cuir tanné de Léopard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8698,19 +8824,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:leopard:peau-brute",
+            "id": "leopard_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:leopard:cuir-tanne",
+          "id": "leopard_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:leopard:cuir-bouilli",
+      "id": "leopard_boiled_leather",
       "nom": "Cuir bouilli de Léopard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8735,19 +8862,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:leopard:cuir-tanne",
+            "id": "leopard_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:leopard:cuir-bouilli",
+          "id": "leopard_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:leopard:cuir-chamoise",
+      "id": "leopard_chamois_leather",
       "nom": "Cuir chamoisé de Léopard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8772,19 +8900,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:leopard:peau-brute",
+            "id": "leopard_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:leopard:cuir-chamoise",
+          "id": "leopard_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:leopard:cuir-megisse",
+      "id": "leopard_tawed_leather",
       "nom": "Cuir mégissé de Léopard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8809,19 +8938,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:leopard:peau-brute",
+            "id": "leopard_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:leopard:cuir-megisse",
+          "id": "leopard_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:leopard:fourrure",
+      "id": "leopard_fur",
       "nom": "Fourrure de Léopard",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -8846,19 +8976,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:leopard:peau-brute",
+            "id": "leopard_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:leopard:fourrure",
+          "id": "leopard_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:tigre:peau-brute",
+      "id": "tiger_hide",
       "nom": "Peau brute de Tigre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -8884,10 +9015,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.4
+      "poidsPelage": 0.4,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:tigre:cuir-cru",
+      "id": "tiger_raw_leather",
       "nom": "Cuir cru de Tigre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8912,19 +9044,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:tigre:peau-brute",
+            "id": "tiger_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:tigre:cuir-cru",
+          "id": "tiger_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:tigre:cuir-tanne",
+      "id": "tiger_tanned_leather",
       "nom": "Cuir tanné de Tigre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8949,19 +9082,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:tigre:peau-brute",
+            "id": "tiger_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:tigre:cuir-tanne",
+          "id": "tiger_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:tigre:cuir-bouilli",
+      "id": "tiger_boiled_leather",
       "nom": "Cuir bouilli de Tigre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -8986,19 +9120,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:tigre:cuir-tanne",
+            "id": "tiger_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:tigre:cuir-bouilli",
+          "id": "tiger_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:tigre:cuir-chamoise",
+      "id": "tiger_chamois_leather",
       "nom": "Cuir chamoisé de Tigre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9023,19 +9158,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:tigre:peau-brute",
+            "id": "tiger_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:tigre:cuir-chamoise",
+          "id": "tiger_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:tigre:cuir-megisse",
+      "id": "tiger_tawed_leather",
       "nom": "Cuir mégissé de Tigre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9060,19 +9196,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:tigre:peau-brute",
+            "id": "tiger_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:tigre:cuir-megisse",
+          "id": "tiger_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:tigre:fourrure",
+      "id": "tiger_fur",
       "nom": "Fourrure de Tigre",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -9097,19 +9234,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:tigre:peau-brute",
+            "id": "tiger_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:tigre:fourrure",
+          "id": "tiger_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:lion:peau-brute",
+      "id": "lion_hide",
       "nom": "Peau brute de Lion",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -9135,10 +9273,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.2
+      "poidsPelage": 0.2,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:lion:cuir-cru",
+      "id": "lion_raw_leather",
       "nom": "Cuir cru de Lion",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9163,19 +9302,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lion:peau-brute",
+            "id": "lion_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lion:cuir-cru",
+          "id": "lion_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:lion:cuir-tanne",
+      "id": "lion_tanned_leather",
       "nom": "Cuir tanné de Lion",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9200,19 +9340,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lion:peau-brute",
+            "id": "lion_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lion:cuir-tanne",
+          "id": "lion_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:lion:cuir-bouilli",
+      "id": "lion_boiled_leather",
       "nom": "Cuir bouilli de Lion",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9237,19 +9378,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lion:cuir-tanne",
+            "id": "lion_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lion:cuir-bouilli",
+          "id": "lion_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:lion:cuir-chamoise",
+      "id": "lion_chamois_leather",
       "nom": "Cuir chamoisé de Lion",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9274,19 +9416,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lion:peau-brute",
+            "id": "lion_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lion:cuir-chamoise",
+          "id": "lion_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:lion:cuir-megisse",
+      "id": "lion_tawed_leather",
       "nom": "Cuir mégissé de Lion",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9311,19 +9454,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lion:peau-brute",
+            "id": "lion_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lion:cuir-megisse",
+          "id": "lion_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:lion:fourrure",
+      "id": "lion_fur",
       "nom": "Fourrure de Lion",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -9348,19 +9492,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:lion:peau-brute",
+            "id": "lion_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:lion:fourrure",
+          "id": "lion_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:sanglier:peau-brute",
+      "id": "boar_hide",
       "nom": "Peau brute de Sanglier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -9385,10 +9530,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.2
+      "poidsPelage": 0.2,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:sanglier:cuir-cru",
+      "id": "boar_raw_leather",
       "nom": "Cuir cru de Sanglier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9413,19 +9559,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:sanglier:peau-brute",
+            "id": "boar_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:sanglier:cuir-cru",
+          "id": "boar_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:sanglier:cuir-tanne",
+      "id": "boar_tanned_leather",
       "nom": "Cuir tanné de Sanglier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9450,19 +9597,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:sanglier:peau-brute",
+            "id": "boar_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:sanglier:cuir-tanne",
+          "id": "boar_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:sanglier:cuir-bouilli",
+      "id": "boar_boiled_leather",
       "nom": "Cuir bouilli de Sanglier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9487,19 +9635,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:sanglier:cuir-tanne",
+            "id": "boar_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:sanglier:cuir-bouilli",
+          "id": "boar_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:sanglier:cuir-chamoise",
+      "id": "boar_chamois_leather",
       "nom": "Cuir chamoisé de Sanglier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9524,19 +9673,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:sanglier:peau-brute",
+            "id": "boar_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:sanglier:cuir-chamoise",
+          "id": "boar_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:sanglier:cuir-megisse",
+      "id": "boar_tawed_leather",
       "nom": "Cuir mégissé de Sanglier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9561,19 +9711,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:sanglier:peau-brute",
+            "id": "boar_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:sanglier:cuir-megisse",
+          "id": "boar_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:sanglier:fourrure",
+      "id": "boar_fur",
       "nom": "Fourrure de Sanglier",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -9598,19 +9749,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:sanglier:peau-brute",
+            "id": "boar_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:sanglier:fourrure",
+          "id": "boar_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     },
     {
-      "id": "owd:animal:humain:peau-brute",
+      "id": "human_hide",
       "nom": "Peau brute d'Humain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -9635,10 +9787,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0
+      "poidsPelage": 0,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:humain:cuir-cru",
+      "id": "human_raw_leather",
       "nom": "Cuir cru d'Humain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9663,19 +9816,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:humain:peau-brute",
+            "id": "human_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:humain:cuir-cru",
+          "id": "human_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:humain:cuir-tanne",
+      "id": "human_tanned_leather",
       "nom": "Cuir tanné d'Humain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9700,19 +9854,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:humain:peau-brute",
+            "id": "human_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:humain:cuir-tanne",
+          "id": "human_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:humain:cuir-bouilli",
+      "id": "human_boiled_leather",
       "nom": "Cuir bouilli d'Humain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9737,19 +9892,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:humain:cuir-tanne",
+            "id": "human_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:humain:cuir-bouilli",
+          "id": "human_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:humain:cuir-chamoise",
+      "id": "human_chamois_leather",
       "nom": "Cuir chamoisé d'Humain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9774,19 +9930,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:humain:peau-brute",
+            "id": "human_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:humain:cuir-chamoise",
+          "id": "human_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:humain:cuir-megisse",
+      "id": "human_tawed_leather",
       "nom": "Cuir mégissé d'Humain",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9811,19 +9968,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:humain:peau-brute",
+            "id": "human_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:humain:cuir-megisse",
+          "id": "human_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:ours:peau-brute",
+      "id": "bear_hide",
       "nom": "Peau brute d'Ours",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Matières premières",
@@ -9848,10 +10006,11 @@
         "materiaux": [],
         "statut": "matiere-premiere"
       },
-      "poidsPelage": 0.5
+      "poidsPelage": 0.5,
+      "animalType": "peau-brute"
     },
     {
-      "id": "owd:animal:ours:cuir-cru",
+      "id": "bear_raw_leather",
       "nom": "Cuir cru d'Ours",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9876,19 +10035,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:ours:peau-brute",
+            "id": "bear_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:ours:cuir-cru",
+          "id": "bear_raw_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-cru"
     },
     {
-      "id": "owd:animal:ours:cuir-tanne",
+      "id": "bear_tanned_leather",
       "nom": "Cuir tanné d'Ours",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9913,19 +10073,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:ours:peau-brute",
+            "id": "bear_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:ours:cuir-tanne",
+          "id": "bear_tanned_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-tanne"
     },
     {
-      "id": "owd:animal:ours:cuir-bouilli",
+      "id": "bear_boiled_leather",
       "nom": "Cuir bouilli d'Ours",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9950,19 +10111,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:ours:cuir-tanne",
+            "id": "bear_tanned_leather",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:ours:cuir-bouilli",
+          "id": "bear_boiled_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-bouilli"
     },
     {
-      "id": "owd:animal:ours:cuir-chamoise",
+      "id": "bear_chamois_leather",
       "nom": "Cuir chamoisé d'Ours",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -9987,19 +10149,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:ours:peau-brute",
+            "id": "bear_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:ours:cuir-chamoise",
+          "id": "bear_chamois_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-chamoise"
     },
     {
-      "id": "owd:animal:ours:cuir-megisse",
+      "id": "bear_tawed_leather",
       "nom": "Cuir mégissé d'Ours",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Cuirs",
@@ -10024,19 +10187,20 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:ours:peau-brute",
+            "id": "bear_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:ours:cuir-megisse",
+          "id": "bear_tawed_leather",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "cuir-megisse"
     },
     {
-      "id": "owd:animal:ours:fourrure",
+      "id": "bear_fur",
       "nom": "Fourrure d'Ours",
       "categorieBoutique": "Matériaux",
       "sousCategorieBoutique": "Fourrures",
@@ -10060,16 +10224,17 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:animal:ours:peau-brute",
+            "id": "bear_hide",
             "quantite": 1
           }
         ],
         "resultat": {
-          "id": "owd:animal:ours:fourrure",
+          "id": "bear_fur",
           "quantite": 1
         },
         "statut": "provisoire"
-      }
+      },
+      "animalType": "fourrure"
     }
   ],
   "patrons": {
@@ -10386,12 +10551,276 @@
     }
   },
   "aliasMateriaux": {
-    "owd:skein:hemp": "ffxiv:fils:5333",
-    "owd:skein:cotton": "ffxiv:fils:5334",
-    "owd:skein:flax": "ffxiv:fils:5336",
-    "owd:skein:silk": "ffxiv:fils:5338",
-    "owd:skein:wool": "ffxiv:fils:5337",
-    "owd:skein:moonbeam": "ffxiv:fils:12934",
-    "owd:skein:rainbow": "ffxiv:fils:12594"
+    "owd:skein:hemp": "hemp_thread",
+    "owd:skein:cotton": "cotton_thread",
+    "owd:skein:flax": "linen_thread",
+    "owd:skein:silk": "silk_thread",
+    "owd:skein:wool": "wool_thread",
+    "owd:skein:moonbeam": "moonbeam_silk_thread",
+    "owd:skein:rainbow": "rainbow_thread",
+    "owd:raw:cotton": "raw_cotton",
+    "owd:raw:hemp": "raw_hemp",
+    "owd:raw:flax": "raw_flax",
+    "owd:raw:wool": "raw_wool",
+    "owd:raw:silk": "silkworm_cocoon",
+    "owd:raw:charcoal": "charcoal",
+    "owd:fiber:cotton": "cotton_fiber",
+    "owd:fiber:hemp": "hemp_fiber",
+    "owd:fiber:flax": "flax_fiber",
+    "owd:fiber:wool": "wool_fiber",
+    "owd:fiber:silk": "silk_fiber",
+    "ffxiv:textile:5324": "hemp_cloth",
+    "ffxiv:textile:5325": "cotton_cloth",
+    "ffxiv:textile:5326": "velveteen",
+    "ffxiv:textile:5327": "linen_cloth",
+    "ffxiv:textile:5328": "wool_cloth",
+    "ffxiv:textile:5329": "felt",
+    "ffxiv:textile:19987": "silk_cloth",
+    "ffxiv:textile:7771": "dress_cloth",
+    "ffxiv:textile:7772": "waterproof_cotton_cloth",
+    "ffxiv:textile:10105": "camlet",
+    "ffxiv:textile:39720": "garnet_cotton",
+    "ffxiv:textile:12588": "rainbow_cloth",
+    "ffxiv:textile:12589": "holy_rainbow_cloth",
+    "ffxiv:textile:12592": "chimerical_felt",
+    "ffxiv:textile:12593": "astral_silk",
+    "ffxiv:textile:14152": "primal_cloth",
+    "ffxiv:textile:17568": "stormcloud_cloth",
+    "ffxiv:textile:17574": "flannel",
+    "ffxiv:textile:24816": "damask",
+    "ffxiv:textile:44150": "island_cotton_cloth",
+    "ffxiv:textile:36628": "happiness_cloth",
+    "ffxiv:textile:21206": "thavnairian_wool",
+    "ffxiv:textile:36208": "paper_mulberry_cloth",
+    "ffxiv:textile:23371": "oroniri_cloth",
+    "ffxiv:textile:52631": "indigo_twill",
+    "ffxiv:textile:31091": "seacloth",
+    "ffxiv:textile:36213": "golden_silk",
+    "ffxiv:textile:36211": "scarlet_moko_cloth",
+    "ffxiv:textile:37834": "myrica_cloth",
+    "ffxiv:textile:38684": "weatherproof_cloth",
+    "ffxiv:textile:45072": "corduroy",
+    "ffxiv:textile:52630": "sweatcloth",
+    "ffxiv:fils:5333": "hemp_thread",
+    "ffxiv:fils:5334": "cotton_thread",
+    "ffxiv:fils:5336": "linen_thread",
+    "ffxiv:fils:5337": "wool_thread",
+    "ffxiv:fils:5338": "silk_thread",
+    "ffxiv:fils:12594": "rainbow_thread",
+    "ffxiv:fils:12934": "moonbeam_silk_thread",
+    "ffxiv:lacets:19981": "kudzu_lace",
+    "witcher-twine": "twine",
+    "witcher-string": "string",
+    "witcher-leather-straps": "leather_straps",
+    "paxdei-cotton-cord": "cotton_lace",
+    "paxdei-coarse-leather-string": "coarse_leather_lace",
+    "paxdei-leather-string": "leather_lace",
+    "paxdei-linen-string": "linen_lace",
+    "owd:minerai:zinc": "zinc_ore",
+    "owd:minerai:etain": "tin_ore",
+    "owd:minerai:fer": "iron_ore",
+    "owd:minerai:cuivre": "copper_ore",
+    "owd:minerai:argent": "silver_ore",
+    "owd:minerai:plomb": "lead_ore",
+    "owd:minerai:palladium": "palladium_ore",
+    "owd:minerai:electrum": "electrum_ore",
+    "owd:minerai:or": "gold_ore",
+    "owd:minerai:aluminium": "aluminium_ore",
+    "owd:minerai:tungstene": "tungsten_ore",
+    "owd:minerai:platine": "platinum_ore",
+    "owd:minerai:rhodium": "rhodium_ore",
+    "owd:lingot:zinc": "zinc_ingot",
+    "owd:lingot:etain": "tin_ingot",
+    "owd:lingot:fer": "iron_ingot",
+    "owd:lingot:acier": "steel_ingot",
+    "owd:lingot:cuivre": "copper_ingot",
+    "owd:lingot:bronze": "bronze_ingot",
+    "owd:lingot:laiton": "brass_ingot",
+    "owd:lingot:argent": "silver_ingot",
+    "owd:lingot:plomb": "lead_ingot",
+    "owd:lingot:palladium": "palladium_ingot",
+    "owd:lingot:electrum": "electrum_ingot",
+    "owd:lingot:or": "gold_ingot",
+    "owd:lingot:aluminium": "aluminium_ingot",
+    "owd:lingot:tungstene": "tungsten_ingot",
+    "owd:lingot:acier-tungstene": "tungsten_steel_ingot",
+    "owd:lingot:platine": "platinum_ingot",
+    "owd:lingot:rhodium": "rhodium_ingot",
+    "owd:oeillets:zinc": "zinc_ring",
+    "owd:oeillets:etain": "tin_ring",
+    "ffxiv:oeillets:5082": "iron_ring",
+    "ffxiv:oeillets:5083": "steel_ring",
+    "ffxiv:oeillets:5086": "copper_ring",
+    "ffxiv:oeillets:5081": "bronze_ring",
+    "ffxiv:oeillets:5087": "brass_ring",
+    "ffxiv:oeillets:5088": "silver_ring",
+    "owd:anneaux:plomb": "lead_ring",
+    "ffxiv:oeillets:5089": "palladium_ring",
+    "ffxiv:oeillets:5090": "electrum_ring",
+    "owd:oeillets:or": "gold_ring",
+    "owd:anneaux:aluminium": "aluminium_ring",
+    "owd:anneaux:tungstene": "tungsten_ring",
+    "owd:anneaux:acier-tungstene": "tungsten_steel_ring",
+    "owd:anneaux:platine": "platinum_ring",
+    "owd:anneaux:rhodium": "rhodium_ring",
+    "owd:plaques:zinc": "zinc_plate",
+    "owd:plaques:etain": "tin_plate",
+    "owd:plaques:fer": "iron_plate",
+    "owd:plaques:acier": "steel_plate",
+    "owd:plaques:cuivre": "copper_plate",
+    "owd:plaques:bronze": "bronze_plate",
+    "owd:plaques:laiton": "brass_plate",
+    "owd:plaques:argent": "silver_plate",
+    "owd:plaques:plomb": "lead_plate",
+    "owd:plaques:palladium": "palladium_plate",
+    "owd:plaques:electrum": "electrum_plate",
+    "owd:plaques:or": "gold_plate",
+    "owd:plaques:aluminium": "aluminium_plate",
+    "owd:plaques:tungstene": "tungsten_plate",
+    "owd:plaques:acier-tungstene": "tungsten_steel_plate",
+    "owd:plaques:platine": "platinum_plate",
+    "owd:plaques:rhodium": "rhodium_plate",
+    "owd:clous:zinc": "zinc_nail",
+    "owd:clous:etain": "tin_nail",
+    "owd:clous:fer": "iron_nail",
+    "owd:clous:acier": "steel_nail",
+    "owd:clous:cuivre": "copper_nail",
+    "owd:clous:bronze": "bronze_nail",
+    "owd:clous:laiton": "brass_nail",
+    "owd:clous:argent": "silver_nail",
+    "owd:clous:plomb": "lead_nail",
+    "owd:clous:palladium": "palladium_nail",
+    "owd:clous:electrum": "electrum_nail",
+    "owd:clous:or": "gold_nail",
+    "owd:clous:aluminium": "aluminium_nail",
+    "owd:clous:tungstene": "tungsten_nail",
+    "owd:clous:acier-tungstene": "tungsten_steel_nail",
+    "owd:clous:platine": "platinum_nail",
+    "owd:clous:rhodium": "rhodium_nail",
+    "owd:debris:zinc": "zinc_scrap",
+    "owd:debris:etain": "tin_scrap",
+    "owd:debris:fer": "iron_scrap",
+    "owd:debris:acier": "steel_scrap",
+    "owd:debris:cuivre": "copper_scrap",
+    "owd:debris:bronze": "bronze_scrap",
+    "owd:debris:laiton": "brass_scrap",
+    "owd:debris:argent": "silver_scrap",
+    "owd:debris:plomb": "lead_scrap",
+    "owd:debris:palladium": "palladium_scrap",
+    "owd:debris:electrum": "electrum_scrap",
+    "owd:debris:or": "gold_scrap",
+    "owd:debris:aluminium": "aluminium_scrap",
+    "owd:debris:tungstene": "tungsten_scrap",
+    "owd:debris:acier-tungstene": "tungsten_steel_scrap",
+    "owd:debris:platine": "platinum_scrap",
+    "owd:debris:rhodium": "rhodium_scrap",
+    "owd:outil:couture": "sewing_needle",
+    "owd:outil:lacage": "bodkin",
+    "owd:outil:aiguilles": "knitting_needles",
+    "owd:outil:crochet": "crochet_hook",
+    "owd:outil:feutrage": "felting_mat",
+    "owd:outil:rivetage": "rivet_set",
+    "owd:outil:maillage": "pliers",
+    "owd:outil:sculpture": "chisel",
+    "owd:outil:forgeage": "hammer",
+    "owd:outil:coulage": "crucible",
+    "owd:outil:moulage": "spatula",
+    "owd:animal:auroch:peau-brute": "aurochs_hide",
+    "owd:animal:auroch:cuir-cru": "aurochs_raw_leather",
+    "owd:animal:auroch:cuir-tanne": "aurochs_tanned_leather",
+    "owd:animal:auroch:cuir-bouilli": "aurochs_boiled_leather",
+    "owd:animal:auroch:cuir-chamoise": "aurochs_chamois_leather",
+    "owd:animal:auroch:cuir-megisse": "aurochs_tawed_leather",
+    "owd:animal:boozu:peau-brute": "boozu_hide",
+    "owd:animal:boozu:cuir-cru": "boozu_raw_leather",
+    "owd:animal:boozu:cuir-tanne": "boozu_tanned_leather",
+    "owd:animal:boozu:cuir-bouilli": "boozu_boiled_leather",
+    "owd:animal:boozu:cuir-chamoise": "boozu_chamois_leather",
+    "owd:animal:boozu:cuir-megisse": "boozu_tawed_leather",
+    "owd:animal:boozu:fourrure": "boozu_fur",
+    "owd:proposition:5": "steel_bikini_armor_top",
+    "owd:animal:lapin:peau-brute": "rabbit_hide",
+    "owd:animal:lapin:cuir-cru": "rabbit_raw_leather",
+    "owd:animal:lapin:cuir-tanne": "rabbit_tanned_leather",
+    "owd:animal:lapin:cuir-bouilli": "rabbit_boiled_leather",
+    "owd:animal:lapin:cuir-chamoise": "rabbit_chamois_leather",
+    "owd:animal:lapin:cuir-megisse": "rabbit_tawed_leather",
+    "owd:animal:lapin:fourrure": "rabbit_fur",
+    "owd:animal:renard:peau-brute": "fox_hide",
+    "owd:animal:renard:cuir-cru": "fox_raw_leather",
+    "owd:animal:renard:cuir-tanne": "fox_tanned_leather",
+    "owd:animal:renard:cuir-bouilli": "fox_boiled_leather",
+    "owd:animal:renard:cuir-chamoise": "fox_chamois_leather",
+    "owd:animal:renard:cuir-megisse": "fox_tawed_leather",
+    "owd:animal:renard:fourrure": "fox_fur",
+    "owd:animal:loup:peau-brute": "wolf_hide",
+    "owd:animal:loup:cuir-cru": "wolf_raw_leather",
+    "owd:animal:loup:cuir-tanne": "wolf_tanned_leather",
+    "owd:animal:loup:cuir-bouilli": "wolf_boiled_leather",
+    "owd:animal:loup:cuir-chamoise": "wolf_chamois_leather",
+    "owd:animal:loup:cuir-megisse": "wolf_tawed_leather",
+    "owd:animal:loup:fourrure": "wolf_fur",
+    "owd:animal:cerf:peau-brute": "deer_hide",
+    "owd:animal:cerf:cuir-cru": "deer_raw_leather",
+    "owd:animal:cerf:cuir-tanne": "deer_tanned_leather",
+    "owd:animal:cerf:cuir-bouilli": "deer_boiled_leather",
+    "owd:animal:cerf:cuir-chamoise": "deer_chamois_leather",
+    "owd:animal:cerf:cuir-megisse": "deer_tawed_leather",
+    "owd:animal:cerf:fourrure": "deer_fur",
+    "owd:animal:hyene:peau-brute": "hyena_hide",
+    "owd:animal:hyene:cuir-cru": "hyena_raw_leather",
+    "owd:animal:hyene:cuir-tanne": "hyena_tanned_leather",
+    "owd:animal:hyene:cuir-bouilli": "hyena_boiled_leather",
+    "owd:animal:hyene:cuir-chamoise": "hyena_chamois_leather",
+    "owd:animal:hyene:cuir-megisse": "hyena_tawed_leather",
+    "owd:animal:hyene:fourrure": "hyena_fur",
+    "owd:animal:lynx:peau-brute": "lynx_hide",
+    "owd:animal:lynx:cuir-cru": "lynx_raw_leather",
+    "owd:animal:lynx:cuir-tanne": "lynx_tanned_leather",
+    "owd:animal:lynx:cuir-bouilli": "lynx_boiled_leather",
+    "owd:animal:lynx:cuir-chamoise": "lynx_chamois_leather",
+    "owd:animal:lynx:cuir-megisse": "lynx_tawed_leather",
+    "owd:animal:lynx:fourrure": "lynx_fur",
+    "owd:animal:leopard:peau-brute": "leopard_hide",
+    "owd:animal:leopard:cuir-cru": "leopard_raw_leather",
+    "owd:animal:leopard:cuir-tanne": "leopard_tanned_leather",
+    "owd:animal:leopard:cuir-bouilli": "leopard_boiled_leather",
+    "owd:animal:leopard:cuir-chamoise": "leopard_chamois_leather",
+    "owd:animal:leopard:cuir-megisse": "leopard_tawed_leather",
+    "owd:animal:leopard:fourrure": "leopard_fur",
+    "owd:animal:tigre:peau-brute": "tiger_hide",
+    "owd:animal:tigre:cuir-cru": "tiger_raw_leather",
+    "owd:animal:tigre:cuir-tanne": "tiger_tanned_leather",
+    "owd:animal:tigre:cuir-bouilli": "tiger_boiled_leather",
+    "owd:animal:tigre:cuir-chamoise": "tiger_chamois_leather",
+    "owd:animal:tigre:cuir-megisse": "tiger_tawed_leather",
+    "owd:animal:tigre:fourrure": "tiger_fur",
+    "owd:animal:lion:peau-brute": "lion_hide",
+    "owd:animal:lion:cuir-cru": "lion_raw_leather",
+    "owd:animal:lion:cuir-tanne": "lion_tanned_leather",
+    "owd:animal:lion:cuir-bouilli": "lion_boiled_leather",
+    "owd:animal:lion:cuir-chamoise": "lion_chamois_leather",
+    "owd:animal:lion:cuir-megisse": "lion_tawed_leather",
+    "owd:animal:lion:fourrure": "lion_fur",
+    "owd:animal:sanglier:peau-brute": "boar_hide",
+    "owd:animal:sanglier:cuir-cru": "boar_raw_leather",
+    "owd:animal:sanglier:cuir-tanne": "boar_tanned_leather",
+    "owd:animal:sanglier:cuir-bouilli": "boar_boiled_leather",
+    "owd:animal:sanglier:cuir-chamoise": "boar_chamois_leather",
+    "owd:animal:sanglier:cuir-megisse": "boar_tawed_leather",
+    "owd:animal:sanglier:fourrure": "boar_fur",
+    "owd:animal:humain:peau-brute": "human_hide",
+    "owd:animal:humain:cuir-cru": "human_raw_leather",
+    "owd:animal:humain:cuir-tanne": "human_tanned_leather",
+    "owd:animal:humain:cuir-bouilli": "human_boiled_leather",
+    "owd:animal:humain:cuir-chamoise": "human_chamois_leather",
+    "owd:animal:humain:cuir-megisse": "human_tawed_leather",
+    "owd:animal:ours:peau-brute": "bear_hide",
+    "owd:animal:ours:cuir-cru": "bear_raw_leather",
+    "owd:animal:ours:cuir-tanne": "bear_tanned_leather",
+    "owd:animal:ours:cuir-bouilli": "bear_boiled_leather",
+    "owd:animal:ours:cuir-chamoise": "bear_chamois_leather",
+    "owd:animal:ours:cuir-megisse": "bear_tawed_leather",
+    "owd:animal:ours:fourrure": "bear_fur"
   }
 }

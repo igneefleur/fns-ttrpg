@@ -102,3 +102,23 @@ body:has(#owd-nouvelle-boutique) .md-sidebar--secondary {display:none!important;
 #owd-nouvelle-boutique .nb-fabrication-affinity-name{min-width:0;overflow-wrap:anywhere}
 #owd-nouvelle-boutique .nb-affinity-primary{display:inline-block;flex:0 0 .72rem;width:.72rem;height:.72rem;background-color:var(--or-titre);mask:url("../assets/objets/affinite-primaire.svg") center/contain no-repeat;-webkit-mask:url("../assets/objets/affinite-primaire.svg") center/contain no-repeat}
 #owd-nouvelle-boutique .nb-fabrication-row dd{display:flex;align-items:center;justify-content:flex-end}
+
+/* Description and optional technical metadata. The float lets long prose recover the full width. */
+#owd-nouvelle-boutique .nb-detail-header{display:flex;align-items:stretch;background:var(--bandeau);color:var(--sur-bandeau)}
+#owd-nouvelle-boutique .nb-detail-header .nb-heading{flex:1;min-width:0}
+#owd-nouvelle-boutique .nb-technical-toggle{display:grid;place-items:center;align-self:stretch;width:1.55rem;flex:none;padding:.2rem;border:0;border-left:1px solid var(--trait);background:transparent;color:var(--sur-bandeau)}
+#owd-nouvelle-boutique .nb-technical-toggle svg{width:1rem;height:1rem}
+#owd-nouvelle-boutique .nb-technical-toggle:hover{background:#ffffff18}
+#owd-nouvelle-boutique .nb-technical-toggle[hidden],#owd-nouvelle-boutique .nb-technical-info[hidden]{display:none}
+#owd-nouvelle-boutique .nb-description{display:flow-root;min-width:0;padding:0 0 .45rem;border-bottom:1px solid var(--trait)}
+#owd-nouvelle-boutique .nb-description .nb-detail-figure{display:block;float:left;width:min(42%,126px);margin:0 .45rem .28rem 0;padding:0}
+#owd-nouvelle-boutique .nb-description .nb-portrait-large{width:100%;height:auto;aspect-ratio:84/128}
+#owd-nouvelle-boutique .nb-description p{text-align:justify;hyphens:auto}
+#owd-nouvelle-boutique .nb-description-empty{opacity:.6;font-style:italic}
+#owd-nouvelle-boutique .nb-technical-info{border-top:1px solid var(--trait);padding-top:.14rem}
+#owd-nouvelle-boutique .nb-stat dd{min-width:0}
+#owd-nouvelle-boutique .nb-technical-info a{color:var(--or-titre);text-decoration:underline}
+#owd-nouvelle-boutique .nb-fabrication-special{display:flow-root;text-align:justify;hyphens:auto;padding:.28rem .35rem}
+#owd-nouvelle-boutique .nb-fabrication-special-label{float:left;max-width:100%;margin:-.28rem .34rem .12rem -.35rem;padding:.18rem .3rem;border:1px solid var(--trait);border-top:0;border-left:0;border-radius:0 0 4px 0;background:var(--paper);font-weight:750;font-style:italic;line-height:1.25;text-align:left;overflow-wrap:anywhere}
+
+@media (max-width:720px){#owd-nouvelle-boutique .nb-detail{scroll-margin-top:8.3rem}}

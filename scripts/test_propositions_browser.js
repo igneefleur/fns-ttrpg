@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,".."),site=path.join(root,"site");
 const A=require("../docs/javascripts/owd-atelier.js"),I=require("../docs/javascripts/owd-inventaire-data.js"),P=require("../docs/javascripts/owd-propositions-data.js"),B=require("./import_propositions.js");
 const cat=require("../docs/data/owd-nouvelle-boutique.json"),craft=P.makeCraft(P.markdownTables(fs.readFileSync(path.join(root,"docs/atelier/bareme.md"),"utf8")),cat);
 const slots=A.slotsFor(I,"couvre_chef","D","vetement"),fabrication=A.normalizeCraft(craft,slots,null,"couvre_chef",false,"vetement"),z=fabrication.structure.bySlot.Tete;
-Object.assign(z,{materials:["ffxiv:textile:5325"],qualities:[5],jet:25,jetMateriau:25,allocations:{resistance_physique:500},allocationUnit:"points"});z.assembly.Fils=["ffxiv:fils:5334"];
+Object.assign(z,{materials:["cotton_cloth"],qualities:[5],jet:25,jetMateriau:25,allocations:{resistance_physique:500},allocationUnit:"points"});z.assembly.Fils=["cotton_thread"];
 const raw=JSON.parse(JSON.stringify({format:"owd-atelier-v6",nom:"Bonnet de test",type:"couvre_chef",cote:"D",categorie:"vetement",emplacements:slots,fabrication,fabricationComplete:true}));
 const meta={nom:"Bonnet de test",auteur:"Auteur test",source:"https://example.com/image"};
 const item=P.makeItem({format:"owd-proposition-v1",type:"equipement",metadata:meta,atelier:raw},craft,"owd:test:proposal",cat.equipements[0].img);

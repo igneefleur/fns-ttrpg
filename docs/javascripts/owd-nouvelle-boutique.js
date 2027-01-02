@@ -53,7 +53,7 @@
     function pathFor(item) {
       const cat=item.categorieBoutique,sub=item.sousCategorieBoutique;
       if(cat!=="Matériaux")return [cat,sub];
-      const animal=item.id.match(/^owd:animal:[^:]+:([^:]+)$/),type=animal?.[1];
+      const type=item.animalType;
       if(type==="peau-brute"){
         const explicit=skinTypes.find(label=>fold(label)===fold(sub));
         return [...rawSkinRoot,explicit||(item.poidsPelage===0?"Peau nue":item.poidsPelage>0?"Peau à pelage":"Autres peaux")];
@@ -62,7 +62,7 @@
       if(type==="fourrure"||sub==="Fourrures")return [...skinRoot,"Fourrures"];
       if(sub==="Cuirs")return leatherRoot;
       if(resourcePaths.has(fold(sub)))return resourcePaths.get(fold(sub));
-      if(item.id==="owd:raw:charcoal"||sub==="Combustibles")return [...materialRoot,"Combustibles"];
+      if(item.id==="charcoal"||sub==="Combustibles")return [...materialRoot,"Combustibles"];
       if(textileGroups.includes(sub))return [...materialRoot,"Textiles",sub];
       if(metalGroups.includes(sub))return [...materialRoot,"Métaux",sub];
       return [...materialRoot,sub];
@@ -78,7 +78,7 @@
     const ids=new Set(),itemsById=new Map(data.equipements.map(item=>[item.id,item]));
     for(const item of data.equipements){if(!item.nom||!item.id||!item.categorieBoutique||!item.sousCategorieBoutique||ids.has(item.id))throw Error("Objet invalide");ids.add(item.id);}
     const navigation=makeNavigation(data.equipements);
-    let activeNode=navigation,selected=null,showUndefined=false;
+    let activeNode=navigation,selected=null,showUndefined=false,showTechnical=false;
     const layout=el("div","nb-layout"),filters=el("aside","nb-panel nb-filters"),collection=el("section","nb-panel nb-collection"),detail=el("aside","nb-panel nb-detail");
     filters.setAttribute("aria-label","Filtres");collection.setAttribute("aria-label","Catalogue");detail.setAttribute("aria-label","Objet sélectionné");
     filters.append(el("h2","nb-heading","Filtres"));
@@ -87,7 +87,16 @@
     const categoryList=el("nav","nb-filter-list");categoryList.setAttribute("aria-label","Catégories");
     filterBody.append(search,hide,categoryList);filters.append(filterBody);
     const title=el("h2","nb-heading","Tous les objets"),grid=el("ul","nb-gallery");collection.append(title,grid);
-    const detailTitle=el("h2","nb-heading","Objet"),detailBody=el("div","nb-panel-body nb-detail-body");detail.append(detailTitle,detailBody);
+    const detailHeader=el("div","nb-detail-header"),detailTitle=el("h2","nb-heading","Objet"),eye=button("nb-technical-toggle"),detailBody=el("div","nb-panel-body nb-detail-body");
+    const svgNS="http://www.w3.org/2000/svg";
+    function eyeIcon(open){
+      const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+      for(const d of open?["M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z","M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"]:["M3 3l18 18","M10.6 10.6a2 2 0 0 0 2.8 2.8","M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.1 3.8M6.7 6.7C3.6 8.7 2 12 2 12s3.5 7 10 7a10 10 0 0 0 4.2-.9"]) {const p=document.createElementNS(svgNS,"path");p.setAttribute("d",d);svg.append(p);}
+      return svg;
+    }
+    function updateEye(){eye.replaceChildren(eyeIcon(showTechnical));eye.hidden=!selected;eye.setAttribute("aria-pressed",String(showTechnical));eye.setAttribute("aria-label",showTechnical?"Masquer les informations techniques":"Afficher les informations techniques");eye.title=eye.getAttribute("aria-label");}
+    eye.setAttribute("aria-controls","nb-technical-info");eye.addEventListener("click",()=>{showTechnical=!showTechnical;updateEye();const technical=detailBody.querySelector("#nb-technical-info");if(technical)technical.hidden=!showTechnical;});
+    detailHeader.append(detailTitle,eye);detail.append(detailHeader,detailBody);
     layout.append(filters,collection,detail);mount.replaceChildren(layout);
     const filterButtons=[];let tileButtons=new Map();
     let branchIndex=0;
@@ -108,16 +117,27 @@
     }
     addFilter(navigation,categoryList,0,true);
     for(const node of navigation.children.values())addFilter(node,categoryList,0);
-    function addInfo(dl,label,value,unit="") {if(value===null||value===undefined||value===""||(typeof value==="number"&&!Number.isFinite(value)))return;const row=el("div","nb-stat");row.append(el("dt","",label),el("dd","",(typeof value==="number"?fmt.format(value):String(value))+unit));dl.append(row);}
+    function addInfo(dl,label,value,unit="",link=null,showMissing=false) {
+      const missing=value===null||value===undefined||value===""||(typeof value==="number"&&!Number.isFinite(value));if(missing&&!showMissing)return;
+      const row=el("div","nb-stat"),dd=el("dd");row.append(el("dt","",label),dd);
+      if(link&&!missing){const a=el("a","",String(value));a.href=link;a.target="_blank";a.rel="noopener noreferrer";dd.append(a);}
+      else dd.textContent=missing?"—":(typeof value==="number"?fmt.format(value):String(value))+unit;
+      dl.append(row);
+    }
     function safeURL(x){try{const u=new URL(x);return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}}
     function drawDetail(){
-      detailBody.replaceChildren();if(!selected){detailTitle.textContent="Objet";detailBody.append(el("p","nb-empty","Sélectionner un objet"));return;}
+      detailBody.replaceChildren();updateEye();if(!selected){detailTitle.textContent="Objet";detailBody.append(el("p","nb-empty","Sélectionner un objet"));return;}
       detailTitle.textContent=selected.nom;
-      const p=portrait(selected,data.fonds,true),figure=el("figure","nb-detail-figure");figure.append(p);
-      const src=selected.source||{},credit=src.auteur||src.jeu,destination=safeURL(src.page||src.url);
-      if(credit&&destination){const a=el("a","nb-credit",credit);a.href=destination;a.target="_blank";a.rel="noopener noreferrer";a.title="Source de l’illustration";figure.append(a);}detailBody.append(figure);
+      const description=el("section","nb-description"),figure=el("figure","nb-detail-figure");figure.append(portrait(selected,data.fonds,true));description.append(figure);
+      const copy=typeof selected.description==="string"&&selected.description.trim();description.append(el("p",copy?"":"nb-description-empty",copy||"Description à renseigner."));detailBody.append(description);
       const dl=el("dl","nb-stats");
-      addInfo(dl,"Poids",selected.poids," kg");addInfo(dl,"Volume",selected.volume," L");addInfo(dl,"Taille",selected.taille);addInfo(dl,"Surface",selected.surface," m²");if(!selected.atelier)addInfo(dl,"Rigidité",selected.rigidite);addInfo(dl,"Mains",selected.mains);addInfo(dl,"Rang",selected.rang);addInfo(dl,"Rareté",selected.rarete,selected.rarete==null?"":" / 10");addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);if(dl.childElementCount)detailBody.append(dl);
+      addInfo(dl,"Poids",selected.poids," kg",null,true);addInfo(dl,"Volume",selected.volume," L",null,true);addInfo(dl,"Taille",selected.taille,"",null,true);addInfo(dl,"Mains",selected.mains,"",null,true);
+      addInfo(dl,"Surface",selected.surface," m²");if(!selected.atelier)addInfo(dl,"Rigidité",selected.rigidite);addInfo(dl,"Prix d’achat",selected.prixAchat);addInfo(dl,"Prix de vente",selected.prixVente);detailBody.append(dl);
+      const tech=el("dl","nb-stats nb-technical-info");tech.id="nb-technical-info";tech.hidden=!showTechnical;
+      const src=selected.source||{},imageURL=new URL(selected.img,base).href,sourceURL=safeURL(src.page||src.url);
+      addInfo(tech,"Rang",selected.rang,"",null,true);addInfo(tech,"Rareté",selected.rarete," / 10",null,true);addInfo(tech,"ID",selected.id,"",null,true);
+      addInfo(tech,"Lien image","Ouvrir l’image","",imageURL,true);addInfo(tech,"Auteur image",src.auteur||src.jeu,"",null,true);addInfo(tech,"Source image",sourceURL?"Consulter la source":null,"",sourceURL,true);
+      detailBody.append(tech);
       // Keep fabrication effects separate from physical characteristics and recipe ingredients.
       const affinityLabels={defense_chaud:"Défense chaud",defense_froid:"Défense froid",perte_pe:"Réduction perte PE",perte_pm:"Réduction perte PM",resistance_physique:"Résistance physique",resistance_feu:"Résistance feu",resistance_froid:"Résistance froid",resistance_eclair:"Résistance éclair",resistance_decomposition:"Résistance décomposition",resistance_ethere:"Résistance éthéré",protection_physique:"Protection physique"};
       for(const [id,label] of Object.entries({protection:"Protection",resistance:"Résistance",puissance:"Puissance",amplification:"Amplification"}))for(const [e,n] of Object.entries({physique:"physique",feu:"feu",froid:"froid",eclair:"éclair",decomposition:"décomposition",ethere:"éthéré",brut:"brut"}))affinityLabels[id+"_"+e]=label+" "+n;
@@ -134,11 +154,11 @@
         const original=button("nb-toggle","Télécharger le JSON original");original.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(selected.atelier,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download=selected.id.replace(/[^a-zA-Z0-9_-]/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};box.append(original);
       }
       // Clothing and weapon fabrication have independent property sets.
-      const entries=values=>Object.entries(values||{}).filter(([id,value])=>Number.isFinite(value)&&value!==0).map(([id,value],index)=>[affinityLabels[id]||id,value*10,index===0]);
+      const entries=(values,favorites)=>Object.entries(values||{}).filter(([id,value])=>Number.isFinite(value)&&value!==0).map(([id,value],index)=>[affinityLabels[id]||id,value*10,Array.isArray(favorites)?favorites.includes(id):index===0]);
       const notes=values=>(Array.isArray(values)?values:[]).filter(p=>typeof p==="string"&&p.trim());
-      const clothing=entries(selected.affinites),weapons=entries(selected.affinitesArmes);
+      const clothing=entries(selected.affinites,selected.affinitesFavorites),weapons=entries(selected.affinitesArmes);
       const clothingNotes=notes(selected.proprietesFabrication),weaponNotes=notes(selected.proprietesFabricationArmes);
-      for(const p of window.OwdAtelier?.properties||[])if(p.unique&&selected.affinites?.[p.id]>0)clothingNotes.push(p.label+" (puissance "+p.power+", coût "+p.cost+" pts) : "+p.description+" Cette propriété doit être achetée pendant la fabrication.");
+      for(const p of window.OwdAtelier?.properties||[])if(p.unique&&selected.affinites?.[p.id]>0)clothingNotes.push({title:p.label,text:"(Puissance "+p.power+", coût "+p.cost+" pts) "+p.description+" Cette propriété doit être achetée pendant la fabrication."});
       const adjacency=window.OwdAtelier?.usesMetalAdjacency(selected)||selected.adjacenceMetallique===true;
       if(adjacency)clothingNotes.unshift(window.OwdAtelier?.metalStructureNote||"En structure : chaque paire adjacente de lingots ou plaques impose -1 aux trois vitesses, +1 % aux pertes de PE et PM, -1 % au gain de PR.");
       if(Number.isFinite(selected.affinitePierreIncrustee)&&selected.affinitePierreIncrustee>0)clothing.push(["Première affinité de la pierre liée",selected.affinitePierreIncrustee*10]);
@@ -147,11 +167,12 @@
         function card(title,values,descriptions){
           const block=el("div","nb-fabrication-card");block.append(el("h4","nb-fabrication-card-heading",title));
           for(const description of descriptions){
-            const note=el("p","nb-fabrication-special"),prefix=description.match(/^En structure\s*:\s*/i);
-            if(prefix){
-              const label=el("strong","nb-fabrication-special-label");label.append(el("em","","En Structure :"));
-              note.append(label,document.createTextNode(" "+description.slice(prefix[0].length)));
-            }else note.textContent=description;
+            const note=el("p","nb-fabrication-special");
+            const split=typeof description==="string"?description.match(/^([^:]{1,90}):\s*(.*)$/s):null;
+            const name=typeof description==="object"?description.title:split?split[1].trim():"Propriété";
+            const body=typeof description==="object"?description.text:split?split[2]:description;
+            const label=el("strong","nb-fabrication-special-label",name==="En structure"?"En Structure":name);
+            note.append(label,document.createTextNode(body));
             block.append(note);
           }
           const list=el("dl","nb-fabrication-rows");
@@ -189,9 +210,8 @@
           inputs.forEach((entry,index)=>part(entry,index?"+":""));part(output,"→",true);list.append(line);
         }
       }
-      if(typeof selected.description==="string"&&selected.description.trim()){const box=el("section","nb-description");box.append(el("h3","nb-section-label","Description"),el("p","",selected.description));detailBody.append(box);}
     }
-    function choose(item){selected=item;for(const [id,b]of tileButtons)b.setAttribute("aria-pressed",String(id===selected.id));drawDetail();if(window.matchMedia("(max-width: 720px)").matches)detail.scrollIntoView({block:"nearest",behavior:"instant"});}
+    function choose(item){selected=item;for(const [id,b]of tileButtons)b.setAttribute("aria-pressed",String(id===selected.id));drawDetail();if(window.matchMedia("(max-width: 720px)").matches)detail.scrollIntoView({block:"start",behavior:"instant"});}
     function refresh(){
       const query=fold(search.value.trim()),eligible=new Set(data.equipements.filter(item=>(showUndefined||item.defini===true)&&fold(item.nom).includes(query)));
       const items=activeNode.items.filter(item=>eligible.has(item));title.textContent=activeNode===navigation?"Tous les objets":activeNode.label;

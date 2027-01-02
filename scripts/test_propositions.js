@@ -4,7 +4,7 @@ const P=require("../docs/javascripts/owd-propositions-data.js"),A=require("../do
 const data=require("../docs/data/owd-nouvelle-boutique.json"),tables=P.markdownTables(fs.readFileSync(require("node:path").join(__dirname,"../docs/atelier/bareme.md"),"utf8"));
 const craft=P.makeCraft(tables,data),slots=A.slotsFor(I,"couvre_chef","D","vetement");
 const f=A.normalizeCraft(craft,slots,null,"couvre_chef",false,"vetement"),z=f.structure.bySlot.Tete;
-z.materials=["ffxiv:textile:5325"];z.qualities=[5];z.assembly.Fils=["ffxiv:fils:5334"];z.assemblyQualities.Fils=[0];z.jet=25;z.jetMateriau=25;z.allocations={resistance_physique:500};z.allocationUnit="points";
+z.materials=["cotton_cloth"];z.qualities=[5];z.assembly.Fils=["cotton_thread"];z.assemblyQualities.Fils=[0];z.jet=25;z.jetMateriau=25;z.allocations={resistance_physique:500};z.allocationUnit="points";
 const ct=A.craftTotals(craft,slots,f),pp=A.totalsProperties(craft,slots,f);
 assert.equal(ct.complete,true);assert.ok(pp.effectValues.resistance_physique>0);
 const original={format:"owd-atelier-v6",nom:"Test",type:"couvre_chef",cote:"D",categorie:"vetement",emplacements:slots,fabrication:f,fabricationComplete:true,proprietes:pp.effectValues,unknownField:{keep:[true,42,"test"]}};
@@ -25,11 +25,11 @@ assert.equal(prepared.item.nom,metadata.nom);
 assert.equal(prepared.item.atelier.nom,original.nom);
 assert.equal(prepared.item.atelier.fabrication.structure.bySlot.Tete.allocations.resistance_physique,500);
 assert.equal(prepared.item.atelier.fabrication.structure.bySlot.Tete.qualities[0],5);
-const changed=structuredClone(data);changed.equipements.find(x=>x.id==="ffxiv:textile:5325").affinites={resistance_physique:200};
+const changed=structuredClone(data);changed.equipements.find(x=>x.id==="cotton_cloth").affinites={resistance_physique:200};
 const updated=P.refresh(prepared.item,P.makeCraft(tables,changed));
 assert.ok(updated.proprietes.resistance_physique>prepared.item.proprietes.resistance_physique);
 assert.deepEqual(updated.atelier,exportJson);
-const incompatible=structuredClone(data);incompatible.equipements=incompatible.equipements.filter(x=>x.id!=="ffxiv:textile:5325");let flagged=P.refresh(prepared.item,P.makeCraft(tables,incompatible));
+const incompatible=structuredClone(data);incompatible.equipements=incompatible.equipements.filter(x=>x.id!=="cotton_cloth");let flagged=P.refresh(prepared.item,P.makeCraft(tables,incompatible));
 assert.equal(flagged.recalculCompatible,false);assert.deepEqual(flagged.atelier,exportJson);
 const altered=structuredClone(prop);altered.atelier.fabrication.structure.bySlot.Tete.allocations.resistance_physique=-10;
 assert.throws(()=>B.prepare(altered,data,craft,number,digest,fakeImage));
@@ -41,7 +41,12 @@ assert.equal(B.attachment(body),"https://github.com/user-attachments/files/123/p
 assert.throws(()=>B.attachment(body+"\nhttps://github.com/user-attachments/files/456/other.txt"));
 const duplicate={...data,equipements:[...data.equipements,prepared.item]};assert.equal(B.prepare(prop,duplicate,craft,number,digest,fakeImage).existing,true);
 assert.throws(()=>B.prepare(prop,duplicate,craft,number,"different",fakeImage));
-const material={format:"owd-proposition-v1",type:"materiau",metadata:{...metadata,sousCategorieBoutique:"Plaques",matiere:"Métal",poids:.1,mains:1,rang:2,rarete:1,affinites:{protection_physique:2,resistance_physique:2},recettes:[{technique:"forgeage",quantite:2,materiaux:[{id:"owd:lingot:fer",quantite:1}]}]},imagePng:"test"};
+const material={format:"owd-proposition-v1",type:"materiau",metadata:{...metadata,sousCategorieBoutique:"Plaques",matiere:"Métal",poids:.1,mains:1,rang:2,rarete:1,affinites:{protection_physique:2,resistance_physique:2},recettes:[{technique:"forgeage",quantite:2,materiaux:[{id:"iron_ingot",quantite:1}]}]},imagePng:"test"};
 const mat=B.prepare(material,data,craft,number+1,digest,fakeImage).item;assert.equal(mat.fabrication.resultat.id,mat.id);assert.equal(mat.fabrication.technique,"forgeage");assert.equal(A.acceptsRecord("Structure:forgeage",mat),true);assert.equal(A.usesMetalAdjacency(mat),true);
 material.metadata.affinites.protection_physique=3;assert.throws(()=>B.prepare(material,data,craft,number+1,digest,fakeImage));
 console.log("OK : JSON intégral préservé, recalcul réel, modification des affinités, incompatibilités, allocations, deux types de proposition, contrôle d'approbation et doublons.");
+
+const legacy=structuredClone(prop);legacy.atelier.fabrication.structure.bySlot.Tete.materials=["ffxiv:textile:5325"];legacy.atelier.fabrication.structure.bySlot.Tete.assembly.Fils=["ffxiv:fils:5334"];
+assert.deepEqual(P.makeItem(legacy,craft,"legacy_test","assets/test.png").proprietes,prepared.item.proprietes);
+const oldRecipe=structuredClone(material);oldRecipe.metadata.affinites.protection_physique=2;oldRecipe.metadata.recettes[0].materiaux[0].id="owd:lingot:fer";assert.equal(P.makeItem(oldRecipe,craft,"legacy_recipe","assets/test.png").fabrication.materiaux[0].id,"iron_ingot");
+assert.match(prepared.item.id,/^[a-z][a-z0-9_]*$/);

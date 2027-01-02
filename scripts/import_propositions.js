@@ -53,7 +53,10 @@ function sanitizeImage(png){
 }
 function prepare(proposal,data,craft,number,bodyHash,cleanImage=sanitizeImage){
   requireCondition(Number.isSafeInteger(number)&&number>0,"Numéro d'issue invalide.");
-  const id="owd:proposition:"+number,found=data.equipements.find(x=>x.id===id);
+  const found=data.equipements.find(x=>x.propositionIssue===number);
+  const slug=String(proposal.metadata?.nom||"item").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,80).replace(/_+$/g,"");
+  const baseId=/^[a-z]/.test(slug)?slug:"item_"+(slug||number);
+  let id=baseId;while(data.equipements.some(x=>x.id===id))id+="_"+number;
   if(found){
     requireCondition(found.propositionIssue===number&&found.propositionHash===bodyHash,"Cette issue a déjà importé un autre contenu.");
     return {existing:true,item:found};
@@ -80,7 +83,7 @@ async function main(){
     try{
       const comments=JSON.parse(gh(["api","--paginate","--slurp","repos/igneefleur/fns-ttrpg/issues/"+issue.number+"/comments"])).flat();
       if(!approvalMatches(issue,comments)){console.log("Issue #"+issue.number+": approbation absente ou contenu modifié.");continue;}
-      const digest=hash(issue.body),existing=data.equipements.find(e=>e.id==="owd:proposition:"+issue.number);
+      const digest=hash(issue.body),existing=data.equipements.find(e=>e.propositionIssue===issue.number);
       if(existing){requireCondition(existing.propositionHash===digest&&existing.propositionIssue===issue.number,"Issue déjà utilisée.");done.push(issue.number);continue;}
       const proposal=JSON.parse(await download(attachment(issue.body)));
       const result=prepare(proposal,data,craft,issue.number,digest);

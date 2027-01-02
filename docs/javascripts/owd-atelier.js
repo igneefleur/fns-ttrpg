@@ -182,7 +182,7 @@
   function slotCounts(materials,technique){var n=integer(materials,1e7);return {materials:n,technique:(techniqueSlots[technique]||[]).length,accessories:n};}
   function normalizeBonus(craft,prior){var out={};enabledTechniques.forEach(function(t){var cats=bonusCategories(t),p=prior&&prior[t]||{},values={},qualities={};Array.from(new Set(cats)).forEach(function(c){var n=cats.filter(function(x){return x===c;}).length;values[c]=Array.from({length:n},function(_,i){return materialRecord(craft,p.values&&p.values[c]&&p.values[c][i],bonusMode(t,c));});qualities[c]=values[c].map(function(v,i){return v?qualityLevel(p.qualities&&p.qualities[c]&&p.qualities[c][i]):0;});});out[t]={values:values,qualities:qualities};});return out;}
   var toolCategories={"couture":["Couture"],"lacage":["Laçage"],"tricotage":["Tricotage","Crochet"],"feutrage":["Feutrage"],"rivetage":["Rivetage"],"maillage":["Maillage"],"sculpture":["Sculpture"],"forgeage":["Forgeage"],"coulage":["Coulage"],"moulage":["Moulage"]};
-  function toolRecord(craft,value,technique){var r=craft.catalogue[value];return r&&r.categorieBoutique==='Outils'&&(toolCategories[technique]||[]).includes(r.sousCategorieBoutique)?r:null;}
+  function toolRecord(craft,value,technique){var r=craft.catalogue[(craft.aliasMateriaux||{})[value]||value];return r&&r.categorieBoutique==='Outils'&&(toolCategories[technique]||[]).includes(r.sousCategorieBoutique)?r:null;}
   function materialMode(technique){return (techniqueRules[technique]||techniqueRules.couture).mode;}
   function normalizedCategory(category){if(['Écheveaux','Pelotes'].includes(category))return 'Fils';if(['Œillets','œillets','Oeillets'].includes(category))return 'Anneaux';if(category==='Tiges végétales')return 'Tiges';if(typeof category==='string'&&/^pierres? precieuses?$/.test(slug(category.trim())))return 'Garnitures';return category;}
   var modeCategories=Object.fromEntries(enabledTechniques.map(function(id){var r=techniqueRules[id];return [r.mode,r.structure];}));
@@ -205,7 +205,7 @@
   function resolveMaterialSkill(craft,zone,n){var choices=materialSkillChoices(craft,zone,n);zone.competenceMateriau=choices.length===1?choices[0]:choices.includes(zone.competenceMateriau)?zone.competenceMateriau:null;return choices;}
   function categoriesFor(mode){return modeCategories[mode]||[normalizedCategory(mode)];}
   function accepts(category,actual){return categoriesFor(category).includes(normalizedCategory(actual));}
-  var metalPlateIds=new Set(["fer","acier","zinc","cuivre","plomb","laiton","etain","bronze","argent","or","palladium","electrum"].map(function(m){return "owd:plaques:"+m;}));
+  var metalPlateIds=new Set(["iron","steel","zinc","copper","lead","brass","tin","bronze","silver","gold","palladium","electrum"].map(function(m){return m+"_plate";}));
   function acceptsRecord(category,record){return !!record&&record.categorieBoutique!=="Outils"&&accepts(category,record.sousCategorieBoutique)&&(category!=="Structure:forgeage"||record.metal===true||metalPlateIds.has(record.id));}
   var singular={Tissus:"Tissu",Peaux:"Peau",Fils:"Fil",Fibres:"Fibre",Tiges:"Tige",Lacets:"Lacet",Plaques:"Plaque",Anneaux:"Anneaux",Lingots:"Lingot",Blocs:"Bloc",Os:"Os",Cornes:"Corne",Argiles:"Argile","Résines":"Résine",Moules:"Moule",Matrices:"Matrice",Clous:"Clous",Colles:"Colle",Garnitures:"Garniture"};
   function modeLabel(mode){return categoriesFor(mode).map(function(c){return singular[c]||c;}).join(" / ");}

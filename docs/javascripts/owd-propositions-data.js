@@ -104,7 +104,7 @@
     const recipes=m.recettes||[];assert(Array.isArray(recipes)&&recipes.length<=10,"Recettes invalides.");
     const validated=recipes.map(r=>{
       assert(obj(r)&&Array.isArray(r.materiaux)&&r.materiaux.length>0&&r.materiaux.length<=40,"Ingrédients manquants.");
-      const materiaux=r.materiaux.map(x=>{assert(typeof x.id==="string"&&own(craft.catalogue,x.id)&&craft.catalogue[x.id].categorieBoutique==="Matériaux","Ingrédient inconnu.");return {id:x.id,quantite:number(x.quantite,"Quantité",0.000001,1e5)};});
+      const materiaux=r.materiaux.map(x=>{const key=craft.aliasMateriaux[x.id]||x.id;assert(typeof x.id==="string"&&own(craft.catalogue,key)&&craft.catalogue[key].categorieBoutique==="Matériaux","Ingrédient inconnu.");return {id:key,quantite:number(x.quantite,"Quantité",0.000001,1e5)};});
       const out={materiaux,resultat:{id,quantite:number(r.quantite,"Quantité produite",0.000001,1e5)}};
       if(r.technique){assert(own(A.techniqueRules,r.technique),"Technique inconnue.");out.technique=r.technique;}return out;
     });
