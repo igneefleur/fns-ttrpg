@@ -99,11 +99,11 @@ extra_javascript:
   - javascripts/owd-monde-data.js?v=386
   - javascripts/owd-inventaire-data.js?v=386
   - javascripts/owd-fiche.js?v=386
-  - javascripts/owd-fabrication-modificateurs.js?v=1
-  - javascripts/owd-atelier.js?v=41
-  - javascripts/owd-propositions-data.js?v=2
-  - javascripts/owd-nouvelle-boutique.js?v=38
-  - javascripts/owd-propositions.js?v=2
+  - javascripts/owd-fabrication-modificateurs.js?v=2
+  - javascripts/owd-atelier.js?v=42
+  - javascripts/owd-propositions-data.js?v=3
+  - javascripts/owd-nouvelle-boutique.js?v=39
+  - javascripts/owd-propositions.js?v=3
   - javascripts/owd-nouvelles-regles.js?v=6
   - javascripts/copybtn.js
 hooks:

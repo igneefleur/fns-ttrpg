@@ -139,7 +139,8 @@ const d29=Migr.appliquer(u29.state,29,28);assert.ok(d29.ok);assert.deepEqual(d29
 const r29=Migr.appliquer(d29.state,28,29);assert.ok(r29.ok);assert.deepEqual(r29.state.inv.objets,items29);
 console.log('OK migration 28 → 29 : manteau, cape, bagues secondaires et retour sans perte.');
 const A=require('../docs/javascripts/owd-atelier.js');
-assert.equal(A.properties.length,56);
+assert.equal(A.properties.filter(p=>!p.unique).length,56);
+assert.equal(A.properties.filter(p=>p.unique).length,5);
 for(const [id,unit] of [['vitesse_marche','pas'],['vitesse_escalade','pas'],['vitesse_nage','pas'],['charge','kg'],['pc_max','pt'],['memoire','pt']]){
   const prop=A.properties.find(p=>p.id===id);assert.equal(prop.unit,unit);assert.equal(A.propertyAmount(prop,1),1);
 }

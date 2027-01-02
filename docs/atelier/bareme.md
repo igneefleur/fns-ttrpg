@@ -7,7 +7,7 @@ Les quantités et compatibilités ci-dessous concernent les vêtements, sous-vê
 - Le rang d'obtention d'une matière première repose sur sa rareté. Son minimum est 0.
 - Le rang d'un objet fabriqué correspond au rang maximal de ses composants +1, indépendamment de leur quantité. Les alternatives de recyclage ne rehaussent pas le rang de la chaîne de production.
 - Pour l'instant, le charbon est de rang 2 (bois de rang 1) et les débris métalliques ont le rang du lingot correspondant −1. Ces valeurs sont provisoires. Les rangs des articles dont l'origine reste indéfinie ne sont pas inventés.
-- Chaque rang apporte **2 points d'affinité naturelle**. Cette règle est appliquée aux cinq chaînes textiles de base (fibres, fils, étoffes) et aux métaux transformés (lingots, plaques, anneaux et clous). Les autres matériaux restent provisoires. Les affinités naturelles et les allocations de points de fabrication sont positives ou nulles.
+- Chaque rang apporte **2 points d'affinité naturelle**. Cette règle est appliquée aux cinq chaînes textiles de base (fibres, fils, étoffes) et aux métaux transformés (lingots, plaques, anneaux et clous). Les autres matériaux restent provisoires. Les propriétés uniques sont décrites séparément. Les affinités naturelles et les allocations de points de fabrication sont positives ou nulles.
 - Le rang et la qualité sont indépendants. L'équipement fabriqué affiche son rang lorsque tous ses ingrédients ont un rang connu ; les semelles non définies, composants manquants ou matériaux non classés rendent ce rang indéterminé.
 
 | Textile | Brut | Fibre | Fil | Étoffe |
@@ -21,16 +21,21 @@ Les quantités et compatibilités ci-dessous concernent les vêtements, sous-vê
 | Métal | Minerai | Lingot | Plaque, anneaux, clous | Débris |
 | --- | ---: | ---: | ---: | ---: |
 | Fer | 1 | 2 | 3 | 1 |
-| Acier | — | 3 | 4 | 2 |
-| Cuivre | 3 | 4 | 5 | 3 |
+| Aluminium | 1 | 2 | 3 | 1 |
+| Acier | - | 3 | 4 | 2 |
 | Zinc | 3 | 4 | 5 | 3 |
-| Laiton | — | 5 | 6 | 4 |
+| Cuivre | 3 | 4 | 5 | 3 |
 | Plomb | 4 | 5 | 6 | 4 |
+| Laiton | - | 5 | 6 | 4 |
 | Étain | 6 | 7 | 8 | 6 |
-| Bronze | — | 8 | 9 | 7 |
+| Tungstène | 6 | 7 | 8 | 6 |
+| Bronze | - | 8 | 9 | 7 |
+| Acier au tungstène | - | 8 | 9 | 7 |
 | Argent | 8 | 9 | 10 | 8 |
 | Or | 9 | 10 | 11 | 9 |
 | Palladium | 9 | 10 | 11 | 9 |
+| Platine | 9 | 10 | 11 | 9 |
+| Rhodium | 9 | 10 | 11 | 9 |
 | Électrum | 10 | 11 | 12 | 10 |
 
 Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lacet de lin de rang 4. Leurs quantités de fabrication ne sont pas encore définies.
@@ -78,36 +83,103 @@ Le feutre est de rang 3 (fibre de laine), le lacet de coton de rang 5 et le lace
 | Fibre de coton | 3 | Défense froid +2 ; Réduction perte PM +3 ; Gain PR +1 | 6 |
 | Fibre de soie | 3 | Défense chaud +2 ; Réduction perte PE +3 ; Gain PR +1 | 6 |
 
-### Affinités naturelles des lingots et des plaques
+### Affinités naturelles des métaux
 
-Les lingots et plaques métalliques possèdent **un point d’affinité naturelle par rang**. Les autres familles de matériaux conservent leurs budgets actuels en attendant leur révision.
+Le budget réel d’un lingot est le double de son rang : chaque point de Protection et chaque point de Résistance compte séparément. Les affinités naturelles sont multipliées par 10 à Q0. La rareté reste celle du métal, soit rang du lingot − 1.
 
-| Métal | Rang du lingot | Affinités naturelles du lingot | Total |
+| Métal | Rang du lingot | Affinités naturelles (Protection / Résistance) | Budget réel |
 | --- | ---: | --- | ---: |
-| Fer | 2 | Résistance physique +2 | 2 |
-| Acier | 3 | Résistance physique +3 | 3 |
-| Zinc | 4 | Résistance physique +1 ; Résistance éclair +2 ; Amplification décomposition +1 | 4 |
-| Cuivre | 4 | Résistance physique +2 ; Résistance éclair +2 | 4 |
-| Plomb | 5 | Résistance physique +1 ; Résistance éclair +3 ; Résistance éther +1 | 5 |
-| Laiton | 5 | Résistance physique +2 ; Résistance froid +3 | 5 |
-| Étain | 7 | Résistance physique +1 ; Résistance décomposition +4 ; Puissance éclair +1 ; Amplification éclair +1 | 7 |
-| Bronze | 8 | Résistance physique +2 ; Résistance décomposition +4 ; Puissance éclair +1 ; Amplification éclair +1 | 8 |
-| Argent | 9 | Résistance physique +1 ; Résistance feu +5 ; Puissance froid +1 ; Amplification froid +2 | 9 |
-| Or | 10 | Résistance physique +1 ; Résistance froid +5 ; Résistance éther +2 ; Puissance feu +1 ; Amplification feu +1 | 10 |
-| Palladium | 10 | Résistance physique +1 ; Résistance décomposition +5 ; Résistance éther +1 ; Puissance éclair +1 ; Amplification éclair +2 | 10 |
-| Électrum | 11 | Résistance physique +2 ; Résistance feu +1 ; Résistance froid +1 ; Résistance éther +2 ; Pierre liée +5 | 11 |
+| Fer | 2 | Physique +2 / +2 | 4 |
+| Aluminium | 2 | Physique +1 / +1 ; Résistance aux altérations +2 | 4 |
+| Acier | 3 | Physique +3 / +3 | 6 |
+| Zinc | 4 | Physique +1 / +1 ; Éclair +2 / +2 ; Gain PI +2 | 8 |
+| Cuivre | 4 | Physique +2 / +2 ; Éclair +2 / +2 | 8 |
+| Plomb | 5 | Physique +1 / +1 ; Éclair +2 / +2 ; Éther +1 / +1 ; Résistance aux altérations +2 | 10 |
+| Laiton | 5 | Physique +2 / +2 ; Froid +2 / +2 ; Résistance aux altérations +2 | 10 |
+| Étain | 7 | Physique +1 / +1 ; Décomposition +3 / +3 ; Réduction perte PI +4 ; Chance (PC maximum) +2 | 14 |
+| Tungstène | 7 | Physique +2 / +2 ; Feu +2 / +2 ; Éther +2 / +2 ; Puissance physique +1 ; Amplification physique +1 | 14 |
+| Bronze | 8 | Physique +2 / +2 ; Décomposition +4 / +4 ; Puissance éclair +2 ; Amplification éclair +2 | 16 |
+| Acier au tungstène | 8 | Physique +5 / +5 ; Feu +2 / +2 ; Puissance physique +1 ; Amplification physique +1 | 16 |
+| Argent | 9 | Physique +2 / +2 ; Feu +4 / +4 ; Résistance aux altérations +2 ; Puissance froid +1 ; Amplification froid +1 ; Immunité au Maléfice +2 | 18 |
+| Or | 10 | Physique +1 / +1 ; Froid +5 / +5 ; Éther +2 / +2 ; Résistance aux altérations +2 ; Immunité à l’Affaiblissement +2 | 20 |
+| Palladium | 10 | Physique +2 / +2 ; Décomposition +5 / +5 ; Éther +1 / +1 ; Bannissement de la Corruption +4 | 20 |
+| Platine | 10 | Physique +1 / +1 ; Éther +3 / +3 ; Résistance aux altérations +2 ; Défense chaud +2 ; Défense froid +2 ; Adaptation environnementale +6 | 20 |
+| Rhodium | 10 | Physique +2 / +2 ; Feu +1 / +1 ; Froid +1 / +1 ; Éclair +1 / +1 ; Décomposition +1 / +1 ; Éther +1 / +1 ; Réflexion élémentaire +6 | 20 |
+| Électrum | 11 | Physique +1 / +1 ; Feu +2 / +2 ; Froid +2 / +2 ; Éther +1 / +1 ; Résistance aux altérations +2 ; Chance (PC maximum) +2 ; Première affinité de la pierre liée +6 | 22 |
 
-**Plaques :** rang du lingot +1, mêmes affinités que le lingot et **+1 Protection physique**. Les anneaux et les clous conservent provisoirement leurs anciennes affinités, sans recalcul à partir de ces nouveaux lingots.
+**Plaques, anneaux et clous :** rang du lingot +1 ; mêmes affinités que le lingot, avec +1 en Protection physique et +1 en Résistance physique. Les minerais et débris n’ont pas encore d’affinités naturelles validées ; ils servent à la production et au recyclage.
+
+**Affinités élémentaires :** ⌊(Rareté + 1) / 2⌋. Le tungstène et l’acier au tungstène ne sont pas des métaux élémentaires : leur résistance et protection au feu utilisent respectivement cette valeur −1 et −2. Pour l’éther, une densité d’au moins 11 g/cm³ donne +1 en protection et résistance ; chaque tranche suivante de 5 g/cm³ augmente ces deux valeurs de +1 (16, 21, 26…). Les affinités physiques de référence sont celles du tableau.
 
 #### Adjacence métallique
 
-En structure : si un autre lingot ou une autre plaque lui est adjacent, ses affinités de résistance s’appliquent aussi aux protections correspondantes. Chaque paire adjacente : −1 aux trois vitesses, +1 % aux pertes de PE et PM, −1 % au gain de PR.
+Les lingots et plaques possèdent déjà leurs propres affinités de Protection et de Résistance ; aucune conversion ni duplication n’est réalisée par adjacence. Chaque paire adjacente en structure principale entraîne −1 aux trois vitesses, +1 % aux pertes de PE et PM et −1 % au gain de PR. Les paires sont orthogonales dans la grille à deux colonnes, comptées une seule fois ; ni les diagonales, ni les composants de technique, ni les garnitures ne créent de paires. Les malus sont des effets directs, indépendants du budget, de la qualité et des modificateurs anatomiques ou catégoriels.
 
-La structure principale de chaque emplacement suit une grille à deux colonnes : une unité ne forme aucune paire ; deux unités peuvent former une paire ; trois peuvent en former deux ; quatre peuvent en former quatre. Les diagonales, les cases des techniques et les garnitures ne créent pas de paires. Chaque unité participante transmet une seule fois ses affinités de résistance (à sa qualité effective), quel que soit le nombre de voisins. Chaque paire est comptée une seule fois. Les malus sont des effets directs, cumulés avec les propriétés achetées, indépendants du budget, de la qualité et des modificateurs anatomiques ou catégoriels.
+**Électrum :** 6 points d’affinité naturelle reproduisent uniquement le type de la première affinité de la pierre précieuse de garniture liée (même emplacement et même indice dans la structure principale). Cette valeur est fixe (+60 à Q0), suit la qualité de l’électrum et non celle de la pierre ; celle-ci conserve ses propres affinités. Sans pierre précieuse liée, aucune copie. Une seule affinité est reproduite, sans copie automatique vers la Protection. Ce fonctionnement ne constitue pas une propriété unique.
 
-**Électrum :** 5 points d’affinité naturelle reproduisent uniquement la première affinité de la garniture de même emplacement et même indice que l’unité de structure en électrum, si et seulement si cette garniture est une pierre précieuse. La valeur de la pierre n’est pas reproduite, mais ses propres affinités s’ajoutent normalement. Le bonus suit la qualité de l’électrum (Q0 = 50 points effectifs), pas celle de la garniture. Si l’affinité copiée est une résistance élémentaire, elle est également transmissible à la protection correspondante lorsque l’électrum est adjacent. Les anneaux et clous d’électrum conservent temporairement leur ancienne copie de 6 points ; aucune copie n’est possible hors structure principale ou sans pierre liée.
+### Propriétés uniques
 
-Les minerais, débris et autres matériaux non révisés conservent provisoirement leurs anciennes valeurs. La rareté de référence des alliages est celle du métal le plus rare +1, plafonnée à 10. Les rangs de fabrication ne sont pas plafonnés à 10. L’électrum est fixé à rareté 10.
+Une propriété unique possède une puissance de 1 à 5. Son coût fixe est de 200 × puissance points effectifs ; son affinité naturelle vaut 2 × puissance (soit +20 × puissance à Q0). L’effet possède un seul palier, ne se cumule pas avec lui-même et n’est pas automatique : il faut l’acheter dans l’Atelier avec un matériau qui possède cette affinité. Les modificateurs anatomiques et de catégorie des propriétés uniques sont neutres.
+
+| Puissance | Coût | Affinité Q0 |
+| ---: | ---: | ---: |
+| 1 | 200 | +20 |
+| 2 | 400 | +40 |
+| 3 | 600 | +60 |
+| 4 | 800 | +80 |
+| 5 | 1000 | +100 |
+
+| Propriété unique | Métal | Puissance | Coût | Affinité Q0 |
+| --- | --- | ---: | ---: | ---: |
+| Immunité au Maléfice | Argent | 1 | 200 | +20 |
+| Immunité à l’Affaiblissement | Or | 1 | 200 | +20 |
+| Bannissement de la Corruption | Palladium | 2 | 400 | +40 |
+| Adaptation environnementale | Platine | 3 | 600 | +60 |
+| Réflexion élémentaire | Rhodium | 3 | 600 | +60 |
+
+**Immunité au Maléfice :** La pièce d’armure confère à son porteur une immunité au Maléfice.
+
+**Immunité à l’Affaiblissement :** La pièce d’armure confère à son porteur une immunité à l’Affaiblissement.
+
+**Bannissement de la Corruption :** Dans une zone fortement concentrée en décomposition, la protection et la résistance à la décomposition de la pièce d’armure sont doublées.
+
+**Adaptation environnementale :** Les protections élémentaires (feu, froid, éclair, décomposition et éther) de la pièce d’armure se cumulent en une seule protection, correspondant à l’élément dominant de l’environnement. Ses résistances élémentaires (feu, froid, éclair, décomposition et éther) se cumulent indépendamment de la même façon en une seule résistance du même élément.
+
+**Réflexion élémentaire :** Les dégâts élémentaires (feu, froid, éclair, décomposition et éther) annulés par la protection ou la résistance de la pièce d’armure sont renvoyés à l’attaquant sous la forme d’une attaque automatique du même élément.
+
+### Poids et recettes des métaux
+
+Le poids du lingot est la densité de référence du métal divisée par 7,87, arrondie au dixième de kg (fer = 1 kg). Le minerai pèse deux fois le lingot ; plaques, anneaux, clous et débris conservent le poids du lingot. Les volumes OWD sont inchangés : minerai 0,5 L ; lingot et plaque 0,1 L ; anneaux, clous et débris 0,2 L.
+
+| Métal | Rareté | Minerai (kg) | Lingot, plaque, anneaux, clous et débris (kg) |
+| --- | ---: | ---: | ---: |
+| Fer | 1 | 2 | 1 |
+| Aluminium | 1 | 0,6 | 0,3 |
+| Acier | 2 | - | 1 |
+| Zinc | 3 | 1,8 | 0,9 |
+| Cuivre | 3 | 2,2 | 1,1 |
+| Plomb | 4 | 2,8 | 1,4 |
+| Laiton | 4 | - | 1,1 |
+| Étain | 6 | 1,8 | 0,9 |
+| Tungstène | 6 | 4,8 | 2,4 |
+| Bronze | 7 | - | 1,1 |
+| Acier au tungstène | 7 | - | 1,1 |
+| Argent | 8 | 2,6 | 1,3 |
+| Or | 9 | 5 | 2,5 |
+| Palladium | 9 | 3 | 1,5 |
+| Platine | 9 | 5,4 | 2,7 |
+| Rhodium | 9 | 3,2 | 1,6 |
+| Électrum | 10 | 3,4 | 1,7 |
+
+| Alliage | Ingrédients | Résultat |
+| --- | --- | ---: |
+| Acier | 1 lingot de fer + 1 charbon | 1 acier |
+| Bronze | 9 lingots de cuivre + 1 lingot d’étain | 10 bronzes |
+| Laiton | 3 lingots de cuivre + 1 lingot de zinc | 4 laitons |
+| Acier au tungstène | 9 lingots d’acier + 1 lingot de tungstène | 10 aciers au tungstène |
+| Électrum | 1 lingot d’argent + 1 lingot d’or | 2 électrums |
+
+Un minerai donne un lingot du même métal (y compris l’électrum naturel). Le recyclage de 1 débris donne 1 lingot. Un lingot permet de fabriquer 1 plaque, 1 lot d’anneaux ou 1 lot de clous. Le rang de fabrication reste le maximum des composants +1, sans augmentation par les recettes alternatives de recyclage. Les poids arrondis et les rendements de ces recettes sont des conventions de jeu.
 
 ### Propriétés disponibles
 

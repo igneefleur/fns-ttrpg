@@ -98,8 +98,8 @@
     item.affinites={};let sum=0;
     for(const [k,v] of Object.entries(aff)){assert(propIds.has(k),"Affinité inconnue : "+k);number(v,"Affinité",1,200,true);item.affinites[k]=v;sum+=v;}
     const gem=number(m.affinitePierreIncrustee??0,"Affinité de pierre liée",0,6,true);
-    assert(gem===0||gem===(A.usesMetalAdjacency(item)?5:6),"Valeur de l'affinité de pierre liée incompatible avec la famille.");if(gem)item.affinitePierreIncrustee=gem;sum+=gem;
-    const factor=A.usesMetalAdjacency(item)?1:2;assert(sum===item.rang*factor,"Les affinités doivent totaliser rang × "+factor+".");
+    assert(gem===0||gem===6,"Valeur de l'affinité de pierre liée incompatible avec la famille.");if(gem)item.affinitePierreIncrustee=gem;sum+=gem;
+    const factor=2;assert(sum===item.rang*factor,"Les affinités doivent totaliser rang × "+factor+".");
     if(m.proprietesFabrication){assert(Array.isArray(m.proprietesFabrication)&&m.proprietesFabrication.length<=20,"Propriétés spéciales invalides.");item.proprietesFabrication=m.proprietesFabrication.map(s=>string(s,"Propriété spéciale",250));}
     const recipes=m.recettes||[];assert(Array.isArray(recipes)&&recipes.length<=10,"Recettes invalides.");
     const validated=recipes.map(r=>{

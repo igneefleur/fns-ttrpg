@@ -1,5 +1,5 @@
 {
-  "version": 37,
+  "version": 38,
   "fonds": {
     "rouge": {
       "img": "assets/objets/background/plateau-rouge.png",
@@ -1754,11 +1754,10 @@
         "statut": "matiere-premiere"
       },
       "rarete": 3,
-      "affinites": {
-        "resistance_physique": 10,
-        "resistance_decomposition": 5
-      },
-      "rang": 3
+      "affinites": null,
+      "rang": 3,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:minerai:etain",
@@ -1783,11 +1782,10 @@
         "statut": "matiere-premiere"
       },
       "rarete": 6,
-      "affinites": {
-        "resistance_eclair": 10,
-        "resistance_physique": 5
-      },
-      "rang": 6
+      "affinites": null,
+      "rang": 6,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:minerai:fer",
@@ -1812,10 +1810,10 @@
         "statut": "matiere-premiere"
       },
       "rarete": 1,
-      "affinites": {
-        "resistance_physique": 10
-      },
-      "rang": 1
+      "affinites": null,
+      "rang": 1,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:minerai:cuivre",
@@ -1840,11 +1838,10 @@
         "statut": "matiere-premiere"
       },
       "rarete": 3,
-      "affinites": {
-        "resistance_decomposition": 10,
-        "resistance_physique": 5
-      },
-      "rang": 3
+      "affinites": null,
+      "rang": 3,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:minerai:argent",
@@ -1869,11 +1866,10 @@
         "statut": "matiere-premiere"
       },
       "rarete": 8,
-      "affinites": {
-        "resistance_froid": 10,
-        "resistance_physique": 5
-      },
-      "rang": 8
+      "affinites": null,
+      "rang": 8,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:minerai:plomb",
@@ -1898,12 +1894,10 @@
         "statut": "matiere-premiere"
       },
       "rarete": 4,
-      "affinites": {
-        "resistance_decomposition": 10,
-        "resistance_physique": 5,
-        "resistance_ethere": 5
-      },
-      "rang": 4
+      "affinites": null,
+      "rang": 4,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:minerai:palladium",
@@ -1930,12 +1924,10 @@
         "statut": "matiere-premiere"
       },
       "rarete": 9,
-      "affinites": {
-        "resistance_eclair": 10,
-        "resistance_physique": 5,
-        "resistance_ethere": 5
-      },
-      "rang": 9
+      "affinites": null,
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:minerai:electrum",
@@ -1960,12 +1952,10 @@
         "statut": "matiere-premiere"
       },
       "rarete": 10,
-      "affinites": {
-        "resistance_physique": 5,
-        "resistance_ethere": 5
-      },
-      "affinitePierreIncrustee": 10,
-      "rang": 10
+      "affinites": null,
+      "rang": 10,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:minerai:or",
@@ -1990,12 +1980,122 @@
         "statut": "matiere-premiere"
       },
       "rarete": 9,
-      "affinites": {
-        "resistance_feu": 10,
-        "resistance_physique": 5,
-        "resistance_ethere": 5
+      "affinites": null,
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:minerai:aluminium",
+      "nom": "Minerai d’aluminium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 0.6,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-aluminium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai vert",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Minerai de cuivre ; transparence et forme originales conservées."
       },
-      "rang": 9
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "rarete": 1,
+      "affinites": null,
+      "rang": 1,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:minerai:tungstene",
+      "nom": "Minerai de tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 4.8,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai gris verdâtre",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Minerai de zinc ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "rarete": 6,
+      "affinites": null,
+      "rang": 6,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:minerai:platine",
+      "nom": "Minerai de platine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 5.4,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-platine.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Roche métallique grise",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Minerai d’étain ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "rarete": 9,
+      "affinites": null,
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:minerai:rhodium",
+      "nom": "Minerai de rhodium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Minerais",
+      "poids": 3.2,
+      "volume": 0.5,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/minerais/Minerai-rhodium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Minerai jaune doré",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Minerai d’électrum ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "matiere-premiere"
+      },
+      "rarete": 9,
+      "affinites": null,
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:zinc",
@@ -2043,12 +2143,16 @@
       },
       "rarete": 3,
       "affinites": {
+        "protection_physique": 1,
         "resistance_physique": 1,
+        "protection_eclair": 2,
         "resistance_eclair": 2,
-        "amplification_decomposition": 1
+        "gain_pi": 2
       },
       "rang": 4,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:etain",
@@ -2096,13 +2200,17 @@
       },
       "rarete": 6,
       "affinites": {
+        "protection_physique": 1,
         "resistance_physique": 1,
-        "resistance_decomposition": 4,
-        "puissance_eclair": 1,
-        "amplification_eclair": 1
+        "protection_decomposition": 3,
+        "resistance_decomposition": 3,
+        "perte_pi": 4,
+        "pc_max": 2
       },
       "rang": 7,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:fer",
@@ -2150,10 +2258,13 @@
       },
       "rarete": 1,
       "affinites": {
+        "protection_physique": 2,
         "resistance_physique": 2
       },
       "rang": 2,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:acier",
@@ -2205,10 +2316,13 @@
       },
       "rarete": 2,
       "affinites": {
+        "protection_physique": 3,
         "resistance_physique": 3
       },
       "rang": 3,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:cuivre",
@@ -2256,11 +2370,15 @@
       },
       "rarete": 3,
       "affinites": {
+        "protection_physique": 2,
         "resistance_physique": 2,
+        "protection_eclair": 2,
         "resistance_eclair": 2
       },
       "rang": 4,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:bronze",
@@ -2284,7 +2402,7 @@
         "materiaux": [
           {
             "id": "owd:lingot:cuivre",
-            "quantite": 2
+            "quantite": 9
           },
           {
             "id": "owd:lingot:etain",
@@ -2293,7 +2411,7 @@
         ],
         "resultat": {
           "id": "owd:lingot:bronze",
-          "quantite": 3
+          "quantite": 10
         },
         "alternatives": [
           {
@@ -2312,13 +2430,17 @@
       },
       "rarete": 7,
       "affinites": {
+        "protection_physique": 2,
         "resistance_physique": 2,
+        "protection_decomposition": 4,
         "resistance_decomposition": 4,
-        "puissance_eclair": 1,
-        "amplification_eclair": 1
+        "puissance_eclair": 2,
+        "amplification_eclair": 2
       },
       "rang": 8,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:laiton",
@@ -2342,7 +2464,7 @@
         "materiaux": [
           {
             "id": "owd:lingot:cuivre",
-            "quantite": 2
+            "quantite": 3
           },
           {
             "id": "owd:lingot:zinc",
@@ -2351,7 +2473,7 @@
         ],
         "resultat": {
           "id": "owd:lingot:laiton",
-          "quantite": 3
+          "quantite": 4
         },
         "alternatives": [
           {
@@ -2370,11 +2492,16 @@
       },
       "rarete": 4,
       "affinites": {
+        "protection_physique": 2,
         "resistance_physique": 2,
-        "resistance_froid": 3
+        "protection_froid": 2,
+        "resistance_froid": 2,
+        "resistance_alterations": 2
       },
       "rang": 5,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:argent",
@@ -2422,13 +2549,19 @@
       },
       "rarete": 8,
       "affinites": {
-        "resistance_physique": 1,
-        "resistance_feu": 5,
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_feu": 4,
+        "resistance_feu": 4,
+        "resistance_alterations": 2,
         "puissance_froid": 1,
-        "amplification_froid": 2
+        "amplification_froid": 1,
+        "unique_immunite_malefice": 2
       },
       "rang": 9,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:plomb",
@@ -2476,12 +2609,18 @@
       },
       "rarete": 4,
       "affinites": {
+        "protection_physique": 1,
         "resistance_physique": 1,
-        "resistance_eclair": 3,
-        "resistance_ethere": 1
+        "protection_eclair": 2,
+        "resistance_eclair": 2,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "resistance_alterations": 2
       },
       "rang": 5,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:palladium",
@@ -2529,14 +2668,18 @@
       },
       "rarete": 9,
       "affinites": {
-        "resistance_physique": 1,
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_decomposition": 5,
         "resistance_decomposition": 5,
+        "protection_ethere": 1,
         "resistance_ethere": 1,
-        "puissance_eclair": 1,
-        "amplification_eclair": 2
+        "unique_bannissement_corruption": 4
       },
       "rang": 10,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:electrum",
@@ -2559,15 +2702,31 @@
       "fabrication": {
         "materiaux": [
           {
-            "id": "owd:minerai:electrum",
+            "id": "owd:lingot:argent",
+            "quantite": 1
+          },
+          {
+            "id": "owd:lingot:or",
             "quantite": 1
           }
         ],
         "resultat": {
           "id": "owd:lingot:electrum",
-          "quantite": 1
+          "quantite": 2
         },
         "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:minerai:electrum",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:electrum",
+              "quantite": 1
+            }
+          },
           {
             "materiaux": [
               {
@@ -2584,14 +2743,22 @@
       },
       "rarete": 10,
       "affinites": {
-        "resistance_physique": 2,
-        "resistance_feu": 1,
-        "resistance_froid": 1,
-        "resistance_ethere": 2
+        "protection_physique": 1,
+        "resistance_physique": 1,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "protection_froid": 2,
+        "resistance_froid": 2,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "resistance_alterations": 2,
+        "pc_max": 2
       },
-      "affinitePierreIncrustee": 5,
       "rang": 11,
-      "adjacenceMetallique": true
+      "affinitePierreIncrustee": 6,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:lingot:or",
@@ -2639,14 +2806,321 @@
       },
       "rarete": 9,
       "affinites": {
+        "protection_physique": 1,
         "resistance_physique": 1,
+        "protection_froid": 5,
         "resistance_froid": 5,
+        "protection_ethere": 2,
         "resistance_ethere": 2,
-        "puissance_feu": 1,
-        "amplification_feu": 1
+        "resistance_alterations": 2,
+        "unique_immunite_affaiblissement": 2
       },
       "rang": 10,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:lingot:aluminium",
+      "nom": "Lingot d’aluminium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 0.3,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-aluminium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots cuivrés",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Lingot de cuivre ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:minerai:aluminium",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:aluminium",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:aluminium",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:aluminium",
+              "quantite": 1
+            }
+          }
+        ]
+      },
+      "rarete": 1,
+      "affinites": {
+        "protection_physique": 1,
+        "resistance_physique": 1,
+        "resistance_alterations": 2
+      },
+      "rang": 2,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:lingot:tungstene",
+      "nom": "Lingot de tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 2.4,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots brun clair",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Lingot de zinc ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:minerai:tungstene",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:tungstene",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:tungstene",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:tungstene",
+              "quantite": 1
+            }
+          }
+        ]
+      },
+      "rarete": 6,
+      "affinites": {
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "protection_ethere": 2,
+        "resistance_ethere": 2,
+        "puissance_physique": 1,
+        "amplification_physique": 1
+      },
+      "rang": 7,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:lingot:acier-tungstene",
+      "nom": "Lingot d’acier au tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-acier-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots gris foncé",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Lingot d’acier ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:acier",
+            "quantite": 9
+          },
+          {
+            "id": "owd:lingot:tungstene",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:acier-tungstene",
+          "quantite": 10
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:acier-tungstene",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:acier-tungstene",
+              "quantite": 1
+            }
+          }
+        ]
+      },
+      "rarete": 7,
+      "affinites": {
+        "protection_physique": 5,
+        "resistance_physique": 5,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "puissance_physique": 1,
+        "amplification_physique": 1
+      },
+      "rang": 8,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:lingot:platine",
+      "nom": "Lingot de platine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 2.7,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-platine.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots d’or",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Lingot d’électrum ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:minerai:platine",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:platine",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:platine",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:platine",
+              "quantite": 1
+            }
+          }
+        ]
+      },
+      "rarete": 9,
+      "affinites": {
+        "protection_physique": 1,
+        "resistance_physique": 1,
+        "protection_ethere": 3,
+        "resistance_ethere": 3,
+        "resistance_alterations": 2,
+        "defense_chaud": 2,
+        "defense_froid": 2,
+        "unique_adaptation_environnementale": 6
+      },
+      "rang": 10,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:lingot:rhodium",
+      "nom": "Lingot de rhodium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Lingots",
+      "poids": 1.6,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/lingots/Lingots-rhodium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots argentés",
+        "page": "https://cubebrush.co/dgbaumgart/products/k1wn0a/icons-gems-stone-minerals-metals",
+        "adaptation": "Recoloration OWD du modèle Lingot d’argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:minerai:rhodium",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:lingot:rhodium",
+          "quantite": 1
+        },
+        "alternatives": [
+          {
+            "materiaux": [
+              {
+                "id": "owd:debris:rhodium",
+                "quantite": 1
+              }
+            ],
+            "resultat": {
+              "id": "owd:lingot:rhodium",
+              "quantite": 1
+            }
+          }
+        ]
+      },
+      "rarete": 9,
+      "affinites": {
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_feu": 1,
+        "resistance_feu": 1,
+        "protection_froid": 1,
+        "resistance_froid": 1,
+        "protection_eclair": 1,
+        "resistance_eclair": 1,
+        "protection_decomposition": 1,
+        "resistance_decomposition": 1,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "unique_reflexion_elementaire": 6
+      },
+      "rang": 10,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:oeillets:zinc",
@@ -2685,14 +3159,15 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 1,
-        "resistance_physique": 3,
+        "protection_physique": 2,
+        "resistance_physique": 2,
         "protection_eclair": 2,
         "resistance_eclair": 2,
-        "puissance_decomposition": 1,
-        "amplification_decomposition": 1
+        "gain_pi": 2
       },
-      "rang": 5
+      "rang": 5,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:oeillets:etain",
@@ -2731,14 +3206,16 @@
       },
       "rarete": 6,
       "affinites": {
-        "protection_physique": 1,
-        "resistance_physique": 3,
-        "protection_decomposition": 4,
-        "resistance_decomposition": 4,
-        "puissance_eclair": 2,
-        "amplification_eclair": 2
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_decomposition": 3,
+        "resistance_decomposition": 3,
+        "perte_pi": 4,
+        "pc_max": 2
       },
-      "rang": 8
+      "rang": 8,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "ffxiv:oeillets:5082",
@@ -2777,10 +3254,12 @@
       },
       "rarete": 1,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 4
+        "protection_physique": 3,
+        "resistance_physique": 3
       },
-      "rang": 3
+      "rang": 3,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "ffxiv:oeillets:5083",
@@ -2819,10 +3298,12 @@
       },
       "rarete": 2,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 5
+        "protection_physique": 4,
+        "resistance_physique": 4
       },
-      "rang": 4
+      "rang": 4,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "ffxiv:oeillets:5086",
@@ -2861,12 +3342,14 @@
       },
       "rarete": 3,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 4,
+        "protection_physique": 3,
+        "resistance_physique": 3,
         "protection_eclair": 2,
         "resistance_eclair": 2
       },
-      "rang": 5
+      "rang": 5,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "ffxiv:oeillets:5081",
@@ -2905,14 +3388,16 @@
       },
       "rarete": 7,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 4,
+        "protection_physique": 3,
+        "resistance_physique": 3,
         "protection_decomposition": 4,
         "resistance_decomposition": 4,
         "puissance_eclair": 2,
         "amplification_eclair": 2
       },
-      "rang": 9
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "ffxiv:oeillets:5087",
@@ -2951,12 +3436,15 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 4,
-        "protection_froid": 3,
-        "resistance_froid": 3
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_froid": 2,
+        "resistance_froid": 2,
+        "resistance_alterations": 2
       },
-      "rang": 6
+      "rang": 6,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "ffxiv:oeillets:5088",
@@ -2995,14 +3483,18 @@
       },
       "rarete": 8,
       "affinites": {
-        "protection_physique": 1,
+        "protection_physique": 3,
         "resistance_physique": 3,
-        "protection_feu": 5,
-        "resistance_feu": 5,
-        "puissance_froid": 3,
-        "amplification_froid": 3
+        "protection_feu": 4,
+        "resistance_feu": 4,
+        "resistance_alterations": 2,
+        "puissance_froid": 1,
+        "amplification_froid": 1,
+        "unique_immunite_malefice": 2
       },
-      "rang": 10
+      "rang": 10,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:anneaux:plomb",
@@ -3041,14 +3533,17 @@
       },
       "rarete": 4,
       "affinites": {
-        "protection_physique": 1,
-        "resistance_physique": 3,
-        "protection_eclair": 3,
-        "resistance_eclair": 3,
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_eclair": 2,
+        "resistance_eclair": 2,
         "protection_ethere": 1,
-        "resistance_ethere": 1
+        "resistance_ethere": 1,
+        "resistance_alterations": 2
       },
-      "rang": 6
+      "rang": 6,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "ffxiv:oeillets:5089",
@@ -3087,16 +3582,17 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 1,
+        "protection_physique": 3,
         "resistance_physique": 3,
         "protection_decomposition": 5,
         "resistance_decomposition": 5,
         "protection_ethere": 1,
         "resistance_ethere": 1,
-        "puissance_eclair": 3,
-        "amplification_eclair": 3
+        "unique_bannissement_corruption": 4
       },
-      "rang": 11
+      "rang": 11,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "ffxiv:oeillets:5090",
@@ -3136,16 +3632,20 @@
       "rarete": 10,
       "affinites": {
         "protection_physique": 2,
-        "resistance_physique": 4,
-        "protection_ethere": 2,
-        "resistance_ethere": 2,
+        "resistance_physique": 2,
         "protection_feu": 2,
         "resistance_feu": 2,
         "protection_froid": 2,
-        "resistance_froid": 2
+        "resistance_froid": 2,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "resistance_alterations": 2,
+        "pc_max": 2
       },
+      "rang": 12,
       "affinitePierreIncrustee": 6,
-      "rang": 12
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:oeillets:or",
@@ -3184,16 +3684,266 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 1,
-        "resistance_physique": 3,
+        "protection_physique": 2,
+        "resistance_physique": 2,
         "protection_froid": 5,
         "resistance_froid": 5,
         "protection_ethere": 2,
         "resistance_ethere": 2,
-        "puissance_feu": 2,
-        "amplification_feu": 2
+        "resistance_alterations": 2,
+        "unique_immunite_affaiblissement": 2
       },
-      "rang": 11
+      "rang": 11,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:anneaux:aluminium",
+      "nom": "Anneaux en aluminium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Anneaux",
+      "poids": 0.3,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/anneaux/Anneaux-aluminium.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Recoloration OWD du modèle Anneaux en argent ; transparence et forme originales conservées."
+      },
+      "mains": 1,
+      "defini": true,
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:aluminium",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:anneaux:aluminium",
+          "quantite": 1
+        }
+      },
+      "rarete": 1,
+      "affinites": {
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "resistance_alterations": 2
+      },
+      "rang": 3,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:anneaux:tungstene",
+      "nom": "Anneaux en tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Anneaux",
+      "poids": 2.4,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/anneaux/Anneaux-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Recoloration OWD du modèle Anneaux en argent ; transparence et forme originales conservées."
+      },
+      "mains": 1,
+      "defini": true,
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:tungstene",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:anneaux:tungstene",
+          "quantite": 1
+        }
+      },
+      "rarete": 6,
+      "affinites": {
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "protection_ethere": 2,
+        "resistance_ethere": 2,
+        "puissance_physique": 1,
+        "amplification_physique": 1
+      },
+      "rang": 8,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:anneaux:acier-tungstene",
+      "nom": "Anneaux en acier au tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Anneaux",
+      "poids": 1.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/anneaux/Anneaux-acier-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Recoloration OWD du modèle Anneaux en argent ; transparence et forme originales conservées."
+      },
+      "mains": 1,
+      "defini": true,
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:acier-tungstene",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:anneaux:acier-tungstene",
+          "quantite": 1
+        }
+      },
+      "rarete": 7,
+      "affinites": {
+        "protection_physique": 6,
+        "resistance_physique": 6,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "puissance_physique": 1,
+        "amplification_physique": 1
+      },
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:anneaux:platine",
+      "nom": "Anneaux en platine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Anneaux",
+      "poids": 2.7,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/anneaux/Anneaux-platine.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Recoloration OWD du modèle Anneaux en argent ; transparence et forme originales conservées."
+      },
+      "mains": 1,
+      "defini": true,
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:platine",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:anneaux:platine",
+          "quantite": 1
+        }
+      },
+      "rarete": 9,
+      "affinites": {
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_ethere": 3,
+        "resistance_ethere": 3,
+        "resistance_alterations": 2,
+        "defense_chaud": 2,
+        "defense_froid": 2,
+        "unique_adaptation_environnementale": 6
+      },
+      "rang": 11,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:anneaux:rhodium",
+      "nom": "Anneaux en rhodium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Anneaux",
+      "poids": 1.6,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "img": "assets/objets/anneaux/Anneaux-rhodium.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "itemId": 5083,
+        "nomOriginal": "Steel Rings",
+        "nomOriginalFr": "Anneaux en acier",
+        "icone": "ui/icon/020000/020911_hr1.tex",
+        "url": "https://v2.xivapi.com/api/asset?path=ui%2Ficon%2F020000%2F020911_hr1.tex&format=png",
+        "fichierOriginal": "5083-steel-rings.png",
+        "auteur": "Square Enix",
+        "adaptation": "Recoloration OWD du modèle Anneaux en argent ; transparence et forme originales conservées."
+      },
+      "mains": 1,
+      "defini": true,
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:rhodium",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:anneaux:rhodium",
+          "quantite": 1
+        }
+      },
+      "rarete": 9,
+      "affinites": {
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_feu": 1,
+        "resistance_feu": 1,
+        "protection_froid": 1,
+        "resistance_froid": 1,
+        "protection_eclair": 1,
+        "resistance_eclair": 1,
+        "protection_decomposition": 1,
+        "resistance_decomposition": 1,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "unique_reflexion_elementaire": 6
+      },
+      "rang": 11,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:zinc",
@@ -3231,13 +3981,16 @@
       },
       "rarete": 3,
       "affinites": {
-        "resistance_physique": 1,
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_eclair": 2,
         "resistance_eclair": 2,
-        "amplification_decomposition": 1,
-        "protection_physique": 1
+        "gain_pi": 2
       },
       "rang": 5,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:etain",
@@ -3275,14 +4028,17 @@
       },
       "rarete": 6,
       "affinites": {
-        "resistance_physique": 1,
-        "resistance_decomposition": 4,
-        "puissance_eclair": 1,
-        "amplification_eclair": 1,
-        "protection_physique": 1
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_decomposition": 3,
+        "resistance_decomposition": 3,
+        "perte_pi": 4,
+        "pc_max": 2
       },
       "rang": 8,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:fer",
@@ -3320,11 +4076,13 @@
       },
       "rarete": 1,
       "affinites": {
-        "resistance_physique": 2,
-        "protection_physique": 1
+        "protection_physique": 3,
+        "resistance_physique": 3
       },
       "rang": 3,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:acier",
@@ -3362,11 +4120,13 @@
       },
       "rarete": 2,
       "affinites": {
-        "resistance_physique": 3,
-        "protection_physique": 1
+        "protection_physique": 4,
+        "resistance_physique": 4
       },
       "rang": 4,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:cuivre",
@@ -3404,12 +4164,15 @@
       },
       "rarete": 3,
       "affinites": {
-        "resistance_physique": 2,
-        "resistance_eclair": 2,
-        "protection_physique": 1
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_eclair": 2,
+        "resistance_eclair": 2
       },
       "rang": 5,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:bronze",
@@ -3447,14 +4210,17 @@
       },
       "rarete": 7,
       "affinites": {
-        "resistance_physique": 2,
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_decomposition": 4,
         "resistance_decomposition": 4,
-        "puissance_eclair": 1,
-        "amplification_eclair": 1,
-        "protection_physique": 1
+        "puissance_eclair": 2,
+        "amplification_eclair": 2
       },
       "rang": 9,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:laiton",
@@ -3492,12 +4258,16 @@
       },
       "rarete": 4,
       "affinites": {
-        "resistance_physique": 2,
-        "resistance_froid": 3,
-        "protection_physique": 1
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_froid": 2,
+        "resistance_froid": 2,
+        "resistance_alterations": 2
       },
       "rang": 6,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:argent",
@@ -3535,14 +4305,19 @@
       },
       "rarete": 8,
       "affinites": {
-        "resistance_physique": 1,
-        "resistance_feu": 5,
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_feu": 4,
+        "resistance_feu": 4,
+        "resistance_alterations": 2,
         "puissance_froid": 1,
-        "amplification_froid": 2,
-        "protection_physique": 1
+        "amplification_froid": 1,
+        "unique_immunite_malefice": 2
       },
       "rang": 10,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:plomb",
@@ -3580,13 +4355,18 @@
       },
       "rarete": 4,
       "affinites": {
-        "resistance_physique": 1,
-        "resistance_eclair": 3,
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_eclair": 2,
+        "resistance_eclair": 2,
+        "protection_ethere": 1,
         "resistance_ethere": 1,
-        "protection_physique": 1
+        "resistance_alterations": 2
       },
       "rang": 6,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:palladium",
@@ -3624,15 +4404,18 @@
       },
       "rarete": 9,
       "affinites": {
-        "resistance_physique": 1,
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_decomposition": 5,
         "resistance_decomposition": 5,
+        "protection_ethere": 1,
         "resistance_ethere": 1,
-        "puissance_eclair": 1,
-        "amplification_eclair": 2,
-        "protection_physique": 1
+        "unique_bannissement_corruption": 4
       },
       "rang": 11,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:electrum",
@@ -3670,15 +4453,22 @@
       },
       "rarete": 10,
       "affinites": {
+        "protection_physique": 2,
         "resistance_physique": 2,
-        "resistance_feu": 1,
-        "resistance_froid": 1,
-        "resistance_ethere": 2,
-        "protection_physique": 1
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "protection_froid": 2,
+        "resistance_froid": 2,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "resistance_alterations": 2,
+        "pc_max": 2
       },
-      "affinitePierreIncrustee": 5,
       "rang": 12,
-      "adjacenceMetallique": true
+      "affinitePierreIncrustee": 6,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:plaques:or",
@@ -3716,15 +4506,267 @@
       },
       "rarete": 9,
       "affinites": {
-        "resistance_physique": 1,
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_froid": 5,
         "resistance_froid": 5,
+        "protection_ethere": 2,
         "resistance_ethere": 2,
-        "puissance_feu": 1,
-        "amplification_feu": 1,
-        "protection_physique": 1
+        "resistance_alterations": 2,
+        "unique_immunite_affaiblissement": 2
       },
       "rang": 11,
-      "adjacenceMetallique": true
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:plaques:aluminium",
+      "nom": "Plaque d’aluminium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Plaques",
+      "poids": 0.3,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/plaques/Plaque-aluminium.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "auteur": "Square Enix",
+        "nomOriginal": "Steel Plate",
+        "itemId": 5073,
+        "icone": "020952",
+        "page": "https://www.xiv-codex.com/en/item/steel-plate",
+        "url": "https://cdn.xiv-codex.com/icons/020000/020952.png",
+        "adaptation": "Recoloration OWD du modèle Plaque d’argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:aluminium",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:plaques:aluminium",
+          "quantite": 1
+        }
+      },
+      "rarete": 1,
+      "affinites": {
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "resistance_alterations": 2
+      },
+      "rang": 3,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:plaques:tungstene",
+      "nom": "Plaque de tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Plaques",
+      "poids": 2.4,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/plaques/Plaque-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "auteur": "Square Enix",
+        "nomOriginal": "Steel Plate",
+        "itemId": 5073,
+        "icone": "020952",
+        "page": "https://www.xiv-codex.com/en/item/steel-plate",
+        "url": "https://cdn.xiv-codex.com/icons/020000/020952.png",
+        "adaptation": "Recoloration OWD du modèle Plaque d’acier ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:tungstene",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:plaques:tungstene",
+          "quantite": 1
+        }
+      },
+      "rarete": 6,
+      "affinites": {
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "protection_ethere": 2,
+        "resistance_ethere": 2,
+        "puissance_physique": 1,
+        "amplification_physique": 1
+      },
+      "rang": 8,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:plaques:acier-tungstene",
+      "nom": "Plaque d’acier au tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Plaques",
+      "poids": 1.1,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/plaques/Plaque-acier-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "auteur": "Square Enix",
+        "nomOriginal": "Steel Plate",
+        "itemId": 5073,
+        "icone": "020952",
+        "page": "https://www.xiv-codex.com/en/item/steel-plate",
+        "url": "https://cdn.xiv-codex.com/icons/020000/020952.png",
+        "adaptation": "Recoloration OWD du modèle Plaque d’acier ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:acier-tungstene",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:plaques:acier-tungstene",
+          "quantite": 1
+        }
+      },
+      "rarete": 7,
+      "affinites": {
+        "protection_physique": 6,
+        "resistance_physique": 6,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "puissance_physique": 1,
+        "amplification_physique": 1
+      },
+      "rang": 9,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:plaques:platine",
+      "nom": "Plaque de platine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Plaques",
+      "poids": 2.7,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/plaques/Plaque-platine.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "auteur": "Square Enix",
+        "nomOriginal": "Steel Plate",
+        "itemId": 5073,
+        "icone": "020952",
+        "page": "https://www.xiv-codex.com/en/item/steel-plate",
+        "url": "https://cdn.xiv-codex.com/icons/020000/020952.png",
+        "adaptation": "Recoloration OWD du modèle Plaque d’argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:platine",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:plaques:platine",
+          "quantite": 1
+        }
+      },
+      "rarete": 9,
+      "affinites": {
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_ethere": 3,
+        "resistance_ethere": 3,
+        "resistance_alterations": 2,
+        "defense_chaud": 2,
+        "defense_froid": 2,
+        "unique_adaptation_environnementale": 6
+      },
+      "rang": 11,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:plaques:rhodium",
+      "nom": "Plaque de rhodium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Plaques",
+      "poids": 1.6,
+      "volume": 0.1,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/plaques/Plaque-rhodium.png",
+      "fond": "rouge",
+      "source": {
+        "jeu": "FINAL FANTASY XIV",
+        "auteur": "Square Enix",
+        "nomOriginal": "Steel Plate",
+        "itemId": 5073,
+        "icone": "020952",
+        "page": "https://www.xiv-codex.com/en/item/steel-plate",
+        "url": "https://cdn.xiv-codex.com/icons/020000/020952.png",
+        "adaptation": "Recoloration OWD du modèle Plaque d’argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:rhodium",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:plaques:rhodium",
+          "quantite": 1
+        }
+      },
+      "rarete": 9,
+      "affinites": {
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_feu": 1,
+        "resistance_feu": 1,
+        "protection_froid": 1,
+        "resistance_froid": 1,
+        "protection_eclair": 1,
+        "resistance_eclair": 1,
+        "protection_decomposition": 1,
+        "resistance_decomposition": 1,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "unique_reflexion_elementaire": 6
+      },
+      "rang": 11,
+      "adjacenceMetallique": true,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:zinc",
@@ -3762,10 +4804,11 @@
         "resistance_physique": 2,
         "protection_eclair": 2,
         "resistance_eclair": 2,
-        "puissance_decomposition": 1,
-        "amplification_decomposition": 1
+        "gain_pi": 2
       },
-      "rang": 5
+      "rang": 5,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:etain",
@@ -3801,12 +4844,14 @@
       "affinites": {
         "protection_physique": 2,
         "resistance_physique": 2,
-        "protection_decomposition": 4,
-        "resistance_decomposition": 4,
-        "puissance_eclair": 2,
-        "amplification_eclair": 2
+        "protection_decomposition": 3,
+        "resistance_decomposition": 3,
+        "perte_pi": 4,
+        "pc_max": 2
       },
-      "rang": 8
+      "rang": 8,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:fer",
@@ -3843,7 +4888,9 @@
         "protection_physique": 3,
         "resistance_physique": 3
       },
-      "rang": 3
+      "rang": 3,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:acier",
@@ -3880,7 +4927,9 @@
         "protection_physique": 4,
         "resistance_physique": 4
       },
-      "rang": 4
+      "rang": 4,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:cuivre",
@@ -3919,7 +4968,9 @@
         "protection_eclair": 2,
         "resistance_eclair": 2
       },
-      "rang": 5
+      "rang": 5,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:bronze",
@@ -3960,7 +5011,9 @@
         "puissance_eclair": 2,
         "amplification_eclair": 2
       },
-      "rang": 9
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:laiton",
@@ -3996,10 +5049,13 @@
       "affinites": {
         "protection_physique": 3,
         "resistance_physique": 3,
-        "protection_froid": 3,
-        "resistance_froid": 3
+        "protection_froid": 2,
+        "resistance_froid": 2,
+        "resistance_alterations": 2
       },
-      "rang": 6
+      "rang": 6,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:argent",
@@ -4033,14 +5089,18 @@
       },
       "rarete": 8,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
-        "protection_feu": 5,
-        "resistance_feu": 5,
-        "puissance_froid": 3,
-        "amplification_froid": 3
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_feu": 4,
+        "resistance_feu": 4,
+        "resistance_alterations": 2,
+        "puissance_froid": 1,
+        "amplification_froid": 1,
+        "unique_immunite_malefice": 2
       },
-      "rang": 10
+      "rang": 10,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:plomb",
@@ -4076,12 +5136,15 @@
       "affinites": {
         "protection_physique": 2,
         "resistance_physique": 2,
-        "protection_eclair": 3,
-        "resistance_eclair": 3,
+        "protection_eclair": 2,
+        "resistance_eclair": 2,
         "protection_ethere": 1,
-        "resistance_ethere": 1
+        "resistance_ethere": 1,
+        "resistance_alterations": 2
       },
-      "rang": 6
+      "rang": 6,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:palladium",
@@ -4115,16 +5178,17 @@
       },
       "rarete": 9,
       "affinites": {
-        "protection_physique": 2,
-        "resistance_physique": 2,
+        "protection_physique": 3,
+        "resistance_physique": 3,
         "protection_decomposition": 5,
         "resistance_decomposition": 5,
         "protection_ethere": 1,
         "resistance_ethere": 1,
-        "puissance_eclair": 3,
-        "amplification_eclair": 3
+        "unique_bannissement_corruption": 4
       },
-      "rang": 11
+      "rang": 11,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:electrum",
@@ -4158,17 +5222,21 @@
       },
       "rarete": 10,
       "affinites": {
-        "protection_physique": 3,
-        "resistance_physique": 3,
-        "protection_ethere": 2,
-        "resistance_ethere": 2,
+        "protection_physique": 2,
+        "resistance_physique": 2,
         "protection_feu": 2,
         "resistance_feu": 2,
         "protection_froid": 2,
-        "resistance_froid": 2
+        "resistance_froid": 2,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "resistance_alterations": 2,
+        "pc_max": 2
       },
+      "rang": 12,
       "affinitePierreIncrustee": 6,
-      "rang": 12
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:clous:or",
@@ -4208,10 +5276,235 @@
         "resistance_froid": 5,
         "protection_ethere": 2,
         "resistance_ethere": 2,
-        "puissance_feu": 2,
-        "amplification_feu": 2
+        "resistance_alterations": 2,
+        "unique_immunite_affaiblissement": 2
       },
-      "rang": 11
+      "rang": 11,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:clous:aluminium",
+      "nom": "Clous en aluminium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Clous",
+      "poids": 0.3,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/clous/Clous-aluminium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Clous",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Clous en argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:aluminium",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:clous:aluminium",
+          "quantite": 1
+        }
+      },
+      "rarete": 1,
+      "affinites": {
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "resistance_alterations": 2
+      },
+      "rang": 3,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:clous:tungstene",
+      "nom": "Clous en tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Clous",
+      "poids": 2.4,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/clous/Clous-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Clous",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Clous en acier ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:tungstene",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:clous:tungstene",
+          "quantite": 1
+        }
+      },
+      "rarete": 6,
+      "affinites": {
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "protection_ethere": 2,
+        "resistance_ethere": 2,
+        "puissance_physique": 1,
+        "amplification_physique": 1
+      },
+      "rang": 8,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:clous:acier-tungstene",
+      "nom": "Clous en acier au tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Clous",
+      "poids": 1.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/clous/Clous-acier-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Clous",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Clous en acier ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:acier-tungstene",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:clous:acier-tungstene",
+          "quantite": 1
+        }
+      },
+      "rarete": 7,
+      "affinites": {
+        "protection_physique": 6,
+        "resistance_physique": 6,
+        "protection_feu": 2,
+        "resistance_feu": 2,
+        "puissance_physique": 1,
+        "amplification_physique": 1
+      },
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:clous:platine",
+      "nom": "Clous en platine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Clous",
+      "poids": 2.7,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/clous/Clous-platine.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Clous",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Clous en argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:platine",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:clous:platine",
+          "quantite": 1
+        }
+      },
+      "rarete": 9,
+      "affinites": {
+        "protection_physique": 2,
+        "resistance_physique": 2,
+        "protection_ethere": 3,
+        "resistance_ethere": 3,
+        "resistance_alterations": 2,
+        "defense_chaud": 2,
+        "defense_froid": 2,
+        "unique_adaptation_environnementale": 6
+      },
+      "rang": 11,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:clous:rhodium",
+      "nom": "Clous en rhodium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Clous",
+      "poids": 1.6,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/clous/Clous-rhodium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Clous",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Clous en argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [
+          {
+            "id": "owd:lingot:rhodium",
+            "quantite": 1
+          }
+        ],
+        "resultat": {
+          "id": "owd:clous:rhodium",
+          "quantite": 1
+        }
+      },
+      "rarete": 9,
+      "affinites": {
+        "protection_physique": 3,
+        "resistance_physique": 3,
+        "protection_feu": 1,
+        "resistance_feu": 1,
+        "protection_froid": 1,
+        "resistance_froid": 1,
+        "protection_eclair": 1,
+        "resistance_eclair": 1,
+        "protection_decomposition": 1,
+        "resistance_decomposition": 1,
+        "protection_ethere": 1,
+        "resistance_ethere": 1,
+        "unique_reflexion_elementaire": 6
+      },
+      "rang": 11,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:zinc",
@@ -4236,11 +5529,10 @@
         "statut": "a-definir"
       },
       "rarete": 3,
-      "affinites": {
-        "resistance_physique": 10,
-        "resistance_decomposition": 5
-      },
-      "rang": 3
+      "affinites": null,
+      "rang": 3,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:etain",
@@ -4265,11 +5557,10 @@
         "statut": "a-definir"
       },
       "rarete": 6,
-      "affinites": {
-        "resistance_eclair": 10,
-        "resistance_physique": 5
-      },
-      "rang": 6
+      "affinites": null,
+      "rang": 6,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:fer",
@@ -4294,10 +5585,10 @@
         "statut": "a-definir"
       },
       "rarete": 1,
-      "affinites": {
-        "resistance_physique": 10
-      },
-      "rang": 1
+      "affinites": null,
+      "rang": 1,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:acier",
@@ -4322,10 +5613,10 @@
         "statut": "a-definir"
       },
       "rarete": 2,
-      "affinites": {
-        "resistance_physique": 10
-      },
-      "rang": 2
+      "affinites": null,
+      "rang": 2,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:cuivre",
@@ -4350,11 +5641,10 @@
         "statut": "a-definir"
       },
       "rarete": 3,
-      "affinites": {
-        "resistance_decomposition": 10,
-        "resistance_physique": 5
-      },
-      "rang": 3
+      "affinites": null,
+      "rang": 3,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:bronze",
@@ -4379,11 +5669,10 @@
         "statut": "a-definir"
       },
       "rarete": 7,
-      "affinites": {
-        "resistance_eclair": 10,
-        "resistance_physique": 5
-      },
-      "rang": 7
+      "affinites": null,
+      "rang": 7,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:laiton",
@@ -4408,11 +5697,10 @@
         "statut": "a-definir"
       },
       "rarete": 4,
-      "affinites": {
-        "resistance_feu": 10,
-        "resistance_physique": 5
-      },
-      "rang": 4
+      "affinites": null,
+      "rang": 4,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:argent",
@@ -4437,11 +5725,10 @@
         "statut": "a-definir"
       },
       "rarete": 8,
-      "affinites": {
-        "resistance_froid": 10,
-        "resistance_physique": 5
-      },
-      "rang": 8
+      "affinites": null,
+      "rang": 8,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:plomb",
@@ -4466,12 +5753,10 @@
         "statut": "a-definir"
       },
       "rarete": 4,
-      "affinites": {
-        "resistance_decomposition": 10,
-        "resistance_physique": 5,
-        "resistance_ethere": 5
-      },
-      "rang": 4
+      "affinites": null,
+      "rang": 4,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:palladium",
@@ -4496,12 +5781,10 @@
         "statut": "a-definir"
       },
       "rarete": 9,
-      "affinites": {
-        "resistance_eclair": 10,
-        "resistance_physique": 5,
-        "resistance_ethere": 5
-      },
-      "rang": 9
+      "affinites": null,
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:electrum",
@@ -4526,12 +5809,10 @@
         "statut": "a-definir"
       },
       "rarete": 10,
-      "affinites": {
-        "resistance_physique": 5,
-        "resistance_ethere": 5
-      },
-      "affinitePierreIncrustee": 10,
-      "rang": 10
+      "affinites": null,
+      "rang": 10,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:debris:or",
@@ -4556,12 +5837,150 @@
         "statut": "a-definir"
       },
       "rarete": 9,
-      "affinites": {
-        "resistance_feu": 10,
-        "resistance_physique": 5,
-        "resistance_ethere": 5
+      "affinites": null,
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:debris:aluminium",
+      "nom": "Débris d’aluminium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 0.3,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-aluminium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Débris d’argent ; transparence et forme originales conservées."
       },
-      "rang": 9
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      },
+      "rarete": 1,
+      "affinites": null,
+      "rang": 1,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:debris:tungstene",
+      "nom": "Débris de tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 2.4,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Débris d’acier ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      },
+      "rarete": 6,
+      "affinites": null,
+      "rang": 6,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:debris:acier-tungstene",
+      "nom": "Débris d’acier au tungstène",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.1,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-acier-tungstene.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Débris d’acier ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      },
+      "rarete": 7,
+      "affinites": null,
+      "rang": 7,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:debris:platine",
+      "nom": "Débris de platine",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 2.7,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-platine.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Débris d’argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      },
+      "rarete": 9,
+      "affinites": null,
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
+    },
+    {
+      "id": "owd:debris:rhodium",
+      "nom": "Débris de rhodium",
+      "categorieBoutique": "Matériaux",
+      "sousCategorieBoutique": "Débris",
+      "poids": 1.6,
+      "volume": 0.2,
+      "taille": "Minuscule",
+      "mains": 1,
+      "defini": true,
+      "img": "assets/objets/debris/Debris-rhodium.png",
+      "fond": "rouge",
+      "source": {
+        "auteur": "David Baumgart",
+        "nomOriginal": "Lingots et morceaux métalliques",
+        "page": "https://dgbaumgart.itch.io/icons-crafting-tools-foraging-herbalism",
+        "adaptation": "Recoloration OWD du modèle Débris d’argent ; transparence et forme originales conservées."
+      },
+      "fabrication": {
+        "materiaux": [],
+        "statut": "a-definir"
+      },
+      "rarete": 9,
+      "affinites": null,
+      "rang": 9,
+      "metal": true,
+      "matiere": "Métal"
     },
     {
       "id": "owd:outil:couture",

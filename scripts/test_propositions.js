@@ -41,7 +41,7 @@ assert.equal(B.attachment(body),"https://github.com/user-attachments/files/123/p
 assert.throws(()=>B.attachment(body+"\nhttps://github.com/user-attachments/files/456/other.txt"));
 const duplicate={...data,equipements:[...data.equipements,prepared.item]};assert.equal(B.prepare(prop,duplicate,craft,number,digest,fakeImage).existing,true);
 assert.throws(()=>B.prepare(prop,duplicate,craft,number,"different",fakeImage));
-const material={format:"owd-proposition-v1",type:"materiau",metadata:{...metadata,sousCategorieBoutique:"Plaques",matiere:"Métal",poids:.1,mains:1,rang:2,rarete:1,affinites:{protection_physique:1,resistance_physique:1},recettes:[{technique:"forgeage",quantite:2,materiaux:[{id:"owd:lingot:fer",quantite:1}]}]},imagePng:"test"};
+const material={format:"owd-proposition-v1",type:"materiau",metadata:{...metadata,sousCategorieBoutique:"Plaques",matiere:"Métal",poids:.1,mains:1,rang:2,rarete:1,affinites:{protection_physique:2,resistance_physique:2},recettes:[{technique:"forgeage",quantite:2,materiaux:[{id:"owd:lingot:fer",quantite:1}]}]},imagePng:"test"};
 const mat=B.prepare(material,data,craft,number+1,digest,fakeImage).item;assert.equal(mat.fabrication.resultat.id,mat.id);assert.equal(mat.fabrication.technique,"forgeage");assert.equal(A.acceptsRecord("Structure:forgeage",mat),true);assert.equal(A.usesMetalAdjacency(mat),true);
 material.metadata.affinites.protection_physique=3;assert.throws(()=>B.prepare(material,data,craft,number+1,digest,fakeImage));
 console.log("OK : JSON intégral préservé, recalcul réel, modification des affinités, incompatibilités, allocations, deux types de proposition, contrôle d'approbation et doublons.");

@@ -4,7 +4,7 @@ Règles en cours de définition, à compléter avant leur intégration dans le s
 
 ## Fabrication - coût des propriétés
 
-Les 56 propriétés de fabrication ont chacune un coût de niveau 1, exprimé en points effectifs. Les niveaux suivants coûtent respectivement deux fois, trois fois, quatre fois ce coût, et ainsi de suite. La puissance coûte 500 points de plus que la protection du même type ; l’amplification coûte 500 points de plus que la résistance correspondante.
+Les 56 propriétés de fabrication ordinaires ont chacune un coût de niveau 1, exprimé en points effectifs. Les niveaux suivants coûtent respectivement deux fois, trois fois, quatre fois ce coût, et ainsi de suite. La puissance coûte 500 points de plus que la protection du même type ; l’amplification coûte 500 points de plus que la résistance correspondante.
 
 ### Propriétés élémentaires (28)
 
@@ -68,6 +68,38 @@ Les trois couches disposent des mêmes 13 emplacements anatomiques. Leurs modifi
 La propriété Vitesse est remplacée par trois propriétés distinctes : vitesse de marche, vitesse de nage et vitesse d'escalade (1 pas par niveau chacune). Les poches augmentent la capacité de rangement de 1 L par niveau.
 
 La résistance aux altérations soustrait des points à chaque apport de cumul reçu, avec un minimum de zéro ; l'amplification ajoute des points à chaque apport de cumul émis. Leur coût de fabrication ne change pas directement le cumul appliqué.
+
+### Propriétés uniques
+
+Une propriété unique possède une puissance de 1 à 5. Son coût fixe est de 200 × puissance points effectifs ; son affinité naturelle vaut 2 × puissance (soit +20 × puissance à Q0). L’effet possède un seul palier, ne se cumule pas avec lui-même et n’est pas automatique : il faut l’acheter dans l’Atelier avec un matériau qui possède cette affinité. Les modificateurs anatomiques et de catégorie des propriétés uniques sont neutres.
+
+| Puissance | Coût | Affinité Q0 |
+| ---: | ---: | ---: |
+| 1 | 200 | +20 |
+| 2 | 400 | +40 |
+| 3 | 600 | +60 |
+| 4 | 800 | +80 |
+| 5 | 1000 | +100 |
+
+| Propriété unique | Métal | Puissance | Coût | Affinité Q0 |
+| --- | --- | ---: | ---: | ---: |
+| Immunité au Maléfice | Argent | 1 | 200 | +20 |
+| Immunité à l’Affaiblissement | Or | 1 | 200 | +20 |
+| Bannissement de la Corruption | Palladium | 2 | 400 | +40 |
+| Adaptation environnementale | Platine | 3 | 600 | +60 |
+| Réflexion élémentaire | Rhodium | 3 | 600 | +60 |
+
+**Immunité au Maléfice :** La pièce d’armure confère à son porteur une immunité au Maléfice.
+
+**Immunité à l’Affaiblissement :** La pièce d’armure confère à son porteur une immunité à l’Affaiblissement.
+
+**Bannissement de la Corruption :** Dans une zone fortement concentrée en décomposition, la protection et la résistance à la décomposition de la pièce d’armure sont doublées.
+
+**Adaptation environnementale :** Les protections élémentaires (feu, froid, éclair, décomposition et éther) de la pièce d’armure se cumulent en une seule protection, correspondant à l’élément dominant de l’environnement. Ses résistances élémentaires (feu, froid, éclair, décomposition et éther) se cumulent indépendamment de la même façon en une seule résistance du même élément.
+
+**Réflexion élémentaire :** Les dégâts élémentaires (feu, froid, éclair, décomposition et éther) annulés par la protection ou la résistance de la pièce d’armure sont renvoyés à l’attaquant sous la forme d’une attaque automatique du même élément.
+
+Pour les affinités, poids et recettes des 17 métaux, consulter le [barème des métaux](../atelier/bareme.md#affinites-naturelles-des-metaux).
 
 ## Fabrication — modificateurs par emplacement
 
